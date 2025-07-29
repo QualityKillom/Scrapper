@@ -1,0 +1,18 @@
+﻿services:
+  api:
+    image: api
+    build:
+      context: .
+      dockerfile: Api/Dockerfile
+
+  servicescrapper:
+    image: servicescrapper
+    build:
+      context: .
+      dockerfile: ServiceScrapper/Dockerfile
+
+  web:
+    image: web
+    build:
+      context: .
+      dockerfile: Web/Dockerfile
