@@ -1,12 +1,13 @@
 using Infrastructure.DAL;
 using Microsoft.EntityFrameworkCore;
-using ServiceScrapper;
+using ServiceScrapper.Controller;
 
 var builder = Host.CreateApplicationBuilder(args);
-builder.Services.AddHostedService<Worker>();
-// Регистрация DbContext
+
 builder.Services.AddDbContext<ServiceDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddHostedService<CaseController>();
 
 var host = builder.Build();
 host.Run();

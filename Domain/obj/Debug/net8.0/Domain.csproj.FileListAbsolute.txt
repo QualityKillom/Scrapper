@@ -11,3 +11,4 @@ D:\Scrapper\Domain\obj\Debug\net8.0\Domain.pdb
 D:\Scrapper\Domain\obj\Debug\net8.0\ref\Domain.dll
 D:\Scrapper\Domain\bin\Debug\net8.0\Domain.runtimeconfig.json
 D:\Scrapper\Domain\obj\Debug\net8.0\Domain.genruntimeconfig.cache
+D:\Scrapper\Domain\obj\Debug\net8.0\Domain.sourcelink.json

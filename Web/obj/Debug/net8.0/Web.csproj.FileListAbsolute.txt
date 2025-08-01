@@ -132,3 +132,4 @@ D:\Scrapper\Web\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBui
 D:\Scrapper\Web\bin\Debug\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
 D:\Scrapper\Web\obj\Debug\net8.0\Web.csproj.AssemblyReference.cache
 D:\Scrapper\Web\obj\Debug\net8.0\Web.csproj.Up2Date
+D:\Scrapper\Web\obj\Debug\net8.0\Web.sourcelink.json

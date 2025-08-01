@@ -1,8 +1,17 @@
 using Infrastructure.DAL;
+using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-
+builder.Services.AddScoped<RepositoryDefaultLink>();
+builder.Services.AddScoped<RepositoryCaseLink>();
+builder.Services.AddScoped<RepositoryCPULink>();
+builder.Services.AddScoped<RepositoryGPULink>();
+builder.Services.AddScoped<RepositoryMotherboardLink>();
+builder.Services.AddScoped<RepositoryPcCoolingLink>();
+builder.Services.AddScoped<RepositoryPSULink>();
+builder.Services.AddScoped<RepositoryRAMLink>();
+builder.Services.AddScoped<RepositoryStorageDeviceLink>();
 builder.Services.AddDbContext<ServiceDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 // Add services to the container.
@@ -11,6 +20,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+// Регистрация репозитория
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -21,29 +31,76 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
+// Эндпоинты для ReferenceLink
+app.MapGet("/referencelinks/default", async (RepositoryDefaultLink repo) =>
     {
-        var forecast = Enumerable.Range(1, 5).Select(index =>
-                new WeatherForecast
-                (
-                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                    Random.Shared.Next(-20, 55),
-                    summaries[Random.Shared.Next(summaries.Length)]
-                ))
-            .ToArray();
-        return forecast;
+        var links = await repo.GetDefaultLinksAsync();
+        return Results.Ok(links);
     })
-    .WithName("GetWeatherForecast")
+    .WithName("GetDefaultLinks")
     .WithOpenApi();
 
-app.Run();
+app.MapGet("/referencelinks/case", async (RepositoryCaseLink repo) =>
+    {
+        var links = await repo.GetCaseLinksAsync();
+        return Results.Ok(links);
+    })
+    .WithName("GetCaseLinks")
+    .WithOpenApi();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
+app.MapGet("/referencelinks/cpu", async (RepositoryCPULink repo) =>
+    {
+        var links = await repo.GetCpuLinksAsync();
+        return Results.Ok(links);
+    })
+    .WithName("GetCpuLinks")
+    .WithOpenApi();
+
+app.MapGet("/referencelinks/gpu", async (RepositoryGPULink repo) =>
+    {
+        var links = await repo.GetGpuLinksAsync();
+        return Results.Ok(links);
+    })
+    .WithName("GetGpuLinks")
+    .WithOpenApi();
+
+app.MapGet("/referencelinks/motherboard", async (RepositoryMotherboardLink repo) =>
+    {
+        var links = await repo.GetMotherboardLinksAsync();
+        return Results.Ok(links);
+    })
+    .WithName("GetMotherboardLinks")
+    .WithOpenApi();
+
+app.MapGet("/referencelinks/pc-cooling-system", async (RepositoryPcCoolingLink repo) =>
+    {
+        var links = await repo.GetPcCoolingSystemLinksAsync();
+        return Results.Ok(links);
+    })
+    .WithName("GetPcCoolingSystemLinks")
+    .WithOpenApi();
+
+app.MapGet("/referencelinks/psu", async (RepositoryPSULink repo) =>
+    {
+        var links = await repo.GetPsuLinksAsync();
+        return Results.Ok(links);
+    })
+    .WithName("GetPsuLinks")
+    .WithOpenApi();
+
+app.MapGet("/referencelinks/ram", async (RepositoryRAMLink repo) =>
+    {
+        var links = await repo.GetRamLinksAsync();
+        return Results.Ok(links);
+    })
+    .WithName("GetRamLinks")
+    .WithOpenApi();
+
+app.MapGet("/referencelinks/storage-device", async (RepositoryStorageDeviceLink repo) =>
+    {
+        var links = await repo.GetStorageDeviceLinksAsync();
+        return Results.Ok(links);
+    })
+    .WithName("GetStorageDeviceLinks")
+    .WithOpenApi();
+app.Run();
