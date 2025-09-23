@@ -10,6 +10,7 @@
         "dependencies": {
           "Infrastructure": "1.0.0",
           "Microsoft.AspNetCore.OpenApi": "8.0.11",
+          "Microsoft.EntityFrameworkCore": "9.0.7",
           "Microsoft.EntityFrameworkCore.Tools": "9.0.7",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "9.0.4",
           "Swashbuckle.AspNetCore": "6.6.2"
@@ -784,6 +785,9 @@
       },
       "System.Threading.Channels/7.0.0": {},
       "Domain/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "9.0.7"
+        },
         "runtime": {
           "Domain.dll": {
             "assemblyVersion": "1.0.0",

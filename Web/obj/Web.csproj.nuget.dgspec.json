@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Scrapper\\Web\\Web.csproj": {}
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj": {}
   },
   "projects": {
-    "D:\\Scrapper\\Web\\Web.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Web\\Web.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj",
         "projectName": "Web",
-        "projectPath": "D:\\Scrapper\\Web\\Web.csproj",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Web\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
