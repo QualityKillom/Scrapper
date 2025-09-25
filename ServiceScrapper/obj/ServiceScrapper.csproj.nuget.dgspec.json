@@ -241,6 +241,10 @@
               "target": "Package",
               "version": "[8.0.1, )"
             },
+            "Microsoft.Extensions.Http": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
             "Microsoft.Playwright": {
               "target": "Package",
               "version": "[1.55.0, )"
