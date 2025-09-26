@@ -1,4 +1,4 @@
-﻿namespace Domain.Account;
+﻿namespace Domain.UsersEntities;
 
 public class User
 {
