@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ServiceScrapper")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b22bb3300e1c6660fa83e458c50e3b721fbe7c56")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2bd0a2a4265254b77ca2cadf2c7b6df3acfccd9a")]
 [assembly: System.Reflection.AssemblyProductAttribute("ServiceScrapper")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ServiceScrapper")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
