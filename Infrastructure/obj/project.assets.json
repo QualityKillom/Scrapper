@@ -3155,11 +3155,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+      "projectUniqueName": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
       "projectName": "Infrastructure",
-      "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+      "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
       "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\obj\\",
+      "outputPath": "D:\\Scrapper\\Infrastructure\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -3174,8 +3174,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
-              "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj"
+            "D:\\Scrapper\\Domain\\Domain.csproj": {
+              "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj"
             }
           }
         }
