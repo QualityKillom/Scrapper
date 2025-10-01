@@ -1,10 +1,23 @@
-﻿namespace Domain.UsersEntities;
+﻿using System.ComponentModel.DataAnnotations;
 
-public class User
+namespace Domain.UsersEntities
 {
-    public Guid Id { get; set; }
-    public string Username { get; set; }
-    public string Password { get; set; }
-    public string Email { get; set; }
-    public string AvatarUrl { get; set; }
-}   
+    public class User
+    {
+        public Guid Id { get; set; }
+
+        [Required]
+        [StringLength(50, MinimumLength = 3)]
+        public string Username { get; set; }
+
+        [Required]
+        [DataType(DataType.Password)]
+        public string Password { get; set; }
+
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; }
+
+        public string AvatarUrl { get; set; }
+    }
+}
