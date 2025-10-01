@@ -1,0 +1,26 @@
+﻿<div class="w-full max-w-md p-8 rounded-lg shadow-lg">
+    <h2 class="text-2xl font-bold text-center mb-6">Регистрация на QualityGoods</h2>
+    <form asp-action="Register" asp-controller="AccountAuth" method="post" class="space-y-4">
+        @Html.AntiForgeryToken()
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Имя</label>
+            <input type="text" name="name" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="Введите имя" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Email</label>
+            <input type="email" name="email" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="Введите email" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Пароль</label>
+            <input type="password" name="password" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="Введите пароль" required>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Подтвердите пароль</label>
+            <input type="password" name="confirmPassword" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="Подтвердите пароль" required>
+        </div>
+        <button type="submit" class="w-full bg-white text-black p-2 rounded-2 mt-2">Зарегистрироваться</button>
+    </form>
+    <p class="text-center mt-4">
+        Уже есть аккаунт? <a asp-action="Login" asp-controller="AccountAuth"  class="text-blue-600 hover:underline">Войти</a>
+    </p>
+</div>

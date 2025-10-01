@@ -1,0 +1,36 @@
+﻿<header class="header">
+    <nav class="nav d-flex flex-column">
+        <div class="d-flex flex-row justify-content-between w-100">
+            <ul class="nav-links m-0 d-flex align-items-center justify-content-center align-content-center">
+                @* <img src="~/images/logo-w.svg" alt="logo-image"/> *@
+                <li><a asp-action="Index" asp-controller="Home"><div class="logo pointer">QualityGoods</div></a></li>
+                <li><a asp-action="Index" asp-controller="Store" class="py-2 px-3 border-radius-5p"><i class="fa fa-th-large me-2" aria-hidden="true"></i>Каталог</a></li>
+            </ul>
+            <div class="flex-row d-flex w-100 mx-2" id="search-bar">
+                <input class="w-100" type="search" placeholder="Поиск" required="">
+            </div>
+            <ul class="nav-links m-0">
+                <div class="header-top-accounts d-flex justify-content-end">
+                    <div class="d-flex">
+                        <ul class="user-menu d-flex flex-row">
+                            <li><a class="menu-item align-items-center d-flex flex-column text-decoration-none justify-content-center" asp-controller="AccountAuth" asp-action="Login"><i class="fas fa-user" aria-hidden="true"></i><p>Войти</p></a></li>
+                            <li><a class="menu-item align-items-center d-flex flex-column text-decoration-none justify-content-center" href=""><i class="fas fa-shopping-cart" aria-hidden="true"></i>Корзина</a></li>
+                            <li><a class="menu-item align-items-center d-flex flex-column text-decoration-none justify-content-center" href=""><i class="fa fa-heart" aria-hidden="true"></i>Лайки</a></li>
+                            <li><a class="menu-item align-items-center d-flex flex-column text-decoration-none justify-content-center" href=""><i class="fas fa-archive" aria-hidden="true"></i>Заказы</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </ul>
+        </div>
+
+        <div class="flex-row d-flex w-100 mx-2" id="search-bar">
+            <ul class="flex-row d-flex w-100 mx-2 gap-2">
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-desktop me-2" aria-hidden="true"></i>Сборщик</a></li>
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-tasks me-2" aria-hidden="true"></i>Продукты</a></li>
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-file-text-o me-2" aria-hidden="true"></i>Гайды</a></li>
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-th-large me-2" aria-hidden="true"></i>Контакты</a></li>
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-th-large me-2" aria-hidden="true"></i>Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>

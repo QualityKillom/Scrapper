@@ -16,6 +16,6 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = ServiceScrapper
-build_property.ProjectDir = C:\Users\QualityKillom\RiderProjects\Scrapper\ServiceScrapper\
+build_property.ProjectDir = G:\Study\GitHub\413\Scrapper-Frontend\Scrapper\ServiceScrapper\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
