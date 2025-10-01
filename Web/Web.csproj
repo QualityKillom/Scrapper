@@ -19,4 +19,14 @@
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
     </ItemGroup>
 
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Views\Shared\Error.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\_Layout.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\_ValidationScriptsPartial.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\Components\Favourite\Favourite.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\Components\Compare\Compare.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\Components\CartInfoShort\CartInfoShort.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Shared\Components\Cart\Cart.cshtml" />
+    </ItemGroup>
+
 </Project>
