@@ -5,7 +5,7 @@ var builder = Host.CreateApplicationBuilder(args);
 
 
 builder.Services.AddDbContext<ServiceDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("LinkConnection")));
 
 
 
