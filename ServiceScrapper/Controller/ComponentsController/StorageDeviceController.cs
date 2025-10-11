@@ -1,6 +1,15 @@
-﻿namespace ServiceScrapper.Controller.ComponentsController;
+﻿using Infrastructure.DAL;
 
-public class StorageDeviceController
+namespace ServiceScrapper.Controller.ComponentsController;
+
+public class StorageDeviceController : BaseController
 {
-    
+    public StorageDeviceController(ServiceDbContext context) : base(context)
+    {
+    }
+
+    public async Task ScrapeLinks()
+    {
+        await ProcessLinks(_context.CaseReferenceLinks, "Case");
+    }
 }

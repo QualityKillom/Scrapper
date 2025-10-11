@@ -2854,24 +2854,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\foksa\\.nuget\\packages\\": {},
-    "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
+    "C:\\Users\\QualityKillom\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "G:\\Study\\GitHub\\413\\Scrapper-Frontend\\Scrapper\\Domain\\Domain.csproj",
+      "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj",
       "projectName": "Domain",
-      "projectPath": "G:\\Study\\GitHub\\413\\Scrapper-Frontend\\Scrapper\\Domain\\Domain.csproj",
-      "packagesPath": "C:\\Users\\foksa\\.nuget\\packages\\",
-      "outputPath": "G:\\Study\\GitHub\\413\\Scrapper-Frontend\\Scrapper\\Domain\\obj\\",
+      "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj",
+      "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\obj\\",
       "projectStyle": "PackageReference",
-      "UsingMicrosoftNETSdk": false,
-      "fallbackFolders": [
-        "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
-      ],
       "configFilePaths": [
-        "C:\\Users\\foksa\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -2927,7 +2922,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.414/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.404/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

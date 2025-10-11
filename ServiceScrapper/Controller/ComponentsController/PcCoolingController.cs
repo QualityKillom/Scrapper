@@ -1,6 +1,15 @@
-﻿namespace ServiceScrapper.Controller.ComponentsController;
+﻿using Infrastructure.DAL;
 
-public class PcCoolingController
+namespace ServiceScrapper.Controller.ComponentsController;
+
+public class PcCoolingController : BaseController
 {
-    
+    public PcCoolingController(ServiceDbContext context) : base(context)
+    {
+    }
+
+    public async Task ScrapeLinks()
+    {
+        await ProcessLinks(_context.CaseReferenceLinks, "Case");
+    }
 }
