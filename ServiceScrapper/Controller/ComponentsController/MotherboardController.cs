@@ -1,6 +1,15 @@
-﻿namespace ServiceScrapper.Controller.ComponentsController;
+﻿using Infrastructure.DAL;
 
-public class MotherboardController
+namespace ServiceScrapper.Controller.ComponentsController;
+
+public class MotherboardController : BaseController
 {
-    
+    public MotherboardController(ServiceDbContext context) : base(context)
+    {
+    }
+
+    public async Task ScrapeLinks()
+    {
+        await ProcessLinks(_context.CaseReferenceLinks, "Case");
+    }
 }

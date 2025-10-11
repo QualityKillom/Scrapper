@@ -1,26 +1,24 @@
-﻿<div class="w-full max-w-md p-8 rounded-lg shadow-lg">
-    <h2 class="text-2xl font-bold text-center mb-6">Регистрация на QualityGoods</h2>
+﻿<div class="auth-container">
+    <h2>Регистрация на QualityGoods</h2>
     <form asp-action="Register" asp-controller="AccountAuth" method="post" class="space-y-4">
         @Html.AntiForgeryToken()
         <div>
-            <label class="block text-sm font-medium text-gray-700">Имя</label>
-            <input type="text" name="name" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="Введите имя" required>
+            <label for="name">Имя</label>
+            <input type="text" id="name" name="name" placeholder="Введите имя" required>
         </div>
         <div>
-            <label class="block text-sm font-medium text-gray-700">Email</label>
-            <input type="email" name="email" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="Введите email" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Введите email" required>
         </div>
         <div>
-            <label class="block text-sm font-medium text-gray-700">Пароль</label>
-            <input type="password" name="password" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="Введите пароль" required>
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" placeholder="Введите пароль" required>
         </div>
         <div>
-            <label class="block text-sm font-medium text-gray-700">Подтвердите пароль</label>
-            <input type="password" name="confirmPassword" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="Подтвердите пароль" required>
+            <label for="confirmPassword">Подтвердите пароль</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Подтвердите пароль" required>
         </div>
-        <button type="submit" class="w-full bg-white text-black p-2 rounded-2 mt-2">Зарегистрироваться</button>
+        <button type="submit">Зарегистрироваться</button>
     </form>
-    <p class="text-center mt-4">
-        Уже есть аккаунт? <a asp-action="Login" asp-controller="AccountAuth"  class="text-blue-600 text-decoration-underline">Войти</a>
-    </p>
+    <p>Уже есть аккаунт? <a asp-action="Login" asp-controller="AccountAuth">Войти</a></p>
 </div>

@@ -1,36 +1,40 @@
+/* Переменные */
 :root {
   --menu-items-size: 4rem;
   --fsize-normal: 12px;
 }
 
+/* Сброс стилей */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* Основной стиль страницы */
 body {
-  background: #000;
-  color: #fff;
+  background: #1a1a1a; /* Глубокий черный с серым подтоном */
+  color: #e0e0e0; /* Мягкий белый текст */
   line-height: 1.6;
   overflow-x: hidden;
+  font-family: 'Unbounded', sans-serif;
 }
 
 main {
   padding-top: 8rem;
 }
 
-/* Header */
+/* Хедер */
 .header {
   position: fixed;
   top: 0;
   width: 100%;
-  background: rgba(0, 0, 0, 0.95);
+  background: rgba(26, 26, 26, 0.95); /* Темный фон с прозрачностью */
   backdrop-filter: blur(10px);
   z-index: 1000;
   padding: 15px;
-  border-bottom: black 1px; /* Ð£Ð±Ð¸Ñ€Ð°ÐµÐ¼ Ð³Ñ€Ð°Ð½Ð¸Ñ†Ñƒ Ð¸Ð·Ð½Ð°Ñ‡Ð°Ð»ÑŒÐ½Ð¾ */
-  transition: border-bottom 0.5s ease; /* ÐŸÐ»Ð°Ð²Ð½Ñ‹Ð¹ Ð¿ÐµÑ€ÐµÑ…Ð¾Ð´ Ð´Ð»Ñ Ð³Ñ€Ð°Ð½Ð¸Ñ†Ñ‹ */
+  border-bottom: 1px solid #2e2e2e; /* Темно-серая граница */
+  transition: border-bottom 0.5s ease;
 }
 
 .nav {
@@ -38,23 +42,25 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  max-width: 1200px;
 }
 
 .logo {
   font-size: 20px;
   font-weight: 700;
-  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  color: #e0e0e0; /* Мягкий белый */
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5); /* Зеленое свечение */
   display: flex;
-  justify-content: center;
   align-items: center;
-
-  img {
-    max-width: calc(var(--menu-items-size) - 2rem);
-    aspect-ratio: initial;
-    margin: 0 .7rem 0 0;
-  }
 }
 
+.logo img {
+  max-width: calc(var(--menu-items-size) - 2rem);
+  aspect-ratio: initial;
+  margin: 0 0.7rem 0 0;
+}
+
+/* Навигация */
 .nav-links {
   display: flex;
   list-style: none;
@@ -62,37 +68,36 @@ main {
   gap: 10px;
 }
 
-a {
+.nav-links a,
+.nav-links p,
+.nav-links text {
+  color: #00ff88; /* Неоновый зеленый */
   text-decoration: none;
-  color: white;
-}
-
-.nav-links a, .nav-links p, .nav-links text {
-  color: #fff;
-  text-decoration: none;
-  transition: color 0.3s ease;
   font-size: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: color 0.3s ease;
+  font-family: 'Unbounded', sans-serif;
 }
 
 .nav-links a:hover {
+  color: #00cc66; /* Темный зеленый при наведении */
 }
 
 .menu-item {
   width: var(--menu-items-size);
   font-size: var(--fsize-normal) !important;
   flex-wrap: wrap;
+}
 
-  p {
-    font-size: var(--fsize-normal);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    max-width: 100%;
-    margin: 0;
-  }
+.menu-item p {
+  font-size: var(--fsize-normal);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 0;
 }
 
 .user-menu {
@@ -100,36 +105,41 @@ a {
   padding: 0;
 }
 
+nav div ul li {
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Иконки */
 i {
   font-size: var(--fsize-normal);
   margin: 0;
+  color: #00ff88; /* Неоновый зеленый */
 }
 
-.square {
-  aspect-ratio: 1/1;
+/* Общие стили для ссылок */
+a {
+  color: #00ff88; /* Неоновый зеленый */
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
-.border-radius-1 {
-  border-radius: 1rem;
+a:hover {
+  color: #00cc66; /* Темный зеленый при наведении */
 }
 
-.pointer:hover {
-  cursor: pointer;
-}
-
-.border-radius-5p {
-  border-radius: 5px;
-}
-
+/* Стили для инпутов и текстовых областей вне форм */
 input,
 textarea {
   width: 100%;
   padding: 8px;
   max-height: fit-content;
   margin: 0;
-  background: transparent;
+  background: #2e2e2e; /* Темно-серый фон */
   border: 1px solid #3d3d3d;
-  color: #fff;
+  border-radius: 5px;
+  color: #e0e0e0; /* Мягкий белый текст */
   font-family: 'Unbounded', sans-serif;
   font-weight: 300;
   font-size: var(--fsize-normal);
@@ -140,12 +150,47 @@ textarea::placeholder {
   color: #adadad;
 }
 
-#search-bar > input, #search-bar > textarea {
+#search-bar > input,
+#search-bar > textarea {
   border-radius: 4px;
 }
 
-nav div ul li {
-  padding: 4px 0;
-  display: flex;
-  align-items: center;
+/* Футер */
+footer {
+  background: #1a1a1a; /* Глубокий черный */
+  color: #e0e0e0; /* Мягкий белый */
+  padding: 2rem;
+  text-align: center;
+  border-top: 1px solid #2e2e2e;
+}
+
+footer a {
+  color: #00ff88; /* Неоновый зеленый */
+}
+
+footer a:hover {
+  color: #00cc66;
+}
+
+/* Анимация для кнопок */
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.7); }
+  100% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+}
+
+button:hover {
+  animation: pulse 1.5s infinite;
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+  }
 }

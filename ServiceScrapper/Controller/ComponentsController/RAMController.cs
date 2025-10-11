@@ -1,6 +1,15 @@
-﻿namespace ServiceScrapper.Controller.ComponentsController;
+﻿using Infrastructure.DAL;
 
-public class RAMController
+namespace ServiceScrapper.Controller.ComponentsController;
+
+public class RAMController : BaseController
 {
-    
+    public RAMController(ServiceDbContext context) : base(context)
+    {
+    }
+
+    public async Task ScrapeLinks()
+    {
+        await ProcessLinks(_context.CaseReferenceLinks, "Case");
+    }
 }

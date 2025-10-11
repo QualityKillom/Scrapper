@@ -1,6 +1,15 @@
-﻿namespace ServiceScrapper.Controller.ComponentsController;
+﻿using Infrastructure.DAL;
 
-public class PSUController
+namespace ServiceScrapper.Controller.ComponentsController;
+
+public class PSUController: BaseController
 {
-    
+    public PSUController(ServiceDbContext context) : base(context)
+    {
+    }
+
+    public async Task ScrapeLinks()
+    {
+        await ProcessLinks(_context.CaseReferenceLinks, "Case");
+    }
 }

@@ -13,7 +13,7 @@ namespace Infrastructure.Migrations
 {
     [DbContext(typeof(ServiceDbContext))]
     [Migration("20250801215604_Scrapper")]
-    partial class Scrapper
+    partial class Scrapper : Migration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
