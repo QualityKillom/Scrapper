@@ -9,6 +9,10 @@
       "PackagePath": "staticwebassets\\css\\Auth.css"
     },
     {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\admin.css",
+      "PackagePath": "staticwebassets\\css\\admin.css"
+    },
+    {
       "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },
@@ -17,8 +21,8 @@
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
-      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\site.js",
-      "PackagePath": "staticwebassets\\js\\site.js"
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\admin.js",
+      "PackagePath": "staticwebassets\\js\\admin.js"
     },
     {
       "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\LICENSE",

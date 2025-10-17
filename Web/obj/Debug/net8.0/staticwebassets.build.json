@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "VqkMNEl8262NxoNcAiJDTOvwEskiWdXh3lxDuwlEFqw=",
+  "Hash": "GWdiZVttx1x9hg7pZ+437WYTf7ycrjFrzW2YPCkS7s4=",
   "Source": "Web",
   "BasePath": "_content/Web",
   "Mode": "Default",
@@ -53,6 +53,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Web.bundle.scp.css"
+    },
+    {
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\admin.css",
+      "SourceId": "Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "BasePath": "_content/Web",
+      "RelativePath": "css/admin.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\admin.css"
     },
     {
       "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Auth.css",
@@ -112,12 +131,12 @@
       "OriginalItemSpec": "wwwroot\\favicon.ico"
     },
     {
-      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\site.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\admin.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
-      "RelativePath": "js/site.js",
+      "RelativePath": "js/admin.js",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Primary",
@@ -128,7 +147,7 @@
       "AssetTraitValue": "",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "wwwroot\\js\\site.js"
+      "OriginalItemSpec": "wwwroot\\js\\admin.js"
     },
     {
       "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
