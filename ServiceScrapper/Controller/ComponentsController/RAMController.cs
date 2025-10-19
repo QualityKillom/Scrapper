@@ -10,6 +10,6 @@ public class RAMController : BaseController
 
     public async Task ScrapeLinks()
     {
-        await ProcessLinks(_context.CaseReferenceLinks, "Case");
+        await ProcessLinks(_context.CaseReferenceLinks, "RAM");
     }
 }

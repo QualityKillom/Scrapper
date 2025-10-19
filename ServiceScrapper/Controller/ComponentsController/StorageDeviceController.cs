@@ -10,6 +10,6 @@ public class StorageDeviceController : BaseController
 
     public async Task ScrapeLinks()
     {
-        await ProcessLinks(_context.CaseReferenceLinks, "Case");
+        await ProcessLinks(_context.CaseReferenceLinks, "StorageDevice");
     }
 }

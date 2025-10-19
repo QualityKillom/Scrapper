@@ -2,7 +2,6 @@
     <nav class="nav d-flex flex-column">
         <div class="d-flex flex-row justify-content-between w-100">
             <ul class="nav-links m-0 d-flex align-items-center justify-content-center align-content-center">
-                @* <img src="~/images/logo-w.svg" alt="logo-image"/> *@
                 <li><a asp-action="Index" asp-controller="Home"><div class="logo pointer">QualityGoods</div></a></li>
                 <li><a asp-action="Index" asp-controller="Store" class="py-2 px-3 border-radius-5p"><i class="fa fa-th-large me-2" aria-hidden="true"></i>Каталог</a></li>
             </ul>
@@ -14,22 +13,23 @@
                     <div class="d-flex">
                         <ul class="user-menu d-flex flex-row">
                             <li><a class="menu-item align-items-center d-flex flex-column text-decoration-none justify-content-center" asp-controller="AccountAuth" asp-action="Login"><i class="fas fa-user" aria-hidden="true"></i><p>Войти</p></a></li>
-                            <li><a class="menu-item align-items-center d-flex flex-column text-decoration-none justify-content-center" href=""><i class="fas fa-shopping-cart" aria-hidden="true"></i>Корзина</a></li>
-                            <li><a class="menu-item align-items-center d-flex flex-column text-decoration-none justify-content-center" href=""><i class="fa fa-heart" aria-hidden="true"></i>Лайки</a></li>
-                            <li><a class="menu-item align-items-center d-flex flex-column text-decoration-none justify-content-center" href=""><i class="fas fa-archive" aria-hidden="true"></i>Заказы</a></li>
+                            <li><a class="menu-item align-items-center d-flex flex-column text-decoration-none justify-content-center" href="#"><i class="fa fa-heart" aria-hidden="true"></i>Лайки</a></li>
+                            <li><a class="menu-item align-items-center d-flex flex-column text-decoration-none justify-content-center" href="#"><i class="fas fa-archive" aria-hidden="true"></i>Заказы</a></li>
                         </ul>
                     </div>
                 </div>
             </ul>
         </div>
 
-        <div class="flex-row d-flex w-100 mx-2" id="search-bar">
-            <ul class="flex-row d-flex w-100 mx-2 gap-2">
-                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-desktop me-2" aria-hidden="true"></i>Сборщик</a></li>
-                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-tasks me-2" aria-hidden="true"></i>Продукты</a></li>
-                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-file-text-o me-2" aria-hidden="true"></i>Гайды</a></li>
-                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-th-large me-2" aria-hidden="true"></i>Контакты</a></li>
-                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-th-large me-2" aria-hidden="true"></i>Контакты</a></li>
+        <div class="flex-row d-flex w-100 mx-2" id="nav-bar">
+            <ul class="d-flex flex-row w-100 mx-2 gap-2 justify-content-center align-items-center">
+                <li><a asp-action="PartListTable" asp-controller="Home"><i class="fa fa-solid fa-layer-group me-2" aria-hidden="true"></i>Сборщик</a></li>
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-tasks me-2" aria-hidden="true"></i>Компоненты</a></li>
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-file-text-o me-2" aria-hidden="true"></i>Руководства</a></li>
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-solid fa-cube me-2" aria-hidden="true"></i>Готовые сборки</a></li>
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-solid fa-arrow-trend-up me-2" aria-hidden="true"></i>Тренды</a></li>
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-solid fa-chart-simple me-2" aria-hidden="true"></i>Бенчмарки</a></li>
+                <li><a asp-action="Contact" asp-controller="Home"><i class="fa fa-solid fa-users me-2" aria-hidden="true"></i>Форум</a></li>
             </ul>
         </div>
     </nav>
