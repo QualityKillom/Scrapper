@@ -10,6 +10,6 @@ public class PcCoolingController : BaseController
 
     public async Task ScrapeLinks()
     {
-        await ProcessLinks(_context.CaseReferenceLinks, "Case");
+        await ProcessLinks(_context.CaseReferenceLinks, "PcCooling");
     }
 }
