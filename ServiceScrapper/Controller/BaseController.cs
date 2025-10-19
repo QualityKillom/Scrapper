@@ -25,6 +25,7 @@ namespace ServiceScrapper.Controller
         protected async Task ProcessLinks<T>(DbSet<T> linkSet, string componentType) where T : Link
         {
             var links = linkSet.Where(l => l.IsActive).ToList();
+            Console.WriteLine($"Found {links.Count} link(s)");
 
             foreach (var link in links)
             {
