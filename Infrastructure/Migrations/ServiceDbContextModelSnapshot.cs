@@ -38,6 +38,10 @@ namespace Infrastructure.Migrations
                         .HasDefaultValue(false)
                         .HasColumnName("is_active");
 
+                    b.Property<Guid?>("SettingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("setting_id");
+
                     b.Property<string>("SiteName")
                         .IsRequired()
                         .HasMaxLength(255)
@@ -60,6 +64,8 @@ namespace Infrastructure.Migrations
 
                     NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("IsActive"), new[] { "id", "SiteName", "Url" });
 
+                    b.HasIndex("SettingId");
+
                     b.ToTable("reference_links_for_cpu", (string)null);
                 });
 
@@ -78,6 +84,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
                         .HasColumnName("is_active");
+
+                    b.Property<Guid?>("SettingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("setting_id");
 
                     b.Property<string>("SiteName")
                         .IsRequired()
@@ -100,6 +110,8 @@ namespace Infrastructure.Migrations
 
                     NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("IsActive"), new[] { "id", "SiteName", "Url" });
 
+                    b.HasIndex("SettingId");
+
                     b.ToTable("reference_links_for_case", (string)null);
                 });
 
@@ -118,6 +130,9 @@ namespace Infrastructure.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
                         .HasColumnName("is_active");
+
+                    b.Property<Guid?>("SettingId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("SiteName")
                         .IsRequired()
@@ -141,6 +156,8 @@ namespace Infrastructure.Migrations
 
                     NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("IsActive"), new[] { "id", "SiteName", "Url" });
 
+                    b.HasIndex("SettingId");
+
                     b.ToTable("default_reference_links", (string)null);
                 });
 
@@ -159,6 +176,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
                         .HasColumnName("is_active");
+
+                    b.Property<Guid?>("SettingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("setting_id");
 
                     b.Property<string>("SiteName")
                         .IsRequired()
@@ -182,6 +203,8 @@ namespace Infrastructure.Migrations
 
                     NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("IsActive"), new[] { "id", "SiteName", "Url" });
 
+                    b.HasIndex("SettingId");
+
                     b.ToTable("reference_links_for_gpu", (string)null);
                 });
 
@@ -200,6 +223,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
                         .HasColumnName("is_active");
+
+                    b.Property<Guid?>("SettingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("setting_id");
 
                     b.Property<string>("SiteName")
                         .IsRequired()
@@ -223,6 +250,8 @@ namespace Infrastructure.Migrations
 
                     NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("IsActive"), new[] { "id", "SiteName", "Url" });
 
+                    b.HasIndex("SettingId");
+
                     b.ToTable("reference_links_for_motherboard", (string)null);
                 });
 
@@ -241,6 +270,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
                         .HasColumnName("is_active");
+
+                    b.Property<Guid?>("SettingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("setting_id");
 
                     b.Property<string>("SiteName")
                         .IsRequired()
@@ -264,6 +297,8 @@ namespace Infrastructure.Migrations
 
                     NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("IsActive"), new[] { "id", "SiteName", "Url" });
 
+                    b.HasIndex("SettingId");
+
                     b.ToTable("reference_links_for_psu", (string)null);
                 });
 
@@ -282,6 +317,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
                         .HasColumnName("is_active");
+
+                    b.Property<Guid?>("SettingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("setting_id");
 
                     b.Property<string>("SiteName")
                         .IsRequired()
@@ -305,6 +344,8 @@ namespace Infrastructure.Migrations
 
                     NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("IsActive"), new[] { "id", "SiteName", "Url" });
 
+                    b.HasIndex("SettingId");
+
                     b.ToTable("reference_links_for_pc_cooling_system", (string)null);
                 });
 
@@ -323,6 +364,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
                         .HasColumnName("is_active");
+
+                    b.Property<Guid?>("SettingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("setting_id");
 
                     b.Property<string>("SiteName")
                         .IsRequired()
@@ -346,7 +391,45 @@ namespace Infrastructure.Migrations
 
                     NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("IsActive"), new[] { "id", "SiteName", "Url" });
 
+                    b.HasIndex("SettingId");
+
                     b.ToTable("reference_links_for_ram", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.LinkEntities.Setting", b =>
+                {
+                    b.Property<Guid>("id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Settings")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("settings");
+
+                    b.Property<string>("SiteName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("site_name");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("id");
+
+                    b.ToTable("settings_for_scrapping_link", (string)null);
                 });
 
             modelBuilder.Entity("Domain.LinkEntities.StorageDeviceLink", b =>
@@ -364,6 +447,10 @@ namespace Infrastructure.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
                         .HasColumnName("is_active");
+
+                    b.Property<Guid?>("SettingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("setting_id");
 
                     b.Property<string>("SiteName")
                         .IsRequired()
@@ -387,7 +474,98 @@ namespace Infrastructure.Migrations
 
                     NpgsqlIndexBuilderExtensions.IncludeProperties(b.HasIndex("IsActive"), new[] { "id", "SiteName", "Url" });
 
+                    b.HasIndex("SettingId");
+
                     b.ToTable("reference_links_for_storage_device", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.LinkEntities.CPULink", b =>
+                {
+                    b.HasOne("Domain.LinkEntities.Setting", "Setting")
+                        .WithMany()
+                        .HasForeignKey("SettingId")
+                        .HasConstraintName("fk_reference_links_cpu_settings");
+
+                    b.Navigation("Setting");
+                });
+
+            modelBuilder.Entity("Domain.LinkEntities.CaseLink", b =>
+                {
+                    b.HasOne("Domain.LinkEntities.Setting", "Setting")
+                        .WithMany()
+                        .HasForeignKey("SettingId")
+                        .HasConstraintName("fk_reference_links_case_settings");
+
+                    b.Navigation("Setting");
+                });
+
+            modelBuilder.Entity("Domain.LinkEntities.DefaultLink", b =>
+                {
+                    b.HasOne("Domain.LinkEntities.Setting", "Setting")
+                        .WithMany()
+                        .HasForeignKey("SettingId");
+
+                    b.Navigation("Setting");
+                });
+
+            modelBuilder.Entity("Domain.LinkEntities.GPULink", b =>
+                {
+                    b.HasOne("Domain.LinkEntities.Setting", "Setting")
+                        .WithMany()
+                        .HasForeignKey("SettingId")
+                        .HasConstraintName("fk_reference_links_gpu_settings");
+
+                    b.Navigation("Setting");
+                });
+
+            modelBuilder.Entity("Domain.LinkEntities.MotherboardLink", b =>
+                {
+                    b.HasOne("Domain.LinkEntities.Setting", "Setting")
+                        .WithMany()
+                        .HasForeignKey("SettingId")
+                        .HasConstraintName("fk_reference_links_motherboard_settings");
+
+                    b.Navigation("Setting");
+                });
+
+            modelBuilder.Entity("Domain.LinkEntities.PSULink", b =>
+                {
+                    b.HasOne("Domain.LinkEntities.Setting", "Setting")
+                        .WithMany()
+                        .HasForeignKey("SettingId")
+                        .HasConstraintName("fk_reference_links_psu_settings");
+
+                    b.Navigation("Setting");
+                });
+
+            modelBuilder.Entity("Domain.LinkEntities.PcCoolingLink", b =>
+                {
+                    b.HasOne("Domain.LinkEntities.Setting", "Setting")
+                        .WithMany()
+                        .HasForeignKey("SettingId")
+                        .HasConstraintName("fk_reference_links_pc_cooling_system_settings");
+
+                    b.Navigation("Setting");
+                });
+
+            modelBuilder.Entity("Domain.LinkEntities.RAMLink", b =>
+                {
+                    b.HasOne("Domain.LinkEntities.Setting", "Setting")
+                        .WithMany()
+                        .HasForeignKey("SettingId")
+                        .HasConstraintName("fk_reference_links_ram_settings");
+
+                    b.Navigation("Setting");
+                });
+
+            modelBuilder.Entity("Domain.LinkEntities.StorageDeviceLink", b =>
+                {
+                    b.HasOne("Domain.LinkEntities.Setting", "Setting")
+                        .WithMany()
+                        .HasForeignKey("SettingId")
+                        .HasConstraintName("fk_reference_links_storage_device_settings");
+
+                    b.Navigation("Setting");
                 });
 #pragma warning restore 612, 618
         }

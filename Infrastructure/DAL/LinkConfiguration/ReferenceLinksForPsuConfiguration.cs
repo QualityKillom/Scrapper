@@ -25,7 +25,8 @@
             builder.Property(p => p.IsActive)
                 .HasColumnName("is_active")
                 .HasDefaultValue(false);
-
+            // Маппинг свойства SettingId на колонку setting_id
+         
             builder.HasIndex(p => p.IsActive)
                 .HasDatabaseName("idx_reference_links_psu_is_active")
                 .IncludeProperties(p => new { p.id, p.SiteName, p.Url });

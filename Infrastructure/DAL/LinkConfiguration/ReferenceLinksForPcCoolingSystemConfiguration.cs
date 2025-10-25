@@ -24,7 +24,7 @@
 
             builder.Property(p => p.IsActive)
                 .HasColumnName("is_active")
-                .HasDefaultValue(false);
+                .HasDefaultValue(false);    
 
             builder.HasIndex(p => p.IsActive)
                 .HasDatabaseName("idx_reference_links_pc_cooling_system_is_active")

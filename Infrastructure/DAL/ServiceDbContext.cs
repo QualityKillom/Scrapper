@@ -13,7 +13,7 @@ namespace Infrastructure.DAL
         public DbSet<PSULink> PsuReferenceLinks { get; set; }
         public DbSet<RAMLink> RamReferenceLinks { get; set; }
         public DbSet<StorageDeviceLink> StorageDeviceReferenceLinks { get; set; }
-
+        public DbSet<Setting> Settings { get; set; }
         public ServiceDbContext(DbContextOptions<ServiceDbContext> options)
             : base(options)
         {
@@ -30,6 +30,7 @@ namespace Infrastructure.DAL
             modelBuilder.ApplyConfiguration(new ReferenceLinksForPsuConfiguration());
             modelBuilder.ApplyConfiguration(new ReferenceLinksForRamConfiguration());
             modelBuilder.ApplyConfiguration(new ReferenceLinksForStorageDeviceConfiguration());
+            modelBuilder.ApplyConfiguration(new SettingConfiguration());
         }
     }
 }

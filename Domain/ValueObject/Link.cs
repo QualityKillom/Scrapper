@@ -1,4 +1,6 @@
-﻿namespace Domain.ValueObject;
+﻿using Domain.LinkEntities;
+
+namespace Domain.ValueObject;
 
 public class Link
 {

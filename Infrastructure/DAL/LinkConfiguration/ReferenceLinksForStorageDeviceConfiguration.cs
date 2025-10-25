@@ -25,7 +25,7 @@
             builder.Property(p => p.IsActive)
                 .HasColumnName("is_active")
                 .HasDefaultValue(false);
-
+          
             builder.HasIndex(p => p.IsActive)
                 .HasDatabaseName("idx_reference_links_storage_device_is_active")
                 .IncludeProperties(p => new { p.id, p.SiteName, p.Url });
