@@ -1,4 +1,4 @@
-﻿namespace Domain.ValueObject;
+﻿namespace Domain.LinkEntities;
 
 public class Setting
 {

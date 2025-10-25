@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj": {}
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj": {}
   },
   "projects": {
-    "D:\\Scrapper\\Domain\\Domain.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Domain\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -74,14 +74,14 @@
         }
       }
     },
-    "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -96,8 +96,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Scrapper\\Domain\\Domain.csproj": {
-                "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj"
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj"
               }
             }
           }
@@ -170,14 +170,14 @@
         }
       }
     },
-    "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
         "projectName": "ServiceScrapper",
-        "projectPath": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\ServiceScrapper\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -192,8 +192,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
-                "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj"
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }
