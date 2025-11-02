@@ -5,8 +5,44 @@
       "PackagePath": "staticwebassets\\Web.bundle.scp.css"
     },
     {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\Image\\logo-w.svg",
+      "PackagePath": "staticwebassets\\Image\\logo-w.svg"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\AlreadyBuilds.css",
+      "PackagePath": "staticwebassets\\css\\AlreadyBuilds.css"
+    },
+    {
       "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Auth.css",
       "PackagePath": "staticwebassets\\css\\Auth.css"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Benchmarks.css",
+      "PackagePath": "staticwebassets\\css\\Benchmarks.css"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\BuilderPc.css",
+      "PackagePath": "staticwebassets\\css\\BuilderPc.css"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Forum.css",
+      "PackagePath": "staticwebassets\\css\\Forum.css"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Guids.css",
+      "PackagePath": "staticwebassets\\css\\Guids.css"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Header.css",
+      "PackagePath": "staticwebassets\\css\\Header.css"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Products.css",
+      "PackagePath": "staticwebassets\\css\\Products.css"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Trends.css",
+      "PackagePath": "staticwebassets\\css\\Trends.css"
     },
     {
       "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\admin.css",
@@ -19,6 +55,38 @@
     {
       "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\favicon.ico",
       "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\AlreadyBuilds.js",
+      "PackagePath": "staticwebassets\\js\\AlreadyBuilds.js"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Benchmarks.js",
+      "PackagePath": "staticwebassets\\js\\Benchmarks.js"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\BuilderPc.js",
+      "PackagePath": "staticwebassets\\js\\BuilderPc.js"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Forum.js",
+      "PackagePath": "staticwebassets\\js\\Forum.js"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Guids.js",
+      "PackagePath": "staticwebassets\\js\\Guids.js"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Header.js",
+      "PackagePath": "staticwebassets\\js\\Header.js"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Products.js",
+      "PackagePath": "staticwebassets\\js\\Products.js"
+    },
+    {
+      "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Trends.js",
+      "PackagePath": "staticwebassets\\js\\Trends.js"
     },
     {
       "Id": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\admin.js",

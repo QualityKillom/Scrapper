@@ -1,0 +1,46 @@
+﻿<svg width="200" height="80" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+    <!-- Стили -->
+    <style>
+        .stroke {
+        stroke: var(--logo-stroke, #00ff88);
+        stroke-width: 3;
+        fill: none;
+        }
+        .glow {
+        filter: url(#glow);
+        }
+        .text {
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        font-size: 30px;
+        fill: var(--logo-fill, #e0e0e0);
+        }
+    </style>
+
+    <!-- Эффект свечения -->
+    <defs>
+        <filter id="glow">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+            <feFlood flood-color="var(--logo-stroke, #00ff88)" result="color"/>
+            <feComposite in="color" in2="blur" operator="in" result="glow"/>
+            <feMerge>
+                <feMergeNode in="glow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- Иконка системного блока -->
+    <g class="glow">
+        <rect x="10" y="15" width="35" height="50" rx="5" class="stroke"/>
+        <circle cx="28" cy="30" r="5" class="stroke"/>
+        <rect x="20" y="45" width="16" height="8" rx="2" class="stroke"/>
+        <line x1="28" y1="60" x2="28" y2="63" stroke="var(--logo-stroke, #00ff88)" stroke-width="3"/>
+    </g>
+
+    <!-- Текст -->
+    <text x="60" y="55" class="text glow">PC BUILD</text>
+
+    <!-- Анимация -->
+    <animate attributeName="opacity" values="1;0.8;1" dur="2s" repeatCount="indefinite"/>
+</svg>

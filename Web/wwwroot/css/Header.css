@@ -1,0 +1,303 @@
+﻿/* Используем твои переменные и добавляем для тем */
+:root {
+    --card-bg: rgba(15, 15, 30, 0.7);
+    --menu-items-size: 3rem; /* Уменьшено для компактности */
+    --fsize-normal: 12px;
+    /* Тёмная тема */
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2e2e2e;
+    --text-primary: #e0e0e0;
+    --text-secondary: #adadad;
+    --accent: #00ff88;
+    --accent-hover: #00cc66;
+    --border: #3d3d3d;
+    --shadow: rgba(0, 255, 136, 0.3);
+}
+
+[data-theme="light"] {
+    --bg-primary: #f5f5f5;
+    --bg-secondary: #e0e0e0;
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --accent: #00cc66;
+    --accent-hover: #00b359;
+    --border: #d1d1d1;
+    --shadow: rgba(0, 204, 102, 0.3);
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--bg-primary);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.header.scrolled {
+    box-shadow: 0 0 10px var(--shadow);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.logo-image {
+    max-width: calc(var(--menu-items-size) - 1rem);
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo-image:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px var(--shadow));
+}
+
+.logo-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-shadow: 0 0 8px var(--shadow);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    gap: 8px;
+}
+
+.nav-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-family: 'Unbounded', sans-serif;
+    font-size: var(--fsize-normal);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: var(--card-bg);
+    color: var(--accent-hover);
+    box-shadow: 0 0 8px var(--shadow);
+}
+
+.search-bar {
+    position: relative;
+    width: 200px; /* Уменьшено для компактности */
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 6px 24px 6px 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-primary);
+    font-family: 'Unbounded', sans-serif;
+    font-size: var(--fsize-normal);
+    transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 8px var(--shadow);
+}
+
+.search-bar i {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: var(--fsize-normal);
+}
+
+.search-suggestions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 0 0 10px var(--shadow);
+}
+
+.search-suggestions.show {
+    display: block;
+}
+
+.search-suggestions a {
+    display: block;
+    padding: 6px 8px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: var(--fsize-normal);
+    transition: all 0.3s ease;
+}
+
+.search-suggestions a:hover {
+    background: var(--card-bg);
+    color: var(--accent);
+}
+
+.account-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.account-toggle, .theme-toggle {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-family: 'Unbounded', sans-serif;
+    font-size: var(--fsize-normal);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.account-toggle:hover, .theme-toggle:hover {
+    color: var(--accent);
+    text-shadow: 0 0 5px var(--shadow);
+}
+
+.account-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: 0 0 10px var(--shadow);
+    min-width: 120px;
+    z-index: 100;
+}
+
+.account-dropdown.show {
+    display: block;
+    animation: fadeInDown 0.3s ease-out;
+}
+
+.account-dropdown ul {
+    list-style: none;
+    padding: 0.4rem 0;
+}
+
+.account-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 6px 10px;
+    color: var(--text-primary);
+    font-family: 'Unbounded', sans-serif;
+    font-size: var(--fsize-normal);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.account-dropdown a:hover {
+    background: var(--card-bg);
+    color: var(--accent);
+}
+
+.burger-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Анимации */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 8px var(--shadow); }
+    50% { box-shadow: 0 0 16px var(--shadow); }
+    100% { box-shadow: 0 0 8px var(--shadow); }
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .nav-container {
+        flex-wrap: wrap;
+        padding: 8px;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: var(--bg-secondary);
+        border-radius: 4px;
+        margin-top: 8px;
+        padding: 8px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-link {
+        justify-content: flex-start;
+    }
+
+    .search-bar {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .burger-menu {
+        display: block;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo-text {
+        font-size: 1rem;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
+
+    .nav-link {
+        font-size: 10px;
+    }
+}

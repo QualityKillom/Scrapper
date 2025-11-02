@@ -8,13 +8,11 @@ namespace WebApplication1.Service;
 public class PagesController : Controller
 {
     private readonly ILogger<PagesController> _logger;
-    private readonly ServiceDbContext _db;
-    private readonly IHttpClientFactory _httpClientFactory;
-    public PagesController(ILogger<PagesController> logger, ServiceDbContext db, IHttpClientFactory httpClientFactory)
+    private readonly UsersDbContext _usersDb;
+    public PagesController(ILogger<PagesController> logger, UsersDbContext userDb)
     {
         _logger = logger;
-        _db = db;
-        _httpClientFactory = httpClientFactory;
+        _usersDb = userDb;
     }
 
     public IActionResult Main()
@@ -27,6 +25,42 @@ public class PagesController : Controller
         return View();
     }
 
+    public IActionResult BuilderPc()
+    {
+        return View();
+    }
+    
+    public IActionResult Benchmarks()
+    {
+        return View();
+    }
+    
+    public IActionResult Trends()
+    {
+        return View();
+    }
+    
+    public IActionResult AlreadyBuilds()
+    {
+        return View();
+    }
+    
+    public IActionResult Forum()
+    {
+        return View();
+    }
+    public IActionResult Guids()
+    {
+        return View();
+    }
+    public IActionResult Products()
+    {
+        return View();
+    }
+    public IActionResult Catalog()
+    {
+        return View();
+    }
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
