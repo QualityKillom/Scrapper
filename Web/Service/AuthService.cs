@@ -1,6 +1,6 @@
-﻿using Domain.UsersEntities;
-using Infrastructure.DAL.WebDto;
-using Infrastructure.Interfaces;
+﻿using Domain_Web.UsersEntities;
+using Infrastructure_Web.Interfaces;
+using Infrastructure_Web.WebDto;
 using Microsoft.AspNetCore.Identity;
 
 namespace WebApplication1.Service

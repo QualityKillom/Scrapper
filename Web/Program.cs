@@ -1,4 +1,5 @@
-using Infrastructure.DAL;
+using Infrastructure_Scrapper.DAL;
+using Infrastructure_Web;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

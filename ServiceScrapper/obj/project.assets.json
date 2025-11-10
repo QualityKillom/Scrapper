@@ -2308,24 +2308,24 @@
           "lib/netcoreapp2.2/HtmlScrapper.Common.dll": {}
         }
       },
-      "Domain/1.0.0": {
+      "Domain_Scrapper/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
         "dependencies": {
           "Microsoft.EntityFrameworkCore": "9.0.7"
         },
         "compile": {
-          "bin/placeholder/Domain.dll": {}
+          "bin/placeholder/Domain_Scrapper.dll": {}
         },
         "runtime": {
-          "bin/placeholder/Domain.dll": {}
+          "bin/placeholder/Domain_Scrapper.dll": {}
         }
       },
-      "Infrastructure/1.0.0": {
+      "Infrastructure_Scrapper/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
         "dependencies": {
-          "Domain": "1.0.0",
+          "Domain_Scrapper": "1.0.0",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "8.0.18",
           "Microsoft.EntityFrameworkCore": "9.0.7",
           "Microsoft.EntityFrameworkCore.Abstractions": "9.0.7",
@@ -2333,10 +2333,10 @@
           "Npgsql.EntityFrameworkCore.PostgreSQL": "9.0.4"
         },
         "compile": {
-          "bin/placeholder/Infrastructure.dll": {}
+          "bin/placeholder/Infrastructure_Scrapper.dll": {}
         },
         "runtime": {
-          "bin/placeholder/Infrastructure.dll": {}
+          "bin/placeholder/Infrastructure_Scrapper.dll": {}
         }
       }
     }
@@ -6471,22 +6471,22 @@
         "webtools.htmlscrapper.nuspec"
       ]
     },
-    "Domain/1.0.0": {
+    "Domain_Scrapper/1.0.0": {
       "type": "project",
-      "path": "../Domain/Domain.csproj",
-      "msbuildProject": "../Domain/Domain.csproj"
+      "path": "../Domain_Scrapper/Domain_Scrapper.csproj",
+      "msbuildProject": "../Domain_Scrapper/Domain_Scrapper.csproj"
     },
-    "Infrastructure/1.0.0": {
+    "Infrastructure_Scrapper/1.0.0": {
       "type": "project",
-      "path": "../Infrastructure/Infrastructure.csproj",
-      "msbuildProject": "../Infrastructure/Infrastructure.csproj"
+      "path": "../Infrastructure_Scrapper/Infrastructure_Scrapper.csproj",
+      "msbuildProject": "../Infrastructure_Scrapper/Infrastructure_Scrapper.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net8.0": [
       "EntityFramework >= 6.5.1",
       "HtmlAgilityPack >= 1.12.2",
-      "Infrastructure >= 1.0.0",
+      "Infrastructure_Scrapper >= 1.0.0",
       "Microsoft.AspNetCore.Mvc.Core >= 2.3.0",
       "Microsoft.EntityFrameworkCore >= 9.0.7",
       "Microsoft.EntityFrameworkCore.Design >= 9.0.7",
@@ -6507,11 +6507,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
+      "projectUniqueName": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
       "projectName": "ServiceScrapper",
-      "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
+      "projectPath": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
       "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\obj\\",
+      "outputPath": "D:\\Scrapper\\ServiceScrapper\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -6526,8 +6526,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
-              "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj"
+            "D:\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj": {
+              "projectPath": "D:\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj"
             }
           }
         }

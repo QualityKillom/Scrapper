@@ -1,6 +1,6 @@
-﻿using Domain.ValueObject;
+﻿using Domain_Scrapper.ValueObject;
 using HtmlAgilityPack;
-using Infrastructure.DAL;
+using Infrastructure_Scrapper.DAL;
 using Microsoft.EntityFrameworkCore;
 
 namespace ServiceScrapper.Controller
