@@ -139,10 +139,6 @@ D:\Scrapper\Api\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.Bu
 D:\Scrapper\Api\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 D:\Scrapper\Api\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 D:\Scrapper\Api\bin\Debug\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
-D:\Scrapper\Api\bin\Debug\net8.0\Domain.dll
-D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure.dll
-D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure.pdb
-D:\Scrapper\Api\bin\Debug\net8.0\Domain.pdb
 D:\Scrapper\Api\obj\Debug\net8.0\Api.sourcelink.json
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\appsettings.Development.json
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\appsettings.json
@@ -290,3 +286,7 @@ C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\refint\Api.dl
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\Api.pdb
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\Api.genruntimeconfig.cache
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\ref\Api.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Domain_Scrapper.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure_Scrapper.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure_Scrapper.pdb
+D:\Scrapper\Api\bin\Debug\net8.0\Domain_Scrapper.pdb

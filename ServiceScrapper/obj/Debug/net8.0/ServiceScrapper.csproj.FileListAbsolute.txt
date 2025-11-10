@@ -147,10 +147,6 @@ D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.Entit
 D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.InMemory.dll
 D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Microsoft.Extensions.Identity.Core.dll
 D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Microsoft.Extensions.Identity.Stores.dll
-D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Domain.dll
-D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Infrastructure.dll
-D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Infrastructure.pdb
-D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Domain.pdb
 D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\selenium-manager\linux\selenium-manager
 D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\selenium-manager\macos\selenium-manager
 D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\selenium-manager\windows\selenium-manager.exe
@@ -1082,3 +1078,7 @@ D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Microsoft.Extensions.Http.dll
 D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Microsoft.Extensions.ObjectPool.dll
 D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Microsoft.Net.Http.Headers.dll
 D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Microsoft.Playwright.dll
+D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Domain_Scrapper.dll
+D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Infrastructure_Scrapper.dll
+D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Infrastructure_Scrapper.pdb
+D:\Scrapper\ServiceScrapper\bin\Debug\net8.0\Domain_Scrapper.pdb

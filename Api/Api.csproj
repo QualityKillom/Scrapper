@@ -21,7 +21,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+      <ProjectReference Include="..\Infrastructure_Scrapper\Infrastructure_Scrapper.csproj" />
     </ItemGroup>
 
     <ItemGroup>

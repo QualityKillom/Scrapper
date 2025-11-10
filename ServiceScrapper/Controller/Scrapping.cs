@@ -1,4 +1,4 @@
-﻿using Infrastructure.DAL;
+﻿using Infrastructure_Scrapper.DAL;
 using ServiceScrapper.Controller.ComponentsController;
 
 namespace ServiceScrapper.Controller

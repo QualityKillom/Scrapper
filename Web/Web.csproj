@@ -20,7 +20,9 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+      <ProjectReference Include="..\Domain_Web\Domain_Web.csproj" />
+      <ProjectReference Include="..\Infrastructure_Scrapper\Infrastructure_Scrapper.csproj" />
+      <ProjectReference Include="..\Infrastructure_Web\Infrastructure_Web.csproj" />
     </ItemGroup>
 
 </Project>

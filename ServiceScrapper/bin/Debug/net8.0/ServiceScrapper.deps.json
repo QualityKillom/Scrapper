@@ -10,7 +10,7 @@
         "dependencies": {
           "EntityFramework": "6.5.1",
           "HtmlAgilityPack": "1.12.2",
-          "Infrastructure": "1.0.0",
+          "Infrastructure_Scrapper": "1.0.0",
           "Microsoft.AspNetCore.Mvc.Core": "2.3.0",
           "Microsoft.EntityFrameworkCore": "9.0.7",
           "Microsoft.EntityFrameworkCore.Design": "9.0.7",
@@ -1535,20 +1535,20 @@
           }
         }
       },
-      "Domain/1.0.0": {
+      "Domain_Scrapper/1.0.0": {
         "dependencies": {
           "Microsoft.EntityFrameworkCore": "9.0.7"
         },
         "runtime": {
-          "Domain.dll": {
+          "Domain_Scrapper.dll": {
             "assemblyVersion": "1.0.0",
             "fileVersion": "1.0.0.0"
           }
         }
       },
-      "Infrastructure/1.0.0": {
+      "Infrastructure_Scrapper/1.0.0": {
         "dependencies": {
-          "Domain": "1.0.0",
+          "Domain_Scrapper": "1.0.0",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "8.0.18",
           "Microsoft.EntityFrameworkCore": "9.0.7",
           "Microsoft.EntityFrameworkCore.Abstractions": "9.0.7",
@@ -1556,7 +1556,7 @@
           "Npgsql.EntityFrameworkCore.PostgreSQL": "9.0.4"
         },
         "runtime": {
-          "Infrastructure.dll": {
+          "Infrastructure_Scrapper.dll": {
             "assemblyVersion": "1.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -2375,12 +2375,12 @@
       "path": "webtools.htmlscrapper/1.0.0",
       "hashPath": "webtools.htmlscrapper.1.0.0.nupkg.sha512"
     },
-    "Domain/1.0.0": {
+    "Domain_Scrapper/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "Infrastructure/1.0.0": {
+    "Infrastructure_Scrapper/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

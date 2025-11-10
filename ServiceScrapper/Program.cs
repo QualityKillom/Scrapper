@@ -1,5 +1,5 @@
-using Infrastructure.DAL;
-using Infrastructure.Migrations;
+using Infrastructure_Scrapper.DAL;
+using Infrastructure_Scrapper.Migrations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
