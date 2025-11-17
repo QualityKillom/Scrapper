@@ -1,4 +1,5 @@
 ﻿using Infrastructure_Scrapper.DAL;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos;
 
 namespace Infrastructure_Scrapper.Repositories;
 
@@ -10,10 +11,15 @@ public class RepositoryStorageDeviceLink
     {
         _context = context;
     }
-    public async Task<List<StorageDeviceLink>> GetStorageDeviceLinksAsync()
+    public async Task<List<StorageDeviceLinkDto>> GetStorageDeviceLinksAsync()
     {
         return await _context.StorageDeviceReferenceLinks
             .AsNoTracking()
+            .Select(c => new StorageDeviceLinkDto
+            {
+                SiteName = c.SiteName,
+                Url = c.Url
+            })
             .ToListAsync();
     }
 }

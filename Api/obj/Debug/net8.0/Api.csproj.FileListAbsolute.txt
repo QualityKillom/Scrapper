@@ -290,3 +290,8 @@ D:\Scrapper\Api\bin\Debug\net8.0\Domain_Scrapper.dll
 D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure_Scrapper.dll
 D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure_Scrapper.pdb
 D:\Scrapper\Api\bin\Debug\net8.0\Domain_Scrapper.pdb
+D:\Scrapper\Api\bin\Debug\net8.0\AutoMapper.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll

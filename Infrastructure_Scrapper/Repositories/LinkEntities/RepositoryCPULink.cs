@@ -1,4 +1,5 @@
 ﻿using Infrastructure_Scrapper.DAL;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos;
 
 namespace Infrastructure_Scrapper.Repositories;
 
@@ -11,10 +12,15 @@ public class RepositoryCPULink
         _context = context;
     }
 
-    public async Task<List<CPULink>> GetCpuLinksAsync()
+    public async Task<List<CPULinkDto>> GetCpuLinksAsync()
     {
         return await _context.CpuReferenceLinks
             .AsNoTracking()
+            .Select(c => new CPULinkDto
+            {
+                SiteName = c.SiteName,
+                Url = c.Url
+            })
             .ToListAsync();
     }
 }

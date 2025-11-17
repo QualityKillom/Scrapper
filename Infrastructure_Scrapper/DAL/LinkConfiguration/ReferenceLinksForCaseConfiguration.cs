@@ -1,8 +1,4 @@
-﻿using Domain_Scrapper.LinkEntities;
-using Domain_Scrapper.ValueObject;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
+﻿
 namespace Infrastructure_Scrapper.DAL.LinkConfiguration;
 
 public class ReferenceLinksForCaseConfiguration : IEntityTypeConfiguration<CaseLink>
