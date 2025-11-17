@@ -1,6 +1,8 @@
 ﻿// Infrastructure_Scrapper/DAL/ServiceDbContext.cs
 
+using Domain_Scrapper.ValueObject;
 using Infrastructure_Scrapper.DAL.LinkConfiguration;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos;
 
 namespace Infrastructure_Scrapper.DAL
 {

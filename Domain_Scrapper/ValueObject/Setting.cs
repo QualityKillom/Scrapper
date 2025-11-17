@@ -1,4 +1,4 @@
-﻿namespace Domain_Scrapper.LinkEntities;
+﻿namespace Domain_Scrapper.ValueObject;
 
 public class Setting
 {

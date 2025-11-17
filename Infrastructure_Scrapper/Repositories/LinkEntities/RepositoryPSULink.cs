@@ -1,4 +1,5 @@
 ﻿using Infrastructure_Scrapper.DAL;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos;
 
 namespace Infrastructure_Scrapper.Repositories;
 
@@ -10,10 +11,15 @@ public class RepositoryPSULink
     {
         _context = context;
     }
-    public async Task<List<PSULink>> GetPsuLinksAsync()
+    public async Task<List<PSULinkDto>> GetPsuLinksAsync()
     {
         return await _context.PsuReferenceLinks
             .AsNoTracking()
+            .Select(c => new PSULinkDto
+            {
+                SiteName = c.SiteName,
+                Url = c.Url
+            })
             .ToListAsync();
     }
 }

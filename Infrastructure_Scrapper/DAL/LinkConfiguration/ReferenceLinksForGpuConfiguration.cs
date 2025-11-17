@@ -1,4 +1,6 @@
-﻿namespace Infrastructure_Scrapper.DAL.LinkConfiguration
+﻿using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos;
+
+namespace Infrastructure_Scrapper.DAL.LinkConfiguration
 {
     public class ReferenceLinksForGpuConfiguration : IEntityTypeConfiguration<GPULink>
     {

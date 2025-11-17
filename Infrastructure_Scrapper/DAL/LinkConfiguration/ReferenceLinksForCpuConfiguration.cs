@@ -1,4 +1,5 @@
-﻿namespace Infrastructure_Scrapper.DAL.LinkConfiguration
+﻿
+namespace Infrastructure_Scrapper.DAL.LinkConfiguration
 {
     public class ReferenceLinksForCpuConfiguration : IEntityTypeConfiguration<CPULink>
     {
