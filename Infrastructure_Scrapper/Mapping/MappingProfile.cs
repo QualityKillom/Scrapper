@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
+using Domain_Scrapper.ValueObject;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos;
+using Infrastructure_Scrapper.LinkDTOs.ValueObjectDtos;
 
 namespace Infrastructure_Scrapper.Mapping
 {
@@ -16,6 +18,8 @@ namespace Infrastructure_Scrapper.Mapping
             CreateMap<PSULink, PSULinkDto>();
             CreateMap<RAMLink, RAMLinkDto>(); 
             CreateMap<StorageDeviceLink, StorageDeviceLinkDto>();
+            CreateMap<Setting, SettingDto>();
+
         }
     }
 }

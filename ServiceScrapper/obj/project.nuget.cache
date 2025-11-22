@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "EYgXM1CWYGM=",
+  "dgSpecHash": "eY3N3/aEvok=",
   "success": true,
-  "projectFilePath": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
+  "projectFilePath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\QualityKillom\\.nuget\\packages\\automapper\\15.1.0\\automapper.15.1.0.nupkg.sha512",
     "C:\\Users\\QualityKillom\\.nuget\\packages\\automapper.collection\\12.0.0\\automapper.collection.12.0.0.nupkg.sha512",

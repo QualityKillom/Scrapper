@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Scrapper\\Infrastructure_Web\\Infrastructure_Web.csproj": {}
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure_Web\\Infrastructure_Web.csproj": {}
   },
   "projects": {
-    "D:\\Scrapper\\Domain_Web\\Domain_Web.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain_Web\\Domain_Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Domain_Web\\Domain_Web.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain_Web\\Domain_Web.csproj",
         "projectName": "Domain_Web",
-        "projectPath": "D:\\Scrapper\\Domain_Web\\Domain_Web.csproj",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain_Web\\Domain_Web.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Domain_Web\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain_Web\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -62,14 +62,14 @@
         }
       }
     },
-    "D:\\Scrapper\\Infrastructure_Web\\Infrastructure_Web.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure_Web\\Infrastructure_Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Infrastructure_Web\\Infrastructure_Web.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure_Web\\Infrastructure_Web.csproj",
         "projectName": "Infrastructure_Web",
-        "projectPath": "D:\\Scrapper\\Infrastructure_Web\\Infrastructure_Web.csproj",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure_Web\\Infrastructure_Web.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Infrastructure_Web\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure_Web\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -84,8 +84,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Scrapper\\Domain_Web\\Domain_Web.csproj": {
-                "projectPath": "D:\\Scrapper\\Domain_Web\\Domain_Web.csproj"
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain_Web\\Domain_Web.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain_Web\\Domain_Web.csproj"
               }
             }
           }

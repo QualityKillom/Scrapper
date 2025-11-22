@@ -13,21 +13,5 @@
       </jdbc-additional-properties>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
-    <data-source source="LOCAL" name="PcBuilder_Users@builder.postgres.database.azure.com" uuid="0dc10d16-afd8-4c80-b3fb-58e9190ea105">
-      <driver-ref>postgresql</driver-ref>
-      <synchronize>true</synchronize>
-      <configured-by-url>true</configured-by-url>
-      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://builder.postgres.database.azure.com:5432/PcBuilder_Users?password=Ekbwfcjknscf46&amp;sslmode=Require&amp;user=adminuser</jdbc-url>
-      <working-dir>$ProjectFileDir$</working-dir>
-    </data-source>
-    <data-source source="LOCAL" name="PcBuilder_Component@builder.postgres.database.azure.com" uuid="472d6256-c2a3-477b-8e4e-077d90c82a31">
-      <driver-ref>postgresql</driver-ref>
-      <synchronize>true</synchronize>
-      <configured-by-url>true</configured-by-url>
-      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://builder.postgres.database.azure.com:5432/PcBuilder_Component?password=Ekbwfcjknscf46&amp;sslmode=Require&amp;user=adminuser</jdbc-url>
-      <working-dir>$ProjectFileDir$</working-dir>
-    </data-source>
   </component>
 </project>

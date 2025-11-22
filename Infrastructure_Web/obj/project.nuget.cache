@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "jWTrHF32mi8=",
+  "dgSpecHash": "lxaasgXBCV0=",
   "success": true,
-  "projectFilePath": "D:\\Scrapper\\Infrastructure_Web\\Infrastructure_Web.csproj",
+  "projectFilePath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure_Web\\Infrastructure_Web.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\QualityKillom\\.nuget\\packages\\microsoft.entityframeworkcore\\9.0.7\\microsoft.entityframeworkcore.9.0.7.nupkg.sha512",
     "C:\\Users\\QualityKillom\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\9.0.7\\microsoft.entityframeworkcore.abstractions.9.0.7.nupkg.sha512",

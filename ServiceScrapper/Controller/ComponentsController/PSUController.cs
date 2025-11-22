@@ -2,7 +2,7 @@
 
 namespace ServiceScrapper.Controller.ComponentsController;
 
-public class PSUController: BaseController
+public class  PSUController: BaseController
 {
     public PSUController(ServiceDbContext context) : base(context)
     {
