@@ -1,5 +1,7 @@
 using Infrastructure_Scrapper.DAL;
+using Infrastructure_Scrapper.Mapping;
 using Infrastructure_Scrapper.Repositories;
+using Infrastructure_Scrapper.Repositories.LinkEntities;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,7 +20,7 @@ builder.Services.AddDbContext<ServiceDbContext>(options =>
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
+builder.Services.AddAutoMapper(typeof(MappingProfile));
 var app = builder.Build();
 // Регистрация репозитория
 

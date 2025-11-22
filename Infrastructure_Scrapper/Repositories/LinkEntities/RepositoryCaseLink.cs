@@ -1,26 +1,26 @@
-﻿using Infrastructure_Scrapper.DAL;
+﻿using AutoMapper;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos;
 
-namespace Infrastructure_Scrapper.Repositories;
-
-public class RepositoryCaseLink
+namespace Infrastructure_Scrapper.Repositories.LinkEntities
 {
-    private readonly ServiceDbContext _context;
-
-    public RepositoryCaseLink(ServiceDbContext context)
+    public class RepositoryCaseLink
     {
-        _context = context;
-    }
+        private readonly ServiceDbContext _context;
+        private readonly IMapper _mapper;
 
-    public async Task<List<CaseLinkDto>> GetCaseLinksAsync()
-    {
-        return await _context.CaseReferenceLinks
-            .AsNoTracking()
-            .Select(c => new CaseLinkDto
-            {
-                SiteName = c.SiteName,
-                Url = c.Url
-            })
-            .ToListAsync();
+        public RepositoryCaseLink(ServiceDbContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<List<CaseLinkDto>> GetCaseLinksAsync()
+        {
+            var caseLinks = await _context.CaseReferenceLinks
+                .AsNoTracking()
+                .ToListAsync();
+
+            return _mapper.Map<List<CaseLinkDto>>(caseLinks);
+        }
     }
 }
