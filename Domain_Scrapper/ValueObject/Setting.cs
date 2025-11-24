@@ -2,10 +2,18 @@
 
 public class Setting
 {
-    public Guid id { get; set; }
-    public string SiteName { get; set; }
-    public string Settings { get; set; }
-    public DateTime CreatedAt { get; set; } 
-    public DateTime UpdatedAt { get; set; }
-    public bool IsActive { get; set; }
+    public Setting() => _shops = new();
+
+    public Guid Id { get; private set; } = Guid.NewGuid();
+    public string Pattern { get; set; } = null!;
+
+    public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
+    public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
+    public bool IsActive { get; set; } = true;
+
+    private readonly List<Shop> _shops = new();
+    public IReadOnlyCollection<Shop> Shops => _shops.AsReadOnly();
+
+    internal void AddShop(Shop shop) => _shops.Add(shop);
+    internal void UpdateTimestamp() => UpdatedAt = DateTime.UtcNow;
 }

@@ -1,7 +1,6 @@
-﻿using Infrastructure_Scrapper.DAL;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos;
+﻿using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos;
 
-namespace Infrastructure_Scrapper.Repositories;
+namespace Infrastructure_Scrapper.Repositories.LinkEntities;
 
 public class RepositoryCPULink
 {

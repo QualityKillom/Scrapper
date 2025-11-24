@@ -30,4 +30,8 @@
       <ProjectReference Include="..\Domain_Scrapper\Domain_Scrapper.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="DAL\LinkConfiguration\" />
+    </ItemGroup>
+
 </Project>
