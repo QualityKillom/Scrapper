@@ -260,10 +260,6 @@ C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\tr\Microsoft.
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
-C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Domain.dll
-C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Infrastructure.dll
-C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Infrastructure.pdb
-C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Domain.pdb
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\Api.csproj.AssemblyReference.cache
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\Api.GeneratedMSBuildEditorConfig.editorconfig
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\Api.AssemblyInfoInputs.cache
@@ -295,3 +291,14 @@ D:\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
 D:\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
 D:\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
 D:\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\AutoMapper.dll
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\AutoMapper.Collection.dll
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Domain_Scrapper.dll
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Infrastructure_Scrapper.dll
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Infrastructure_Scrapper.pdb
+C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Domain_Scrapper.pdb
