@@ -16,9 +16,13 @@ namespace Infrastructure_Scrapper.DAL
         {
         }
 
+        // Infrastructure_Scrapper/DAL/ServiceDbContext.cs
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-           
+            modelBuilder.HasDefaultSchema("parser");
+
+            modelBuilder.ApplyConfigurationsFromAssembly(
+                typeof(ServiceDbContext).Assembly);
         }
     }
 }
