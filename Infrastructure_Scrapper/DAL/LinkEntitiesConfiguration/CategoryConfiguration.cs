@@ -1,20 +1,25 @@
 ﻿namespace Infrastructure_Scrapper.DAL.LinkEntitiesConfiguration;
 
-public sealed class CategoryConfiguration : IEntityTypeConfiguration<Category>
+public class CategoryConfiguration : IEntityTypeConfiguration<Category>
 {
-    public void Configure(EntityTypeBuilder<Category> builder)
+    public void Configure(EntityTypeBuilder<Category> b)
     {
-        builder.ToTable("categories", "parser");
-        
-        builder.HasKey(x => x.Id);
-        builder.Property(x => x.Id).ValueGeneratedNever();
-        
-        builder.Property(x => x.Name)
+        b.ToTable("Category");
+
+        b.HasKey(x => x.Id);
+
+        b.Property(x => x.Name)
             .IsRequired()
-            .HasMaxLength(100);
-        
-        builder.HasIndex(x => x.Name)
-            .IsUnique()
-            .HasDatabaseName("ix_categories_name");
+            .HasMaxLength(200);
+
+        b.Property(x => x.CreatedAt)
+            .IsRequired();
+
+        b.Property(x => x.UpdatedAt)
+            .IsRequired();
+
+        // Уникальная категория по имени
+        b.HasIndex(x => x.Name)
+            .IsUnique();
     }
 }

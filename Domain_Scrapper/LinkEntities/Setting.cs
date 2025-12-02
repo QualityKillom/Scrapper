@@ -5,15 +5,16 @@ public class Setting
     private Setting() { } // EF
 
     public Guid Id { get; private set; } = Guid.NewGuid();
+    public Guid ShopId { get; private set; }
+    public Shop Shop { get; private set; }
     public string Pattern { get; private set; } = null!;
-
     public bool IsActive { get; private set; } = true;
-
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
 
-    public Setting(string pattern)
+    public Setting(Guid shopId, string pattern)
     {
+        ShopId = shopId;
         UpdatePattern(pattern);
     }
 
