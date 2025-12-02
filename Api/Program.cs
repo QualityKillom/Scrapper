@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 // ============= DB
 builder.Services.AddDbContext<ServiceDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
-        npgsql => npgsql.MigrationsHistoryTable("__EFMigrationsHistory", "parser")));
+        npgsql => npgsql.MigrationsHistoryTable("__EFMigrationsHistory", "public")));
 
 
 // ============= Repositories
