@@ -6761,11 +6761,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
+      "projectUniqueName": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
       "projectName": "ServiceScrapper",
-      "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
+      "projectPath": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
       "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\obj\\",
+      "outputPath": "D:\\Scrapper\\ServiceScrapper\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -6780,8 +6780,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj": {
-              "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj"
+            "D:\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj": {
+              "projectPath": "D:\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj"
             }
           }
         }

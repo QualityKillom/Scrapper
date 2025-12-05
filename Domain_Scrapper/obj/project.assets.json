@@ -3056,11 +3056,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain_Scrapper\\Domain_Scrapper.csproj",
+      "projectUniqueName": "D:\\Scrapper\\Domain_Scrapper\\Domain_Scrapper.csproj",
       "projectName": "Domain_Scrapper",
-      "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain_Scrapper\\Domain_Scrapper.csproj",
+      "projectPath": "D:\\Scrapper\\Domain_Scrapper\\Domain_Scrapper.csproj",
       "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain_Scrapper\\obj\\",
+      "outputPath": "D:\\Scrapper\\Domain_Scrapper\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
