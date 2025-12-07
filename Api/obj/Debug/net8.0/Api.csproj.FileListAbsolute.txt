@@ -282,10 +282,6 @@ C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\refint\Api.dl
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\Api.pdb
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\Api.genruntimeconfig.cache
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\obj\Debug\net8.0\ref\Api.dll
-D:\Scrapper\Api\bin\Debug\net8.0\Domain_Scrapper.dll
-D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure_Scrapper.dll
-D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure_Scrapper.pdb
-D:\Scrapper\Api\bin\Debug\net8.0\Domain_Scrapper.pdb
 D:\Scrapper\Api\bin\Debug\net8.0\AutoMapper.dll
 D:\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll
 D:\Scrapper\Api\bin\Debug\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
@@ -302,3 +298,9 @@ C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Domain_Scrapp
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Infrastructure_Scrapper.dll
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Infrastructure_Scrapper.pdb
 C:\Users\QualityKillom\RiderProjects\Scrapper\Api\bin\Debug\net8.0\Domain_Scrapper.pdb
+D:\Scrapper\Api\bin\Debug\net8.0\AutoMapper.Collection.dll
+D:\Scrapper\Api\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Domain.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure.pdb
+D:\Scrapper\Api\bin\Debug\net8.0\Domain.pdb

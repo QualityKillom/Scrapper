@@ -1,0 +1,38 @@
+﻿namespace Domain.Entities.ForLink;
+
+public class LinkType
+{
+    private LinkType() { } // EF
+
+    public Guid Id { get; private set; } = Guid.NewGuid();
+    public string Type { get; private set; } = null!;
+    public bool IsActive { get; private set; }
+    public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
+    public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
+
+    public LinkType(string type)
+    {
+        SetType(type);
+    }
+
+    public void SetType(string type)
+    {
+        if (string.IsNullOrWhiteSpace(type))
+            throw new ArgumentException("LinkType type cannot be empty", nameof(type));
+
+        Type = type;
+        Touch();
+    }
+    public void Activate()
+    {
+        IsActive = true;
+        UpdatedAt = DateTime.UtcNow;
+    }
+    public void Deactivate()
+    {
+        IsActive = false;
+        UpdatedAt = DateTime.UtcNow;
+    }
+
+    private void Touch() => UpdatedAt = DateTime.UtcNow;
+}

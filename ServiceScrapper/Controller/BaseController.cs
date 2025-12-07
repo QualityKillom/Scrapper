@@ -1,6 +1,4 @@
-﻿using Domain_Scrapper.LinkEntities;
-using Domain_Scrapper.ValueObject;
-using HtmlAgilityPack;
+﻿using Domain.LinkEntities;
 using Infrastructure_Scrapper.DAL;
 using Microsoft.EntityFrameworkCore;
 
