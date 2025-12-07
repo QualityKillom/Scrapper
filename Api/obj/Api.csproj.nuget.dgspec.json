@@ -26,8 +26,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj": {
-                "projectPath": "D:\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj"
+              "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }
@@ -47,6 +47,18 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "Mapster": {
+              "target": "Package",
+              "version": "[9.0.0-pre01, )"
+            },
+            "Mapster.Core": {
+              "target": "Package",
+              "version": "[9.0.0-pre01, )"
+            },
+            "Mapster.DependencyInjection": {
+              "target": "Package",
+              "version": "[9.0.0-pre01, )"
+            },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[8.0.11, )"
@@ -93,14 +105,14 @@
         }
       }
     },
-    "D:\\Scrapper\\Domain_Scrapper\\Domain_Scrapper.csproj": {
+    "D:\\Scrapper\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Domain_Scrapper\\Domain_Scrapper.csproj",
-        "projectName": "Domain_Scrapper",
-        "projectPath": "D:\\Scrapper\\Domain_Scrapper\\Domain_Scrapper.csproj",
+        "projectUniqueName": "D:\\Scrapper\\Domain\\Domain.csproj",
+        "projectName": "Domain",
+        "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Domain_Scrapper\\obj\\",
+        "outputPath": "D:\\Scrapper\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -167,14 +179,14 @@
         }
       }
     },
-    "D:\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj": {
+    "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj",
-        "projectName": "Infrastructure_Scrapper",
-        "projectPath": "D:\\Scrapper\\Infrastructure_Scrapper\\Infrastructure_Scrapper.csproj",
+        "projectUniqueName": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+        "projectName": "Infrastructure",
+        "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Infrastructure_Scrapper\\obj\\",
+        "outputPath": "D:\\Scrapper\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -189,8 +201,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Scrapper\\Domain_Scrapper\\Domain_Scrapper.csproj": {
-                "projectPath": "D:\\Scrapper\\Domain_Scrapper\\Domain_Scrapper.csproj"
+              "D:\\Scrapper\\Domain\\Domain.csproj": {
+                "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj"
               }
             }
           }
@@ -221,6 +233,18 @@
             "AutoMapper.Extensions.Microsoft.DependencyInjection": {
               "target": "Package",
               "version": "[12.0.1, )"
+            },
+            "Mapster": {
+              "target": "Package",
+              "version": "[9.0.0-pre01, )"
+            },
+            "Mapster.Core": {
+              "target": "Package",
+              "version": "[9.0.0-pre01, )"
+            },
+            "Mapster.DependencyInjection": {
+              "target": "Package",
+              "version": "[9.0.0-pre01, )"
             },
             "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
               "target": "Package",

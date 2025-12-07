@@ -1,8 +1,8 @@
 using Infrastructure_Scrapper.DAL;
-using Infrastructure_Scrapper.Repositories;
 using Infrastructure_Scrapper.Repositories.LinkEntities;
 using Microsoft.EntityFrameworkCore;
 
+MapsterConfiguration.Configure();
 var builder = WebApplication.CreateBuilder(args);
 
 // ============= DB
