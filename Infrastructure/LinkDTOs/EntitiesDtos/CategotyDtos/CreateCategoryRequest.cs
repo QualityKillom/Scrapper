@@ -1,3 +1,4 @@
 ﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
 
-public record CreateCategoryRequest();
+public record CreateCategoryRequest(
+    string? Name);

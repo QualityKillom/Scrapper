@@ -1,4 +1,6 @@
-﻿namespace Domain.LinkEntities;
+﻿using Domain.Entities.ForLink;
+
+namespace Domain.LinkEntities;
 
 public class Setting
 {
@@ -12,10 +14,9 @@ public class Setting
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
 
-    public Setting(Guid shopId, string pattern)
+    public Setting(string pattern)
     {
-        ShopId = shopId;
-        UpdatePattern(pattern);
+      UpdatePattern(pattern);
     }
 
     public void UpdatePattern(string pattern)

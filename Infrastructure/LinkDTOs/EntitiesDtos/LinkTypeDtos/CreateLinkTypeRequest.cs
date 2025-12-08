@@ -1,3 +1,4 @@
 ﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkTypeDtos;
 
-public record CreateLinkTypeRequest();
+public record CreateLinkTypeRequest(
+    string Type);

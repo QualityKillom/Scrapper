@@ -12,6 +12,9 @@
           "AutoMapper.Collection": "12.0.0",
           "AutoMapper.Extensions.Microsoft.DependencyInjection": "12.0.1",
           "Domain": "1.0.0",
+          "Mapster": "9.0.0-pre01",
+          "Mapster.Core": "9.0.0-pre01",
+          "Mapster.DependencyInjection": "9.0.0-pre01",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "8.0.18",
           "Microsoft.EntityFrameworkCore": "9.0.7",
           "Microsoft.EntityFrameworkCore.Abstractions": "9.0.7",
@@ -65,6 +68,37 @@
           "lib/net6.0/Humanizer.dll": {
             "assemblyVersion": "2.14.0.0",
             "fileVersion": "2.14.1.48190"
+          }
+        }
+      },
+      "Mapster/9.0.0-pre01": {
+        "dependencies": {
+          "Mapster.Core": "9.0.0-pre01"
+        },
+        "runtime": {
+          "lib/net8.0/Mapster.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.0.0"
+          }
+        }
+      },
+      "Mapster.Core/9.0.0-pre01": {
+        "runtime": {
+          "lib/net8.0/Mapster.Core.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.0.0"
+          }
+        }
+      },
+      "Mapster.DependencyInjection/9.0.0-pre01": {
+        "dependencies": {
+          "Mapster": "9.0.0-pre01",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.7"
+        },
+        "runtime": {
+          "lib/net8.0/Mapster.DependencyInjection.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.0.0"
           }
         }
       },
@@ -856,6 +890,27 @@
       "sha512": "sha512-lQKvtaTDOXnoVJ20ibTuSIOf2i0uO0MPbDhd1jm238I+U/2ZnRENj0cktKZhtchBMtCUSRQ5v4xBCUbKNmyVMw==",
       "path": "humanizer.core/2.14.1",
       "hashPath": "humanizer.core.2.14.1.nupkg.sha512"
+    },
+    "Mapster/9.0.0-pre01": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-T9B4KSYi0LJ124i+Y6nedUh/PUPWHloVJSErCRAkrH8AqGNj7NXy2poCxz9vPCdeOC1RLNvUhhN1HxhaDSPbFg==",
+      "path": "mapster/9.0.0-pre01",
+      "hashPath": "mapster.9.0.0-pre01.nupkg.sha512"
+    },
+    "Mapster.Core/9.0.0-pre01": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-POm9O/8rZcm9d/4ikWET85vg27U+1uJxfpKdQdYKB/fX3Wj7ql3t6FdX9g4MYUaiIIkEnhCUnyuC3oUaYN6rRQ==",
+      "path": "mapster.core/9.0.0-pre01",
+      "hashPath": "mapster.core.9.0.0-pre01.nupkg.sha512"
+    },
+    "Mapster.DependencyInjection/9.0.0-pre01": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-HBULPK3Dgc16dQ/auZWW2vzKQIJwV+VxqRHdvE+YlPFA1s+JMYlP3TesKOCqYr64U3uiT7FXyDBcXlWNOtSJyw==",
+      "path": "mapster.dependencyinjection/9.0.0-pre01",
+      "hashPath": "mapster.dependencyinjection.9.0.0-pre01.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Cryptography.Internal/8.0.18": {
       "type": "package",

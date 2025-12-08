@@ -1,4 +1,6 @@
-﻿namespace Domain.LinkEntities;
+﻿using Domain.LinkEntities;
+
+namespace Domain.Entities.ForLink;
 
 public class Link
 {
@@ -12,13 +14,19 @@ public class Link
     public bool IsActive { get; private set; }
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
+    
+    
+    
+    public Shop Shop { get; private set; } = null!;
+    public Category Category { get; private set; } = null!;
+    public LinkType LinkType { get; private set; } = null!;
 
-    public Link(Guid shopId, Guid categoryId, string url)
+    public Link(Guid shopId, Guid categoryId, Guid linkTypeId, string url)
     {
         ShopId = shopId;
         CategoryId = categoryId;
+        LinkTypeId = linkTypeId;
         Url = url;
-        IsActive = true;
     }
 
     public void UpdateUrl(string newUrl)

@@ -1,6 +1,6 @@
-﻿using Domain.Entities.ForLink;
+﻿using Domain.LinkEntities;
 
-namespace Domain.LinkEntities;
+namespace Domain.Entities.ForLink;
 
 public class Shop
 {
@@ -56,9 +56,9 @@ public class Shop
         Touch();
     }
 
-    public Link AddLink(Guid categoryId, string url)
+    public Link AddLink(Guid categoryId, Guid linkTypeId, string url)
     {
-        var link = new Link(Id, categoryId, url);
+        var link = new Link(Id, categoryId, linkTypeId, url);
         _links.Add(link);
         Touch();
 

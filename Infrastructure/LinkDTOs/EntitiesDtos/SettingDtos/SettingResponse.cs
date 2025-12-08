@@ -1,3 +1,7 @@
 ﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.SettingDtos;
 
-public record SettingResponse();
+public record SettingResponse(
+    Guid Id,
+    Guid ShopId,
+    string? Pattern,
+    bool IsActive);

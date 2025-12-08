@@ -1,3 +1,12 @@
-﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
+﻿using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ComponentDtos;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
 
-public record ShopResponse();
+namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
+
+public record ShopResponse(
+    Guid Id,
+    string Name,
+    string Domain,
+    bool IsActive,
+    Guid SettingId,
+    string Pattern);

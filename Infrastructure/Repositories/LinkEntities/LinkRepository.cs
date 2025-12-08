@@ -1,32 +1,109 @@
-﻿namespace Infrastructure_Scrapper.Repositories.LinkEntities;
+﻿using Domain.Entities.ForLink;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
+using Mapster;
+
+namespace Infrastructure_Scrapper.Repositories.LinkEntities;
 
 public class LinkRepository
 {
-    private readonly ServiceDbContext _db;
+   private readonly ServiceDbContext _context;
 
-    public LinkRepository(ServiceDbContext db)
+    public LinkRepository(ServiceDbContext context)
     {
-        _db = db;
+        _context = context;
     }
 
-    public async Task<IEnumerable<Link>> GetLinksAsync(
-        Guid? shopId = null,
-        Guid? categoryId = null,
-        bool? isActive = null)
+    public async Task<List<LinkResponse>> GetLinksAsync(
+        Guid? shopId,
+        Guid? categoryId,
+        bool? isActive)
     {
-        var query = _db.Links.AsQueryable();
+        var query = _context.Set<Link>()
+            .Include(l => l.Shop)
+            .Include(l => l.Category)
+            .AsQueryable();
 
         if (shopId.HasValue)
-            query = query.Where(l => l.ShopId == shopId);
+            query = query.Where(l => l.ShopId == shopId.Value);
 
         if (categoryId.HasValue)
-            query = query.Where(l => l.CategoryId == categoryId);
+            query = query.Where(l => l.CategoryId == categoryId.Value);
 
         if (isActive.HasValue)
-            query = query.Where(l => l.IsActive == isActive);
+            query = query.Where(l => l.IsActive == isActive.Value);
 
-        return await query
-            .OrderByDescending(l => l.CreatedAt)
-            .ToListAsync();
+        var links = await query.ToListAsync();
+        
+        // Mapster маппинг
+        return links.Adapt<List<LinkResponse>>();
+    }
+
+    public async Task<LinkResponse?> GetByIdAsync(Guid id)
+    {
+        var link = await _context.Set<Link>()
+            .Include(l => l.Shop)
+            .Include(l => l.Category)
+            .FirstOrDefaultAsync(l => l.Id == id);
+
+        return link?.Adapt<LinkResponse>();
+    }
+
+    public async Task<LinkResponse> CreateAsync(CreateLinkRequest request)
+    {
+        // Создаём entity через конструктор (ваш DDD подход)
+        var link = new Link(
+            request.ShopId,
+            request.CategoryId,
+            request.LinkTypeId,
+            request.Url
+        );
+
+        _context.Set<Link>().Add(link);
+        await _context.SaveChangesAsync();
+
+        return link.Adapt<LinkResponse>();
+    }
+
+    public async Task<bool> UpdateAsync(Guid id, UpdateLinkRequest request)
+    {
+        var link = await _context.Set<Link>().FindAsync(id);
+        if (link is null) return false;
+
+        // Используем методы entity (DDD подход)
+        if (!string.IsNullOrWhiteSpace(request.Url))
+            link.UpdateUrl(request.Url);
+
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<bool> DeleteAsync(Guid id)
+    {
+        var link = await _context.Set<Link>().FindAsync(id);
+        if (link is null) return false;
+
+        _context.Set<Link>().Remove(link);
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<bool> ActivateAsync(Guid id)
+    {
+        var link = await _context.Set<Link>().FindAsync(id);
+        if (link is null) return false;
+
+        link.Activate();
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<bool> DeactivateAsync(Guid id)
+    {
+        var link = await _context.Set<Link>().FindAsync(id);
+        if (link is null) return false;
+
+        link.Deactivate();
+        await _context.SaveChangesAsync();
+        return true;
     }
 }

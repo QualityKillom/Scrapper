@@ -1,4 +1,6 @@
-﻿namespace Infrastructure_Scrapper.DAL.LinkEntitiesConfiguration;
+﻿using Domain.Entities.ForLink;
+
+namespace Infrastructure_Scrapper.DAL.LinkEntitiesConfiguration;
 
 public class ShopConfigurationonfiguration : IEntityTypeConfiguration<Shop>
 {
