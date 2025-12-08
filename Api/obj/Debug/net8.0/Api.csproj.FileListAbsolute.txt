@@ -304,3 +304,6 @@ D:\Scrapper\Api\bin\Debug\net8.0\Domain.dll
 D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure.dll
 D:\Scrapper\Api\bin\Debug\net8.0\Infrastructure.pdb
 D:\Scrapper\Api\bin\Debug\net8.0\Domain.pdb
+D:\Scrapper\Api\bin\Debug\net8.0\Mapster.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Mapster.Core.dll
+D:\Scrapper\Api\bin\Debug\net8.0\Mapster.DependencyInjection.dll

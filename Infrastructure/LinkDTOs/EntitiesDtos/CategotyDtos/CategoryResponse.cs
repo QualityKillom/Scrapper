@@ -1,6 +1,10 @@
-﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
+﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
-public record CategoryResponse
-{
-    
-}
+namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
+
+public record CategoryResponse(
+    Guid Id,
+    string Name, 
+    bool IsActive,
+    DateTime CreatedAt,
+    DateTime UpdatedAt);

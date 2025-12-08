@@ -1,4 +1,6 @@
-﻿namespace Domain.Entities.ForLink;
+﻿using Domain.LinkEntities;
+
+namespace Domain.Entities.ForLink;
 
 public class Component
 {
@@ -15,6 +17,12 @@ public class Component
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
 
+    
+    
+    public Shop Shop { get; private set; } = null!;
+    public Category Category { get; private set; } = null!;
+    public LinkType LinkType { get; private set; } = null!;
+    
     public Component(Guid shopId, Guid categoryId, string name)
     {
         ShopId = shopId;
