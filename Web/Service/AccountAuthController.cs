@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using Web.Service;
 
-namespace WebApplication1.Views.Pages;
+namespace Web.Service;
 
 public class AccountAuthController : Controller
 {

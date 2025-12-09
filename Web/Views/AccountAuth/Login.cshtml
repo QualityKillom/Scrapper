@@ -1,0 +1,16 @@
+﻿<div class="auth-container">
+    <h2>Вход в QualityGoods</h2>
+    <form asp-action="Login" asp-controller="AccountAuth" method="post" class="space-y-4">
+        @Html.AntiForgeryToken()
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Введите email" required>
+        </div>
+        <div>
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" placeholder="Введите пароль" required>
+        </div>
+        <button type="submit">Войти</button>
+    </form>
+    <p>Нет аккаунта? <a asp-action="Register" asp-controller="AccountAuth">Зарегистрироваться</a></p>
+</div>

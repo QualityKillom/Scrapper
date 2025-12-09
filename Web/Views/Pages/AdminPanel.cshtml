@@ -1,70 +1,409 @@
-﻿@{
-ViewData["Title"] = "Админ Панель - ПК Компоненты";
-}
-
-<div class="container">
-    <h1>Админ Панель - Управление ПК Компонентами</h1>
-
-    <!-- Секция: Ссылки -->
-    <div class="section">
-        <h2>Ссылки на Компоненты</h2>
-        <div class="button-group">
-            <button id="addLinkBtn" class="btn btn-primary">Добавить Ссылку</button>
-            <button id="updateScraperBtn" class="btn btn-scraper">Обновить</button>
-            <label class="checkbox-label">
-                <input type="checkbox" id="selectAll"> Выбрать все
-            </label>
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ Панель - Infrastructure Scrapper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Unbounded:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Подключаем ваши стили -->
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<!-- Header из вашего site.css -->
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <i class="fas fa-cogs"></i>
+            <span>Admin Panel</span>
         </div>
-        <table id="linksTable">
-            <thead>
-            <tr>
-                <th><input type="checkbox" id="selectAllHeader"></th>
-                <th>ID</th>
-                <th>URL</th>
-                <th>Активно</th>
-                <th>Действия</th>
-            </tr>
-            </thead>
-            <tbody>
-            <!-- Заполняется через JS -->
-            </tbody>
-        </table>
-    </div>
+        <ul class="nav-links">
+            <li class="menu-item">
+                <a href="/">
+                    <i class="fas fa-home"></i>
+                    <p>Главная</p>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/admin">
+                    <i class="fas fa-chart-line"></i>
+                    <p>Статистика</p>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="/logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <p>Выход</p>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
 
-    <!-- Секция: Компоненты -->
-    <div class="section">
-        <h2>Характеристики Компонентов</h2>
-        <select id="componentSelect" class="form-control">
-            <option value="">Выберите компонент</option>
-            <!-- Заполняется через JS -->
-        </select>
-        <div id="componentDetails" class="component-details"></div>
+<main>
+    <div class="container">
+        <h1 class="section-title">Панель Управления</h1>
+
+        <!-- Секция: Статистика -->
+        <div class="section">
+            <h2>📊 Статистика</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <i class="fas fa-link"></i>
+                    <h3 id="totalLinks">0</h3>
+                    <p>Всего ссылок</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3 id="activeLinks">0</h3>
+                    <p>Активных</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-microchip"></i>
+                    <h3 id="totalComponents">0</h3>
+                    <p>Компонентов</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-clock"></i>
+                    <h3 id="lastUpdate">--:--</h3>
+                    <p>Обновлено</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция: Ссылки -->
+        <div class="section">
+            <h2>🔗 Управление Ссылками</h2>
+
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center;">
+                <button class="btn btn-primary" onclick="openAddModal()">
+                    <i class="fas fa-plus"></i> Добавить
+                </button>
+                <button class="btn btn-danger" id="updateScraperBtn">
+                    <i class="fas fa-sync"></i> Обновить выбранные
+                </button>
+                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" id="selectAll"> Выбрать все
+                </label>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table id="linksTable">
+                    <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAllHeader"></th>
+                        <th>ID</th>
+                        <th>URL</th>
+                        <th>Статус</th>
+                        <th>Дата</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 2rem;">
+                            <p>⏳ Загрузка данных...</p>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Секция: Компоненты -->
+        <div class="section">
+            <h2>🖥️ Просмотр Компонентов</h2>
+
+            <div class="form-group">
+                <label for="componentSelect">Выберите компонент:</label>
+                <select id="componentSelect" class="form-control">
+                    <option value="">-- Выберите компонент --</option>
+                </select>
+            </div>
+
+            <div id="componentDetails" class="component-details" style="display: none;">
+                <pre id="componentData"></pre>
+            </div>
+        </div>
     </div>
-</div>
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 Infrastructure Scrapper. Все права защищены.</p>
+</footer>
 
 <!-- Модальное окно -->
-<div class="overlay" id="overlay"></div>
+<div class="overlay" id="overlay" onclick="closeModal()"></div>
 <div class="modal" id="linkModal">
-    <h2 id="modalTitle">Добавить/Редактировать Ссылку</h2>
-    <form id="linkForm">
+    <h2 id="modalTitle">Добавить Ссылку</h2>
+    <form id="linkForm" onsubmit="handleSubmit(event)">
         <input type="hidden" id="linkId">
+
         <div class="form-group">
-            <label for="urlInput">URL:</label>
-            <input type="text" id="urlInput" class="form-control" required>
+            <label for="urlInput">
+                <i class="fas fa-link"></i> URL:
+            </label>
+            <input type="url" id="urlInput" class="form-control" required placeholder="https://example.com">
             <span class="text-danger" id="urlError"></span>
         </div>
+
         <div class="form-group">
-            <label for="activeSelect">Активно:</label>
+            <label for="activeSelect">
+                <i class="fas fa-toggle-on"></i> Статус:
+            </label>
             <select id="activeSelect" class="form-control">
-                <option value="true">Да</option>
-                <option value="false">Нет</option>
+                <option value="true">Активна</option>
+                <option value="false">Неактивна</option>
             </select>
         </div>
-        <button type="submit" class="btn btn-primary">Сохранить</button>
-        <button type="button" id="closeModal" class="btn btn-secondary">Закрыть</button>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Сохранить
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                <i class="fas fa-times"></i> Отмена
+            </button>
+        </div>
     </form>
 </div>
 
-@section Scripts {
-<script src="~/js/admin.js"></script>
-}
+<script>
+    // API Base URL
+    const apiBase = '/api';
+
+    // Load links
+    async function loadLinks() {
+        try {
+            const response = await fetch(`${apiBase}/links`);
+            if (!response.ok) throw new Error('Ошибка загрузки');
+
+            const links = await response.json();
+
+            document.getElementById('totalLinks').textContent = links.length;
+            document.getElementById('activeLinks').textContent = links.filter(l => l.isActive).length;
+
+            const tbody = document.querySelector('#linksTable tbody');
+            tbody.innerHTML = '';
+
+            if (links.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem;">Нет данных</td></tr>';
+                return;
+            }
+
+            links.forEach(link => {
+                const row = document.createElement('tr');
+                const shortId = link.id.toString().substring(0, 8);
+                const date = new Date(link.createdAt).toLocaleDateString('ru-RU');
+
+                row.innerHTML = `
+                        <td><input type="checkbox" class="link-checkbox" data-id="${link.id}"></td>
+                        <td>${shortId}...</td>
+                        <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${link.url}">${link.url}</td>
+                        <td class="${link.isActive ? 'status-active' : 'status-inactive'}">
+                            ${link.isActive ? '✓ Активна' : '✗ Неактивна'}
+                        </td>
+                        <td>${date}</td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="checkLink('${link.url.replace(/'/g, "\\'")}')">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            <button class="btn btn-primary" onclick='editLink("${link.id}", "${link.url.replace(/'/g, "\\'")}", ${link.isActive})'>
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteLink('${link.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                tbody.appendChild(row);
+            });
+
+            setupCheckboxHandlers();
+        } catch (err) {
+            console.error('Ошибка:', err);
+            alert('Ошибка загрузки ссылок: ' + err.message);
+        }
+    }
+
+    // Load components
+    async function loadComponents() {
+        try {
+            const response = await fetch(`${apiBase}/shops`);
+            if (!response.ok) throw new Error('Ошибка загрузки');
+
+            const components = await response.json();
+
+            document.getElementById('totalComponents').textContent = components.length;
+
+            const select = document.getElementById('componentSelect');
+            select.innerHTML = '<option value="">-- Выберите компонент --</option>';
+
+            components.forEach(comp => {
+                const option = document.createElement('option');
+                option.value = comp.id;
+                option.textContent = comp.name || comp.domain;
+                select.appendChild(option);
+            });
+        } catch (err) {
+            console.error('Ошибка:', err);
+        }
+    }
+
+    // Component select handler
+    document.getElementById('componentSelect').addEventListener('change', async (e) => {
+        const id = e.target.value;
+        const detailsDiv = document.getElementById('componentDetails');
+        const dataDiv = document.getElementById('componentData');
+
+        if (!id) {
+            detailsDiv.style.display = 'none';
+            return;
+        }
+
+        try {
+            const response = await fetch(`${apiBase}/shops/${id}`);
+            if (!response.ok) throw new Error('Ошибка загрузки');
+
+            const component = await response.json();
+            dataDiv.textContent = JSON.stringify(component, null, 2);
+            detailsDiv.style.display = 'block';
+        } catch (err) {
+            dataDiv.textContent = 'Ошибка: ' + err.message;
+            detailsDiv.style.display = 'block';
+        }
+    });
+
+    // Check link
+    async function checkLink(url) {
+        try {
+            const response = await fetch(url, { method: 'HEAD', mode: 'no-cors' });
+            alert('Проверка выполнена');
+        } catch (err) {
+            alert('Ошибка проверки: ' + err.message);
+        }
+    }
+
+    // Edit link
+    function editLink(id, url, active) {
+        document.getElementById('modalTitle').textContent = 'Редактировать Ссылку';
+        document.getElementById('linkId').value = id;
+        document.getElementById('urlInput').value = url;
+        document.getElementById('activeSelect').value = active.toString();
+        openModal();
+    }
+
+    // Delete link
+    async function deleteLink(id) {
+        if (!confirm('Удалить эту ссылку?')) return;
+
+        try {
+            const response = await fetch(`${apiBase}/links/${id}`, { method: 'DELETE' });
+            if (!response.ok) throw new Error('Ошибка удаления');
+
+            alert('Ссылка удалена');
+            loadLinks();
+        } catch (err) {
+            alert('Ошибка: ' + err.message);
+        }
+    }
+
+    // Modal functions
+    function openModal() {
+        document.getElementById('overlay').classList.add('show');
+        document.getElementById('linkModal').classList.add('show');
+    }
+
+    function openAddModal() {
+        document.getElementById('modalTitle').textContent = 'Добавить Ссылку';
+        document.getElementById('linkForm').reset();
+        document.getElementById('linkId').value = '';
+        openModal();
+    }
+
+    function closeModal() {
+        document.getElementById('overlay').classList.remove('show');
+        document.getElementById('linkModal').classList.remove('show');
+        document.getElementById('urlError').textContent = '';
+    }
+
+    // Form submit
+    async function handleSubmit(e) {
+        e.preventDefault();
+
+        const id = document.getElementById('linkId').value;
+        const url = document.getElementById('urlInput').value;
+        const isActive = document.getElementById('activeSelect').value === 'true';
+
+        try {
+            const method = id ? 'PUT' : 'POST';
+            const endpoint = id ? `${apiBase}/links/${id}` : `${apiBase}/links`;
+
+            const response = await fetch(endpoint, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url, isActive })
+            });
+
+            if (!response.ok) throw new Error('Ошибка сохранения');
+
+            alert(id ? 'Ссылка обновлена' : 'Ссылка добавлена');
+            closeModal();
+            loadLinks();
+        } catch (err) {
+            document.getElementById('urlError').textContent = 'Ошибка: ' + err.message;
+        }
+    }
+
+    // Checkbox handlers
+    function setupCheckboxHandlers() {
+        const selectAll = document.getElementById('selectAll');
+        const selectAllHeader = document.getElementById('selectAllHeader');
+        const checkboxes = document.querySelectorAll('.link-checkbox');
+
+        selectAll.addEventListener('change', () => {
+            checkboxes.forEach(cb => cb.checked = selectAll.checked);
+            selectAllHeader.checked = selectAll.checked;
+        });
+
+        selectAllHeader.addEventListener('change', () => {
+            checkboxes.forEach(cb => cb.checked = selectAllHeader.checked);
+            selectAll.checked = selectAllHeader.checked;
+        });
+    }
+
+    // Update scraper
+    document.getElementById('updateScraperBtn').addEventListener('click', async () => {
+        const checkboxes = document.querySelectorAll('.link-checkbox:checked');
+        const ids = Array.from(checkboxes).map(cb => cb.dataset.id);
+
+        if (ids.length === 0) {
+            alert('Выберите хотя бы одну ссылку');
+            return;
+        }
+
+        if (!confirm(`Запустить обновление для ${ids.length} ссылок?`)) return;
+
+        alert(`Запущено обновление для ${ids.length} ссылок`);
+        // Здесь добавьте вызов вашего API для scraper
+    });
+
+    // Update time
+    function updateTime() {
+        const now = new Date();
+        document.getElementById('lastUpdate').textContent =
+            now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        loadLinks();
+        loadComponents();
+        updateTime();
+        setInterval(updateTime, 60000);
+    });
+</script>
+</body>
+</html>

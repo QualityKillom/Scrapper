@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj": {}
+    "D:\\Scrapper\\Web\\Web.csproj": {}
   },
   "projects": {
-    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
+    "D:\\Scrapper\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj",
+        "projectUniqueName": "D:\\Scrapper\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj",
+        "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\obj\\",
+        "outputPath": "D:\\Scrapper\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -78,14 +78,14 @@
         }
       }
     },
-    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
+    "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+        "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\obj\\",
+        "outputPath": "D:\\Scrapper\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -100,8 +100,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj"
+              "D:\\Scrapper\\Domain\\Domain.csproj": {
+                "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj"
               }
             }
           }
@@ -198,14 +198,14 @@
         }
       }
     },
-    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj": {
+    "D:\\Scrapper\\Web\\Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj",
+        "projectUniqueName": "D:\\Scrapper\\Web\\Web.csproj",
         "projectName": "Web",
-        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj",
+        "projectPath": "D:\\Scrapper\\Web\\Web.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\obj\\",
+        "outputPath": "D:\\Scrapper\\Web\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -220,8 +220,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj"
+              "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }
