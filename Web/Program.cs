@@ -1,9 +1,9 @@
-using Infrastructure.DAL;
+using Infrastructure_Scrapper.DAL;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<UsersDbContext>(options =>
+builder.Services.AddDbContext<ServiceDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("UsersConnection")));
 
 // Add services to the container.

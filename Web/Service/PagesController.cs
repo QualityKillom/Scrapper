@@ -1,18 +1,18 @@
 using System.Diagnostics;
-using Infrastructure.DAL;
+using Infrastructure_Scrapper.DAL;
 using Microsoft.AspNetCore.Mvc;
-using WebApplication1.Models;
+using Web.Models;
 
-namespace WebApplication1.Service;
+namespace Web.Service;
 
 public class PagesController : Controller
 {
     private readonly ILogger<PagesController> _logger;
-    private readonly UsersDbContext _usersDb;
-    public PagesController(ILogger<PagesController> logger, UsersDbContext userDb)
+    private readonly ServiceDbContext _usersDb;
+    public PagesController(ILogger<PagesController> logger, ServiceDbContext serviceDb)
     {
         _logger = logger;
-        _usersDb = userDb;
+        _usersDb = serviceDb;
     }
 
     public IActionResult Main()

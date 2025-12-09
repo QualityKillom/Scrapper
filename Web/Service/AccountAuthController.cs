@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using WebApplication1.Service;
+using Web.Service;
 
 namespace WebApplication1.Views.Pages;
 
