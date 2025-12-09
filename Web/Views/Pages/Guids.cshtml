@@ -1,0 +1,150 @@
+﻿@{
+ViewData["Title"] = "Руководство — PC Builder";
+}
+
+<div class="guide-container">
+    <!-- Заголовок -->
+    <div class="guide-header">
+        <h1 class="header-title">
+            <i class="fas fa-book-open"></i> Руководство по сборке ПК
+        </h1>
+        <p class="header-subtitle">Всё для создания идеального компьютера</p>
+    </div>
+
+    <!-- Поиск и навигация -->
+    <div class="guide-controls" id="guide-controls">
+        <div class="search-bar">
+            <input type="text" id="guide-search" placeholder="Поиск по руководству...">
+            <i class="fas fa-search"></i>
+            <div class="search-suggestions" id="guide-search-suggestions"></div>
+        </div>
+        <div class="guide-nav">
+            <a href="#basics" class="guide-nav-link">Основы</a>
+            <a href="#components" class="guide-nav-link">Компоненты</a>
+            <a href="#assembly" class="guide-nav-link">Сборка</a>
+            <a href="#troubleshooting" class="guide-nav-link">Проблемы</a>
+            <a href="#optimization" class="guide-nav-link">Оптимизация</a>
+        </div>
+    </div>
+
+    <!-- Секции -->
+    <section class="guide-section" id="basics">
+        <h2 class="section-title"><i class="fas fa-info-circle"></i> Основы сборки ПК</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header">Зачем собирать ПК?</button>
+                <div class="accordion-content">
+                    <p>Сборка ПК экономит деньги, даёт свободу выбора компонентов и удовольствие от процесса. Создай машину для игр или работы.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">Планирование бюджета</button>
+                <div class="accordion-content">
+                    <p>Определи задачи: игры (~80,000 ₽ для 1080p, ~150,000 ₽ для 4K), монтаж или офис. Используй <a asp-controller="Builder" asp-action="Index" class="link">конструктор</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guide-section" id="components">
+        <h2 class="section-title"><i class="fas fa-microchip"></i> Выбор компонентов</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header">Процессор (CPU)</button>
+                <div class="accordion-content">
+                    <p>CPU — сердце ПК. Игры: AMD Ryzen 7 7800X3D. Работа: Intel Core i9-13900K. Проверяй сокет (AM5, LGA1700).</p>
+                    <a asp-controller="Pages" asp-action="Catalog" asp-route-category="cpu" class="btn btn-secondary btn-small">Выбрать CPU</a>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">Видеокарта (GPU)</button>
+                <div class="accordion-content">
+                    <p>GPU для игр и рендеринга: NVIDIA RTX 4060 (1080p), RTX 4080 (4K). Нужен PSU 650W+ для RTX 4080.</p>
+                    <a asp-controller="Pages" asp-action="Catalog" asp-route-category="gpu" class="btn btn-secondary btn-small">Выбрать GPU</a>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">ОЗУ, SSD, PSU</button>
+                <div class="accordion-content">
+                    <p>ОЗУ: 16GB DDR5 для игр, 32GB+ для профи. SSD: NVMe (Samsung 990 Pro). PSU: 80+ Gold, 600–1000W.</p>
+                    <a asp-controller="Pages" asp-action="Catalog" class="btn btn-secondary btn-small">Все компоненты</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guide-section" id="assembly">
+        <h2 class="section-title"><i class="fas fa-tools"></i> Сборка ПК</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header">Шаг 1: Подготовка</button>
+                <div class="accordion-content">
+                    <p>Подготовь антистатический браслет, отвёртку, термопасту, рабочее место. Прочитай мануалы.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">Шаг 2: Установка</button>
+                <div class="accordion-content">
+                    <ol>
+                        <li>Установи CPU в сокет.</li>
+                        <li>Закрепи кулер с термопастой.</li>
+                        <li>Вставь ОЗУ (до щелчка).</li>
+                        <li>Установи материнскую плату.</li>
+                        <li>Подключи GPU, SSD, PSU.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">Шаг 3: Кабели</button>
+                <div class="accordion-content">
+                    <p>Подключи кабели PSU (24-pin, 8-pin CPU, GPU, SSD). Организуй кабели.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guide-section" id="troubleshooting">
+        <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> Устранение неполадок</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header">ПК не включается</button>
+                <div class="accordion-content">
+                    <p>Проверь кабели PSU, переключатель, подключение кнопки питания, CPU, ОЗУ.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">Перегрев</button>
+                <div class="accordion-content">
+                    <p>Температура >85°C? Проверь кулеры, термопасту, вентиляцию. Используй HWMonitor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guide-section" id="optimization">
+        <h2 class="section-title"><i class="fas fa-rocket"></i> Оптимизация</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header">Обновление BIOS</button>
+                <div class="accordion-content">
+                    <p>Обнови BIOS для совместимости и производительности (MSI, ASUS).</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">Разгон</button>
+                <div class="accordion-content">
+                    <p>Разгон CPU/GPU увеличивает FPS. Используй MSI Afterburner или BIOS. Требуется охлаждение.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Готов собрать ПК?</h2>
+        <p>Начни с нашим конструктором!</p>
+        <a asp-controller="Builder" asp-action="Index" class="btn btn-primary btn-large">
+            <i class="fas fa-tools"></i> Начать сборку
+        </a>
+    </section>
+</div>
