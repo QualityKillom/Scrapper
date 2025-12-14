@@ -34,6 +34,8 @@ public class ShopRepository
             shop.Name,
             shop.Domain,
             shop.IsActive,
+            shop.CreatedAt,
+            shop.UpdatedAt,
             
             shop.SettingId,
             setting.Pattern
