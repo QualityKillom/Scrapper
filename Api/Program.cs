@@ -1,5 +1,6 @@
 using Domain.Entities.ForLink;
 using Infrastructure_Scrapper.DAL;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
 using Infrastructure_Scrapper.Repositories.LinkEntities;
@@ -16,6 +17,10 @@ builder.Services.AddDbContext<ServiceDbContext>(options =>
 // ============= Repositories
 builder.Services.AddScoped<LinkRepository>();
 builder.Services.AddScoped<ShopRepository>();
+builder.Services.AddScoped<CategoryRepository>();
+builder.Services.AddScoped<LinkTypeRepository>();
+
+
 // Добавьте другие репозитории по мере создания
 
 // ============= Swagger с документацией
@@ -195,7 +200,7 @@ var categoriesGroup = app.MapGroup("/api/categories")
 
 categoriesGroup.MapGet("/", async (ServiceDbContext db, bool? isActive) =>
     {
-        var query = db.Set<Domain.Entities.ForLink.Category>().AsQueryable();
+        var query = db.Set<Category>().AsQueryable();
         
         if (isActive.HasValue)
             query = query.Where(c => c.IsActive == isActive.Value);
@@ -209,7 +214,7 @@ categoriesGroup.MapGet("/", async (ServiceDbContext db, bool? isActive) =>
 
 categoriesGroup.MapGet("/{id:guid}", async (Guid id, ServiceDbContext db) =>
     {
-        var category = await db.Set<Domain.Entities.ForLink.Category>()
+        var category = await db.Set<Category>()
             .FirstOrDefaultAsync(c => c.Id == id);
         
         return category is not null ? Results.Ok(category) : Results.NotFound();
@@ -219,6 +224,15 @@ categoriesGroup.MapGet("/{id:guid}", async (Guid id, ServiceDbContext db) =>
     .Produces<object>(200)
     .Produces(404);
 
+categoriesGroup.MapPost("/", async (CreateCategoryRequest request, CategoryRepository repo) =>
+    {
+        var category = await repo.CreateAsync(request);
+        return Results.Created($"/api/categories/{category.Id}", category);
+    })
+    .WithName("AddCategory")
+    .WithSummary("Добавить категорию")
+    .Produces<object>(201)
+    .Produces(400);
 // ===============================================
 //    COMPONENTS API
 // ===============================================
