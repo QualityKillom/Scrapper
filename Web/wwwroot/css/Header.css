@@ -79,6 +79,7 @@
     list-style: none;
     padding: 0;
     gap: 8px;
+    margin: 0;
 }
 
 .nav-link {
@@ -193,7 +194,6 @@
     display: none;
     position: absolute;
     top: 100%;
-    right: 0;
     background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 4px;

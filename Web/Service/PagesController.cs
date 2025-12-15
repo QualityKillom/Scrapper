@@ -1,18 +1,15 @@
 using System.Diagnostics;
-using Infrastructure.DAL;
 using Microsoft.AspNetCore.Mvc;
 using WebApplication1.Models;
 
-namespace WebApplication1.Service;
+namespace Web.Service;
 
 public class PagesController : Controller
 {
     private readonly ILogger<PagesController> _logger;
-    private readonly UsersDbContext _usersDb;
-    public PagesController(ILogger<PagesController> logger, UsersDbContext userDb)
+    public PagesController(ILogger<PagesController> logger)
     {
         _logger = logger;
-        _usersDb = userDb;
     }
 
     public IActionResult Main()

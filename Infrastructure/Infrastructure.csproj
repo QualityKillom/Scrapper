@@ -15,7 +15,6 @@
       <PackageReference Include="Mapster" Version="9.0.0-pre01" />
       <PackageReference Include="Mapster.Core" Version="9.0.0-pre01" />
       <PackageReference Include="Mapster.DependencyInjection" Version="9.0.0-pre01" />
-      <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.18" />
       <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.7" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Abstractions" Version="9.0.7" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.7">
@@ -32,10 +31,6 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Domain\Domain.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Repositories\ValueObject\" />
     </ItemGroup>
 
 </Project>

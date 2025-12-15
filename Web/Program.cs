@@ -1,15 +1,35 @@
-using Infrastructure.DAL;
+using Infrastructure_Scrapper.DAL;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Web.DAL;
+using Web.Identity.Entities;
+using WebApplication1.Identity;
+using WebApplication1.Identity.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<UsersDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("UsersConnection")));
 
+builder.Services.AddDbContext<WebDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services
+    .AddIdentity<WebUser, IdentityRole<Guid>>(options =>
+    {
+        options.Password.RequiredLength = 8;
+        options.User.RequireUniqueEmail = true;
+    })
+    .AddEntityFrameworkStores<WebDbContext>()
+    .AddDefaultTokenProviders();
 // Add services to the container.
+
+builder.Logging.AddConsole();
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -29,5 +49,4 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Pages}/{action=Main}/{id?}");
-//asdasda
-app.Run();
+app.Run(); 
