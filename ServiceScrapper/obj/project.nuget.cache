@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "3/th6ZLrVmI=",
+  "dgSpecHash": "0cPegR7naCY=",
   "success": true,
   "projectFilePath": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
   "expectedPackageFiles": [
@@ -25,7 +25,6 @@
     "C:\\Users\\QualityKillom\\.nuget\\packages\\microsoft.aspnetcore.http.abstractions\\2.3.0\\microsoft.aspnetcore.http.abstractions.2.3.0.nupkg.sha512",
     "C:\\Users\\QualityKillom\\.nuget\\packages\\microsoft.aspnetcore.http.extensions\\2.3.0\\microsoft.aspnetcore.http.extensions.2.3.0.nupkg.sha512",
     "C:\\Users\\QualityKillom\\.nuget\\packages\\microsoft.aspnetcore.http.features\\2.3.0\\microsoft.aspnetcore.http.features.2.3.0.nupkg.sha512",
-    "C:\\Users\\QualityKillom\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\8.0.18\\microsoft.aspnetcore.identity.entityframeworkcore.8.0.18.nupkg.sha512",
     "C:\\Users\\QualityKillom\\.nuget\\packages\\microsoft.aspnetcore.mvc.abstractions\\2.3.0\\microsoft.aspnetcore.mvc.abstractions.2.3.0.nupkg.sha512",
     "C:\\Users\\QualityKillom\\.nuget\\packages\\microsoft.aspnetcore.mvc.core\\2.3.0\\microsoft.aspnetcore.mvc.core.2.3.0.nupkg.sha512",
     "C:\\Users\\QualityKillom\\.nuget\\packages\\microsoft.aspnetcore.responsecaching.abstractions\\2.3.0\\microsoft.aspnetcore.responsecaching.abstractions.2.3.0.nupkg.sha512",

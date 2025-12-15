@@ -1,5 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# 
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Api", "Api\Api.csproj", "{ADD3ABB0-3852-4BE9-AF92-2D220CCEEBA4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{D8BCC0EA-0E29-49EB-AFF5-7345E3E82424}"
@@ -12,6 +13,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		compose.yaml = compose.yaml
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web", "Web\Web.csproj", "{E7A9F8A1-C8D8-44E5-87B7-F53B27AA674B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -35,6 +38,10 @@ Global
 		{F339F70B-5D32-4BE6-B9B8-0D01BB1DDB36}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F339F70B-5D32-4BE6-B9B8-0D01BB1DDB36}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F339F70B-5D32-4BE6-B9B8-0D01BB1DDB36}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E7A9F8A1-C8D8-44E5-87B7-F53B27AA674B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7A9F8A1-C8D8-44E5-87B7-F53B27AA674B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E7A9F8A1-C8D8-44E5-87B7-F53B27AA674B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E7A9F8A1-C8D8-44E5-87B7-F53B27AA674B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 	EndGlobalSection
