@@ -1,0 +1,174 @@
+﻿/* Специфичные стили для админ-панели, совместимые с site.css */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.section {
+    background: #2e2e2e; /* Темно-серый фон из site.css */
+    border-radius: 1rem;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); /* Неоновое свечение */
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+}
+
+.section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #e0e0e0;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    margin-bottom: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #3d3d3d; /* Темная граница из site.css */
+}
+
+th {
+    background: #1a1a1a; /* Глубокий черный */
+    color: #e0e0e0;
+    font-weight: 600;
+}
+
+td {
+    color: #e0e0e0;
+}
+
+.status-active {
+    color: #00ff88; /* Неоновый зеленый */
+    font-weight: bold;
+}
+
+.status-inactive {
+    color: #ff3d3d; /* Красный из Auth.css */
+    font-weight: bold;
+}
+
+.btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: var(--fsize-normal);
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #00ff88, #00cc66); /* Неоновый зеленый градиент */
+    color: #1a1a1a;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #00cc66, #00ff88);
+    transform: scale(1.02);
+    animation: pulse 1.5s infinite;
+}
+
+.btn-secondary {
+    background: #3d3d3d; /* Темно-серый */
+    color: #e0e0e0;
+}
+
+.btn-secondary:hover {
+    background: #4a4a4a;
+    transform: scale(1.02);
+}
+
+.btn-danger {
+    background: linear-gradient(45deg, #ff3d3d, #ff6f6f); /* Красный градиент из Auth.css */
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(45deg, #ff6f6f, #ff3d3d);
+    transform: scale(1.02);
+    animation: pulse 1.5s infinite;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-control {
+    /* Наследуется из site.css */
+}
+
+.text-danger {
+    color: #ff3d3d;
+    font-size: 0.9em;
+    font-family: 'Unbounded', sans-serif;
+}
+
+.component-details {
+    background: #2e2e2e;
+    border-radius: 5px;
+    padding: 1rem;
+    color: #e0e0e0;
+    font-family: 'Unbounded', sans-serif;
+    font-size: var(--fsize-normal);
+    white-space: pre-wrap;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #2e2e2e;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    min-width: 300px;
+}
+
+.modal h2 {
+    font-size: 1.5rem;
+    color: #e0e0e0;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    margin-bottom: 1rem;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+}
+
+.show {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal.show {
+    animation: fadeIn 0.3s;
+}

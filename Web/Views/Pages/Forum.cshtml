@@ -1,0 +1,127 @@
+﻿@{
+ViewData["Title"] = "Форум — PC Builder";
+}
+
+<div class="forum-container">
+    <!-- Заголовок -->
+    <div class="forum-header">
+        <h1 class="header-title">
+            <i class="fas fa-comments"></i> Форум сообщества
+        </h1>
+        <p class="header-subtitle">Обсуди сборки, поделись опытом, найди помощь</p>
+    </div>
+
+    <!-- Поиск и создание темы -->
+    <div class="forum-controls">
+        <div class="search-bar">
+            <input type="text" id="forum-search" placeholder="Поиск по темам...">
+            <i class="fas fa-search"></i>
+        </div>
+        <a href="@Url.Action("CreateThread", "Forum")" class="btn btn-primary btn-new-thread">
+            <i class="fas fa-plus"></i> Новая тема
+        </a>
+    </div>
+
+    <!-- Категории форума -->
+    <div class="forum-categories">
+        <button class="category-btn active" data-category="all">Все</button>
+        <button class="category-btn" data-category="builds">Сборки</button>
+        <button class="category-btn" data-category="hardware">Железо</button>
+        <button class="category-btn" data-category="software">Софт</button>
+        <button class="category-btn" data-category="troubleshooting">Проблемы</button>
+    </div>
+
+    <!-- Список тем -->
+    <section class="threads-list">
+        <div class="thread-card" data-category="builds" data-tags="gaming,ryzen,rtx">
+            <div class="thread-header">
+                <h3>Лучшая сборка для 4K гейминга в 2025</h3>
+                <span class="thread-author">CyberBuilder</span>
+                <span class="thread-date">01.11.2025</span>
+            </div>
+            <div class="thread-content">
+                <p>Ребята, собрал ПК на Ryzen 7 7800X3D + RTX 4080. Делюсь впечатлениями и бенчмарками...</p>
+                <div class="thread-stats">
+                    <span><i class="fas fa-comment"></i> 42 ответа</span>
+                    <span><i class="fas fa-eye"></i> 1.2k просмотров</span>
+                    <span class="thread-likes"><i class="fas fa-heart"></i> 89</span>
+                </div>
+            </div>
+            <div class="thread-actions">
+                <a href="@Url.Action("Thread", "Forum", new { id = "4k-gaming-2025" })" class="btn btn-primary btn-small">Читать</a>
+                <button class="btn btn-like"><i class="fas fa-heart"></i> Лайк</button>
+            </div>
+        </div>
+        <div class="thread-card" data-category="hardware" data-tags="ssd,cooling">
+            <div class="thread-header">
+                <h3>Какой SSD выбрать для быстрой загрузки?</h3>
+                <span class="thread-author">TechNinja</span>
+                <span class="thread-date">31.10.2025</span>
+            </div>
+            <div class="thread-content">
+                <p>Смотрю на NVMe SSD: Samsung 990 Pro vs Kingston KC3000. Что лучше для игр и работы?</p>
+                <div class="thread-stats">
+                    <span><i class="fas fa-comment"></i> 18 ответа</span>
+                    <span><i class="fas fa-eye"></i> 780 просмотров</span>
+                    <span class="thread-likes"><i class="fas fa-heart"></i> 45</span>
+                </div>
+            </div>
+            <div class="thread-actions">
+                <a href="@Url.Action("Thread", "Forum", new { id = "ssd-choice" })" class="btn btn-primary btn-small">Читать</a>
+                <button class="btn btn-like"><i class="fas fa-heart"></i> Лайк</button>
+            </div>
+        </div>
+        <div class="thread-card" data-category="troubleshooting" data-tags="crash,overheating">
+            <div class="thread-header">
+                <h3>ПК выключается во время игр</h3>
+                <span class="thread-author">NoobTech</span>
+                <span class="thread-date">30.10.2025</span>
+            </div>
+            <div class="thread-content">
+                <p>Собрал ПК на i5-13400F + RTX 3060, но он крашится в Cyberpunk. Температура CPU 85°C...</p>
+                <div class="thread-stats">
+                    <span><i class="fas fa-comment"></i> 25 ответа</span>
+                    <span><i class="fas fa-eye"></i> 950 просмотров</span>
+                    <span class="thread-likes"><i class="fas fa-heart"></i> 62</span>
+                </div>
+            </div>
+            <div class="thread-actions">
+                <a href="@Url.Action("Thread", "Forum", new { id = "pc-crash" })" class="btn btn-primary btn-small">Читать</a>
+                <button class="btn btn-like"><i class="fas fa-heart"></i> Лайк</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно создания темы -->
+    <div class="modal" id="create-thread-modal">
+        <div class="modal-content">
+            <span class="modal-close">×</span>
+            <h3>Создать новую тему</h3>
+            <form id="create-thread-form">
+                <div class="form-group">
+                    <label for="thread-title">Заголовок</label>
+                    <input type="text" id="thread-title" placeholder="Назови свою тему" required>
+                </div>
+                <div class="form-group">
+                    <label for="thread-category">Категория</label>
+                    <select id="thread-category" required>
+                        <option value="builds">Сборки</option>
+                        <option value="hardware">Железо</option>
+                        <option value="software">Софт</option>
+                        <option value="troubleshooting">Проблемы</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="thread-content">Сообщение</label>
+                    <textarea id="thread-content" placeholder="Опиши свою тему..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="thread-tags">Теги (через запятую)</label>
+                    <input type="text" id="thread-tags" placeholder="например: gaming, cpu, ssd">
+                </div>
+                <button type="submit" class="btn btn-primary">Опубликовать</button>
+            </form>
+        </div>
+    </div>
+    <div class="overlay" id="modal-overlay"></div>
+</div>

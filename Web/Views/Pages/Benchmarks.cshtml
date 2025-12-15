@@ -1,0 +1,187 @@
+﻿@{
+ViewData["Title"] = "Бенчмарки — PC Builder";
+}
+
+<div class="benchmarks-container">
+    <!-- Левая панель: Выбор теста и компонентов -->
+    <div class="benchmark-panel">
+        <h2 class="panel-title">
+            <i class="fas fa-chart-line"></i> Тестирование
+        </h2>
+
+        <!-- Выбор теста -->
+        <div class="test-selector">
+            <h3>Выбери тест</h3>
+            <div class="test-tabs">
+                <button class="test-tab active" data-test="cinebench">
+                    <i class="fas fa-microchip"></i> Cinebench R23
+                    <span class="test-desc">CPU</span>
+                </button>
+                <button class="test-tab" data-test="3dmark">
+                    <i class="fas fa-cubes"></i> 3DMark Time Spy
+                    <span class="test-desc">GPU</span>
+                </button>
+                <button class="test-tab" data-test="blender">
+                    <i class="fas fa-cube"></i> Blender Render
+                    <span class="test-desc">CPU+GPU</span>
+                </button>
+                <button class="test-tab" data-test="gaming">
+                    <i class="fas fa-gamepad"></i> Gaming FPS
+                    <span class="test-desc">GPU+CPU</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Текущая сборка -->
+        <div class="build-preview">
+            <h3>Твоя сборка</h3>
+            <div class="build-items">
+                <div class="build-item">
+                    <i class="fas fa-microchip"></i>
+                    <span id="bench-cpu">—</span>
+                </div>
+                <div class="build-item">
+                    <i class="fas fa-cubes"></i>
+                    <span id="bench-gpu">—</span>
+                </div>
+                <div class="build-item">
+                    <i class="fas fa-memory"></i>
+                    <span id="bench-ram">—</span>
+                </div>
+            </div>
+            <a asp-controller="Builder" asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-edit"></i> Изменить сборку
+            </a>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="benchmark-actions">
+            <button class="btn btn-primary" id="run-benchmark">
+                <i class="fas fa-play"></i> Запустить тест
+            </button>
+            <button class="btn btn-secondary" id="compare-btn">
+                <i class="fas fa-balance-scale"></i> Сравнить
+            </button>
+            <button class="btn btn-danger" id="clear-results">
+                <i class="fas fa-trash"></i> Очистить
+            </button>
+        </div>
+    </div>
+
+    <!-- Правая панель: Результаты и графики -->
+    <div class="results-panel">
+        <div class="results-header">
+            <h2 class="panel-title">
+                <i class="fas fa-trophy"></i> Результаты
+            </h2>
+            <div class="score-summary">
+                <div class="overall-score">
+                    <span class="score-label">Общий балл:</span>
+                    <div class="score-circle" id="overall-score">
+                        <span class="score-value">0</span>
+                        <span class="score-type">PTS</span>
+                    </div>
+                </div>
+                <div class="rank-info">
+                    <span class="rank-text">Ранг: <span id="rank-text">—</span></span>
+                    <div class="rank-bar">
+                        <div class="rank-fill" id="rank-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- График результатов -->
+        <div class="chart-container">
+            <canvas id="benchmark-chart" width="400" height="200"></canvas>
+        </div>
+
+        <!-- Детальные результаты -->
+        <div class="detailed-results">
+            <h3>Детализация</h3>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <i class="fas fa-microchip"></i>
+                    <span class="metric-label">CPU Score</span>
+                    <span class="metric-value" id="cpu-score">0</span>
+                </div>
+                <div class="metric-card">
+                    <i class="fas fa-cubes"></i>
+                    <span class="metric-label">GPU Score</span>
+                    <span class="metric-value" id="gpu-score">0</span>
+                </div>
+                <div class="metric-card">
+                    <i class="fas fa-clock"></i>
+                    <span class="metric-label">Время теста</span>
+                    <span class="metric-value" id="test-time">0:00</span>
+                </div>
+                <div class="metric-card">
+                    <i class="fas fa-thermometer-half"></i>
+                    <span class="metric-label">Температура</span>
+                    <span class="metric-value" id="temperature">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сравнение -->
+        <div class="comparison-section" id="comparison-section" style="display:none;">
+            <h3>Сравнение с популярными сборками</h3>
+            <div class="comparison-grid">
+                <div class="comp-item">
+                    <div class="comp-header">
+                        <span>Бюджетный гейминг</span>
+                        <span class="comp-score">2450 PTS</span>
+                    </div>
+                    <div class="comp-bar">
+                        <div class="comp-fill" style="width: 65%"></div>
+                    </div>
+                </div>
+                <div class="comp-item">
+                    <div class="comp-header">
+                        <span>Средний класс</span>
+                        <span class="comp-score">3870 PTS</span>
+                    </div>
+                    <div class="comp-bar">
+                        <div class="comp-fill" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="comp-item">
+                    <div class="comp-header">
+                        <span>Премиум</span>
+                        <span class="comp-score">5120 PTS</span>
+                    </div>
+                    <div class="comp-bar">
+                        <div class="comp-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно результатов -->
+<div class="modal" id="results-modal">
+    <div class="modal-content">
+        <span class="modal-close">×</span>
+        <h3 id="modal-test-name">Результаты теста</h3>
+        <div class="test-results">
+            <div class="result-item">
+                <span class="result-label">Общий балл:</span>
+                <span class="result-value" id="modal-score">0 PTS</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Время:</span>
+                <span class="result-value" id="modal-time">0:00</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Ранг:</span>
+                <span class="result-value" id="modal-rank">—</span>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-primary" id="save-result">Сохранить</button>
+            <button class="btn btn-secondary" id="share-result">Поделиться</button>
+        </div>
+    </div>
+</div>
+<div class="overlay" id="modal-overlay"></div>

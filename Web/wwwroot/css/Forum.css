@@ -1,0 +1,255 @@
+﻿.forum-container {
+    padding: 2rem;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2e2e2e 100%);
+    min-height: 100vh;
+}
+
+.forum-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.header-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.8rem;
+    color: #e0e0e0;
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.header-subtitle {
+    color: #adadad;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+/* Управление форумом */
+.forum-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.search-bar {
+    position: relative;
+    width: 300px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 8px 30px 8px 10px;
+    background: #1a1a1a;
+    border: 1px solid #3d3d3d;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-family: 'Unbounded', sans-serif;
+}
+
+.search-bar i {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #00ff88;
+}
+
+.btn-new-thread {
+    padding: 10px 20px;
+}
+
+/* Категории */
+.forum-categories {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+.category-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem 1rem;
+    color: #adadad;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.category-btn.active, .category-btn:hover {
+    color: #00ff88;
+    border-bottom-color: #00ff88;
+}
+
+/* Темы */
+.threads-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.thread-card {
+    background: #1a1a1a;
+    border: 1px solid #3d3d3d;
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.thread-card:hover {
+    border-color: #00ff88;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    transform: translateY(-5px);
+}
+
+.thread-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.thread-card:hover::before {
+    left: 100%;
+}
+
+.thread-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.thread-header h3 {
+    color: #e0e0e0;
+    font-size: 1.2rem;
+    font-family: 'Orbitron', sans-serif;
+    flex: 1;
+}
+
+.thread-author {
+    color: #00ff88;
+    font-size: 0.9rem;
+}
+
+.thread-date {
+    color: #adadad;
+    font-size: 0.9rem;
+}
+
+.thread-content p {
+    color: #e0e0e0;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.thread-stats {
+    display: flex;
+    gap: 1rem;
+    color: #adadad;
+    font-size: 0.85rem;
+}
+
+.thread-stats i {
+    color: #00ff88;
+    margin-right: 0.3rem;
+}
+
+.thread-likes i {
+    color: #ff3d3d;
+}
+
+.thread-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+.btn-like {
+    background: #3d3d3d;
+    color: #e0e0e0;
+}
+
+.btn-like.liked {
+    background: #ff3d3d;
+    color: #fff;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+/* Форма создания темы */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    color: #e0e0e0;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid #3d3d3d;
+    border-radius: 6px;
+    padding: 8px;
+    color: #e0e0e0;
+    font-family: 'Unbounded', sans-serif;
+}
+
+.form-group textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .forum-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-bar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-title {
+        font-size: 2rem;
+    }
+    .thread-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .thread-actions {
+        flex-direction: column;
+    }
+}
