@@ -9,6 +9,9 @@ public class LinkType
     public bool IsActive { get; private set; }
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
+    
+    private readonly List<Link> _links = new();
+    public IReadOnlyCollection<Link> Links => _links;
 
     public LinkType(string type)
     {

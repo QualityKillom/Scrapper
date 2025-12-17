@@ -1,15 +1,25 @@
 using System.Diagnostics;
+using Domain.Entities.ForLink;
+using Infrastructure_Scrapper.DAL;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
+using Infrastructure_Scrapper.Repositories.LinkEntities;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Hybrid;
 using WebApplication1.Models;
 
 namespace Web.Service;
 
 public class PagesController : Controller
 {
+    private readonly LinkRepository _repo;
+    private readonly HybridCache _cache;
     private readonly ILogger<PagesController> _logger;
-    public PagesController(ILogger<PagesController> logger)
+    public PagesController(LinkRepository repo ,ILogger<PagesController> logger, HybridCache cache)
     {
         _logger = logger;
+        _repo = repo;
+        _cache = cache;
     }
 
     public IActionResult Main()
@@ -17,10 +27,25 @@ public class PagesController : Controller
         return View();
     }
     
-    public IActionResult AdminPanel()
+    [HttpGet]
+    [ResponseCache(Duration = 60, Location = ResponseCacheLocation.Any)]
+    public async Task<IActionResult> AdminPanel()
     {
-        return View();
+        var options = new HybridCacheEntryOptions
+        {
+            LocalCacheExpiration = TimeSpan.FromMinutes(5),
+        };
+
+        // Меняем List<Link> на List<LinkResponse>
+        var links = await _cache.GetOrCreateAsync<List<LinkResponse>>(
+            key: "all_links",
+            factory: async ct => await _repo.GetLinksWebAsync(),
+            options: new HybridCacheEntryOptions { LocalCacheExpiration = TimeSpan.FromMinutes(5) }
+        );
+    
+        return View(links);
     }
+
 
     public IActionResult BuilderPc()
     {
@@ -54,10 +79,7 @@ public class PagesController : Controller
     {
         return View();
     }
-    public IActionResult Catalog()
-    {
-        return View();
-    }
+    
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

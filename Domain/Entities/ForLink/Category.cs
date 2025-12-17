@@ -10,6 +10,9 @@ public class Category
 
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
+    
+    private readonly List<Link> _links = new();
+    public IReadOnlyCollection<Link> Links => _links;
 
     public Category(string name)
     {

@@ -116,18 +116,6 @@
           }
         }
       },
-      "Microsoft.AspNetCore.Identity.EntityFrameworkCore/8.0.18": {
-        "dependencies": {
-          "Microsoft.EntityFrameworkCore.Relational": "9.0.7",
-          "Microsoft.Extensions.Identity.Stores": "8.0.18"
-        },
-        "runtime": {
-          "lib/net8.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll": {
-            "assemblyVersion": "8.0.18.0",
-            "fileVersion": "8.0.1825.31706"
-          }
-        }
-      },
       "Microsoft.AspNetCore.OpenApi/8.0.11": {
         "dependencies": {
           "Microsoft.OpenApi": "1.6.14"
@@ -899,7 +887,8 @@
       "Domain/1.0.0": {
         "dependencies": {
           "AutoMapper": "15.1.0",
-          "Microsoft.EntityFrameworkCore": "9.0.7"
+          "Microsoft.EntityFrameworkCore": "9.0.7",
+          "Microsoft.Extensions.Identity.Stores": "8.0.18"
         },
         "runtime": {
           "Domain.dll": {
@@ -917,7 +906,6 @@
           "Mapster": "9.0.0-pre01",
           "Mapster.Core": "9.0.0-pre01",
           "Mapster.DependencyInjection": "9.0.0-pre01",
-          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "8.0.18",
           "Microsoft.EntityFrameworkCore": "9.0.7",
           "Microsoft.EntityFrameworkCore.Abstractions": "9.0.7",
           "Microsoft.EntityFrameworkCore.InMemory": "9.0.7",
@@ -1000,13 +988,6 @@
       "sha512": "sha512-l3RDgZtu9Akh/YFzpGkNWqnydxFDr+sxExtC12Tu+px9O61IinfpksWpDRbZVu1dtyQlzKOjVep/yxUT9LOw5g==",
       "path": "microsoft.aspnetcore.cryptography.keyderivation/8.0.18",
       "hashPath": "microsoft.aspnetcore.cryptography.keyderivation.8.0.18.nupkg.sha512"
-    },
-    "Microsoft.AspNetCore.Identity.EntityFrameworkCore/8.0.18": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-4vC0LIyBk4vU+HSsSDFRTJb2jJhIG34T7oV+2fstCsWfC3mxJoe3wbJ1ZYOL7g5JkqvPffYSOM2wMIK0XYGo3g==",
-      "path": "microsoft.aspnetcore.identity.entityframeworkcore/8.0.18",
-      "hashPath": "microsoft.aspnetcore.identity.entityframeworkcore.8.0.18.nupkg.sha512"
     },
     "Microsoft.AspNetCore.OpenApi/8.0.11": {
       "type": "package",

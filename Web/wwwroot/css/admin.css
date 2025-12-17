@@ -103,12 +103,33 @@ td {
     animation: pulse 1.5s infinite;
 }
 
+.btn-scraper {
+    background: linear-gradient(45deg, #00bfff, #1e90ff); /* Синий градиент для кнопки Обновить */
+    color: #fff;
+}
+
+.btn-scraper:hover {
+    background: linear-gradient(45deg, #1e90ff, #00bfff);
+    transform: scale(1.02);
+    animation: pulse 1.5s infinite;
+}
+
 .form-group {
     margin-bottom: 1rem;
 }
 
 .form-control {
     /* Наследуется из site.css */
+    background: #3d3d3d;
+    color: #e0e0e0;
+    border: 1px solid #4a4a4a;
+    border-radius: 5px;
+    padding: 8px;
+}
+
+.form-control:focus {
+    border-color: #00ff88;
+    box-shadow: 0 0 5px rgba(0, 255, 136, 0.5);
 }
 
 .text-danger {
@@ -125,6 +146,7 @@ td {
     font-family: 'Unbounded', sans-serif;
     font-size: var(--fsize-normal);
     white-space: pre-wrap;
+    margin-top: 1rem;
 }
 
 .modal {
@@ -140,6 +162,7 @@ td {
     backdrop-filter: blur(10px);
     z-index: 1000;
     min-width: 300px;
+    max-width: 500px;
 }
 
 .modal h2 {
@@ -171,4 +194,59 @@ td {
 
 .modal.show {
     animation: fadeIn 0.3s;
+}
+
+.button-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.badge-success {
+    background-color: #28a745;
+    color: white;
+}
+.badge-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+.action-buttons {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+.btn-sm {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    color: #e0e0e0;
+    font-family: 'Unbounded', sans-serif;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .section {
+        padding: 1rem;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
 }

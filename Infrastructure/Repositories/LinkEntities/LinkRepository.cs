@@ -12,8 +12,10 @@ public class LinkRepository
     {
         _context = context;
     }
-
-    public async Task<List<LinkResponse>> GetLinksAsync(
+// ===============================================
+//    LINKS API
+// ===============================================
+    public async Task<List<LinkResponse>> GetLinksApiAsync(
         Guid? shopId,
         Guid? categoryId,
         bool? isActive)
@@ -37,7 +39,17 @@ public class LinkRepository
         // Mapster маппинг
         return links.Adapt<List<LinkResponse>>();
     }
-
+    // ===============================================
+//    LINKS Web
+// ===============================================
+    public async Task<List<LinkResponse>> GetLinksWebAsync()
+    {
+        var links = await _context.Set<Link>()
+           .ToListAsync();
+        
+        // Mapster mapping (returns List<LinkResponse>)
+        return links.Adapt<List<LinkResponse>>();
+    }
     public async Task<LinkResponse?> GetByIdAsync(Guid id)
     {
         var link = await _context.Set<Link>()

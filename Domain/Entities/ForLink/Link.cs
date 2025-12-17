@@ -4,7 +4,7 @@ namespace Domain.Entities.ForLink;
 
 public class Link
 {
-    private Link() { } // для EF
+    public Link() { } // для EF
 
     public Guid Id { get; private set; } = Guid.NewGuid();
     public Guid ShopId { get; private set; }
@@ -14,9 +14,6 @@ public class Link
     public bool IsActive { get; private set; }
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
-    
-    
-    
     public Shop Shop { get; private set; } = null!;
     public Category Category { get; private set; } = null!;
     public LinkType LinkType { get; private set; } = null!;

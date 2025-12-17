@@ -1,5 +1,6 @@
-﻿@{
-ViewData["Title"] = "Админ Панель - ПК Компоненты";
+﻿@model List<Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos.LinkResponse>
+@{
+    ViewData["Title"] = "Админ Панель - ПК Компоненты";
 }
 
 <div class="container">
@@ -9,26 +10,86 @@ ViewData["Title"] = "Админ Панель - ПК Компоненты";
     <div class="section">
         <h2>Ссылки на Компоненты</h2>
         <div class="button-group">
-            <button id="addLinkBtn" class="btn btn-primary">Добавить Ссылку</button>
+            <a asp-action="CreateLink" class="btn btn-primary">Добавить Ссылку</a>
             <button id="updateScraperBtn" class="btn btn-scraper">Обновить</button>
-            <label class="checkbox-label">
-                <input type="checkbox" id="selectAll"> Выбрать все
-            </label>
+            @if (Model != null && Model.Any())
+            {
+                <label class="checkbox-label">
+                    <input type="checkbox" id="selectAll"> Выбрать все
+                </label>
+            }
         </div>
-        <table id="linksTable">
-            <thead>
-            <tr>
-                <th><input type="checkbox" id="selectAllHeader"></th>
-                <th>ID</th>
-                <th>URL</th>
-                <th>Активно</th>
-                <th>Действия</th>
-            </tr>
-            </thead>
-            <tbody>
-            <!-- Заполняется через JS -->
-            </tbody>
-        </table>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="alert alert-info" style="margin-top: 20px; padding: 15px; background-color: #d1ecf1; border: 1px solid #bee5eb; border-radius: 4px; color: #0c5460;">
+                <strong>Нет ссылок</strong>
+                <p style="margin: 10px 0 0 0;">В данный момент нет добавленных ссылок на компоненты. Нажмите "Добавить Ссылку" для создания новой.</p>
+            </div>
+        }
+        else
+        {
+            <table id="linksTable">
+                <thead>
+                <tr>
+                    <th><input type="checkbox" id="selectAllHeader"></th>
+                    <th>ID</th>
+                    <th>Магазин</th>
+                    <th>Категория</th>
+                    <th>URL</th>
+                    <th>Активно</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var link in Model)
+                {
+                    <tr>
+                        <td><input type="checkbox" class="link-checkbox" value="@link.Id"></td>
+                        <td>@link.Id.ToString().Substring(0, 8)...</td>
+                        <td>
+                            <a href="@link.Url" target="_blank" title="@link.Url">
+                                @(link.Url.Length > 50 ? link.Url.Substring(0, 50) + "..." : link.Url)
+                            </a>
+                        </td>
+                        <td>
+                            @if (link.IsActive)
+                            {
+                                <span class="badge badge-success">Да</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-secondary">Нет</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a asp-action="EditLink" asp-route-id="@link.Id" class="btn btn-sm btn-warning">Изменить</a>
+
+                                @if (link.IsActive)
+                                {
+                                    <form asp-action="DeactivateLink" asp-route-id="@link.Id" method="post" style="display: inline;">
+                                        <button type="submit" class="btn btn-sm btn-secondary">Деактивировать</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="ActivateLink" asp-route-id="@link.Id" method="post" style="display: inline;">
+                                        <button type="submit" class="btn btn-sm btn-success">Активировать</button>
+                                    </form>
+                                }
+
+                                <form asp-action="DeleteLink" asp-route-id="@link.Id" method="post" style="display: inline;"
+                                      onsubmit="return confirm('Вы уверены, что хотите удалить эту ссылку?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">Удалить</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
     </div>
 
     <!-- Секция: Компоненты -->
@@ -36,35 +97,9 @@ ViewData["Title"] = "Админ Панель - ПК Компоненты";
         <h2>Характеристики Компонентов</h2>
         <select id="componentSelect" class="form-control">
             <option value="">Выберите компонент</option>
-            <!-- Заполняется через JS -->
+            <!-- Заполняется через JS или Razor -->
         </select>
         <div id="componentDetails" class="component-details"></div>
     </div>
 </div>
-
-<!-- Модальное окно -->
-<div class="overlay" id="overlay"></div>
-<div class="modal" id="linkModal">
-    <h2 id="modalTitle">Добавить/Редактировать Ссылку</h2>
-    <form id="linkForm">
-        <input type="hidden" id="linkId">
-        <div class="form-group">
-            <label for="urlInput">URL:</label>
-            <input type="text" id="urlInput" class="form-control" required>
-            <span class="text-danger" id="urlError"></span>
-        </div>
-        <div class="form-group">
-            <label for="activeSelect">Активно:</label>
-            <select id="activeSelect" class="form-control">
-                <option value="true">Да</option>
-                <option value="false">Нет</option>
-            </select>
-        </div>
-        <button type="submit" class="btn btn-primary">Сохранить</button>
-        <button type="button" id="closeModal" class="btn btn-secondary">Закрыть</button>
-    </form>
-</div>
-
-@section Scripts {
-<script src="~/js/admin.js"></script>
 }
