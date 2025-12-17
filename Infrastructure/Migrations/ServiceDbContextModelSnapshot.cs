@@ -61,6 +61,9 @@ namespace Infrastructure_Scrapper.Migrations
                     b.Property<Guid>("CategoryId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("CategoryId1")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -72,12 +75,18 @@ namespace Infrastructure_Scrapper.Migrations
                     b.Property<Guid>("LinkTypeId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("LinkTypeId1")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
                     b.Property<Guid>("ShopId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ShopId1")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -87,7 +96,13 @@ namespace Infrastructure_Scrapper.Migrations
 
                     b.HasIndex("CategoryId");
 
+                    b.HasIndex("CategoryId1");
+
                     b.HasIndex("LinkTypeId");
+
+                    b.HasIndex("LinkTypeId1");
+
+                    b.HasIndex("ShopId1");
 
                     b.HasIndex("ShopId", "Name")
                         .IsUnique();
@@ -95,37 +110,7 @@ namespace Infrastructure_Scrapper.Migrations
                     b.ToTable("Component", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.Entities.ForLink.LinkType", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<bool>("IsActive")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(false);
-
-                    b.Property<string>("Type")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Type")
-                        .IsUnique();
-
-                    b.ToTable("LinkType", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.LinkEntities.Link", b =>
+            modelBuilder.Entity("Domain.Entities.ForLink.Link", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -168,6 +153,69 @@ namespace Infrastructure_Scrapper.Migrations
                     b.ToTable("Link", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Entities.ForLink.LinkType", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Type")
+                        .IsUnique();
+
+                    b.ToTable("LinkType", (string)null);
+                });
+
+            modelBuilder.Entity("Domain.Entities.ForLink.Shop", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Domain")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("SettingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Shop", (string)null);
+                });
+
             modelBuilder.Entity("Domain.LinkEntities.Setting", b =>
                 {
                     b.Property<Guid>("Id")
@@ -204,39 +252,6 @@ namespace Infrastructure_Scrapper.Migrations
                     b.ToTable("Setting", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.LinkEntities.Shop", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Domain")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<bool>("IsActive")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(false);
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("SettingId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Shop", (string)null);
-                });
-
             modelBuilder.Entity("Domain.Entities.ForLink.Component", b =>
                 {
                     b.HasOne("Domain.Entities.ForLink.Category", null)
@@ -245,43 +260,73 @@ namespace Infrastructure_Scrapper.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Domain.Entities.ForLink.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId1")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Domain.Entities.ForLink.LinkType", null)
                         .WithMany()
                         .HasForeignKey("LinkTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Domain.LinkEntities.Shop", null)
+                    b.HasOne("Domain.Entities.ForLink.LinkType", "LinkType")
+                        .WithMany()
+                        .HasForeignKey("LinkTypeId1")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.ForLink.Shop", null)
                         .WithMany("Components")
                         .HasForeignKey("ShopId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Domain.Entities.ForLink.Shop", "Shop")
+                        .WithMany()
+                        .HasForeignKey("ShopId1")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("LinkType");
+
+                    b.Navigation("Shop");
                 });
 
-            modelBuilder.Entity("Domain.LinkEntities.Link", b =>
+            modelBuilder.Entity("Domain.Entities.ForLink.Link", b =>
                 {
-                    b.HasOne("Domain.Entities.ForLink.Category", null)
-                        .WithMany()
+                    b.HasOne("Domain.Entities.ForLink.Category", "Category")
+                        .WithMany("Links")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.ForLink.LinkType", null)
-                        .WithMany()
+                    b.HasOne("Domain.Entities.ForLink.LinkType", "LinkType")
+                        .WithMany("Links")
                         .HasForeignKey("LinkTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Domain.LinkEntities.Shop", null)
+                    b.HasOne("Domain.Entities.ForLink.Shop", "Shop")
                         .WithMany("Links")
                         .HasForeignKey("ShopId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("LinkType");
+
+                    b.Navigation("Shop");
                 });
 
             modelBuilder.Entity("Domain.LinkEntities.Setting", b =>
                 {
-                    b.HasOne("Domain.LinkEntities.Shop", "Shop")
+                    b.HasOne("Domain.Entities.ForLink.Shop", "Shop")
                         .WithOne("Setting")
                         .HasForeignKey("Domain.LinkEntities.Setting", "ShopId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -290,7 +335,17 @@ namespace Infrastructure_Scrapper.Migrations
                     b.Navigation("Shop");
                 });
 
-            modelBuilder.Entity("Domain.LinkEntities.Shop", b =>
+            modelBuilder.Entity("Domain.Entities.ForLink.Category", b =>
+                {
+                    b.Navigation("Links");
+                });
+
+            modelBuilder.Entity("Domain.Entities.ForLink.LinkType", b =>
+                {
+                    b.Navigation("Links");
+                });
+
+            modelBuilder.Entity("Domain.Entities.ForLink.Shop", b =>
                 {
                     b.Navigation("Components");
 

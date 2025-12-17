@@ -1,6 +1,8 @@
 using Infrastructure_Scrapper.DAL;
+using Infrastructure_Scrapper.Repositories.LinkEntities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Hybrid;
 using Web.DAL;
 using Web.Identity.Entities;
 using WebApplication1.Identity;
@@ -9,8 +11,13 @@ using WebApplication1.Identity.Entities;
 var builder = WebApplication.CreateBuilder(args);
 
 
+builder.Services.AddDbContext<ServiceDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 builder.Services.AddDbContext<WebDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<LinkRepository>();
 
 builder.Services
     .AddIdentity<WebUser, IdentityRole<Guid>>(options =>
@@ -23,6 +30,19 @@ builder.Services
 // Add services to the container.
 
 builder.Logging.AddConsole();
+builder.Services.AddHybridCache(); // Основная регистрация HybridCache
+
+// Опционально: Настройте опции, если нужно (например, максимальный размер кэша)
+builder.Services.AddHybridCache(options =>
+{
+    options.MaximumPayloadBytes = 1024 * 1024; // 1 MB, настройте под нужды
+    options.MaximumKeyLength = 1024;
+    options.DefaultEntryOptions = new HybridCacheEntryOptions
+    {
+        Expiration = TimeSpan.FromMinutes(5), // Глобальный TTL
+        LocalCacheExpiration = TimeSpan.FromMinutes(1) // L1-кэш
+    };
+});
 
 builder.Services.AddControllersWithViews();
 

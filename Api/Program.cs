@@ -76,7 +76,7 @@ linksGroup.MapGet("/", async (
         Guid? linkTypeId,
         bool? isActive) =>
     {
-        var result = await repo.GetLinksAsync(shopId, categoryId, isActive);
+        var result = await repo.GetLinksApiAsync(shopId, categoryId, isActive);
         return Results.Ok(result);
     })
     .WithName("GetLinks")

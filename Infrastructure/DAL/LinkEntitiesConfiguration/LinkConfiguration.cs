@@ -22,25 +22,24 @@ public class LinkConfiguration : IEntityTypeConfiguration<Link>
 
         b.Property(x => x.IsActive)
             .HasDefaultValue(false);
-        // FK: Shop — Links
-        b.HasOne<Shop>()
+        // ✅ Shop
+        b.HasOne(x => x.Shop)
             .WithMany(x => x.Links)
             .HasForeignKey(x => x.ShopId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // FK: Category — Links
-        b.HasOne<Category>()
-            .WithMany()
+        // ✅ Category
+        b.HasOne(x => x.Category)
+            .WithMany(x => x.Links) // ⚠ если Links есть
             .HasForeignKey(x => x.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
-        
-        // FK: LinkType — Links
-        b.HasOne<LinkType>()
-            .WithMany()
+
+        // ✅ LinkType
+        b.HasOne(x => x.LinkType)
+            .WithMany(x => x.Links) // ⚠ если Links есть
             .HasForeignKey(x => x.LinkTypeId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Уникальность: один и тот же URL не может быть у одного магазина
         b.HasIndex(x => new { x.ShopId, x.Url })
             .IsUnique();
     }

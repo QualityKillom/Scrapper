@@ -1,4 +1,4 @@
-﻿namespace WebApplication1.Models.Pages;
+﻿namespace Web.Models.Pages;
 
 public class LinkViewModel
 {
