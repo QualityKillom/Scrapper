@@ -1,105 +1,484 @@
-﻿@model List<Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos.LinkResponse>
+﻿@model Web.Models.Pages.AdminPanelViewModel
 @{
     ViewData["Title"] = "Админ Панель - ПК Компоненты";
 }
 
 <div class="container">
-    <h1>Админ Панель - Управление ПК Компонентами</h1>
+    <h1 style="text-align: center; font-family: 'Orbitron', sans-serif; font-size: 2.5rem; color: #e0e0e0; text-shadow: 0 0 15px rgba(0, 255, 136, 0.5); margin-bottom: 2rem;">
+        Админ Панель - Управление ПК Компонентами
+    </h1>
 
-    <!-- Секция: Ссылки -->
-    <div class="section">
-        <h2>Ссылки на Компоненты</h2>
-        <div class="button-group">
-            <a asp-action="CreateLink" class="btn btn-primary">Добавить Ссылку</a>
-            <button id="updateScraperBtn" class="btn btn-scraper">Обновить</button>
-            @if (Model != null && Model.Any())
-            {
-                <label class="checkbox-label">
-                    <input type="checkbox" id="selectAll"> Выбрать все
-                </label>
-            }
+    <!-- Вкладки навигации -->
+    <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('links')">
+            <i class="fas fa-link"></i> Ссылки
+        </button>
+        <button class="tab-btn" onclick="switchTab('shops')">
+            <i class="fas fa-store"></i> Магазины
+        </button>
+        <button class="tab-btn" onclick="switchTab('categories')">
+            <i class="fas fa-tags"></i> Категории
+        </button>
+        <button class="tab-btn" onclick="switchTab('linktypes')">
+            <i class="fas fa-project-diagram"></i> Типы Ссылок
+        </button>
+        <button class="tab-btn" onclick="switchTab('settings')">
+            <i class="fas fa-cog"></i> Настройки
+        </button>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <!-- ==================== ВКЛАДКА: ССЫЛКИ ==================== -->
+    <div id="tab-links" class="tab-content active">
+        <!-- Форма добавления ссылки -->
+        <div class="section">
+            <h2><i class="fas fa-plus-circle"></i> Добавить новую ссылку</h2>
+            <form asp-action="CreateLink" method="post" class="admin-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="shopId">Магазин:</label>
+                        <select name="ShopId" id="shopId" class="form-control" required>
+                            <option value="">Выберите магазин</option>
+                            @foreach (var shop in Model.Shops)
+                            {
+                                <option value="@shop.Id">@shop.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryId">Категория:</label>
+                        <select name="CategoryId" id="categoryId" class="form-control" required>
+                            <option value="">Выберите категорию</option>
+                            @foreach (var category in Model.Categories)
+                            {
+                                <option value="@category.Id">@category.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="linkTypeId">Тип ссылки:</label>
+                        <select name="LinkTypeId" id="linkTypeId" class="form-control" required>
+                            <option value="">Выберите тип</option>
+                            @foreach (var linkType in Model.LinkTypes)
+                            {
+                                <option value="@linkType.Id">@linkType.Name</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="url">URL:</label>
+                    <input type="url" name="Url" id="url" class="form-control" placeholder="https://example.com/products" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить Ссылку
+                </button>
+            </form>
         </div>
 
-        @if (Model == null || !Model.Any())
-        {
-            <div class="alert alert-info" style="margin-top: 20px; padding: 15px; background-color: #d1ecf1; border: 1px solid #bee5eb; border-radius: 4px; color: #0c5460;">
-                <strong>Нет ссылок</strong>
-                <p style="margin: 10px 0 0 0;">В данный момент нет добавленных ссылок на компоненты. Нажмите "Добавить Ссылку" для создания новой.</p>
-            </div>
-        }
-        else
-        {
-            <table id="linksTable">
-                <thead>
-                <tr>
-                    <th><input type="checkbox" id="selectAllHeader"></th>
-                    <th>ID</th>
-                    <th>Магазин</th>
-                    <th>Категория</th>
-                    <th>URL</th>
-                    <th>Активно</th>
-                    <th>Действия</th>
-                </tr>
-                </thead>
-                <tbody>
-                @foreach (var link in Model)
-                {
-                    <tr>
-                        <td><input type="checkbox" class="link-checkbox" value="@link.Id"></td>
-                        <td>@link.Id.ToString().Substring(0, 8)...</td>
-                        <td>
-                            <a href="@link.Url" target="_blank" title="@link.Url">
-                                @(link.Url.Length > 50 ? link.Url.Substring(0, 50) + "..." : link.Url)
-                            </a>
-                        </td>
-                        <td>
-                            @if (link.IsActive)
-                            {
-                                <span class="badge badge-success">Да</span>
-                            }
-                            else
-                            {
-                                <span class="badge badge-secondary">Нет</span>
-                            }
-                        </td>
-                        <td>
-                            <div class="action-buttons">
-                                <a asp-action="EditLink" asp-route-id="@link.Id" class="btn btn-sm btn-warning">Изменить</a>
+        <!-- Список ссылок -->
+        <div class="section">
+            <h2><i class="fas fa-list"></i> Список Ссылок</h2>
+            @if (Model.Links == null || !Model.Links.Any())
+            {
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Нет ссылок</strong>
+                        <p style="margin: 10px 0 0 0;">Используйте форму выше для добавления.</p>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Магазин</th>
+                            <th>Категория</th>
+                            <th>Тип</th>
+                            <th>URL</th>
+                            <th>Активно</th>
+                            <th>Действия</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var link in Model.Links)
+                        {
+                            <tr>
+                                <td><span class="id-badge">@link.Id.ToString().Substring(0, 8)...</span></td>
+                                <td>@(link.Shop?.Name ?? "—")</td>
+                                <td>@(link.Category?.Name ?? "—")</td>
+                                <td>@(link.LinkType?.Name ?? "—")</td>
+                                <td class="url-cell">
+                                    <a href="@link.Url" target="_blank" class="url-link">
+                                        @(link.Url.Length > 40 ? link.Url.Substring(0, 40) + "..." : link.Url)
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </td>
+                                <td>
+                                    @if (link.IsActive)
+                                    {
+                                        <span class="badge badge-success">
+                                            <i class="fas fa-check"></i> Активна
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary">
+                                            <i class="fas fa-times"></i> Неактивна
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        @if (link.IsActive)
+                                        {
+                                            <form asp-action="DeactivateLink" asp-route-id="@link.Id" method="post" style="display: inline;">
+                                                <button type="submit" class="btn btn-sm btn-secondary" title="Деактивировать">
+                                                    <i class="fas fa-pause"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <form asp-action="ActivateLink" asp-route-id="@link.Id" method="post" style="display: inline;">
+                                                <button type="submit" class="btn btn-sm btn-success" title="Активировать">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                            </form>
+                                        }
 
-                                @if (link.IsActive)
-                                {
-                                    <form asp-action="DeactivateLink" asp-route-id="@link.Id" method="post" style="display: inline;">
-                                        <button type="submit" class="btn btn-sm btn-secondary">Деактивировать</button>
-                                    </form>
-                                }
-                                else
-                                {
-                                    <form asp-action="ActivateLink" asp-route-id="@link.Id" method="post" style="display: inline;">
-                                        <button type="submit" class="btn btn-sm btn-success">Активировать</button>
-                                    </form>
-                                }
-
-                                <form asp-action="DeleteLink" asp-route-id="@link.Id" method="post" style="display: inline;"
-                                      onsubmit="return confirm('Вы уверены, что хотите удалить эту ссылку?');">
-                                    <button type="submit" class="btn btn-sm btn-danger">Удалить</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-                }
-                </tbody>
-            </table>
-        }
+                                        <form asp-action="DeleteLink" asp-route-id="@link.Id" method="post" style="display: inline;"
+                                              onsubmit="return confirm('Удалить эту ссылку?');">
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Удалить">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
     </div>
 
-    <!-- Секция: Компоненты -->
-    <div class="section">
-        <h2>Характеристики Компонентов</h2>
-        <select id="componentSelect" class="form-control">
-            <option value="">Выберите компонент</option>
-            <!-- Заполняется через JS или Razor -->
-        </select>
-        <div id="componentDetails" class="component-details"></div>
+    <!-- ==================== ВКЛАДКА: МАГАЗИНЫ ==================== -->
+    <div id="tab-shops" class="tab-content">
+        <!-- Форма добавления магазина -->
+        <div class="section">
+            <h2><i class="fas fa-plus-circle"></i> Добавить новый магазин</h2>
+            <form asp-action="CreateShop" method="post" class="admin-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="shopName">Название магазина:</label>
+                        <input type="text" name="Name" id="shopName" class="form-control" placeholder="Например: DNS, Ситилинк" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shopUrl">URL магазина:</label>
+                        <input type="url" name="Url" id="shopUrl" class="form-control" placeholder="https://shop.com" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить Магазин
+                </button>
+            </form>
+        </div>
+
+        <!-- Список магазинов -->
+        <div class="section">
+            <h2><i class="fas fa-list"></i> Список Магазинов</h2>
+            @if (Model.Shops == null || !Model.Shops.Any())
+            {
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Нет магазинов</strong>
+                        <p style="margin: 10px 0 0 0;">Добавьте магазин через форму выше.</p>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>URL</th>
+                            <th>Действия</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var shop in Model.Shops)
+                        {
+                            <tr>
+                                <td><span class="id-badge">@shop.Id.ToString().Substring(0, 8)...</span></td>
+                                <td>@shop.Name</td>
+                                <td>
+                                    <a href="@shop.Url" target="_blank" class="url-link">
+                                        @shop.Url <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <form asp-action="DeleteShop" asp-route-id="@shop.Id" method="post" style="display: inline;"
+                                              onsubmit="return confirm('Удалить магазин?');">
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Удалить">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- ==================== ВКЛАДКА: КАТЕГОРИИ ==================== -->
+    <div id="tab-categories" class="tab-content">
+        <!-- Форма добавления категории -->
+        <div class="section">
+            <h2><i class="fas fa-plus-circle"></i> Добавить новую категорию</h2>
+            <form asp-action="CreateCategory" method="post" class="admin-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="categoryName">Название категории:</label>
+                        <input type="text" name="Name" id="categoryName" class="form-control" placeholder="Например: Процессоры, Видеокарты" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryDescription">Описание:</label>
+                        <input type="text" name="Description" id="categoryDescription" class="form-control" placeholder="Краткое описание категории">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить Категорию
+                </button>
+            </form>
+        </div>
+
+        <!-- Список категорий -->
+        <div class="section">
+            <h2><i class="fas fa-list"></i> Список Категорий</h2>
+            @if (Model.Categories == null || !Model.Categories.Any())
+            {
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Нет категорий</strong>
+                        <p style="margin: 10px 0 0 0;">Добавьте категорию через форму выше.</p>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Описание</th>
+                            <th>Действия</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var category in Model.Categories)
+                        {
+                            <tr>
+                                <td><span class="id-badge">@category.Id.ToString().Substring(0, 8)...</span></td>
+                                <td>@category.Name</td>
+                                <td>@(category.Description ?? "—")</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <form asp-action="DeleteCategory" asp-route-id="@category.Id" method="post" style="display: inline;"
+                                              onsubmit="return confirm('Удалить категорию?');">
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Удалить">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- ==================== ВКЛАДКА: ТИПЫ ССЫЛОК ==================== -->
+    <div id="tab-linktypes" class="tab-content">
+        <!-- Форма добавления типа ссылки -->
+        <div class="section">
+            <h2><i class="fas fa-plus-circle"></i> Добавить новый тип ссылки</h2>
+            <form asp-action="CreateLinkType" method="post" class="admin-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="linkTypeName">Название типа:</label>
+                        <input type="text" name="Name" id="linkTypeName" class="form-control" placeholder="Например: Каталог, Поиск, API" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="linkTypeDescription">Описание:</label>
+                        <input type="text" name="Description" id="linkTypeDescription" class="form-control" placeholder="Описание типа ссылки">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить Тип
+                </button>
+            </form>
+        </div>
+
+        <!-- Список типов ссылок -->
+        <div class="section">
+            <h2><i class="fas fa-list"></i> Список Типов Ссылок</h2>
+            @if (Model.LinkTypes == null || !Model.LinkTypes.Any())
+            {
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Нет типов ссылок</strong>
+                        <p style="margin: 10px 0 0 0;">Добавьте тип через форму выше.</p>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Описание</th>
+                            <th>Действия</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var linkType in Model.LinkTypes)
+                        {
+                            <tr>
+                                <td><span class="id-badge">@linkType.Id.ToString().Substring(0, 8)...</span></td>
+                                <td>@linkType.Name</td>
+                                <td>@(linkType.Description ?? "—")</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <form asp-action="DeleteLinkType" asp-route-id="@linkType.Id" method="post" style="display: inline;"
+                                              onsubmit="return confirm('Удалить тип ссылки?');">
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Удалить">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- ==================== ВКЛАДКА: НАСТРОЙКИ ==================== -->
+    <div id="tab-settings" class="tab-content">
+        <div class="section">
+            <h2><i class="fas fa-cog"></i> Настройки системы</h2>
+            <form asp-action="UpdateSettings" method="post" class="admin-form">
+                <div class="form-group">
+                    <label for="cacheTime">Время кэширования (минуты):</label>
+                    <input type="number" name="CacheTime" id="cacheTime" class="form-control" value="5" min="1" max="60">
+                </div>
+
+                <div class="form-group">
+                    <label for="scraperInterval">Интервал парсинга (часы):</label>
+                    <input type="number" name="ScraperInterval" id="scraperInterval" class="form-control" value="24" min="1" max="168">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="AutoScrape" checked> Автоматический парсинг
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Сохранить Настройки
+                </button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-database"></i> Управление данными</h2>
+            <div class="settings-actions">
+                <button class="btn btn-scraper" onclick="if(confirm('Очистить весь кэш?')) location.href='@Url.Action("ClearCache")'">
+                    <i class="fas fa-broom"></i> Очистить Кэш
+                </button>
+
+                <button class="btn btn-scraper" onclick="if(confirm('Запустить парсинг всех ссылок?')) location.href='@Url.Action("RunScraper")'">
+                    <i class="fas fa-sync-alt"></i> Запустить Парсинг
+                </button>
+
+                <button class="btn btn-danger" onclick="if(confirm('ВНИМАНИЕ! Удалить ВСЕ данные?')) location.href='@Url.Action("ResetDatabase")'">
+                    <i class="fas fa-exclamation-triangle"></i> Сбросить БД
+                </button>
+            </div>
+        </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        function switchTab(tabName) {
+            // Скрываем все вкладки
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Убираем активность у всех кнопок
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Показываем выбранную вкладку
+            document.getElementById('tab-' + tabName).classList.add('active');
+
+            // Делаем кнопку активной
+            event.target.closest('.tab-btn').classList.add('active');
+        }
+    </script>
+}
 }

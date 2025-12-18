@@ -231,7 +231,447 @@ td {
     color: #e0e0e0;
     font-family: 'Unbounded', sans-serif;
 }
+/* Дополнительные стили для формы */
+.link-form {
+    background: rgba(45, 45, 45, 0.5);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    border: 1px solid #3d3d3d;
+}
 
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #00ff88;
+    font-size: var(--fsize-normal);
+}
+
+/* Алерты */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: slideInDown 0.5s ease;
+}
+
+.alert i {
+    font-size: 1.5rem;
+}
+
+.alert-success {
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid #00ff88;
+    color: #00ff88;
+}
+
+.alert-danger {
+    background: rgba(255, 61, 61, 0.1);
+    border: 1px solid #ff3d3d;
+    color: #ff6f6f;
+}
+
+.alert-info {
+    background: rgba(0, 191, 255, 0.1);
+    border: 1px solid #00bfff;
+    color: #00d4ff;
+}
+
+/* Таблица */
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th {
+    background: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+tbody tr {
+    transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+    background: rgba(0, 255, 136, 0.05);
+    transform: scale(1.01);
+}
+
+.id-badge {
+    background: rgba(0, 255, 136, 0.2);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #00ff88;
+}
+
+.url-cell {
+    max-width: 300px;
+}
+
+.url-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #00bfff;
+}
+
+.url-link:hover {
+    color: #00d4ff;
+}
+
+.url-link i {
+    font-size: 10px;
+}
+
+/* Бейджи */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-success {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    border: 1px solid #00ff88;
+}
+
+.badge-secondary {
+    background: rgba(173, 173, 173, 0.2);
+    color: #adadad;
+    border: 1px solid #adadad;
+}
+
+/* Кнопки действий */
+.btn-success {
+    background: linear-gradient(45deg, #00ff88, #00cc66);
+    color: #1a1a1a;
+}
+
+.btn-success:hover {
+    background: linear-gradient(45deg, #00cc66, #00ff88);
+}
+/* Вкладки */
+.admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: #2e2e2e;
+    color: #e0e0e0;
+    border: 1px solid #3d3d3d;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Unbounded', sans-serif;
+    font-size: var(--fsize-normal);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tab-btn:hover {
+    background: #3d3d3d;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+}
+
+.tab-btn.active {
+    background: linear-gradient(45deg, #00ff88, #00cc66);
+    color: #1a1a1a;
+    border-color: #00ff88;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Формы */
+.admin-form {
+    background: rgba(45, 45, 45, 0.5);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    border: 1px solid #3d3d3d;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #00ff88;
+    font-size: var(--fsize-normal);
+}
+
+/* Алерты */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: slideInDown 0.5s ease;
+}
+
+.alert i {
+    font-size: 1.5rem;
+}
+
+.alert-success {
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid #00ff88;
+    color: #00ff88;
+}
+
+.alert-danger {
+    background: rgba(255, 61, 61, 0.1);
+    border: 1px solid #ff3d3d;
+    color: #ff6f6f;
+}
+
+.alert-info {
+    background: rgba(0, 191, 255, 0.1);
+    border: 1px solid #00bfff;
+    color: #00d4ff;
+}
+
+/* Таблицы */
+.table-responsive {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-table th {
+    background: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+.admin-table td {
+    padding: 12px;
+    color: #e0e0e0;
+    border-bottom: 1px solid #2e2e2e;
+}
+
+.admin-table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(0, 255, 136, 0.05);
+    transform: scale(1.01);
+}
+
+.id-badge {
+    background: rgba(0, 255, 136, 0.2);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #00ff88;
+}
+
+.url-cell {
+    max-width: 300px;
+}
+
+.url-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #00bfff;
+}
+
+.url-link:hover {
+    color: #00d4ff;
+}
+
+.url-link i {
+    font-size: 10px;
+}
+
+/* Бейджи */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-success {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    border: 1px solid #00ff88;
+}
+
+.badge-secondary {
+    background: rgba(173, 173, 173, 0.2);
+    color: #adadad;
+    border: 1px solid #adadad;
+}
+
+/* Кнопки действий */
+.btn-success {
+    background: linear-gradient(45deg, #00ff88, #00cc66);
+    color: #1a1a1a;
+}
+
+.btn-success:hover {
+    background: linear-gradient(45deg, #00cc66, #00ff88);
+}
+
+/* Настройки */
+.settings-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .admin-tabs {
+        flex-direction: column;
+    }
+
+    .tab-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-actions {
+        flex-direction: column;
+    }
+
+    .settings-actions button {
+        width: 100%;
+    }
+}
+/* Анимации */
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .table-responsive {
+        font-size: 11px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .url-cell {
+        max-width: 150px;
+    }
+}
 @media (max-width: 768px) {
     .container {
         padding: 1rem;
