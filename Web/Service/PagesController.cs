@@ -1,11 +1,14 @@
 using System.Diagnostics;
 using Domain.Entities.ForLink;
+using Domain.LinkEntities;
 using Infrastructure_Scrapper.DAL;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
 using Infrastructure_Scrapper.Repositories.LinkEntities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Hybrid;
+using Web.Models.Pages;
 using WebApplication1.Models;
 
 namespace Web.Service;
@@ -15,11 +18,17 @@ public class PagesController : Controller
     private readonly LinkRepository _repo;
     private readonly HybridCache _cache;
     private readonly ILogger<PagesController> _logger;
-    public PagesController(LinkRepository repo ,ILogger<PagesController> logger, HybridCache cache)
+    private readonly ServiceDbContext _context;
+    public PagesController(
+        LinkRepository repo 
+        ,ILogger<PagesController> logger,
+        HybridCache cache,
+        ServiceDbContext context)
     {
         _logger = logger;
         _repo = repo;
         _cache = cache;
+        _context = context;
     }
 
     public IActionResult Main()
@@ -27,20 +36,13 @@ public class PagesController : Controller
         return View();
     }
     
-    [HttpGet]
-    [ResponseCache(Duration = 60, Location = ResponseCacheLocation.Any)]
-    public async Task<IActionResult> AdminPanel()
+   private async Task<AdminPanelViewModel> LoadAdminData()
     {
-        var options = new HybridCacheEntryOptions
-        {
-            LocalCacheExpiration = TimeSpan.FromMinutes(5),
-        };
-
-        // Меняем List<Link> на List<LinkResponse>
         var links = await _cache.GetOrCreateAsync<List<LinkResponse>>(
             key: "all_links",
             factory: async ct => await _repo.GetLinksWebAsync(),
-            options: new HybridCacheEntryOptions { LocalCacheExpiration = TimeSpan.FromMinutes(5) }
+            options: new HybridCacheEntryOptions { LocalCacheExpiration = TimeSpan.FromMinutes(5) },
+            cancellationToken: CancellationToken.None
         );
 
         return new AdminPanelViewModel
