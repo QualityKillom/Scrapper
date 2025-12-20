@@ -295,7 +295,7 @@ var settingsGroup = app.MapGroup("/api/settings")
 
 settingsGroup.MapGet("/", async (ServiceDbContext db, Guid? shopId) =>
     {
-        var query = db.Set<Domain.LinkEntities.Setting>().AsQueryable();
+        var query = db.Set<Setting>().AsQueryable();
         
         if (shopId.HasValue)
             query = query.Where(s => s.ShopId == shopId.Value);

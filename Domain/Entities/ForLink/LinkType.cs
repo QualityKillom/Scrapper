@@ -12,6 +12,8 @@ public class LinkType
     
     private readonly List<Link> _links = new();
     public IReadOnlyCollection<Link> Links => _links;
+    private readonly List<Component> _components = new();
+    public IReadOnlyCollection<Component> Components => _components.AsReadOnly();
 
     public LinkType(string type)
     {
@@ -26,6 +28,8 @@ public class LinkType
         Type = type;
         Touch();
     }
+    
+    
     public void Activate()
     {
         IsActive = true;

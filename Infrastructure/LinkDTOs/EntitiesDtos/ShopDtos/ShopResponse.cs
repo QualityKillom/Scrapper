@@ -1,4 +1,5 @@
-﻿using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ComponentDtos;
+﻿using Domain.Entities.ForLink;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ComponentDtos;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
 
 namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;

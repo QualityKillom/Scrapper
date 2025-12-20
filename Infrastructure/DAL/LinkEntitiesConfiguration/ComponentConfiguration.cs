@@ -23,21 +23,21 @@ public class ComponentConfiguration : IEntityTypeConfiguration<Component>
         b.Property(x => x.IsActive)
             .HasDefaultValue(false);
 
-        // FK: Shop — Components
-        b.HasOne<Shop>()
+        // ✅ Shop
+        b.HasOne(x => x.Shop)
             .WithMany(x => x.Components)
             .HasForeignKey(x => x.ShopId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // FK: Category — Components
-        b.HasOne<Category>()
-            .WithMany()
+        // ✅ Category
+        b.HasOne(x => x.Category)
+            .WithMany(x => x.Components) // ⚠ если Links есть
             .HasForeignKey(x => x.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
-        
-        // FK: LinkType — Links
-        b.HasOne<LinkType>()
-            .WithMany()
+
+        // ✅ LinkType
+        b.HasOne(x => x.LinkType)
+            .WithMany(x => x.Components) // ⚠ если Links есть
             .HasForeignKey(x => x.LinkTypeId)
             .OnDelete(DeleteBehavior.Restrict);
         

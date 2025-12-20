@@ -1,6 +1,4 @@
-﻿using Domain.LinkEntities;
-
-namespace Domain.Entities.ForLink;
+﻿namespace Domain.Entities.ForLink;
 
 public class Link
 {
