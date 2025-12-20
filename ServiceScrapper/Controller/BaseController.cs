@@ -1,5 +1,4 @@
 ﻿using Domain.Entities.ForLink;
-using Domain.LinkEntities;
 using Infrastructure_Scrapper.DAL;
 using Microsoft.EntityFrameworkCore;
 

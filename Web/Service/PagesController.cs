@@ -1,9 +1,11 @@
 using System.Diagnostics;
 using Domain.Entities.ForLink;
-using Domain.LinkEntities;
 using Infrastructure_Scrapper.DAL;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkTypeDtos;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.SettingDtos;
 using Infrastructure_Scrapper.Repositories.LinkEntities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -15,32 +17,35 @@ namespace Web.Service;
 
 public class PagesController : Controller
 {
-    private readonly LinkRepository _repo;
+    private readonly LinkRepository _linkRepo;
     private readonly HybridCache _cache;
     private readonly ILogger<PagesController> _logger;
     private readonly ServiceDbContext _context;
+    
     public PagesController(
-        LinkRepository repo 
-        ,ILogger<PagesController> logger,
+        LinkRepository linkRepo,
+        ILogger<PagesController> logger,
         HybridCache cache,
         ServiceDbContext context)
     {
         _logger = logger;
-        _repo = repo;
+        _linkRepo = linkRepo;
         _cache = cache;
         _context = context;
     }
 
-    public IActionResult Main()
+    // ==================== ГЛАВНАЯ СТРАНИЦА ====================
+    public async Task<IActionResult> AdminPanel()
     {
-        return View();
+        var model = await LoadAdminData();
+        return View(model);
     }
-    
-   private async Task<AdminPanelViewModel> LoadAdminData()
+
+    private async Task<AdminPanelViewModel> LoadAdminData()
     {
         var links = await _cache.GetOrCreateAsync<List<LinkResponse>>(
             key: "all_links",
-            factory: async ct => await _repo.GetLinksWebAsync(),
+            factory: async ct => await _linkRepo.GetLinksWebAsync(),
             options: new HybridCacheEntryOptions { LocalCacheExpiration = TimeSpan.FromMinutes(5) },
             cancellationToken: CancellationToken.None
         );
@@ -48,14 +53,40 @@ public class PagesController : Controller
         return new AdminPanelViewModel
         {
             Links = links ?? new List<LinkResponse>(),
+            
             Shops = await _context.Set<Shop>()
-                .Select(s => new ShopResponse { Id = s.Id, Name = s.Name, Url = s.Url })
+                .Include(s => s.Setting)
+                .Select(s => new ShopResponseWeb(
+                    s.Id,
+                    s.Name,
+                    s.Domain,
+                    s.IsActive,
+                    s.Setting.Pattern
+                ))
                 .ToListAsync(),
+            
             Categories = await _context.Set<Category>()
-                .Select(c => new CategoryDto { Id = c.Id, Name = c.Name, Description = c.Description })
+                .Select(c => new CategoryResponseWeb(
+                    c.Id,
+                    c.Name,
+                    c.IsActive
+                ))
                 .ToListAsync(),
+            
             LinkTypes = await _context.Set<LinkType>()
-                .Select(lt => new LinkTypeDto { Id = lt.Id, Name = lt.Name, Description = lt.Description })
+                .Select(lt => new LinkTypeResponseWeb(
+                    lt.Id,
+                    lt.Type,
+                    lt.IsActive
+                ))
+                .ToListAsync(),
+            
+            Settings = await _context.Set<Setting>()
+                .Select(s => new SettingResponseWeb(
+                    s.Id,
+                    s.Pattern,
+                    s.IsActive
+                ))
                 .ToListAsync()
         };
     }
@@ -66,7 +97,7 @@ public class PagesController : Controller
     {
         try
         {
-            await _repo.CreateAsync(request);
+            await _linkRepo.CreateAsync(request);
             await _cache.RemoveAsync("all_links");
             TempData["SuccessMessage"] = "Ссылка успешно добавлена!";
         }
@@ -75,46 +106,77 @@ public class PagesController : Controller
             _logger.LogError(ex, "Ошибка при добавлении ссылки");
             TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
         }
-        return RedirectToAction(nameof(Main));
+        return RedirectToAction(nameof(AdminPanel));
     }
 
     [HttpPost]
     public async Task<IActionResult> ActivateLink(Guid id)
     {
-        await _repo.ActivateAsync(id);
-        await _cache.RemoveAsync("all_links");
-        TempData["SuccessMessage"] = "Ссылка активирована!";
-        return RedirectToAction(nameof(Main));
+        try
+        {
+            await _linkRepo.ActivateAsync(id);
+            await _cache.RemoveAsync("all_links");
+            TempData["SuccessMessage"] = "Ссылка активирована!";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
     }
 
     [HttpPost]
     public async Task<IActionResult> DeactivateLink(Guid id)
     {
-        await _repo.DeactivateAsync(id);
-        await _cache.RemoveAsync("all_links");
-        TempData["SuccessMessage"] = "Ссылка деактивирована!";
-        return RedirectToAction(nameof(Main));
+        try
+        {
+            await _linkRepo.DeactivateAsync(id);
+            await _cache.RemoveAsync("all_links");
+            TempData["SuccessMessage"] = "Ссылка деактивирована!";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
     }
 
     [HttpPost]
     public async Task<IActionResult> DeleteLink(Guid id)
     {
-        await _repo.DeleteAsync(id);
-        await _cache.RemoveAsync("all_links");
-        TempData["SuccessMessage"] = "Ссылка удалена!";
-        return RedirectToAction(nameof(Main));
+        try
+        {
+            await _linkRepo.DeleteAsync(id);
+            await _cache.RemoveAsync("all_links");
+            TempData["SuccessMessage"] = "Ссылка удалена!";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
     }
 
     // ==================== МАГАЗИНЫ ====================
     [HttpPost]
-    public async Task<IActionResult> CreateShop(CreateShopRequest request)
+    public async Task<IActionResult> CreateShop(string name, string doAdminPanel, Guid settingId)
     {
         try
         {
-            // Если есть ShopRepository, используйте его через DI
-            var shopRepo = HttpContext.RequestServices.GetRequiredService<ShopRepository>();
-            await shopRepo.CreateAsync(request);
-        
+            var setting = await _context.Set<Setting>().FindAsync(settingId);
+            if (setting == null)
+            {
+                TempData["ErrorMessage"] = "Настройка не найдена!";
+                return RedirectToAction(nameof(AdminPanel));
+            }
+
+            var shop = new Shop(name, doAdminPanel, setting);
+            _context.Set<Shop>().Add(shop);
+            await _context.SaveChangesAsync();
+            
             TempData["SuccessMessage"] = "Магазин успешно добавлен!";
         }
         catch (Exception ex)
@@ -122,7 +184,49 @@ public class PagesController : Controller
             _logger.LogError(ex, "Ошибка при добавлении магазина");
             TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
         }
-        return RedirectToAction(nameof(Main));
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ActivateShop(Guid id)
+    {
+        try
+        {
+            var shop = await _context.Set<Shop>().FindAsync(id);
+            if (shop != null)
+            {
+                shop.Activate();
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Магазин активирован!";
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> DeactivateShop(Guid id)
+    {
+        try
+        {
+            var shop = await _context.Set<Shop>().FindAsync(id);
+            if (shop != null)
+            {
+                shop.Deactivate();
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Магазин деактивирован!";
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
     }
 
     [HttpPost]
@@ -140,10 +244,10 @@ public class PagesController : Controller
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Ошибка при удалении магазина");
+            _logger.LogError(ex, "Ошибка");
             TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
         }
-        return RedirectToAction(nameof(Main));
+        return RedirectToAction(nameof(AdminPanel));
     }
 
     // ==================== КАТЕГОРИИ ====================
@@ -162,7 +266,49 @@ public class PagesController : Controller
             _logger.LogError(ex, "Ошибка при добавлении категории");
             TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
         }
-        return RedirectToAction(nameof(Main));
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ActivateCategory(Guid id)
+    {
+        try
+        {
+            var category = await _context.Set<Category>().FindAsync(id);
+            if (category != null)
+            {
+                category.Activate();
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Категория активирована!";
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> DeactivateCategory(Guid id)
+    {
+        try
+        {
+            var category = await _context.Set<Category>().FindAsync(id);
+            if (category != null)
+            {
+                category.Deactivate();
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Категория деактивирована!";
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
     }
 
     [HttpPost]
@@ -180,15 +326,15 @@ public class PagesController : Controller
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Ошибка при удалении категории");
+            _logger.LogError(ex, "Ошибка");
             TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
         }
-        return RedirectToAction(nameof(Main));
+        return RedirectToAction(nameof(AdminPanel));
     }
 
     // ==================== ТИПЫ ССЫЛОК ====================
     [HttpPost]
-    public async Task<IActionResult> CreateLinkType(string type, string description)
+    public async Task<IActionResult> CreateLinkType(string type)
     {
         try
         {
@@ -202,7 +348,49 @@ public class PagesController : Controller
             _logger.LogError(ex, "Ошибка при добавлении типа ссылки");
             TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
         }
-        return RedirectToAction(nameof(Main));
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ActivateLinkType(Guid id)
+    {
+        try
+        {
+            var linkType = await _context.Set<LinkType>().FindAsync(id);
+            if (linkType != null)
+            {
+                linkType.Activate();
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Тип ссылки активирован!";
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> DeactivateLinkType(Guid id)
+    {
+        try
+        {
+            var linkType = await _context.Set<LinkType>().FindAsync(id);
+            if (linkType != null)
+            {
+                linkType.Deactivate();
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Тип ссылки деактивирован!";
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
     }
 
     [HttpPost]
@@ -220,43 +408,105 @@ public class PagesController : Controller
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Ошибка при удалении типа ссылки");
+            _logger.LogError(ex, "Ошибка");
             TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
         }
-        return RedirectToAction(nameof(Main));
+        return RedirectToAction(nameof(AdminPanel));
+    }
+      // ==================== Pattern ====================
+    [HttpPost]
+    public async Task<IActionResult> CreatePattern(string pattern)
+    {
+        try
+        {
+            var setting = new Setting(pattern);
+            _context.Set<Setting>().Add(setting);
+            await _context.SaveChangesAsync();
+            TempData["SuccessMessage"] = "Паттерн успешно добавлен!";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка при добавлении паттерн");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ActivatePatern(Guid id)
+    {
+        try
+        {
+            var setting = await _context.Set<Setting>().FindAsync(id);
+            if (setting != null)
+            {
+                setting.Activate();
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Паттерн активирован!";
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> DeactivatePattern(Guid id)
+    {
+        try
+        {
+            var linkType = await _context.Set<Setting>().FindAsync(id);
+            if (linkType != null)
+            {
+                linkType.Deactivate();
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Паттерн деактивирован!";
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> DeletePattern(Guid id)
+    {
+        try
+        {
+            var setting = await _context.Set<Setting>().FindAsync(id);
+            if (setting != null)
+            {
+                _context.Set<Setting>().Remove(setting);
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Паттерн удалён!";
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Ошибка");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
     }
 
     // ==================== НАСТРОЙКИ ====================
     [HttpPost]
-    public async Task<IActionResult> UpdateSettings(int cacheTime, int scraperInterval, bool autoScrape)
-    {
-        // Сохранение настроек в БД или конфигурацию
-        TempData["SuccessMessage"] = "Настройки сохранены!";
-        return RedirectToAction(nameof(Main));
-    }
-
     public async Task<IActionResult> ClearCache()
     {
         await _cache.RemoveAsync("all_links");
         TempData["SuccessMessage"] = "Кэш очищен!";
-        return RedirectToAction(nameof(Main));
+        return RedirectToAction(nameof(AdminPanel));
     }
-
-    public IActionResult RunScraper()
+    public IActionResult Main()
     {
-        // Логика запуска парсера
-        TempData["SuccessMessage"] = "Парсинг запущен!";
-        return RedirectToAction(nameof(Main));
+        return View();
     }
-
-    public IActionResult ResetDatabase()
-    {
-        // ОПАСНАЯ операция - только для разработки
-        TempData["SuccessMessage"] = "База данных сброшена!";
-        return RedirectToAction(nameof(Main));
-    }
-
-
     public IActionResult BuilderPc()
     {
         return View();

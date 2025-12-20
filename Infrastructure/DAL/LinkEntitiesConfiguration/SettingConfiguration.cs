@@ -1,4 +1,6 @@
-﻿namespace Infrastructure_Scrapper.DAL.LinkEntitiesConfiguration;
+﻿using Domain.Entities.ForLink;
+
+namespace Infrastructure_Scrapper.DAL.LinkEntitiesConfiguration;
 
 public class SettingConfiguration : IEntityTypeConfiguration<Setting>
 {
@@ -24,5 +26,6 @@ public class SettingConfiguration : IEntityTypeConfiguration<Setting>
         // Уникальный паттерн
         b.HasIndex(x => x.Pattern)
             .IsUnique();
+        
     }
 }

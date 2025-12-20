@@ -1,4 +1,7 @@
-﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
+﻿using System.Runtime.CompilerServices;
+using Domain.Entities.ForLink;
+
+namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
 
 public record LinkResponse(
     Guid Id, 
@@ -9,5 +12,6 @@ public record LinkResponse(
     bool IsActive,
     DateTime CreatedAt,
     DateTime UpdatedAt,
-    string? ShopName,
-    string? CategoryName );
+    LinkType LinkType,
+    Shop ShopName,
+    Category CategoryName );
