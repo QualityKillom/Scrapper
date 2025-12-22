@@ -19,7 +19,7 @@ public class ShopRepository
         var setting = new Setting(request.Pattern);
 
         // 2. Создаём Shop
-        var shop = new Shop(request.Name, request.Domain, setting);
+        var shop = new Shop(request.Name, request.Domain);
 
         // 3. Добавляем в контекст
         _context.Set<Setting>().Add(setting);

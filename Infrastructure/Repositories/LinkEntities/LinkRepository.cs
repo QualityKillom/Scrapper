@@ -1,5 +1,8 @@
 ﻿using Domain.Entities.ForLink;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkTypeDtos;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
 using Mapster;
 
 namespace Infrastructure_Scrapper.Repositories.LinkEntities;
@@ -45,10 +48,38 @@ public class LinkRepository
     public async Task<List<LinkResponse>> GetLinksWebAsync()
     {
         var links = await _context.Set<Link>()
-           .ToListAsync();
-        
-        // Mapster mapping (returns List<LinkResponse>)
-        return links.Adapt<List<LinkResponse>>();
+            .Include(l => l.Shop)
+            .ThenInclude(s => s.Setting)
+            .Include(l => l.Category)
+            .Include(l => l.LinkType)
+            .AsNoTracking()
+            .ToListAsync();
+
+        // Маппинг для record
+        return links.Select(l => new LinkResponse(
+            l.Id,
+            l.Shop != null ? new ShopResponseWeb(
+                l.Shop.Id,
+                l.Shop.Name,
+                l.Shop.Domain,
+                l.Shop.IsActive,
+                l.Shop.Setting?.Pattern ?? "N/A"
+            ) : null,
+            l.Category != null ? new CategoryResponseWeb(
+                l.Category.Id,
+                l.Category.Name,
+                l.Category.IsActive
+            ) : null,
+            l.LinkType != null ? new LinkTypeResponseWeb(
+                l.LinkType.Id,
+                l.LinkType.Type,
+                l.LinkType.IsActive
+            ) : null,
+            l.Url,
+            l.IsActive,
+            l.CreatedAt,
+            l.UpdatedAt
+        )).ToList();
     }
     public async Task<LinkResponse?> GetByIdAsync(Guid id)
     {

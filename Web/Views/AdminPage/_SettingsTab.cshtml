@@ -1,0 +1,43 @@
+﻿@model Web.Models.Pages.AdminPanelViewModel
+<!-- ==================== ВКЛАДКА: НАСТРОЙКИ ==================== -->
+        <div class="section">
+            <h2><i class="fas fa-cog"></i> Настройки системы</h2>
+            <form asp-action="UpdateSettings" method="post" class="admin-form">
+                <div class="form-group">
+                    <label for="cacheTime">Время кэширования (минуты):</label>
+                    <input type="number" name="CacheTime" id="cacheTime" class="form-control" value="5" min="1" max="60">
+                </div>
+
+                <div class="form-group">
+                    <label for="scraperInterval">Интервал парсинга (часы):</label>
+                    <input type="number" name="ScraperInterval" id="scraperInterval" class="form-control" value="24" min="1" max="168">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="AutoScrape" checked> Автоматический парсинг
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Сохранить Настройки
+                </button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-database"></i> Управление данными</h2>
+            <div class="settings-actions">
+                <button class="btn btn-scraper" onclick="if(confirm('Очистить весь кэш?')) location.href='@Url.Action("ClearCache")'">
+                    <i class="fas fa-broom"></i> Очистить Кэш
+                </button>
+
+                <button class="btn btn-scraper" onclick="if(confirm('Запустить парсинг всех ссылок?')) location.href='@Url.Action("RunScraper")'">
+                    <i class="fas fa-sync-alt"></i> Запустить Парсинг
+                </button>
+
+                <button class="btn btn-danger" onclick="if(confirm('ВНИМАНИЕ! Удалить ВСЕ данные?')) location.href='@Url.Action("ResetDatabase")'">
+                    <i class="fas fa-exclamation-triangle"></i> Сбросить БД
+                </button>
+            </div>
+        </div>
