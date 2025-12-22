@@ -16,12 +16,19 @@ public class MapsterConfiguration
         // ========== Link Mappings ==========
         TypeAdapterConfig<Link, LinkResponse>
             .NewConfig()
-            .Map(dest => dest.ShopName, src => src.Shop != null ? src.Shop.Name : null)
-            .Map(dest => dest.CategoryName, src => src.Category != null ? src.Category.Name : null);
+            .Map(dest => dest.Shop, src => src.Shop != null ? src.Shop.Name : null)
+            .Map(dest => dest.Category, src => src.Category != null ? src.Category.Name : null)
+            .Map(dest => dest.LinkType, src => src.LinkType);  
 
         // ========== Shop Mappings ==========
-        TypeAdapterConfig<Shop, ShopResponse>
-            .NewConfig();
+        TypeAdapterConfig<Shop, ShopResponseWeb>
+            .NewConfig()
+            .IgnoreNonMapped(true)
+            .Map(dest => dest.Id, src => src.Id)
+            .Map(dest => dest.Name, src => src.Name)
+            .Map(dest => dest.Domain, src => src.Domain)
+            .Map(dest => dest.IsActive, src => src.IsActive)
+            .Map(dest => dest.Pattern, src => src.Setting.Pattern);
 
         // Игнорируем Navigation properties при создании
         TypeAdapterConfig<CreateShopRequest, Shop>
@@ -36,7 +43,12 @@ public class MapsterConfiguration
             .Ignore(dest => dest.IsActive);
 
         // ========== Category Mappings ==========
-        TypeAdapterConfig<Category, CategoryResponse>.NewConfig();
+        TypeAdapterConfig<Category, CategoryResponseWeb>
+            .NewConfig()
+            .IgnoreNonMapped(true)
+            .Map(dest => dest.Id, src => src.Id)
+            .Map(dest => dest.Name, src => src.Name)
+            .Map(dest => dest.IsActive, src => src.IsActive);
         
         TypeAdapterConfig<CreateCategoryRequest, Category>
             .NewConfig()
@@ -59,7 +71,12 @@ public class MapsterConfiguration
             .Ignore(dest => dest.LinkType);
 
         // ========== LinkType Mappings ==========
-        TypeAdapterConfig<LinkType, LinkTypeResponse>.NewConfig();
+        TypeAdapterConfig<LinkType, LinkTypeResponseWeb>
+            .NewConfig()
+            .IgnoreNonMapped(true)
+            .Map(dest => dest.Id, src => src.Id)
+            .Map(dest => dest.Type, src => src.Type)
+            .Map(dest => dest.IsActive, src => src.IsActive);
         
         TypeAdapterConfig<CreateLinkTypeRequest, LinkType>
             .NewConfig()

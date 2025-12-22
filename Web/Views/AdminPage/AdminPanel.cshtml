@@ -1,0 +1,88 @@
+﻿@model Web.Models.Pages.AdminPanelViewModel
+@{
+    ViewData["Title"] = "Админ Панель - ПК Компоненты";
+}
+
+<div class="container">
+    <h1 style="text-align: center; font-family: 'Orbitron', sans-serif; font-size: 2.5rem; color: #e0e0e0; text-shadow: 0 0 15px rgba(0, 255, 136, 0.5); margin-bottom: 2rem;">
+        Админ Панель - Управление ПК Компонентами
+    </h1>
+
+    <!-- Вкладки навигации -->
+    <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('links')">
+            <i class="fas fa-link"></i> Ссылки
+        </button>
+        <button class="tab-btn" onclick="switchTab('shops')">
+            <i class="fas fa-store"></i> Магазины
+        </button>
+        <button class="tab-btn" onclick="switchTab('categories')">
+            <i class="fas fa-tags"></i> Категории
+        </button>
+        <button class="tab-btn" onclick="switchTab('linktypes')">
+            <i class="fas fa-project-diagram"></i> Типы Ссылок
+        </button>
+        <button class="tab-btn" onclick="switchTab('pattern')">
+            <i class="fas fa-project-diagram"></i> Паттерны
+        </button>
+        <button class="tab-btn" onclick="switchTab('settings')">
+            <i class="fas fa-cog"></i> Настройки
+        </button>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+        </div>
+    }
+    <!-- Вставка partial views -->
+    <div id="tab-links" class="tab-content active">
+        <partial name="_LinksTab" model="Model" />  
+    </div>
+    <div id="tab-shops" class="tab-content">
+        <partial name="_ShopsTab" model="Model" />
+    </div>
+    <div id="tab-categories" class="tab-content">
+        <partial name="_CategoriesTab" model="Model" />
+    </div>
+    <div id="tab-linktypes" class="tab-content">
+        <partial name="_LinkTypesTab" model="Model" />
+    </div>
+    <div id="tab-pattern" class="tab-content">
+        <partial name="_PatternsTab" model="Model" />
+    </div>
+    <div id="tab-settings" class="tab-content">
+        <partial name="_SettingsTab" model="Model" />
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function switchTab(tabName) {
+            // Скрываем все вкладки
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Убираем активность у всех кнопок
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Показываем выбранную вкладку
+            document.getElementById('tab-' + tabName).classList.add('active');
+
+            // Делаем кнопку активной
+            event.target.closest('.tab-btn').classList.add('active');
+        }
+    </script>
+}
+}

@@ -18,6 +18,7 @@
       </PackageReference>
       <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" Version="10.1.0" />
       <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="10.0.1" />
+      <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.22" />
       <PackageReference Include="Npgsql" Version="9.0.3" />
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
     </ItemGroup>
@@ -28,7 +29,12 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Views\Form\" />
+      <_ContentIncludedByDefault Remove="Pages\Admin\AdminPanel.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Pages\Admin\AdminPanel.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <AdditionalFiles Include="Views\AdminPage\AdminPanel.cshtml" />
     </ItemGroup>
 
 </Project>
