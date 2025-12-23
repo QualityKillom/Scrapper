@@ -94,7 +94,7 @@ public class MapsterConfiguration
             .Ignore(dest => dest.CreatedAt)
             .Ignore(dest => dest.UpdatedAt)
             .Ignore(dest => dest.IsActive)
-            .Ignore(dest => dest.Shop);
+            .Ignore(dest => dest.Shops);
 
         // ========== Глобальные настройки ==========
         TypeAdapterConfig.GlobalSettings.Default

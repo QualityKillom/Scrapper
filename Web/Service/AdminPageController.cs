@@ -20,18 +20,21 @@ namespace Web.Service;
 public class AdminPageController : Controller
 {
     private readonly LinkRepository _linkRepo;
+    private readonly ShopRepository _shopRepo;
     private readonly HybridCache _cache;
     private readonly ILogger<AdminPageController> _logger;
     private readonly ServiceDbContext _context;
     
     public AdminPageController(
         LinkRepository linkRepo,
+        ShopRepository shopRepo,
         ILogger<AdminPageController> logger,
         HybridCache cache,
         ServiceDbContext context)
     {
         _logger = logger;
         _linkRepo = linkRepo;
+        _shopRepo = shopRepo;
         _cache = cache;
         _context = context;
     }
@@ -172,14 +175,13 @@ public class AdminPageController : Controller
 
     // ==================== МАГАЗИНЫ ====================
     [HttpPost]
-    public async Task<IActionResult> CreateShop(string name, string domain, Guid setting)
+    public async Task<IActionResult> CreateShop(string Name, string Domain, Guid? SettingId)
     {
         try
         {
-            var shop = new Shop(name, domain, setting);
-            _context.Set<Shop>().Add(shop);
-            await _context.SaveChangesAsync();
-            
+            var request = new CreateShopRequest(Name, Domain, SettingId);
+            await _shopRepo.CreateAsync(request);
+        
             TempData["SuccessMessage"] = "Магазин успешно добавлен!";
         }
         catch (Exception ex)
@@ -190,6 +192,57 @@ public class AdminPageController : Controller
         return RedirectToAction(nameof(AdminPanel));
     }
 
+    [HttpPost]
+    public async Task<IActionResult> UpdateShop(Guid Id, string Name, string Domain, Guid? SettingId)
+    {
+        try
+        {
+            var shop = await _shopRepo.GetByIdAsync(Id);
+            if (shop == null)
+            {
+                TempData["ErrorMessage"] = "Магазин не найден.";
+                return RedirectToAction("AdminPanel");
+            }
+
+            shop.SetName(Name);
+            shop.SetDomain(Domain);
+
+            if (SettingId.HasValue && shop.SettingId != SettingId.Value)
+            {
+                var newSetting = await _context.Set<Setting>().FindAsync(SettingId.Value);
+                if (newSetting == null)
+                {
+                    throw new ArgumentException("Setting not found");
+                }
+
+                if (shop.Setting != null)
+                {
+                    shop.Setting.RemoveShop(shop);
+                }
+
+                shop.SetSetting(newSetting);
+                newSetting.AddShop(shop);
+            }
+            else if (!SettingId.HasValue)
+            {
+                if (shop.Setting != null)
+                {
+                    shop.Setting.RemoveShop(shop);
+                }
+                shop.SetSetting(null);
+            }
+
+            await _shopRepo.UpdateAsync(shop);
+
+            TempData["SuccessMessage"] = "Магазин успешно обновлен.";
+            return RedirectToAction("AdminPanel");
+        }
+        catch (Exception ex)
+        {
+            TempData["ErrorMessage"] = $"Ошибка при обновлении магазина: {ex.Message}";
+            return RedirectToAction("AdminPanel");
+        }
+    }
     [HttpPost]
     public async Task<IActionResult> ActivateShop(Guid id)
     {

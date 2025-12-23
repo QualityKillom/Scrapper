@@ -289,7 +289,7 @@ linkTypesGroup.MapGet("/", async (ServiceDbContext db, bool? isActive) =>
 // ===============================================
 //    SETTINGS API
 // ===============================================
-var settingsGroup = app.MapGroup("/api/settings")
+/*var settingsGroup = app.MapGroup("/api/settings")
     .WithTags("Settings")
     .WithOpenApi();
 
@@ -298,7 +298,7 @@ settingsGroup.MapGet("/", async (ServiceDbContext db, Guid? shopId) =>
         var query = db.Set<Setting>().AsQueryable();
         
         if (shopId.HasValue)
-            query = query.Where(s => s.ShopId == shopId.Value);
+            query = query.Where(s => s.Shops == shopId.Value)
         
         var settings = await query.ToListAsync();
         return Results.Ok(settings);
@@ -306,7 +306,7 @@ settingsGroup.MapGet("/", async (ServiceDbContext db, Guid? shopId) =>
     .WithName("GetSettings")
     .WithSummary("Получить настройки")
     .WithDescription("Получение настроек с опциональной фильтрацией по магазину")
-    .Produces<List<object>>(200);
+    .Produces<List<object>>(200);*/
 
 // ===============================================
 //    HEALTH CHECK

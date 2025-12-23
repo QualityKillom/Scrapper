@@ -3,5 +3,4 @@
 public record CreateShopRequest(
     string Name,
     string Domain,
-    Guid? SettingId,
-    string Pattern);
+    Guid? SettingId);

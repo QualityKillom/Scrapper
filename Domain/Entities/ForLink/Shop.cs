@@ -22,11 +22,10 @@ public class Shop
     private readonly List<Component> _components = new();
     public IReadOnlyCollection<Component> Components => _components.AsReadOnly();
 
-    public Shop(string name, string domain, Guid? settingId)
+    public Shop(string name, string domain)
     {
         SetName(name);
         SetDomain(domain);
-        settingId = SettingId;
     }
 
     public void SetName(string name)
@@ -39,11 +38,18 @@ public class Shop
     }
 
     public void SetDomain(string domain)
-        {
+    {
         if (string.IsNullOrWhiteSpace(domain))
             throw new ArgumentException("Domain cannot be empty", nameof(domain));
 
         Domain = domain.ToLower().Trim();
+        Touch();
+    }
+
+    public void SetSetting(Setting? setting)
+    {
+        Setting = setting;
+        SettingId = setting?.Id ?? default;
         Touch();
     }
 

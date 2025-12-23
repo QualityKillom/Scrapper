@@ -18,6 +18,8 @@ builder.Services.AddDbContext<WebDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<LinkRepository>();
+builder.Services.AddScoped<ShopRepository>();
+
 
 builder.Services
     .AddIdentity<WebUser, IdentityRole<Guid>>(options =>

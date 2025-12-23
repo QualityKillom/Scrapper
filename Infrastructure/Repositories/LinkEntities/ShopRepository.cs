@@ -14,21 +14,25 @@ public class ShopRepository
     {
         _context = context;
     }
+
     public async Task<ShopResponse> CreateAsync(CreateShopRequest request)
     {
-        var setting = new Setting(request.Pattern);
+        var shop = new Shop(request.Name, request.Domain);
 
-        // 2. Создаём Shop
-        var shop = new Shop(request.Name, request.Domain, request.SettingId);
+        if (request.SettingId.HasValue)
+        {
+            var setting = await _context.Set<Setting>().FindAsync(request.SettingId.Value);
+            if (setting == null)
+            {
+                throw new ArgumentException("Setting not found");
+            }
+            shop.SetSetting(setting);
+            setting.AddShop(shop);
+        }
 
-        // 3. Добавляем в контекст
-        _context.Set<Setting>().Add(setting);
         _context.Set<Shop>().Add(shop);
-
-        // 4. Сохраняем
         await _context.SaveChangesAsync();
 
-        // 5. Возвращаем DTO
         return new ShopResponse(
             shop.Id,
             shop.Name,
@@ -36,9 +40,21 @@ public class ShopRepository
             shop.IsActive,
             shop.CreatedAt,
             shop.UpdatedAt,
-            
             shop.SettingId,
-            setting.Pattern
+            shop.Setting?.Pattern
         );
+    }
+
+    public async Task<Shop?> GetByIdAsync(Guid id)
+    {
+        return await _context.Set<Shop>()
+            .Include(s => s.Setting)
+            .FirstOrDefaultAsync(s => s.Id == id);
+    }
+
+    public async Task UpdateAsync(Shop shop)
+    {
+        _context.Set<Shop>().Update(shop);
+        await _context.SaveChangesAsync();
     }
 }
