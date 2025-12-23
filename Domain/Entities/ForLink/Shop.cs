@@ -22,10 +22,11 @@ public class Shop
     private readonly List<Component> _components = new();
     public IReadOnlyCollection<Component> Components => _components.AsReadOnly();
 
-    public Shop(string name, string domain)
+    public Shop(string name, string domain, Guid? settingId)
     {
         SetName(name);
         SetDomain(domain);
+        settingId = SettingId;
     }
 
     public void SetName(string name)

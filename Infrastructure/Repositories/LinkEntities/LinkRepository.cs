@@ -2,6 +2,7 @@
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkTypeDtos;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.SettingDtos;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
 using Mapster;
 
@@ -60,10 +61,18 @@ public class LinkRepository
             l.Id,
             l.Shop != null ? new ShopResponseWeb(
                 l.Shop.Id,
+                l.Shop.Setting != null
+                    ? new SettingResponseWeb(
+                        l.Shop.Setting.Id,
+                        l.Shop.Setting.Pattern,
+                        l.Shop.Setting.IsActive
+                    )
+                    : null,
                 l.Shop.Name,
                 l.Shop.Domain,
                 l.Shop.IsActive,
-                l.Shop.Setting?.Pattern ?? "N/A"
+                l.Shop.CreatedAt,
+                l.Shop.UpdatedAt
             ) : null,
             l.Category != null ? new CategoryResponseWeb(
                 l.Category.Id,

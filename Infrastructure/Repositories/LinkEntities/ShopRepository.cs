@@ -1,5 +1,6 @@
 ﻿using Domain.Entities.ForLink;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
+using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.SettingDtos;
 using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
 using Mapster;
 
@@ -15,11 +16,10 @@ public class ShopRepository
     }
     public async Task<ShopResponse> CreateAsync(CreateShopRequest request)
     {
-        // 1. Создаём Setting
         var setting = new Setting(request.Pattern);
 
         // 2. Создаём Shop
-        var shop = new Shop(request.Name, request.Domain);
+        var shop = new Shop(request.Name, request.Domain, request.SettingId);
 
         // 3. Добавляем в контекст
         _context.Set<Setting>().Add(setting);

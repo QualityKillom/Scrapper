@@ -60,10 +60,18 @@ public class AdminPageController : Controller
                 .Include(s => s.Setting)
                 .Select(s => new ShopResponseWeb(
                     s.Id,
+                    s.Setting != null
+                        ? new SettingResponseWeb(
+                            s.Setting.Id,
+                            s.Setting.Pattern,
+                            s.Setting.IsActive
+                        )
+                        : null,
                     s.Name,
                     s.Domain,
                     s.IsActive,
-                    s.Setting.Pattern
+                    s.CreatedAt,
+                    s.UpdatedAt
                 ))
                 .ToListAsync(),
             
@@ -164,11 +172,11 @@ public class AdminPageController : Controller
 
     // ==================== МАГАЗИНЫ ====================
     [HttpPost]
-    public async Task<IActionResult> CreateShop(string name, string domain)
+    public async Task<IActionResult> CreateShop(string name, string domain, Guid setting)
     {
         try
         {
-            var shop = new Shop(name, domain);
+            var shop = new Shop(name, domain, setting);
             _context.Set<Shop>().Add(shop);
             await _context.SaveChangesAsync();
             

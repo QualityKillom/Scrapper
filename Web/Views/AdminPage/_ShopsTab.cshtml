@@ -14,6 +14,11 @@
                         <label for="shopDomain">Domain магазина:</label>
                         <input type="text" name="Domain" id="shopDomain" class="form-control" placeholder="hi-tech.md" required>
                     </div>
+
+                    <div class="form-group">
+                        <label for="shopPattern">Pattern:</label>
+                        <input type="text" name="Pattern" id="shopPattern" class="form-control" placeholder="Pattern">
+                    </div>
                 </div>
 
                 <button type="submit" class="btn btn-primary">
@@ -44,6 +49,10 @@
                             <th>ID</th>
                             <th>Название</th>
                             <th>Domain</th>
+                            <th>Pattern</th>
+                            <th>Активно</th>
+                            <th>Создано</th>
+                            <th>Обновлено</th>
                             <th>Действия</th>
                         </tr>
                         </thead>
@@ -54,12 +63,50 @@
                                 <td><span class="id-badge">@shop.Id.ToString().Substring(0, 8)...</span></td>
                                 <td>@shop.Name</td>
                                 <td>
-                                    <a href="" target="_blank" class="url-link">
-                                         <i class="fas fa-external-link-alt"></i>
+                                    <a href="https://@shop.Domain" target="_blank" rel="noopener noreferrer" class="url-link">
+                                        @shop.Domain <i class="fas fa-external-link-alt"></i>
                                     </a>
                                 </td>
+                                <td>@(shop.Setting?.Pattern ?? "Не задан")</td>
+                                <td>
+                                    @if (shop.IsActive)
+                                    {
+                                        <span class="badge badge-success">
+                                            <i class="fas fa-check"></i> Активен
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary">
+                                            <i class="fas fa-times"></i> Неактивен
+                                        </span>
+                                    }
+                                </td>
+                                <td>@shop.CreatedAt.ToString("g")</td>
+                                <td>@shop.UpdatedAt.ToString("g")</td>
                                 <td>
                                     <div class="action-buttons">
+                                        @if (shop.IsActive)
+                                        {
+                                            <form asp-action="DeactivateShop" asp-route-id="@shop.Id" method="post" style="display: inline;">
+                                                <button type="submit" class="btn btn-sm btn-secondary" title="Деактивировать">
+                                                    <i class="fas fa-pause"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <form asp-action="ActivateShop" asp-route-id="@shop.Id" method="post" style="display: inline;">
+                                                <button type="submit" class="btn btn-sm btn-success" title="Активировать">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                            </form>
+                                        }
+
+                                        <button type="button" class="btn btn-sm btn-primary" onclick="openEditModal('@shop.Id', '@shop.Name', '@shop.Domain', '@(shop.Setting?.Pattern ?? "")')" title="Редактировать">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+
                                         <form asp-action="DeleteShop" asp-route-id="@shop.Id" method="post" style="display: inline;"
                                               onsubmit="return confirm('Удалить магазин?');">
                                             <button type="submit" class="btn btn-sm btn-danger" title="Удалить">
@@ -75,3 +122,50 @@
                 </div>
             }
         </div>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="editShopModal">
+    <h2><i class="fas fa-edit"></i> Редактировать Магазин</h2>
+    <form asp-action="UpdateShop" method="post" class="admin-form">
+        <input type="hidden" name="Id" id="editShopId" />
+        <div class="form-row">
+            <div class="form-group">
+                <label for="editShopName">Название магазина:</label>
+                <input type="text" name="Name" id="editShopName" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editShopDomain">Domain магазина:</label>
+                <input type="text" name="Domain" id="editShopDomain" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editPattern">Pattern:</label>
+                <input type="text" name="Pattern" id="editPattern" class="form-control" placeholder="Pattern">
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> Сохранить
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">
+            <i class="fas fa-times"></i> Отмена
+        </button>
+    </form>
+</div>
+
+<script>
+    function openEditModal(id, name, domain, pattern) {
+        document.getElementById('editShopId').value = id;
+        document.getElementById('editShopName').value = name;
+        document.getElementById('editShopDomain').value = domain;
+        document.getElementById('editPattern').value = pattern;
+        document.getElementById('editShopModal').classList.add('show');
+        document.getElementById('overlay').classList.add('show');
+    }
+
+    function closeModal() {
+        document.getElementById('editShopModal').classList.remove('show');
+        document.getElementById('overlay').classList.remove('show');
+    }
+</script>

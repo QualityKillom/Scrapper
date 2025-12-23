@@ -28,7 +28,7 @@ public class MapsterConfiguration
             .Map(dest => dest.Name, src => src.Name)
             .Map(dest => dest.Domain, src => src.Domain)
             .Map(dest => dest.IsActive, src => src.IsActive)
-            .Map(dest => dest.Pattern, src => src.Setting.Pattern);
+            .Map(dest => dest.Setting, src => src.Setting.Pattern);
 
         // Игнорируем Navigation properties при создании
         TypeAdapterConfig<CreateShopRequest, Shop>
