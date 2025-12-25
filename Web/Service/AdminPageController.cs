@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.Extensions.Caching.Hybrid;
+using ServiceScrapper.Controller;
 using Web.Models.Pages;
 using WebApplication1.Models;
 
@@ -24,7 +25,7 @@ public class AdminPageController : Controller
     private readonly HybridCache _cache;
     private readonly ILogger<AdminPageController> _logger;
     private readonly ServiceDbContext _context;
-    
+    private readonly ParsingService _parsingService;
     public AdminPageController(
         LinkRepository linkRepo,
         ShopRepository shopRepo,
@@ -45,7 +46,13 @@ public class AdminPageController : Controller
         var model = await LoadAdminData();
         return View(model);
     }
-
+    [HttpPost]
+    public async Task<IActionResult> RunParsing()
+    {
+        await _parsingService.ParseAndSaveComponentsAsync();
+        TempData["SuccessMessage"] = "Парсинг завершён!";
+        return RedirectToAction("AdminPanel");
+    }
     private async Task<AdminPanelViewModel> LoadAdminData()
     {
         var links = await _cache.GetOrCreateAsync<List<LinkResponse>>(
