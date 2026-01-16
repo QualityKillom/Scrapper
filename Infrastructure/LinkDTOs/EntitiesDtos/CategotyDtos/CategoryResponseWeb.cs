@@ -3,4 +3,5 @@
 public record CategoryResponseWeb(
     Guid Id,
     string Name,
-    bool IsActive);
+    bool IsActive,
+    string Pattern);

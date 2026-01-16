@@ -15,14 +15,10 @@ public class ShopRepository
     }
     public async Task<ShopResponse> CreateAsync(CreateShopRequest request)
     {
-        // 1. Создаём Setting
-        var setting = new Setting(request.Pattern);
-
         // 2. Создаём Shop
         var shop = new Shop(request.Name, request.Domain);
 
         // 3. Добавляем в контекст
-        _context.Set<Setting>().Add(setting);
         _context.Set<Shop>().Add(shop);
 
         // 4. Сохраняем
@@ -35,10 +31,7 @@ public class ShopRepository
             shop.Domain,
             shop.IsActive,
             shop.CreatedAt,
-            shop.UpdatedAt,
-            
-            shop.SettingId,
-            setting.Pattern
+            shop.UpdatedAt
         );
     }
 }

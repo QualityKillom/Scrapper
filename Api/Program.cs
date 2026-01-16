@@ -297,9 +297,6 @@ settingsGroup.MapGet("/", async (ServiceDbContext db, Guid? shopId) =>
     {
         var query = db.Set<Setting>().AsQueryable();
         
-        if (shopId.HasValue)
-            query = query.Where(s => s.ShopId == shopId.Value);
-        
         var settings = await query.ToListAsync();
         return Results.Ok(settings);
     })

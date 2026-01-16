@@ -9,10 +9,7 @@ public class Shop
     public string Domain { get; private set; } = null!;
 
     public bool IsActive { get; private set; } = true;
-
-    public Guid SettingId { get; private set; }
-    public Setting Setting { get; private set; } = null!;
-
+    
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
 

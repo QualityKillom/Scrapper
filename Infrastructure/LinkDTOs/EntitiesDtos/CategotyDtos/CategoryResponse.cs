@@ -7,4 +7,6 @@ public record CategoryResponse(
     string Name, 
     bool IsActive,
     DateTime CreatedAt,
-    DateTime UpdatedAt);
+    DateTime UpdatedAt,
+    Guid SettingId,
+    string Pattern);

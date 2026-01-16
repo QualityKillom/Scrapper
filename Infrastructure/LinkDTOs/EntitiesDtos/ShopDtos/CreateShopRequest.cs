@@ -2,5 +2,4 @@
 
 public record CreateShopRequest(
     string Name,
-    string Domain,
-    string Pattern);
+    string Domain);

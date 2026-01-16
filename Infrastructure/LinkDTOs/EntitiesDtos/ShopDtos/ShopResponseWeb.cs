@@ -4,5 +4,5 @@ public record ShopResponseWeb(
     Guid Id,
     string Name,
     string Domain,
-    bool IsActive,
-    string Pattern);
+    bool IsActive
+    );

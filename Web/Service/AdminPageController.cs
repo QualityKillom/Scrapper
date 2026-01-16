@@ -57,21 +57,20 @@ public class AdminPageController : Controller
             Links = links ?? new List<LinkResponse>(),
             
             Shops = await _context.Set<Shop>()
-                .Include(s => s.Setting)
                 .Select(s => new ShopResponseWeb(
                     s.Id,
                     s.Name,
                     s.Domain,
-                    s.IsActive,
-                    s.Setting.Pattern
-                ))
+                    s.IsActive))
                 .ToListAsync(),
             
             Categories = await _context.Set<Category>()
+                .Include(s => s.Setting)
                 .Select(c => new CategoryResponseWeb(
                     c.Id,
                     c.Name,
-                    c.IsActive
+                    c.IsActive,
+                    c.Setting.Pattern
                 ))
                 .ToListAsync(),
             

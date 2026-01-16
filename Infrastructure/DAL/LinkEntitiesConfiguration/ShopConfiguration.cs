@@ -26,10 +26,6 @@ public class ShopConfigurationonfiguration : IEntityTypeConfiguration<Shop>
             .IsRequired();  
 
        
-        b.HasOne(s => s.Setting)
-            .WithOne(x => x.Shop)
-            .HasForeignKey<Setting>(x => x.ShopId)
-            .IsRequired(false)  // Делает FK опциональным
-            .OnDelete(DeleteBehavior.Cascade);  // Или измените на Restrict/SetNull, если нужно
+        
     }
 }
