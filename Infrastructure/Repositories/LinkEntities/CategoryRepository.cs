@@ -15,10 +15,13 @@ public class CategoryRepository
     public async Task<CategoryResponse> CreateAsync(CreateCategoryRequest request)
     {
         // 1. Создаём Category
+        var setting = new Setting(request.Pattern);
+
         var category = new Category(request.Name);
 
         // 2. Добавляем в контекст
         _context.Set<Category>().Add(category);
+        _context.Set<Setting>().Add(setting);
 
         // 4. Сохраняем
         await _context.SaveChangesAsync();
@@ -29,7 +32,10 @@ public class CategoryRepository
             category.Name,
             category.IsActive,
             category.CreatedAt,
-            category.UpdatedAt
+            category.UpdatedAt,
+                        
+            category.SettingId,
+            setting.Pattern
         );
     }
 }

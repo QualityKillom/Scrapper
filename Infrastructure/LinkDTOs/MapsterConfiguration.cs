@@ -27,8 +27,7 @@ public class MapsterConfiguration
             .Map(dest => dest.Id, src => src.Id)
             .Map(dest => dest.Name, src => src.Name)
             .Map(dest => dest.Domain, src => src.Domain)
-            .Map(dest => dest.IsActive, src => src.IsActive)
-            .Map(dest => dest.Pattern, src => src.Setting.Pattern);
+            .Map(dest => dest.IsActive, src => src.IsActive);
 
         // Игнорируем Navigation properties при создании
         TypeAdapterConfig<CreateShopRequest, Shop>
@@ -36,8 +35,6 @@ public class MapsterConfiguration
             .Ignore(dest => dest.Id)
             .Ignore(dest => dest.Links)
             .Ignore(dest => dest.Components)
-            .Ignore(dest => dest.Setting)
-            .Ignore(dest => dest.SettingId)
             .Ignore(dest => dest.CreatedAt)
             .Ignore(dest => dest.UpdatedAt)
             .Ignore(dest => dest.IsActive);
@@ -48,11 +45,14 @@ public class MapsterConfiguration
             .IgnoreNonMapped(true)
             .Map(dest => dest.Id, src => src.Id)
             .Map(dest => dest.Name, src => src.Name)
-            .Map(dest => dest.IsActive, src => src.IsActive);
+            .Map(dest => dest.IsActive, src => src.IsActive)
+            .Map(dest => dest.Pattern, src => src.Setting.Pattern);
         
         TypeAdapterConfig<CreateCategoryRequest, Category>
             .NewConfig()
             .Ignore(dest => dest.Id)
+            .Ignore(dest => dest.Setting)
+            .Ignore(dest => dest.SettingId)
             .Ignore(dest => dest.CreatedAt)
             .Ignore(dest => dest.UpdatedAt)
             .Ignore(dest => dest.IsActive);
@@ -94,7 +94,7 @@ public class MapsterConfiguration
             .Ignore(dest => dest.CreatedAt)
             .Ignore(dest => dest.UpdatedAt)
             .Ignore(dest => dest.IsActive)
-            .Ignore(dest => dest.Shop);
+            .Ignore(dest => dest.Category);
 
         // ========== Глобальные настройки ==========
         TypeAdapterConfig.GlobalSettings.Default

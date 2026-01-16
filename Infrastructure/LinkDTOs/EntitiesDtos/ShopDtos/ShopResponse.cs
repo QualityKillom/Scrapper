@@ -10,6 +10,4 @@ public record ShopResponse(
     string Domain,
     bool IsActive,
     DateTime CreatedAt,
-    DateTime UpdatedAt,
-    Guid SettingId,
-    string Pattern);
+    DateTime UpdatedAt);

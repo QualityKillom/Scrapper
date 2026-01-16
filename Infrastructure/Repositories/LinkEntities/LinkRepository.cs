@@ -49,7 +49,6 @@ public class LinkRepository
     {
         var links = await _context.Set<Link>()
             .Include(l => l.Shop)
-            .ThenInclude(s => s.Setting)
             .Include(l => l.Category)
             .Include(l => l.LinkType)
             .AsNoTracking()
@@ -62,13 +61,13 @@ public class LinkRepository
                 l.Shop.Id,
                 l.Shop.Name,
                 l.Shop.Domain,
-                l.Shop.IsActive,
-                l.Shop.Setting?.Pattern ?? "N/A"
+                l.Shop.IsActive
             ) : null,
             l.Category != null ? new CategoryResponseWeb(
                 l.Category.Id,
                 l.Category.Name,
-                l.Category.IsActive
+                l.Category.IsActive,
+                l.Category.Setting.Pattern
             ) : null,
             l.LinkType != null ? new LinkTypeResponseWeb(
                 l.LinkType.Id,

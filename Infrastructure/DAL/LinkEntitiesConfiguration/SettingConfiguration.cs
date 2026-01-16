@@ -27,5 +27,9 @@ public class SettingConfiguration : IEntityTypeConfiguration<Setting>
         b.HasIndex(x => x.Pattern)
             .IsUnique();
         
+        b.HasOne(s => s.Category)
+            .WithMany(c => c.Settings)
+            .HasForeignKey(s => s.CategoryId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 }

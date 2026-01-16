@@ -11,6 +11,10 @@ public class Category
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
     
+    public Guid SettingId { get; private set; }
+    public Setting Setting { get; private set; } = null!;
+    public ICollection<Setting> Settings { get; private set; } = new List<Setting>();
+    
     private readonly List<Link> _links = new();
     public IReadOnlyCollection<Link> Links => _links;
     private readonly List<Component> _components = new();
