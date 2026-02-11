@@ -17,7 +17,7 @@ public class CategoryRepository
         // 1. Создаём Category
         var setting = new Setting(request.Pattern);
 
-        var category = new Category(request.Name);
+        var category = new Category(request.Name, setting.Id);
 
         // 2. Добавляем в контекст
         _context.Set<Category>().Add(category);

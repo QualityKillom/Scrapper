@@ -246,11 +246,11 @@ public class AdminPageController : Controller
 
     // ==================== КАТЕГОРИИ ====================
     [HttpPost]
-    public async Task<IActionResult> CreateCategory(string name)
+    public async Task<IActionResult> CreateCategory(string name, Guid settingId)
     {
         try
         {
-            var category = new Category(name);
+            var category = new Category(name, settingId);
             _context.Set<Category>().Add(category);
             await _context.SaveChangesAsync();
             TempData["SuccessMessage"] = "Категория успешно добавлена!";

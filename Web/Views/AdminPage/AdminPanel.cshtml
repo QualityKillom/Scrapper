@@ -25,9 +25,9 @@
         <button class="tab-btn" onclick="switchTab('pattern')">
             <i class="fas fa-project-diagram"></i> Паттерны
         </button>
-        <button class="tab-btn" onclick="switchTab('settings')">
-            <i class="fas fa-cog"></i> Настройки
-        </button>
+        @* <button class="tab-btn" onclick="switchTab('settings')"> *@
+        @*     <i class="fas fa-cog"></i> Настройки *@
+        @* </button> *@
     </div>
 
     @if (TempData["SuccessMessage"] != null)
@@ -84,5 +84,4 @@
             event.target.closest('.tab-btn').classList.add('active');
         }
     </script>
-}
 }
