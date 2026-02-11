@@ -1,67 +1,102 @@
-﻿@model Web.Models.Pages.AdminPanelViewModel 
+﻿@model Web.Models.Pages.AdminPanelViewModel
 <!-- ==================== ВКЛАДКА: ПАТТЕРНЫ ==================== -->
-        <!-- Форма добавления паттерн -->
-        <div class="section">
-            <h2><i class="fas fa-plus-circle"></i> Добавить новый паттерн</h2>
-            <form asp-action="CreatePattern" method="post" class="admin-form">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="pattern">Паттерн:</label>
-                        <input type="text" name="Pattern" id="pattern" class="form-control" placeholder="Например: <north>" required>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> Добавить Паттерн
-                </button>
-            </form>
+<div class="section">
+    <h2><i class="fas fa-plus-circle"></i> Добавить новый паттерн</h2>
+    <form asp-action="CreatePattern" method="post" class="admin-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="pattern">Паттерн:</label>
+                <input type="text" name="Pattern" id="pattern" class="form-control"
+                       placeholder="Например: <north>" required>
+            </div>
         </div>
 
-        <!-- Список типов ссылок -->
-        <div class="section">
-            <h2><i class="fas fa-list"></i> Список Паттернов</h2>
-            @if (Model.Settings == null || !Model.Settings.Any())
-            {
-                <div class="alert alert-info">
-                    <i class="fas fa-info-circle"></i>
-                    <div>
-                        <strong>Нет паттернов</strong>
-                        <p style="margin: 10px 0 0 0;">Добавьте паттерн через форму выше.</p>
-                    </div>
-                </div>
-            }
-            else
-            {
-                <div class="table-responsive">
-                    <table class="admin-table">
-                        <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Название</th>
-                            <th>Описание</th>
-                            <th>Действия</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach (var setting in Model.Settings)
-                        {
-                            <tr>
-                                <td><span class="id-badge">@setting.Id.ToString().Substring(0, 8)...</span></td>
-                                <td>@setting.Pattern</td>
-                                <td>
-                                    <div class="action-buttons">
-                                        <form asp-action="DeletePattern" asp-route-id="@setting.Id" method="post" style="display: inline;"
-                                              onsubmit="return confirm('Удалить тип ссылки?');">
-                                            <button type="submit" class="btn btn-sm btn-danger" title="Удалить">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        }
-                        </tbody>
-                    </table>
-                </div>
-            }
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Добавить Паттерн
+        </button>
+    </form>
+</div>
+
+<!-- Список паттернов -->
+<div class="section">
+    <h2><i class="fas fa-list"></i> Список Паттернов</h2>
+    @if (Model.Settings == null || !Model.Settings.Any())
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            <div>
+                <strong>Нет паттернов</strong>
+                <p style="margin: 10px 0 0 0;">Добавьте паттерн через форму выше.</p>
+            </div>
         </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Паттерн</th>
+                    <th>Активно</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var setting in Model.Settings)
+                {
+                    <tr>
+                        <td><span class="id-badge">@setting.Id.ToString().Substring(0, 8)...</span></td>
+                        <td>
+                            <code style="background: rgba(0, 191, 255, 0.1); color: #00bfff; padding: 4px 10px; border-radius: 4px; font-size: 12px;">
+                                @setting.Pattern
+                            </code>
+                        </td>
+                        <td>
+                            @if (setting.IsActive)
+                            {
+                                <span class="badge badge-success">
+                                    <i class="fas fa-check"></i> Активен
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-secondary">
+                                    <i class="fas fa-times"></i> Неактивен
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                @if (setting.IsActive)
+                                {
+                                    <form asp-action="DeactivatePattern" asp-route-id="@setting.Id" method="post" style="display: inline;">
+                                        <button type="submit" class="btn btn-sm btn-secondary" title="Деактивировать">
+                                            <i class="fas fa-pause"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="ActivatePattern" asp-route-id="@setting.Id" method="post" style="display: inline;">
+                                        <button type="submit" class="btn btn-sm btn-success" title="Активировать">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                    </form>
+                                }
+
+                                <form asp-action="DeletePattern" asp-route-id="@setting.Id" method="post" style="display: inline;"
+                                      onsubmit="return confirm('Удалить паттерн?');">
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Удалить">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

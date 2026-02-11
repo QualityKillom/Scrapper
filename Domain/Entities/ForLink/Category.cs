@@ -17,12 +17,14 @@ public class Category
     
     private readonly List<Link> _links = new();
     public IReadOnlyCollection<Link> Links => _links;
+    
     private readonly List<Component> _components = new();
     public IReadOnlyCollection<Component> Components => _components.AsReadOnly();
 
-    public Category(string name)
+    public Category(string name, Guid settingId)
     {
         SetName(name);
+        SettingId = settingId;
     }
 
     public void SetName(string name)
@@ -33,6 +35,7 @@ public class Category
         Name = name;
         Touch();
     }
+    
     public void Activate()
     {
         IsActive = true;

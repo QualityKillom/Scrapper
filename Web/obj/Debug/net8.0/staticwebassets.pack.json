@@ -1,471 +1,471 @@
 {
   "Files": [
     {
-      "Id": "D:\\Scrapper\\Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Web.bundle.scp.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Web.bundle.scp.css",
       "PackagePath": "staticwebassets\\Web.bundle.scp.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\Image\\logo-w.svg",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\Image\\logo-w.svg",
       "PackagePath": "staticwebassets\\Image\\logo-w.svg"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\AlreadyBuilds.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\AlreadyBuilds.css",
       "PackagePath": "staticwebassets\\css\\AlreadyBuilds.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\Auth.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Auth.css",
       "PackagePath": "staticwebassets\\css\\Auth.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\Benchmarks.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Benchmarks.css",
       "PackagePath": "staticwebassets\\css\\Benchmarks.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\BuilderPc.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\BuilderPc.css",
       "PackagePath": "staticwebassets\\css\\BuilderPc.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\Forum.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Forum.css",
       "PackagePath": "staticwebassets\\css\\Forum.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\Guids.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Guids.css",
       "PackagePath": "staticwebassets\\css\\Guids.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\Header.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Header.css",
       "PackagePath": "staticwebassets\\css\\Header.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\Products.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Products.css",
       "PackagePath": "staticwebassets\\css\\Products.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\Trends.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Trends.css",
       "PackagePath": "staticwebassets\\css\\Trends.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\admin.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\admin.css",
       "PackagePath": "staticwebassets\\css\\admin.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\css\\site.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\favicon.ico",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\favicon.ico",
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\js\\AlreadyBuilds.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\AlreadyBuilds.js",
       "PackagePath": "staticwebassets\\js\\AlreadyBuilds.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\js\\Benchmarks.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Benchmarks.js",
       "PackagePath": "staticwebassets\\js\\Benchmarks.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\js\\BuilderPc.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\BuilderPc.js",
       "PackagePath": "staticwebassets\\js\\BuilderPc.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\js\\Forum.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Forum.js",
       "PackagePath": "staticwebassets\\js\\Forum.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\js\\Guids.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Guids.js",
       "PackagePath": "staticwebassets\\js\\Guids.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\js\\Header.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Header.js",
       "PackagePath": "staticwebassets\\js\\Header.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\js\\Products.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Products.js",
       "PackagePath": "staticwebassets\\js\\Products.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\js\\Trends.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Trends.js",
       "PackagePath": "staticwebassets\\js\\Trends.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\js\\admin.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\admin.js",
       "PackagePath": "staticwebassets\\js\\admin.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\LICENSE",
       "PackagePath": "staticwebassets\\lib\\bootstrap"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\HELP-US-OUT.txt",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\HELP-US-OUT.txt",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\HELP-US-OUT.txt"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\css\\font-awesome.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\css\\font-awesome.css",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\css\\font-awesome.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\css\\font-awesome.min.css",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\css\\font-awesome.min.css",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\css\\font-awesome.min.css"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\FontAwesome.otf",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\FontAwesome.otf",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\fonts\\FontAwesome.otf"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.eot",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.eot",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.eot"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.svg",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.svg",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.svg"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.ttf",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.ttf",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.ttf"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff2",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff2",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff2"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\animated.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\animated.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\animated.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\bordered-pulled.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\bordered-pulled.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\bordered-pulled.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\core.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\core.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\core.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\fixed-width.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\fixed-width.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\fixed-width.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\font-awesome.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\font-awesome.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\font-awesome.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\icons.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\icons.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\icons.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\larger.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\larger.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\larger.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\list.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\list.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\list.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\mixins.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\mixins.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\mixins.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\path.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\path.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\path.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\rotated-flipped.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\rotated-flipped.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\rotated-flipped.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\screen-reader.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\screen-reader.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\screen-reader.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\stacked.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\stacked.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\stacked.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\variables.less",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\variables.less",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\less\\variables.less"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_animated.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_animated.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_animated.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_bordered-pulled.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_bordered-pulled.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_bordered-pulled.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_core.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_core.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_core.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_fixed-width.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_fixed-width.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_fixed-width.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_icons.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_icons.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_icons.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_larger.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_larger.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_larger.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_list.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_list.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_list.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_mixins.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_mixins.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_mixins.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_path.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_path.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_path.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_rotated-flipped.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_rotated-flipped.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_rotated-flipped.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_screen-reader.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_screen-reader.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_screen-reader.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_stacked.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_stacked.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_stacked.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_variables.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_variables.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\_variables.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\font-awesome.scss",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\font-awesome.scss",
       "PackagePath": "staticwebassets\\lib\\font-awesome-4.7.0\\scss\\font-awesome.scss"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery\\LICENSE.txt",
       "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
     },
     {
-      "Id": "D:\\Scrapper\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "Id": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
     },
     {
