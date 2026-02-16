@@ -1,4 +1,4 @@
-﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
+﻿namespace Contracts.ShopDtos;
 
 public record UpdateShopRequest(
     string? Name,

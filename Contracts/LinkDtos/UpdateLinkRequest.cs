@@ -1,4 +1,4 @@
-﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
+﻿namespace Contracts.LinkDtos;
 
 public record UpdateLinkRequest(
     string? Url, 

@@ -1,4 +1,4 @@
-﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkTypeDtos;
+﻿namespace Contracts.LinkTypeDtos;
 
 public record LinkTypeResponse(
     Guid Id,

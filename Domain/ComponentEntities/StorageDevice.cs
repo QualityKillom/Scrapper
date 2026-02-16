@@ -1,4 +1,4 @@
-﻿namespace Domain.Entities;
+﻿namespace Domain.ComponentEntities;
 
 public class StorageDevice
 {

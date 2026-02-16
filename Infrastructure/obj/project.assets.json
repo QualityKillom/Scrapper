@@ -1186,6 +1186,20 @@
           "buildTransitive/net6.0/_._": {}
         }
       },
+      "Contracts/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "Domain": "1.0.0",
+          "Mapster": "9.0.0-pre01"
+        },
+        "compile": {
+          "bin/placeholder/Contracts.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Contracts.dll": {}
+        }
+      },
       "Domain/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v8.0",
@@ -3420,6 +3434,11 @@
         "useSharedDesignerContext.txt"
       ]
     },
+    "Contracts/1.0.0": {
+      "type": "project",
+      "path": "../Contracts/Contracts.csproj",
+      "msbuildProject": "../Contracts/Contracts.csproj"
+    },
     "Domain/1.0.0": {
       "type": "project",
       "path": "../Domain/Domain.csproj",
@@ -3430,6 +3449,7 @@
     "net8.0": [
       "AutoMapper.Collection >= 12.0.0",
       "AutoMapper.Extensions.Microsoft.DependencyInjection >= 12.0.1",
+      "Contracts >= 1.0.0",
       "Domain >= 1.0.0",
       "Mapster >= 9.0.0-pre01",
       "Mapster.Core >= 9.0.0-pre01",
@@ -3467,6 +3487,9 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
+            "C:\\Users\\User\\RiderProjects\\Scrapper\\Contracts\\Contracts.csproj": {
+              "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Contracts\\Contracts.csproj"
+            },
             "C:\\Users\\User\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
               "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Domain\\Domain.csproj"
             }

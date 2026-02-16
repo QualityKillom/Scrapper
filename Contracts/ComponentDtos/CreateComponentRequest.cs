@@ -1,4 +1,4 @@
-﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ComponentDtos;
+﻿namespace Contracts.ComponentDtos;
 
 public record CreateComponentRequest(
     Guid ShopId,

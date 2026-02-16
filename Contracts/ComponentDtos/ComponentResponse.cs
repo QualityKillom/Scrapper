@@ -1,4 +1,4 @@
-﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ComponentDtos;
+﻿namespace Contracts.ComponentDtos;
 
 public record ComponentResponse(Guid Id, 
     Guid ShopId, 

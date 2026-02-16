@@ -1,5 +1,4 @@
-﻿using Domain.Entities.ForLink;
-namespace Infrastructure_Scrapper.DAL
+﻿namespace Infrastructure_Scrapper.DAL
 {
     public class ServiceDbContext : DbContext
     {
