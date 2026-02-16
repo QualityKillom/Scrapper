@@ -1,7 +1,4 @@
-﻿using Domain.Entities.ForLink;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
-using Mapster;
+﻿using Contracts.ShopDtos;
 
 namespace Infrastructure_Scrapper.Repositories.LinkEntities;
 

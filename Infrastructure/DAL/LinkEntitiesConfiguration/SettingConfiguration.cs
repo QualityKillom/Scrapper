@@ -1,6 +1,4 @@
-﻿using Domain.Entities.ForLink;
-
-namespace Infrastructure_Scrapper.DAL.LinkEntitiesConfiguration;
+﻿namespace Infrastructure_Scrapper.DAL.LinkEntitiesConfiguration;
 
 public class SettingConfiguration : IEntityTypeConfiguration<Setting>
 {

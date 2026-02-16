@@ -1,11 +1,11 @@
 ﻿using System.Diagnostics;
+using Contracts.CategoryDtos;
+using Contracts.LinkDtos;
+using Contracts.LinkTypeDtos;
+using Contracts.SettingDtos;
+using Contracts.ShopDtos;
 using Domain.Entities.ForLink;
 using Infrastructure_Scrapper.DAL;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkTypeDtos;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.SettingDtos;
 using Infrastructure_Scrapper.Repositories.LinkEntities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;

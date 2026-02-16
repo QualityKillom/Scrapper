@@ -1,6 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-
-namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
+﻿namespace Contracts.CategoryDtos;
 
 public record CategoryResponse(
     Guid Id,

@@ -1,5 +1,6 @@
-﻿using Infrastructure_Scrapper.LinkDTOs;
+﻿using Contracts;
 using Mapster;
+using Web.LinkDTOs;
 
 namespace Web;
 

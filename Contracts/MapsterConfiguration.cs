@@ -1,13 +1,4 @@
-﻿using Domain.Entities.ForLink;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ComponentDtos;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkDtos;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.LinkTypeDtos;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.SettingDtos;
-using Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.ShopDtos;
-using Mapster;
-
-namespace Infrastructure_Scrapper.LinkDTOs;
+﻿namespace Contracts;
 
 public class MapsterConfiguration
 {

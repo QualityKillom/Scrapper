@@ -1,4 +1,4 @@
-﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.CategotyDtos;
+﻿namespace Contracts.CategoryDtos;
 
 public record CreateCategoryRequest(
     string? Name,

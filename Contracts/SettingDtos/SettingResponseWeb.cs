@@ -1,4 +1,4 @@
-﻿namespace Infrastructure_Scrapper.LinkDTOs.EntitiesDtos.SettingDtos;
+﻿namespace Contracts.SettingDtos;
 
 public record SettingResponseWeb(
     Guid Id,

@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web", "Web\Web.csproj", "{E
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTest", "UnitTest\UnitTest.csproj", "{50203272-8CEC-4F71-8643-C5AB07E0307D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Contracts", "Contracts\Contracts.csproj", "{6CD04CB2-A11B-4318-9B5A-978C0A000650}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -31,6 +33,10 @@ Global
 		{50203272-8CEC-4F71-8643-C5AB07E0307D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{50203272-8CEC-4F71-8643-C5AB07E0307D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{50203272-8CEC-4F71-8643-C5AB07E0307D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6CD04CB2-A11B-4318-9B5A-978C0A000650}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CD04CB2-A11B-4318-9B5A-978C0A000650}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CD04CB2-A11B-4318-9B5A-978C0A000650}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CD04CB2-A11B-4318-9B5A-978C0A000650}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 	EndGlobalSection
