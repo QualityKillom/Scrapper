@@ -52,3 +52,5 @@ C:\Users\User\RiderProjects\Scrapper\Infrastructure\obj\Debug\net8.0\refint\Infr
 C:\Users\User\RiderProjects\Scrapper\Infrastructure\obj\Debug\net8.0\Infrastructure.pdb
 C:\Users\User\RiderProjects\Scrapper\Infrastructure\obj\Debug\net8.0\Infrastructure.genruntimeconfig.cache
 C:\Users\User\RiderProjects\Scrapper\Infrastructure\obj\Debug\net8.0\ref\Infrastructure.dll
+C:\Users\User\RiderProjects\Scrapper\Infrastructure\bin\Debug\net8.0\Contracts.dll
+C:\Users\User\RiderProjects\Scrapper\Infrastructure\bin\Debug\net8.0\Contracts.pdb
