@@ -1087,3 +1087,7 @@ C:\Users\User\RiderProjects\Scrapper\Web\obj\Debug\net8.0\refint\Web.dll
 C:\Users\User\RiderProjects\Scrapper\Web\obj\Debug\net8.0\Web.pdb
 C:\Users\User\RiderProjects\Scrapper\Web\obj\Debug\net8.0\Web.genruntimeconfig.cache
 C:\Users\User\RiderProjects\Scrapper\Web\obj\Debug\net8.0\ref\Web.dll
+C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\FluentAssertions.dll
+C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\FluentValidation.dll
+C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Contracts.dll
+C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Contracts.pdb

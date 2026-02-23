@@ -1,10 +1,9 @@
 ﻿using Contracts;
 using Mapster;
-using Web.LinkDTOs;
 
 namespace Web;
 
-public class ProgramSetup
+public class ProgramSetup   
 {
     public static void ConfigureMapster(WebApplicationBuilder builder)
     {

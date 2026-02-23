@@ -6,3 +6,4 @@ global using Contracts.CategoryDtos;
 global using Contracts.ComponentDtos;
 global using Contracts.LinkDtos;
 global using Contracts.SettingDtos;
+global using FluentValidation;
