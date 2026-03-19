@@ -1,127 +1,486 @@
-﻿@{
-ViewData["Title"] = "Форум — PC Builder";
+@{
+    ViewData["Title"] = "Форум — PC Builder";
 }
 
-<div class="forum-container">
-    <!-- Заголовок -->
+<div class="forum-page">
+
+    <!-- ===== FORUM HEADER ===== -->
     <div class="forum-header">
-        <h1 class="header-title">
-            <i class="fas fa-comments"></i> Форум сообщества
-        </h1>
-        <p class="header-subtitle">Обсуди сборки, поделись опытом, найди помощь</p>
-    </div>
-
-    <!-- Поиск и создание темы -->
-    <div class="forum-controls">
-        <div class="search-bar">
-            <input type="text" id="forum-search" placeholder="Поиск по темам...">
-            <i class="fas fa-search"></i>
-        </div>
-        <a href="@Url.Action("CreateThread", "Forum")" class="btn btn-primary btn-new-thread">
+        <h1 class="forum-header__title">Форум сообщества</h1>
+        <button class="filter-btn active" id="btn-open-new-thread" onclick="document.getElementById('new-thread-modal').classList.add('open')">
             <i class="fas fa-plus"></i> Новая тема
-        </a>
+        </button>
     </div>
 
-    <!-- Категории форума -->
+    <!-- ===== CATEGORY PILLS ===== -->
     <div class="forum-categories">
-        <button class="category-btn active" data-category="all">Все</button>
-        <button class="category-btn" data-category="builds">Сборки</button>
-        <button class="category-btn" data-category="hardware">Железо</button>
-        <button class="category-btn" data-category="software">Софт</button>
-        <button class="category-btn" data-category="troubleshooting">Проблемы</button>
+        <button class="forum-cat-btn active" data-cat="all">
+            <i class="fas fa-th-large"></i> Все
+        </button>
+        <button class="forum-cat-btn" data-cat="builds">
+            <i class="fas fa-desktop"></i> Сборки
+        </button>
+        <button class="forum-cat-btn" data-cat="help">
+            <i class="fas fa-question-circle"></i> Помощь
+        </button>
+        <button class="forum-cat-btn" data-cat="deals">
+            <i class="fas fa-tag"></i> Скидки
+        </button>
+        <button class="forum-cat-btn" data-cat="hardware">
+            <i class="fas fa-microchip"></i> Железо
+        </button>
+        <button class="forum-cat-btn" data-cat="software">
+            <i class="fas fa-code"></i> Софт
+        </button>
     </div>
 
-    <!-- Список тем -->
-    <section class="threads-list">
-        <div class="thread-card" data-category="builds" data-tags="gaming,ryzen,rtx">
-            <div class="thread-header">
-                <h3>Лучшая сборка для 4K гейминга в 2025</h3>
-                <span class="thread-author">CyberBuilder</span>
-                <span class="thread-date">01.11.2025</span>
-            </div>
-            <div class="thread-content">
-                <p>Ребята, собрал ПК на Ryzen 7 7800X3D + RTX 4080. Делюсь впечатлениями и бенчмарками...</p>
-                <div class="thread-stats">
-                    <span><i class="fas fa-comment"></i> 42 ответа</span>
-                    <span><i class="fas fa-eye"></i> 1.2k просмотров</span>
-                    <span class="thread-likes"><i class="fas fa-heart"></i> 89</span>
-                </div>
-            </div>
-            <div class="thread-actions">
-                <a href="@Url.Action("Thread", "Forum", new { id = "4k-gaming-2025" })" class="btn btn-primary btn-small">Читать</a>
-                <button class="btn btn-like"><i class="fas fa-heart"></i> Лайк</button>
-            </div>
-        </div>
-        <div class="thread-card" data-category="hardware" data-tags="ssd,cooling">
-            <div class="thread-header">
-                <h3>Какой SSD выбрать для быстрой загрузки?</h3>
-                <span class="thread-author">TechNinja</span>
-                <span class="thread-date">31.10.2025</span>
-            </div>
-            <div class="thread-content">
-                <p>Смотрю на NVMe SSD: Samsung 990 Pro vs Kingston KC3000. Что лучше для игр и работы?</p>
-                <div class="thread-stats">
-                    <span><i class="fas fa-comment"></i> 18 ответа</span>
-                    <span><i class="fas fa-eye"></i> 780 просмотров</span>
-                    <span class="thread-likes"><i class="fas fa-heart"></i> 45</span>
-                </div>
-            </div>
-            <div class="thread-actions">
-                <a href="@Url.Action("Thread", "Forum", new { id = "ssd-choice" })" class="btn btn-primary btn-small">Читать</a>
-                <button class="btn btn-like"><i class="fas fa-heart"></i> Лайк</button>
-            </div>
-        </div>
-        <div class="thread-card" data-category="troubleshooting" data-tags="crash,overheating">
-            <div class="thread-header">
-                <h3>ПК выключается во время игр</h3>
-                <span class="thread-author">NoobTech</span>
-                <span class="thread-date">30.10.2025</span>
-            </div>
-            <div class="thread-content">
-                <p>Собрал ПК на i5-13400F + RTX 3060, но он крашится в Cyberpunk. Температура CPU 85°C...</p>
-                <div class="thread-stats">
-                    <span><i class="fas fa-comment"></i> 25 ответа</span>
-                    <span><i class="fas fa-eye"></i> 950 просмотров</span>
-                    <span class="thread-likes"><i class="fas fa-heart"></i> 62</span>
-                </div>
-            </div>
-            <div class="thread-actions">
-                <a href="@Url.Action("Thread", "Forum", new { id = "pc-crash" })" class="btn btn-primary btn-small">Читать</a>
-                <button class="btn btn-like"><i class="fas fa-heart"></i> Лайк</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Модальное окно создания темы -->
-    <div class="modal" id="create-thread-modal">
-        <div class="modal-content">
-            <span class="modal-close">×</span>
-            <h3>Создать новую тему</h3>
-            <form id="create-thread-form">
-                <div class="form-group">
-                    <label for="thread-title">Заголовок</label>
-                    <input type="text" id="thread-title" placeholder="Назови свою тему" required>
-                </div>
-                <div class="form-group">
-                    <label for="thread-category">Категория</label>
-                    <select id="thread-category" required>
-                        <option value="builds">Сборки</option>
-                        <option value="hardware">Железо</option>
-                        <option value="software">Софт</option>
-                        <option value="troubleshooting">Проблемы</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="thread-content">Сообщение</label>
-                    <textarea id="thread-content" placeholder="Опиши свою тему..." required></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="thread-tags">Теги (через запятую)</label>
-                    <input type="text" id="thread-tags" placeholder="например: gaming, cpu, ssd">
-                </div>
-                <button type="submit" class="btn btn-primary">Опубликовать</button>
-            </form>
-        </div>
+    <!-- ===== SEARCH BAR ===== -->
+    <div class="forum-search">
+        <i class="fas fa-search forum-search__icon"></i>
+        <input type="text" id="forum-search-input" class="forum-search__input" placeholder="Поиск по темам..." autocomplete="off">
+        <button class="forum-search__filter-btn" title="Фильтры">
+            <i class="fas fa-sliders-h"></i>
+        </button>
     </div>
-    <div class="overlay" id="modal-overlay"></div>
+
+    <!-- ===== MAIN LAYOUT (threads + sidebar) ===== -->
+    <div class="forum-layout">
+
+        <!-- ── Thread list ── -->
+        <main>
+            <div class="thread-list" id="thread-list">
+
+                <!-- Thread 1 — pinned, hot -->
+                <article class="thread-card pinned hot" data-cat="builds">
+                    <!-- Vote column -->
+                    <div class="thread-votes">
+                        <button class="thread-votes__btn" title="Голос вверх"><i class="fas fa-chevron-up"></i></button>
+                        <span class="thread-votes__count">89</span>
+                        <button class="thread-votes__btn" title="Голос вниз"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+
+                    <!-- Avatar -->
+                    <div class="thread-avatar-wrapper">
+                        <img src="https://ui-avatars.com/api/?name=CyberBuilder&background=39ff14&color=000&size=40" alt="CyberBuilder">
+                    </div>
+
+                    <!-- Content -->
+                    <div class="thread-content">
+                        <a href="@Url.Action("Thread", "Forum", new { id = "4k-gaming-2025" })" style="text-decoration:none">
+                            <h3 class="thread-title">Лучшая сборка для 4K-гейминга в 2025 — Ryzen 7 7800X3D + RTX 4080</h3>
+                        </a>
+
+                        <div class="thread-tags">
+                            <span class="thread-tag thread-tag--build">Сборка</span>
+                            <span class="thread-tag thread-tag--default">gaming</span>
+                            <span class="thread-tag thread-tag--default">ryzen</span>
+                            <span class="thread-tag thread-tag--default">rtx</span>
+                        </div>
+
+                        <div class="thread-meta">
+                            <span class="thread-meta__item">
+                                <i class="fas fa-user"></i> CyberBuilder
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-clock"></i> 01.11.2025
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-comment"></i> 42 ответа
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-eye"></i> 1.2k просмотров
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Thread 2 — help -->
+                <article class="thread-card" data-cat="help">
+                    <div class="thread-votes">
+                        <button class="thread-votes__btn"><i class="fas fa-chevron-up"></i></button>
+                        <span class="thread-votes__count">45</span>
+                        <button class="thread-votes__btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+
+                    <div class="thread-avatar-wrapper">
+                        <img src="https://ui-avatars.com/api/?name=TechNinja&background=f97316&color=fff&size=40" alt="TechNinja">
+                    </div>
+
+                    <div class="thread-content">
+                        <a href="@Url.Action("Thread", "Forum", new { id = "ssd-choice" })" style="text-decoration:none">
+                            <h3 class="thread-title">Какой SSD выбрать для быстрой загрузки? Samsung 990 Pro vs Kingston KC3000</h3>
+                        </a>
+
+                        <div class="thread-tags">
+                            <span class="thread-tag thread-tag--help">Помощь</span>
+                            <span class="thread-tag thread-tag--default">ssd</span>
+                            <span class="thread-tag thread-tag--default">nvme</span>
+                        </div>
+
+                        <div class="thread-meta">
+                            <span class="thread-meta__item">
+                                <i class="fas fa-user"></i> TechNinja
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-clock"></i> 31.10.2025
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-comment"></i> 18 ответов
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-eye"></i> 780 просмотров
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Thread 3 — help / hot -->
+                <article class="thread-card hot" data-cat="help">
+                    <div class="thread-votes">
+                        <button class="thread-votes__btn"><i class="fas fa-chevron-up"></i></button>
+                        <span class="thread-votes__count">62</span>
+                        <button class="thread-votes__btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+
+                    <div class="thread-avatar-wrapper">
+                        <img src="https://ui-avatars.com/api/?name=NoobTech&background=a855f7&color=fff&size=40" alt="NoobTech">
+                    </div>
+
+                    <div class="thread-content">
+                        <a href="@Url.Action("Thread", "Forum", new { id = "pc-crash" })" style="text-decoration:none">
+                            <h3 class="thread-title">ПК выключается во время игр — i5-13400F + RTX 3060, температура CPU 85°C</h3>
+                        </a>
+
+                        <div class="thread-tags">
+                            <span class="thread-tag thread-tag--help">Помощь</span>
+                            <span class="thread-tag thread-tag--default">crash</span>
+                            <span class="thread-tag thread-tag--default">overheating</span>
+                        </div>
+
+                        <div class="thread-meta">
+                            <span class="thread-meta__item">
+                                <i class="fas fa-user"></i> NoobTech
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-clock"></i> 30.10.2025
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-comment"></i> 25 ответов
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-eye"></i> 950 просмотров
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Thread 4 — deals -->
+                <article class="thread-card" data-cat="deals">
+                    <div class="thread-votes">
+                        <button class="thread-votes__btn"><i class="fas fa-chevron-up"></i></button>
+                        <span class="thread-votes__count">31</span>
+                        <button class="thread-votes__btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+
+                    <div class="thread-avatar-wrapper">
+                        <img src="https://ui-avatars.com/api/?name=DealHunter&background=39ff14&color=000&size=40" alt="DealHunter">
+                    </div>
+
+                    <div class="thread-content">
+                        <a href="@Url.Action("Thread", "Forum", new { id = "rtx4070-sale" })" style="text-decoration:none">
+                            <h3 class="thread-title">RTX 4070 со скидкой 20% — Ситилинк, акция до конца ноября</h3>
+                        </a>
+
+                        <div class="thread-tags">
+                            <span class="thread-tag thread-tag--deal">Скидка</span>
+                            <span class="thread-tag thread-tag--default">gpu</span>
+                            <span class="thread-tag thread-tag--default">nvidia</span>
+                        </div>
+
+                        <div class="thread-meta">
+                            <span class="thread-meta__item">
+                                <i class="fas fa-user"></i> DealHunter
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-clock"></i> 29.10.2025
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-comment"></i> 9 ответов
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-eye"></i> 540 просмотров
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Thread 5 — builds -->
+                <article class="thread-card" data-cat="builds">
+                    <div class="thread-votes">
+                        <button class="thread-votes__btn"><i class="fas fa-chevron-up"></i></button>
+                        <span class="thread-votes__count">17</span>
+                        <button class="thread-votes__btn"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+
+                    <div class="thread-avatar-wrapper">
+                        <img src="https://ui-avatars.com/api/?name=PCMaster&background=3b82f6&color=fff&size=40" alt="PCMaster">
+                    </div>
+
+                    <div class="thread-content">
+                        <a href="@Url.Action("Thread", "Forum", new { id = "budget-build-2025" })" style="text-decoration:none">
+                            <h3 class="thread-title">Бюджетная сборка до 60 000 ₽ в 2025 — что выбрать?</h3>
+                        </a>
+
+                        <div class="thread-tags">
+                            <span class="thread-tag thread-tag--build">Сборка</span>
+                            <span class="thread-tag thread-tag--default">budget</span>
+                            <span class="thread-tag thread-tag--default">intel</span>
+                        </div>
+
+                        <div class="thread-meta">
+                            <span class="thread-meta__item">
+                                <i class="fas fa-user"></i> PCMaster
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-clock"></i> 28.10.2025
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-comment"></i> 33 ответа
+                            </span>
+                            <span class="thread-meta__item">
+                                <i class="fas fa-eye"></i> 1.5k просмотров
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+            </div><!-- /thread-list -->
+        </main>
+
+        <!-- ── Sidebar ── -->
+        <aside class="forum-sidebar">
+
+            <!-- Stats section -->
+            <div class="forum-sidebar__section">
+                <h4 class="forum-sidebar__section-title">Статистика форума</h4>
+                <div class="sidebar-stats">
+                    <div class="sidebar-stat">
+                        <span class="sidebar-stat__value">1 240</span>
+                        <span class="sidebar-stat__label">Тем</span>
+                    </div>
+                    <div class="sidebar-stat">
+                        <span class="sidebar-stat__value">8 430</span>
+                        <span class="sidebar-stat__label">Ответов</span>
+                    </div>
+                    <div class="sidebar-stat">
+                        <span class="sidebar-stat__value">3 120</span>
+                        <span class="sidebar-stat__label">Участников</span>
+                    </div>
+                    <div class="sidebar-stat">
+                        <span class="sidebar-stat__value">47</span>
+                        <span class="sidebar-stat__label">Онлайн</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top posters section -->
+            <div class="forum-sidebar__section">
+                <h4 class="forum-sidebar__section-title">Топ участников</h4>
+
+                <div class="top-poster">
+                    <span class="top-poster__rank">#1</span>
+                    <div class="top-poster__avatar"></div>
+                    <span class="top-poster__name">CyberBuilder</span>
+                    <span class="top-poster__posts">312</span>
+                </div>
+                <div class="top-poster">
+                    <span class="top-poster__rank">#2</span>
+                    <div class="top-poster__avatar"></div>
+                    <span class="top-poster__name">TechNinja</span>
+                    <span class="top-poster__posts">287</span>
+                </div>
+                <div class="top-poster">
+                    <span class="top-poster__rank">#3</span>
+                    <div class="top-poster__avatar"></div>
+                    <span class="top-poster__name">PCMaster</span>
+                    <span class="top-poster__posts">241</span>
+                </div>
+                <div class="top-poster">
+                    <span class="top-poster__rank">#4</span>
+                    <div class="top-poster__avatar"></div>
+                    <span class="top-poster__name">DealHunter</span>
+                    <span class="top-poster__posts">198</span>
+                </div>
+                <div class="top-poster">
+                    <span class="top-poster__rank">#5</span>
+                    <div class="top-poster__avatar"></div>
+                    <span class="top-poster__name">NoobTech</span>
+                    <span class="top-poster__posts">154</span>
+                </div>
+            </div>
+
+            <!-- Recent activity section -->
+            <div class="forum-sidebar__section">
+                <h4 class="forum-sidebar__section-title">Недавняя активность</h4>
+
+                <div class="recent-activity-item">
+                    <div class="recent-activity-item__dot"></div>
+                    <div>
+                        <p class="recent-activity-item__text">CyberBuilder ответил в «Лучшая сборка для 4K»</p>
+                        <p class="recent-activity-item__time">2 минуты назад</p>
+                    </div>
+                </div>
+                <div class="recent-activity-item">
+                    <div class="recent-activity-item__dot"></div>
+                    <div>
+                        <p class="recent-activity-item__text">TechNinja создал новую тему о DDR5</p>
+                        <p class="recent-activity-item__time">15 минут назад</p>
+                    </div>
+                </div>
+                <div class="recent-activity-item">
+                    <div class="recent-activity-item__dot"></div>
+                    <div>
+                        <p class="recent-activity-item__text">DealHunter поделился акцией на RTX 4070</p>
+                        <p class="recent-activity-item__time">1 час назад</p>
+                    </div>
+                </div>
+                <div class="recent-activity-item">
+                    <div class="recent-activity-item__dot"></div>
+                    <div>
+                        <p class="recent-activity-item__text">NoobTech получил помощь с перегревом</p>
+                        <p class="recent-activity-item__time">3 часа назад</p>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+    </div><!-- /forum-layout -->
+
+</div><!-- /forum-page -->
+
+<!-- ===== NEW THREAD MODAL ===== -->
+<div class="modal-backdrop" id="new-thread-modal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2 class="modal-header__title">Создать новую тему</h2>
+            <button class="modal-close-btn" onclick="document.getElementById('new-thread-modal').classList.remove('open')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form id="create-thread-form" action="@Url.Action("CreateThread", "Forum")" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="modal-form-group">
+                <label for="thread-title">Заголовок</label>
+                <input type="text" id="thread-title" name="title" class="modal-input" placeholder="Назови свою тему" required>
+            </div>
+
+            <div class="modal-form-group">
+                <label for="thread-category">Категория</label>
+                <select id="thread-category" name="category" class="modal-select" required>
+                    <option value="" disabled selected>Выбери категорию</option>
+                    <option value="builds">Сборки</option>
+                    <option value="help">Помощь</option>
+                    <option value="deals">Скидки</option>
+                    <option value="hardware">Железо</option>
+                    <option value="software">Софт</option>
+                </select>
+            </div>
+
+            <div class="modal-form-group">
+                <label for="thread-body">Сообщение</label>
+                <textarea id="thread-body" name="body" class="modal-textarea" placeholder="Опиши свою тему подробно..." required></textarea>
+            </div>
+
+            <div class="modal-form-group">
+                <label>Теги</label>
+                <div class="tag-input-area" id="tag-input-area">
+                    <!-- tag chips inserted by JS -->
+                    <input type="text" class="tag-input-area__input" id="tag-input" placeholder="Добавь тег и нажми Enter">
+                </div>
+                <input type="hidden" name="tags" id="tags-hidden">
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="filter-btn" onclick="document.getElementById('new-thread-modal').classList.remove('open')">
+                    Отмена
+                </button>
+                <button type="submit" class="filter-btn active">
+                    <i class="fas fa-paper-plane"></i> Опубликовать
+                </button>
+            </div>
+        </form>
+    </div>
 </div>
+
+@section Scripts {
+<script>
+(function () {
+    // ── Category filter ────────────────────────────────────────────────────
+    document.querySelectorAll('.forum-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.forum-cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const cat = btn.dataset.cat;
+            document.querySelectorAll('.thread-card').forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+            });
+        });
+    });
+
+    // ── Search ─────────────────────────────────────────────────────────────
+    document.getElementById('forum-search-input').addEventListener('input', function () {
+        const q = this.value.toLowerCase();
+        document.querySelectorAll('.thread-card').forEach(card => {
+            const title = card.querySelector('.thread-title').textContent.toLowerCase();
+            card.style.display = title.includes(q) ? '' : 'none';
+        });
+    });
+
+    // ── Vote buttons ───────────────────────────────────────────────────────
+    document.querySelectorAll('.thread-votes__btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.stopPropagation();
+            btn.classList.toggle('active');
+        });
+    });
+
+    // ── Tag input in modal ─────────────────────────────────────────────────
+    const tagInput = document.getElementById('tag-input');
+    const tagArea  = document.getElementById('tag-input-area');
+    const tagsHidden = document.getElementById('tags-hidden');
+    const tags = [];
+
+    tagInput.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ',') return;
+        e.preventDefault();
+        const val = tagInput.value.trim().replace(/,/g, '');
+        if (!val || tags.includes(val)) return;
+        tags.push(val);
+        addTagChip(val);
+        tagInput.value = '';
+        tagsHidden.value = tags.join(',');
+    });
+
+    function addTagChip(label) {
+        const chip = document.createElement('span');
+        chip.className = 'tag-input-area__tag';
+        chip.innerHTML = `${label}<button type="button" title="Удалить тег">&times;</button>`;
+        chip.querySelector('button').addEventListener('click', () => {
+            const idx = tags.indexOf(label);
+            if (idx > -1) tags.splice(idx, 1);
+            chip.remove();
+            tagsHidden.value = tags.join(',');
+        });
+        tagArea.insertBefore(chip, tagInput);
+    }
+
+    // ── Close modal on backdrop click ──────────────────────────────────────
+    document.getElementById('new-thread-modal').addEventListener('click', function (e) {
+        if (e.target === this) this.classList.remove('open');
+    });
+}());
+</script>
+}

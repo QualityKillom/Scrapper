@@ -1,137 +1,586 @@
-﻿@{
+@{
     ViewData["Title"] = "Сборщик ПК — PC Builder";
 }
 
-<div class="builder-container">
-    <!-- Левая панель: Сборка -->
-    <div class="build-panel">
-        <h2 class="panel-title">
-            <i class="fas fa-microchip"></i> Твоя сборка
-        </h2>
-        <div class="build-summary">
-            <div class="component-slot" data-type="cpu">
-                <i class="fas fa-microchip"></i>
-                <span class="slot-name">Процессор</span>
-                <span class="selected-item">—</span>
-                <button class="btn-clear" style="display:none;">×</button>
+<!-- Mobile toggle button (hidden on desktop) -->
+<button class="builder-panel-toggle" id="builder-toggle" aria-expanded="true">
+    <span><i class="fas fa-microchip" style="margin-right:0.5rem;"></i>Твоя сборка</span>
+    <span>
+        <span class="toggle-price" id="toggle-price-display">0 ₽</span>
+        <i class="fas fa-chevron-down toggle-chevron" style="margin-left:0.5rem;"></i>
+    </span>
+</button>
+
+<div class="builder-page">
+
+    <!-- ===== LEFT: BUILDER PANEL ===== -->
+    <aside class="builder-panel" id="builder-panel">
+
+        <!-- Title -->
+        <div class="builder-title">
+            <i class="fas fa-microchip builder-title-icon"></i>
+            Конструктор ПК
+        </div>
+
+        <!-- Component Slots -->
+        <div class="component-slots">
+            <div class="slots-section-label">Компоненты</div>
+
+            <!-- CPU -->
+            <div class="slot" id="slot-cpu" data-type="cpu">
+                <div class="slot-icon"><i class="fas fa-microchip"></i></div>
+                <div class="slot-info">
+                    <span class="slot-name">Процессор</span>
+                    <span class="slot-status">Не выбран</span>
+                </div>
+                <span class="slot-price"></span>
+                <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-            <div class="component-slot" data-type="motherboard">
-                <i class="fas fa-project-diagram"></i>
-                <span class="slot-name">Материнская плата</span>
-                <span class="selected-item">—</span>
-                <button class="btn-clear" style="display:none;">×</button>
+
+            <!-- GPU -->
+            <div class="slot" id="slot-gpu" data-type="gpu">
+                <div class="slot-icon"><i class="fas fa-tv"></i></div>
+                <div class="slot-info">
+                    <span class="slot-name">Видеокарта</span>
+                    <span class="slot-status">Не выбрана</span>
+                </div>
+                <span class="slot-price"></span>
+                <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-            <div class="component-slot" data-type="ram">
-                <i class="fas fa-memory"></i>
-                <span class="slot-name">ОЗУ</span>
-                <span class="selected-item">—</span>
-                <button class="btn-clear" style="display:none;">×</button>
+
+            <!-- RAM -->
+            <div class="slot" id="slot-ram" data-type="ram">
+                <div class="slot-icon"><i class="fas fa-memory"></i></div>
+                <div class="slot-info">
+                    <span class="slot-name">Оперативная память</span>
+                    <span class="slot-status">Не выбрана</span>
+                </div>
+                <span class="slot-price"></span>
+                <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-            <div class="component-slot" data-type="gpu">
-                <i class="fas fa-cubes"></i>
-                <span class="slot-name">Видеокарта</span>
-                <span class="selected-item">—</span>
-                <button class="btn-clear" style="display:none;">×</button>
+
+            <!-- Motherboard -->
+            <div class="slot" id="slot-motherboard" data-type="motherboard">
+                <div class="slot-icon"><i class="fas fa-project-diagram"></i></div>
+                <div class="slot-info">
+                    <span class="slot-name">Материнская плата</span>
+                    <span class="slot-status">Не выбрана</span>
+                </div>
+                <span class="slot-price"></span>
+                <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-            <div class="component-slot" data-type="storage">
-                <i class="fas fa-hdd"></i>
-                <span class="slot-name">Накопитель</span>
-                <span class="selected-item">—</span>
-                <button class="btn-clear" style="display:none;">×</button>
+
+            <!-- Storage -->
+            <div class="slot" id="slot-storage" data-type="storage">
+                <div class="slot-icon"><i class="fas fa-hdd"></i></div>
+                <div class="slot-info">
+                    <span class="slot-name">Накопитель</span>
+                    <span class="slot-status">Не выбран</span>
+                </div>
+                <span class="slot-price"></span>
+                <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-            <div class="component-slot" data-type="psu">
-                <i class="fas fa-plug"></i>
-                <span class="slot-name">Блок питания</span>
-                <span class="selected-item">—</span>
-                <button class="btn-clear" style="display:none;">×</button>
+
+            <!-- PSU -->
+            <div class="slot" id="slot-psu" data-type="psu">
+                <div class="slot-icon"><i class="fas fa-plug"></i></div>
+                <div class="slot-info">
+                    <span class="slot-name">Блок питания</span>
+                    <span class="slot-status">Не выбран</span>
+                </div>
+                <span class="slot-price"></span>
+                <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-            <div class="component-slot" data-type="case">
-                <i class="fas fa-box"></i>
-                <span class="slot-name">Корпус</span>
-                <span class="selected-item">—</span>
-                <button class="btn-clear" style="display:none;">×</button>
+
+            <!-- Cooling -->
+            <div class="slot" id="slot-cooling" data-type="cooling">
+                <div class="slot-icon"><i class="fas fa-fan"></i></div>
+                <div class="slot-info">
+                    <span class="slot-name">Охлаждение</span>
+                    <span class="slot-status">Не выбрано</span>
+                </div>
+                <span class="slot-price"></span>
+                <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Case -->
+            <div class="slot" id="slot-case" data-type="case">
+                <div class="slot-icon"><i class="fas fa-server"></i></div>
+                <div class="slot-info">
+                    <span class="slot-name">Корпус</span>
+                    <span class="slot-status">Не выбран</span>
+                </div>
+                <span class="slot-price"></span>
+                <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
         </div>
 
-        <div class="build-total">
-            <div class="total-price">
-                <span>Итого:</span>
-                <strong id="total-price">0 ₽</strong>
+        <!-- Summary -->
+        <div class="builder-summary">
+            <div class="summary-row">
+                <span class="summary-label">Компонентов</span>
+                <span class="summary-val" id="summary-count">0 / 8</span>
             </div>
-            <div class="compatibility-status">
-                <i id="compat-icon" class="fas fa-exclamation-triangle"></i>
+            <div class="summary-row">
+                <span class="summary-label">Потребление</span>
+                <span class="summary-val" id="summary-tdp">— Вт</span>
+            </div>
+            <div class="total-price">
+                <span class="total-price-label">Итого</span>
+                <span class="total-price-value" id="total-price">0 ₽</span>
+            </div>
+
+            <!-- Compatibility status -->
+            <div class="compatibility-status" id="compatibility-status">
+                <span class="compat-dot"></span>
                 <span id="compat-text">Выберите компоненты</span>
             </div>
         </div>
 
-        <div class="build-actions">
-            <button class="btn btn-primary" id="save-build">
-                <i class="fas fa-save"></i> Сохранить
+        <!-- Actions -->
+        <div class="builder-actions">
+            <button class="builder-btn-primary" id="save-build" disabled>
+                <i class="fas fa-save"></i> Сохранить сборку
             </button>
-            <button class="btn btn-secondary" id="share-build">
+            <button class="builder-btn-outline" id="share-build">
                 <i class="fas fa-share-alt"></i> Поделиться
             </button>
-            <button class="btn btn-danger" id="clear-build">
-                <i class="fas fa-trash"></i> Очистить
+            <button class="builder-btn-outline" id="export-pdf">
+                <i class="fas fa-file-pdf"></i> Экспорт PDF
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===== RIGHT: CATALOG PANEL ===== -->
+    <section class="catalog-panel">
+
+        <!-- Search -->
+        <div class="catalog-search-bar">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="component-search" placeholder="Поиск компонентов..." autocomplete="off">
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="catalog-tabs" id="catalog-tabs">
+            <button class="catalog-tab active" data-tab="cpu">
+                <i class="fas fa-microchip tab-icon"></i>
+                CPU
+                <span class="tab-count">12</span>
+            </button>
+            <button class="catalog-tab" data-tab="gpu">
+                <i class="fas fa-tv tab-icon"></i>
+                GPU
+                <span class="tab-count">18</span>
+            </button>
+            <button class="catalog-tab" data-tab="ram">
+                <i class="fas fa-memory tab-icon"></i>
+                RAM
+                <span class="tab-count">10</span>
+            </button>
+            <button class="catalog-tab" data-tab="motherboard">
+                <i class="fas fa-project-diagram tab-icon"></i>
+                Материнки
+                <span class="tab-count">15</span>
+            </button>
+            <button class="catalog-tab" data-tab="storage">
+                <i class="fas fa-hdd tab-icon"></i>
+                SSD / HDD
+                <span class="tab-count">20</span>
+            </button>
+            <button class="catalog-tab" data-tab="psu">
+                <i class="fas fa-plug tab-icon"></i>
+                БП
+                <span class="tab-count">8</span>
+            </button>
+            <button class="catalog-tab" data-tab="cooling">
+                <i class="fas fa-fan tab-icon"></i>
+                Охлаждение
+                <span class="tab-count">9</span>
+            </button>
+            <button class="catalog-tab" data-tab="case">
+                <i class="fas fa-server tab-icon"></i>
+                Корпуса
+                <span class="tab-count">11</span>
+            </button>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div class="catalog-grid" id="catalog-grid">
+
+            <!-- CPU items (shown by default) -->
+            <div class="catalog-item visible" data-type="cpu" data-id="1" data-price="25990" data-name="Intel Core i5-13400F" data-socket="LGA1700" data-tdp="65">
+                <div class="item-header">
+                    <div class="item-icon-wrap"><i class="fas fa-microchip"></i></div>
+                    <span class="item-name">Intel Core i5-13400F</span>
+                </div>
+                <div class="item-specs">
+                    <div class="item-spec">
+                        <span class="item-spec-label">Ядра</span>
+                        <span class="item-spec-value">10C / 16T</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">Частота</span>
+                        <span class="item-spec-value">2.5 / 4.6 GHz</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">Сокет</span>
+                        <span class="item-spec-value">LGA1700</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">TDP</span>
+                        <span class="item-spec-value">65 Вт</span>
+                    </div>
+                </div>
+                <div class="item-footer">
+                    <span class="item-price">25 990 ₽</span>
+                    <button class="item-add-btn" title="Добавить"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="catalog-item visible" data-type="cpu" data-id="2" data-price="45990" data-name="AMD Ryzen 7 7700X" data-socket="AM5" data-tdp="105">
+                <div class="item-header">
+                    <div class="item-icon-wrap"><i class="fas fa-microchip"></i></div>
+                    <span class="item-name">AMD Ryzen 7 7700X</span>
+                </div>
+                <div class="item-specs">
+                    <div class="item-spec">
+                        <span class="item-spec-label">Ядра</span>
+                        <span class="item-spec-value">8C / 16T</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">Частота</span>
+                        <span class="item-spec-value">4.5 / 5.4 GHz</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">Сокет</span>
+                        <span class="item-spec-value">AM5</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">TDP</span>
+                        <span class="item-spec-value">105 Вт</span>
+                    </div>
+                </div>
+                <div class="item-footer">
+                    <span class="item-price">45 990 ₽</span>
+                    <button class="item-add-btn" title="Добавить"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="catalog-item visible" data-type="cpu" data-id="3" data-price="37490" data-name="Intel Core i7-13700F" data-socket="LGA1700" data-tdp="65">
+                <div class="item-header">
+                    <div class="item-icon-wrap"><i class="fas fa-microchip"></i></div>
+                    <span class="item-name">Intel Core i7-13700F</span>
+                </div>
+                <div class="item-specs">
+                    <div class="item-spec">
+                        <span class="item-spec-label">Ядра</span>
+                        <span class="item-spec-value">16C / 24T</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">Частота</span>
+                        <span class="item-spec-value">2.1 / 5.2 GHz</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">Сокет</span>
+                        <span class="item-spec-value">LGA1700</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">TDP</span>
+                        <span class="item-spec-value">65 Вт</span>
+                    </div>
+                </div>
+                <div class="item-footer">
+                    <span class="item-price">37 490 ₽</span>
+                    <button class="item-add-btn" title="Добавить"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="catalog-item visible" data-type="cpu" data-id="4" data-price="62990" data-name="AMD Ryzen 9 7900X" data-socket="AM5" data-tdp="170">
+                <div class="item-header">
+                    <div class="item-icon-wrap"><i class="fas fa-microchip"></i></div>
+                    <span class="item-name">AMD Ryzen 9 7900X</span>
+                </div>
+                <div class="item-specs">
+                    <div class="item-spec">
+                        <span class="item-spec-label">Ядра</span>
+                        <span class="item-spec-value">12C / 24T</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">Частота</span>
+                        <span class="item-spec-value">4.7 / 5.6 GHz</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">Сокет</span>
+                        <span class="item-spec-value">AM5</span>
+                    </div>
+                    <div class="item-spec">
+                        <span class="item-spec-label">TDP</span>
+                        <span class="item-spec-value">170 Вт</span>
+                    </div>
+                </div>
+                <div class="item-footer">
+                    <span class="item-price">62 990 ₽</span>
+                    <button class="item-add-btn" title="Добавить"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <!-- Empty state (shown when no results) -->
+            <div class="catalog-empty" id="catalog-empty" style="display:none;">
+                <i class="fas fa-search catalog-empty-icon"></i>
+                <span class="catalog-empty-text">Ничего не найдено. Попробуйте изменить запрос.</span>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<!-- ===== SAVE BUILD MODAL ===== -->
+<div class="save-modal-overlay" id="save-modal-overlay">
+    <div class="save-modal">
+        <div class="save-modal-header">
+            <span class="save-modal-title"><i class="fas fa-save" style="margin-right:0.5rem;"></i>Сохранить сборку</span>
+            <button class="save-modal-close" id="save-modal-close" title="Закрыть"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="save-modal-body">
+            <div class="save-modal-field">
+                <label class="save-modal-label">Название сборки</label>
+                <input class="save-modal-input" type="text" id="build-name-input" placeholder="Например: Игровой ПК для 1440p" maxlength="60">
+            </div>
+            <div class="save-modal-field">
+                <label class="save-modal-label">Описание (необязательно)</label>
+                <input class="save-modal-input" type="text" id="build-desc-input" placeholder="Краткое описание сборки...">
+            </div>
+        </div>
+        <div class="save-modal-footer">
+            <button class="builder-btn-outline" id="save-modal-cancel">Отмена</button>
+            <button class="builder-btn-primary" id="save-modal-confirm">
+                <i class="fas fa-check"></i> Сохранить
             </button>
         </div>
     </div>
-
-    <!-- Правая панель: Выбор компонентов -->
-    <div class="catalog-panel">
-        <div class="catalog-header">
-            <h2 class="panel-title">
-                <i class="fas fa-store"></i> Каталог компонентов
-            </h2>
-            <div class="search-bar">
-                <input type="text" id="component-search" placeholder="Поиск...">
-                <i class="fas fa-search"></i>
-            </div>
-        </div>
-
-        <div class="catalog-tabs">
-            <button class="tab-btn active" data-tab="cpu">CPU</button>
-            <button class="tab-btn" data-tab="motherboard">Материнки</button>
-            <button class="tab-btn" data-tab="ram">RAM</button>
-            <button class="tab-btn" data-tab="gpu">GPU</button>
-            <button class="tab-btn" data-tab="storage">SSD/HDD</button>
-            <button class="tab-btn" data-tab="psu">БП</button>
-            <button class="tab-btn" data-tab="case">Корпуса</button>
-        </div>
-
-        <div class="catalog-content">
-            <!-- Пример компонентов (можно подгружать через AJAX) -->
-            <div class="component-card" data-type="cpu" data-id="1" data-price="25990" data-name="Intel Core i5-13400F" data-socket="LGA1700" data-tdp="65">
-                <div class="card-image"><i class="fas fa-microchip"></i></div>
-                <div class="card-info">
-                    <h4>Intel Core i5-13400F</h4>
-                    <p>10 ядер, 3.3 GHz, LGA1700</p>
-                    <span class="price">25 990 ₽</span>
-                </div>
-                <button class="btn-add">Выбрать</button>
-            </div>
-
-            <div class="component-card" data-type="cpu" data-id="2" data-price="45990" data-name="AMD Ryzen 7 7700X" data-socket="AM5" data-tdp="105">
-                <div class="card-image"><i class="fas fa-microchip"></i></div>
-                <div class="card-info">
-                    <h4>AMD Ryzen 7 7700X</h4>
-                    <p>8 ядер, 4.5 GHz, AM5</p>
-                    <span class="price">45 990 ₽</span>
-                </div>
-                <button class="btn-add">Выбрать</button>
-            </div>
-
-            <!-- Добавь больше компонентов по аналогии -->
-        </div>
-    </div>
 </div>
 
-<!-- Модальное окно -->
-<div class="modal" id="component-modal">
-    <div class="modal-content">
-        <span class="modal-close">×</span>
-        <h3 id="modal-title">Выбор компонента</h3>
-        <div id="modal-body"></div>
-    </div>
-</div>
-<div class="overlay" id="modal-overlay"></div>
+@section Scripts {
+<script>
+(function () {
+    // ---- State ----
+    const build = {
+        cpu: null, gpu: null, ram: null,
+        motherboard: null, storage: null, psu: null,
+        cooling: null, case: null
+    };
+
+    // ---- Helpers ----
+    function fmt(n) {
+        return n.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function getSlotEl(type) {
+        return document.getElementById('slot-' + type);
+    }
+
+    function getTotal() {
+        return Object.values(build).reduce((s, c) => s + (c ? c.price : 0), 0);
+    }
+
+    function getFilledCount() {
+        return Object.values(build).filter(Boolean).length;
+    }
+
+    // ---- Update UI ----
+    function updateSummary() {
+        const total = getTotal();
+        const count = getFilledCount();
+
+        document.getElementById('total-price').textContent = fmt(total);
+        document.getElementById('toggle-price-display').textContent = fmt(total);
+        document.getElementById('summary-count').textContent = count + ' / 8';
+
+        const tdp = Object.values(build).reduce((s, c) => s + (c && c.tdp ? parseInt(c.tdp) : 0), 0);
+        document.getElementById('summary-tdp').textContent = tdp > 0 ? tdp + ' Вт' : '— Вт';
+
+        const compat = document.getElementById('compatibility-status');
+        const compatText = document.getElementById('compat-text');
+
+        if (count === 0) {
+            compat.classList.remove('compatible');
+            compatText.textContent = 'Выберите компоненты';
+        } else if (count < 4) {
+            compat.classList.remove('compatible');
+            compatText.textContent = 'Сборка не завершена';
+        } else {
+            compat.classList.add('compatible');
+            compatText.textContent = 'Сборка совместима';
+        }
+
+        const saveBtn = document.getElementById('save-build');
+        saveBtn.disabled = (count === 0);
+    }
+
+    function fillSlot(type, item) {
+        build[type] = item;
+        const slotEl = getSlotEl(type);
+        if (!slotEl) return;
+
+        slotEl.querySelector('.slot-status').textContent = item.name;
+        slotEl.querySelector('.slot-price').textContent = fmt(item.price);
+        slotEl.classList.add('filled', 'just-filled');
+        setTimeout(() => slotEl.classList.remove('just-filled'), 600);
+
+        updateSummary();
+    }
+
+    function clearSlot(type) {
+        build[type] = null;
+        const slotEl = getSlotEl(type);
+        if (!slotEl) return;
+
+        const labels = {
+            cpu: 'Не выбран', gpu: 'Не выбрана', ram: 'Не выбрана',
+            motherboard: 'Не выбрана', storage: 'Не выбран',
+            psu: 'Не выбран', cooling: 'Не выбрано', case: 'Не выбран'
+        };
+        slotEl.querySelector('.slot-status').textContent = labels[type] || 'Не выбран';
+        slotEl.querySelector('.slot-price').textContent = '';
+        slotEl.classList.remove('filled');
+
+        // deselect card
+        document.querySelectorAll('.catalog-item[data-type="' + type + '"]')
+            .forEach(el => el.classList.remove('selected'));
+
+        updateSummary();
+    }
+
+    // ---- Catalog tab switching ----
+    document.querySelectorAll('.catalog-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.catalog-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            const active = tab.dataset.tab;
+            document.querySelectorAll('.catalog-item').forEach(item => {
+                if (item.dataset.type === active) {
+                    item.style.display = '';
+                    // re-trigger visible
+                    requestAnimationFrame(() => item.classList.add('visible'));
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            document.getElementById('component-search').value = '';
+        });
+    });
+
+    // ---- Search ----
+    document.getElementById('component-search').addEventListener('input', function () {
+        const q = this.value.toLowerCase().trim();
+        const activeTab = document.querySelector('.catalog-tab.active')?.dataset.tab;
+        let anyVisible = false;
+
+        document.querySelectorAll('.catalog-item').forEach(item => {
+            if (item.dataset.type !== activeTab) { item.style.display = 'none'; return; }
+            const match = !q || item.dataset.name?.toLowerCase().includes(q);
+            item.style.display = match ? '' : 'none';
+            if (match) anyVisible = true;
+        });
+
+        document.getElementById('catalog-empty').style.display = anyVisible ? 'none' : '';
+    });
+
+    // ---- Add button ----
+    document.getElementById('catalog-grid').addEventListener('click', function (e) {
+        const addBtn = e.target.closest('.item-add-btn');
+        const card = e.target.closest('.catalog-item');
+        if (!addBtn || !card) return;
+
+        const type = card.dataset.type;
+        const item = {
+            id: card.dataset.id,
+            name: card.dataset.name,
+            price: parseInt(card.dataset.price),
+            tdp: card.dataset.tdp || 0
+        };
+
+        // Deselect previous card of same type
+        document.querySelectorAll('.catalog-item[data-type="' + type + '"]')
+            .forEach(el => el.classList.remove('selected'));
+
+        // Toggle: if already selected, deselect
+        if (build[type] && build[type].id === item.id) {
+            clearSlot(type);
+            return;
+        }
+
+        card.classList.add('selected');
+        fillSlot(type, item);
+    });
+
+    // ---- Slot remove buttons ----
+    document.querySelectorAll('.slot-remove').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const slot = btn.closest('.slot');
+            clearSlot(slot.dataset.type);
+        });
+    });
+
+    // ---- Slot click (switch to that tab) ----
+    document.querySelectorAll('.slot').forEach(slot => {
+        slot.addEventListener('click', function (e) {
+            if (e.target.closest('.slot-remove')) return;
+            const type = slot.dataset.type;
+            const tab = document.querySelector('.catalog-tab[data-tab="' + type + '"]');
+            if (tab) tab.click();
+            document.getElementById('component-search').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    });
+
+    // ---- Mobile toggle ----
+    const toggleBtn = document.getElementById('builder-toggle');
+    const panelEl = document.getElementById('builder-panel');
+    toggleBtn?.addEventListener('click', () => {
+        const isCollapsed = panelEl.classList.toggle('collapsed');
+        toggleBtn.classList.toggle('open', !isCollapsed);
+        toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+    });
+
+    // ---- Save modal ----
+    document.getElementById('save-build')?.addEventListener('click', () => {
+        document.getElementById('save-modal-overlay').classList.add('open');
+    });
+    document.getElementById('save-modal-close')?.addEventListener('click', closeSaveModal);
+    document.getElementById('save-modal-cancel')?.addEventListener('click', closeSaveModal);
+    document.getElementById('save-modal-overlay')?.addEventListener('click', function (e) {
+        if (e.target === this) closeSaveModal();
+    });
+    function closeSaveModal() {
+        document.getElementById('save-modal-overlay').classList.remove('open');
+    }
+    document.getElementById('save-modal-confirm')?.addEventListener('click', function () {
+        const name = document.getElementById('build-name-input').value.trim();
+        if (!name) { document.getElementById('build-name-input').focus(); return; }
+        // TODO: POST to server
+        alert('Сборка "' + name + '" сохранена!');
+        closeSaveModal();
+    });
+
+    // ---- Share ----
+    document.getElementById('share-build')?.addEventListener('click', () => {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href);
+            alert('Ссылка скопирована!');
+        }
+    });
+
+    // ---- Export PDF placeholder ----
+    document.getElementById('export-pdf')?.addEventListener('click', () => {
+        window.print();
+    });
+
+    // Initial render
+    updateSummary();
+})();
+</script>
+}

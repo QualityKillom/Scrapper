@@ -1,5 +1,45 @@
-﻿<footer class="footer">
-    <div style="text-align: center;">
-        <p>© 2025 QualityGoods. Все права защищены.</p>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+
+            <!-- Бренд -->
+            <div class="footer-col footer-brand-col">
+                <span class="footer-logo">QG</span>
+                <p class="footer-desc">Лучшие комплектующие для ПК. Актуальные цены, обзоры, сборщик конфигураций и тренды рынка.</p>
+                <div class="footer-socials">
+                    <a href="#" title="Telegram" class="footer-social-link"><i class="fab fa-telegram"></i></a>
+                    <a href="#" title="VK" class="footer-social-link"><i class="fab fa-vk"></i></a>
+                    <a href="#" title="GitHub" class="footer-social-link"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+
+            <!-- Разделы -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Разделы</h4>
+                <ul class="footer-nav">
+                    <li><a asp-action="Products" asp-controller="Pages"><i class="fas fa-th-large"></i> Продукты</a></li>
+                    <li><a asp-action="BuilderPc" asp-controller="Pages"><i class="fas fa-layer-group"></i> Сборщик</a></li>
+                    <li><a asp-action="AlreadyBuilds" asp-controller="Pages"><i class="fas fa-desktop"></i> Готовые сборки</a></li>
+                    <li><a asp-action="Trends" asp-controller="Pages"><i class="fas fa-chart-line"></i> Тренды</a></li>
+                </ul>
+            </div>
+
+            <!-- Прочее -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Информация</h4>
+                <ul class="footer-nav">
+                    <li><a asp-action="Benchmarks" asp-controller="Pages"><i class="fas fa-chart-bar"></i> Тесты</a></li>
+                    <li><a asp-action="Forum" asp-controller="Pages"><i class="fas fa-users"></i> Форум</a></li>
+                    <li><a asp-action="Guids" asp-controller="Pages"><i class="fas fa-book"></i> Гиды</a></li>
+                    <li><a asp-action="Login" asp-controller="AccountAuth"><i class="fas fa-sign-in-alt"></i> Войти</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2025 QualityGoods. Все права защищены.</p>
+            <p class="footer-tagline">Собери ПК мечты с нами</p>
+        </div>
     </div>
 </footer>

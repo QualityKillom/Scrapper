@@ -8,6 +8,45 @@
         Админ Панель - Управление ПК Компонентами
     </h1>
 
+    <!-- Stats карточки -->
+    <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon"><i class="fas fa-link"></i></div>
+            <div class="admin-stat-body">
+                <div class="admin-stat-value">@Model.Links.Count</div>
+                <div class="admin-stat-label">Ссылок</div>
+            </div>
+        </div>
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon"><i class="fas fa-store"></i></div>
+            <div class="admin-stat-body">
+                <div class="admin-stat-value">@Model.Shops.Count</div>
+                <div class="admin-stat-label">Магазинов</div>
+            </div>
+        </div>
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon"><i class="fas fa-tags"></i></div>
+            <div class="admin-stat-body">
+                <div class="admin-stat-value">@Model.Categories.Count</div>
+                <div class="admin-stat-label">Категорий</div>
+            </div>
+        </div>
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon"><i class="fas fa-project-diagram"></i></div>
+            <div class="admin-stat-body">
+                <div class="admin-stat-value">@Model.LinkTypes.Count</div>
+                <div class="admin-stat-label">Типов ссылок</div>
+            </div>
+        </div>
+        <div class="admin-stat-card admin-stat-card--accent">
+            <div class="admin-stat-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="admin-stat-body">
+                <div class="admin-stat-value">@Model.Links.Count(l => l.IsActive)</div>
+                <div class="admin-stat-label">Активных ссылок</div>
+            </div>
+        </div>
+    </div>
+
     <!-- Вкладки навигации -->
     <div class="admin-tabs">
         <button class="tab-btn active" onclick="switchTab('links')">

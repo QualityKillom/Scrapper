@@ -1,119 +1,309 @@
-﻿@{
+@{
     ViewData["Title"] = "Тренды — PC Builder";
 }
 
-<div class="trends-container">
-    <!-- Заголовок -->
+<div class="trends-page">
+
+    <!-- Header -->
     <div class="trends-header">
-        <h1 class="header-title">
-            <i class="fas fa-fire"></i> Тренды сборок ПК
-        </h1>
-        <p class="header-subtitle">Самые популярные компоненты и сборки в 2025</p>
+        <h1 class="trends-header__title">Тренды рынка ПК</h1>
+        <p class="trends-header__subtitle">Популярные компоненты и сборки — обновляется в реальном времени</p>
+        <span class="trends-header__badge">Обновлено: сегодня</span>
     </div>
 
-    <!-- Популярные компоненты -->
-    <section class="popular-components">
-        <h2 class="section-title">
-            <i class="fas fa-star"></i> Топ компонентов
-        </h2>
-        <div class="components-grid">
-            <div class="component-card" data-type="cpu" data-name="AMD Ryzen 7 7800X3D">
-                <div class="card-image"><i class="fas fa-microchip"></i></div>
-                <div class="card-info">
-                    <h3>AMD Ryzen 7 7800X3D</h3>
-                    <p>8 ядер, 4.2 GHz, AM5</p>
-                    <span class="popularity">Популярность: <strong>82%</strong></span>
-                </div>
-                <a href="@Url.Action("Details", "Components", new { type = "cpu", id = "7800x3d" })" class="btn btn-primary btn-small">Подробнее</a>
+    <!-- Stats row -->
+    <div class="trends-stats-section">
+        <div class="trends-stats-row">
+            <div class="trends-stat-card">
+                <div class="trends-stat-card__label">Отслеживается компонентов</div>
+                <div class="trends-stat-card__value" data-target="1284">1284</div>
+                <div class="trends-stat-card__sub">+48 за неделю</div>
             </div>
-            <div class="component-card" data-type="gpu" data-name="NVIDIA RTX 4070">
-                <div class="card-image"><i class="fas fa-cubes"></i></div>
-                <div class="card-info">
-                    <h3>NVIDIA RTX 4070</h3>
-                    <p>12GB GDDR6X, 5888 CUDA</p>
-                    <span class="popularity">Популярность: <strong>75%</strong></span>
-                </div>
-                <a href="@Url.Action("Details", "Components", new { type = "gpu", id = "4070" })" class="btn btn-primary btn-small">Подробнее</a>
+            <div class="trends-stat-card">
+                <div class="trends-stat-card__label">Средняя цена CPU</div>
+                <div class="trends-stat-card__value" data-target="28400">28 400 ₽</div>
+                <div class="trends-stat-card__sub">↓ 1.2% с прошлой недели</div>
             </div>
-            <div class="component-card" data-type="ram" data-name="32GB DDR5 6000MHz">
-                <div class="card-image"><i class="fas fa-memory"></i></div>
-                <div class="card-info">
-                    <h3>32GB DDR5 6000MHz</h3>
-                    <p>CL36, Kingston Fury</p>
-                    <span class="popularity">Популярность: <strong>68%</strong></span>
-                </div>
-                <a href="@Url.Action("Details", "Components", new { type = "ram", id = "ddr5-6000" })" class="btn btn-primary btn-small">Подробнее</a>
+            <div class="trends-stat-card">
+                <div class="trends-stat-card__label">Средняя цена GPU</div>
+                <div class="trends-stat-card__value" data-target="52000">52 000 ₽</div>
+                <div class="trends-stat-card__sub">↑ 0.8% с прошлой недели</div>
             </div>
-            <div class="component-card" data-type="motherboard" data-name="MSI B650 Tomahawk">
-                <div class="card-image"><i class="fas fa-project-diagram"></i></div>
-                <div class="card-info">
-                    <h3>MSI B650 Tomahawk</h3>
-                    <p>AM5, Wi-Fi 6E</p>
-                    <span class="popularity">Популярность: <strong>70%</strong></span>
-                </div>
-                <a href="@Url.Action("Details", "Components", new { type = "motherboard", id = "b650-tomahawk" })" class="btn btn-primary btn-small">Подробнее</a>
+            <div class="trends-stat-card">
+                <div class="trends-stat-card__label">Сборок создано</div>
+                <div class="trends-stat-card__value" data-target="9312">9 312</div>
+                <div class="trends-stat-card__sub">за последние 30 дней</div>
+            </div>
+            <div class="trends-stat-card">
+                <div class="trends-stat-card__label">Самый популярный CPU</div>
+                <div class="trends-stat-card__value">7800X3D</div>
+                <div class="trends-stat-card__sub">82% выборов</div>
+            </div>
+            <div class="trends-stat-card">
+                <div class="trends-stat-card__label">Самый популярный GPU</div>
+                <div class="trends-stat-card__value">RTX 4070</div>
+                <div class="trends-stat-card__sub">75% выборов</div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Трендовые сборки -->
-    <section class="trending-builds">
-        <h2 class="section-title">
-            <i class="fas fa-desktop"></i> Популярные сборки
-        </h2>
-        <div class="builds-grid">
-            <div class="build-card">
-                <h3>Гейминг 1080p</h3>
-                <ul class="build-specs">
-                    <li><i class="fas fa-microchip"></i> Ryzen 5 7600</li>
-                    <li><i class="fas fa-cubes"></i> RTX 4060</li>
-                    <li><i class="fas fa-memory"></i> 16GB DDR5</li>
-                </ul>
-                <span class="build-price">~85,000 ₽</span>
-                <span class="popularity">Использовано: <strong>1,245 раз</strong></span>
-                <a href="@Url.Action("ViewBuild", "Builder", new { id = "1080p-gaming" })" class="btn btn-primary">Собрать</a>
+    <!-- Main grid: popular components + trending builds -->
+    <div class="trends-grid">
+
+        <!-- Left: popular component trend items -->
+        <div>
+            <div class="trends-column__title">Топ компонентов по популярности</div>
+
+            <!-- #1 -->
+            <div class="trend-item-card hot">
+                <span class="hot-badge"><span class="hot-badge__dot"></span> HOT</span>
+                <div class="trend-rank">1</div>
+                <div class="trend-icon"><i class="fas fa-microchip"></i></div>
+                <div class="trend-info">
+                    <div class="trend-info__name">AMD Ryzen 7 7800X3D</div>
+                    <div class="trend-info__category">CPU</div>
+                    <div class="trend-info__specs">8 ядер / 16 потоков · AM5 · 4.2 GHz</div>
+                </div>
+                <div class="trend-stat">
+                    <div class="trend-stat__price">29 990 ₽</div>
+                    <span class="trend-change down"><i class="fas fa-arrow-down"></i> 2.1%</span>
+                </div>
             </div>
-            <div class="build-card">
-                <h3>4K Энтузиаст</h3>
-                <ul class="build-specs">
-                    <li><i class="fas fa-microchip"></i> Ryzen 7 7800X3D</li>
-                    <li><i class="fas fa-cubes"></i> RTX 4080</li>
-                    <li><i class="fas fa-memory"></i> 32GB DDR5</li>
-                </ul>
-                <span class="build-price">~190,000 ₽</span>
-                <span class="popularity">Использовано: <strong>892 раза</strong></span>
-                <a href="@Url.Action("ViewBuild", "Builder", new { id = "4k-enthusiast" })" class="btn btn-primary">Собрать</a>
+
+            <!-- #2 -->
+            <div class="trend-item-card hot">
+                <span class="hot-badge"><span class="hot-badge__dot"></span> HOT</span>
+                <div class="trend-rank">2</div>
+                <div class="trend-icon"><i class="fas fa-tv"></i></div>
+                <div class="trend-info">
+                    <div class="trend-info__name">NVIDIA RTX 4070</div>
+                    <div class="trend-info__category">GPU</div>
+                    <div class="trend-info__specs">12GB GDDR6X · 5888 CUDA · 200W TDP</div>
+                </div>
+                <div class="trend-stat">
+                    <div class="trend-stat__price">54 990 ₽</div>
+                    <span class="trend-change up"><i class="fas fa-arrow-up"></i> 0.9%</span>
+                </div>
             </div>
-            <div class="build-card">
-                <h3>Бюджетный офис</h3>
-                <ul class="build-specs">
-                    <li><i class="fas fa-microchip"></i> Intel Core i3-13100</li>
-                    <li><i class="fas fa-cubes"></i> Intel Arc A380</li>
-                    <li><i class="fas fa-memory"></i> 8GB DDR4</li>
-                </ul>
-                <span class="build-price">~45,000 ₽</span>
-                <span class="popularity">Использовано: <strong>2,103 раза</strong></span>
-                <a href="@Url.Action("ViewBuild", "Builder", new { id = "budget-office" })" class="btn btn-primary">Собрать</a>
+
+            <!-- #3 -->
+            <div class="trend-item-card hot">
+                <span class="hot-badge"><span class="hot-badge__dot"></span> HOT</span>
+                <div class="trend-rank">3</div>
+                <div class="trend-icon"><i class="fas fa-memory"></i></div>
+                <div class="trend-info">
+                    <div class="trend-info__name">Kingston Fury Beast 32GB DDR5</div>
+                    <div class="trend-info__category">RAM</div>
+                    <div class="trend-info__specs">6000 MHz · CL36 · XMP 3.0</div>
+                </div>
+                <div class="trend-stat">
+                    <div class="trend-stat__price">9 490 ₽</div>
+                    <span class="trend-change down"><i class="fas fa-arrow-down"></i> 3.4%</span>
+                </div>
+            </div>
+
+            <!-- #4 -->
+            <div class="trend-item-card">
+                <div class="trend-rank">4</div>
+                <div class="trend-icon"><i class="fas fa-server"></i></div>
+                <div class="trend-info">
+                    <div class="trend-info__name">MSI B650 TOMAHAWK WIFI</div>
+                    <div class="trend-info__category">Motherboard</div>
+                    <div class="trend-info__specs">AM5 · ATX · Wi-Fi 6E · PCIe 5.0</div>
+                </div>
+                <div class="trend-stat">
+                    <div class="trend-stat__price">18 990 ₽</div>
+                    <span class="trend-change down"><i class="fas fa-arrow-down"></i> 1.1%</span>
+                </div>
+            </div>
+
+            <!-- #5 -->
+            <div class="trend-item-card">
+                <div class="trend-rank">5</div>
+                <div class="trend-icon"><i class="fas fa-hdd"></i></div>
+                <div class="trend-info">
+                    <div class="trend-info__name">Samsung 990 Pro 1TB NVMe</div>
+                    <div class="trend-info__category">SSD</div>
+                    <div class="trend-info__specs">PCIe 4.0 · 7450 MB/s чтение</div>
+                </div>
+                <div class="trend-stat">
+                    <div class="trend-stat__price">8 290 ₽</div>
+                    <span class="trend-change up"><i class="fas fa-arrow-up"></i> 0.5%</span>
+                </div>
+            </div>
+
+            <!-- #6 -->
+            <div class="trend-item-card">
+                <div class="trend-rank">6</div>
+                <div class="trend-icon"><i class="fas fa-plug"></i></div>
+                <div class="trend-info">
+                    <div class="trend-info__name">Seasonic Focus GX-850W</div>
+                    <div class="trend-info__category">PSU</div>
+                    <div class="trend-info__specs">80+ Gold · Fully Modular · 850W</div>
+                </div>
+                <div class="trend-stat">
+                    <div class="trend-stat__price">12 490 ₽</div>
+                    <span class="trend-change down"><i class="fas fa-arrow-down"></i> 0.3%</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right: trending builds -->
+        <div>
+            <div class="trends-column__title">Трендовые сборки</div>
+            <div class="trending-builds-list">
+
+                <div class="trending-build-card">
+                    <div class="trending-build-rank">1</div>
+                    <div class="trending-build-info">
+                        <div class="trending-build-info__title">Гейминг 1080p</div>
+                        <div class="trending-build-info__specs">Ryzen 5 7600 · RTX 4060 · 16GB DDR5</div>
+                        <div class="trending-build-info__price">~85 000 ₽</div>
+                    </div>
+                    <div class="trending-build-score">
+                        <div class="trending-build-score__label">Рейтинг</div>
+                        <div class="trending-build-score__bar-track">
+                            <div class="trending-build-score__bar-fill" data-width="92"></div>
+                        </div>
+                        <div class="trending-build-score__value">92</div>
+                    </div>
+                </div>
+
+                <div class="trending-build-card">
+                    <div class="trending-build-rank">2</div>
+                    <div class="trending-build-info">
+                        <div class="trending-build-info__title">4K Энтузиаст</div>
+                        <div class="trending-build-info__specs">Ryzen 7 7800X3D · RTX 4080 · 32GB DDR5</div>
+                        <div class="trending-build-info__price">~190 000 ₽</div>
+                    </div>
+                    <div class="trending-build-score">
+                        <div class="trending-build-score__label">Рейтинг</div>
+                        <div class="trending-build-score__bar-track">
+                            <div class="trending-build-score__bar-fill" data-width="88"></div>
+                        </div>
+                        <div class="trending-build-score__value">88</div>
+                    </div>
+                </div>
+
+                <div class="trending-build-card">
+                    <div class="trending-build-rank">3</div>
+                    <div class="trending-build-info">
+                        <div class="trending-build-info__title">Бюджетный офис</div>
+                        <div class="trending-build-info__specs">i3-13100 · Arc A380 · 8GB DDR4</div>
+                        <div class="trending-build-info__price">~45 000 ₽</div>
+                    </div>
+                    <div class="trending-build-score">
+                        <div class="trending-build-score__label">Рейтинг</div>
+                        <div class="trending-build-score__bar-track">
+                            <div class="trending-build-score__bar-fill" data-width="76"></div>
+                        </div>
+                        <div class="trending-build-score__value">76</div>
+                    </div>
+                </div>
+
+                <div class="trending-build-card">
+                    <div class="trending-build-rank">4</div>
+                    <div class="trending-build-info">
+                        <div class="trending-build-info__title">Видеомонтаж Pro</div>
+                        <div class="trending-build-info__specs">i9-13900K · RTX 4090 · 64GB DDR5</div>
+                        <div class="trending-build-info__price">~420 000 ₽</div>
+                    </div>
+                    <div class="trending-build-score">
+                        <div class="trending-build-score__label">Рейтинг</div>
+                        <div class="trending-build-score__bar-track">
+                            <div class="trending-build-score__bar-fill" data-width="95"></div>
+                        </div>
+                        <div class="trending-build-score__value">95</div>
+                    </div>
+                </div>
+
+                <div class="trending-build-card">
+                    <div class="trending-build-rank">5</div>
+                    <div class="trending-build-info">
+                        <div class="trending-build-info__title">Стриминг 1440p</div>
+                        <div class="trending-build-info__specs">Ryzen 7 7700X · RTX 4070 Ti · 32GB DDR5</div>
+                        <div class="trending-build-info__price">~165 000 ₽</div>
+                    </div>
+                    <div class="trending-build-score">
+                        <div class="trending-build-score__label">Рейтинг</div>
+                        <div class="trending-build-score__bar-track">
+                            <div class="trending-build-score__bar-fill" data-width="84"></div>
+                        </div>
+                        <div class="trending-build-score__value">84</div>
+                    </div>
+                </div>
+
             </div>
         </div>
-    </section>
 
-    <!-- График популярности -->
-    <section class="stats-section">
-        <h2 class="section-title">
-            <i class="fas fa-chart-bar"></i> Статистика использования
-        </h2>
-        <div class="chart-container">
-            <canvas id="popularity-chart" width="400" height="200"></canvas>
+    </div>
+
+    <!-- Chart section -->
+    <div class="trend-chart-section">
+        <div class="trend-chart-section__header">
+            <span class="trend-chart-section__title">Динамика цен за последние 30 дней</span>
         </div>
-    </section>
+        <div class="trend-chart-wrapper">
+            <canvas id="trend-price-chart"></canvas>
+        </div>
+    </div>
 
-    <!-- Призыв к действию -->
-    <section class="cta-section">
-        <h2>Создай свою сборку!</h2>
-        <p>Присоединяйся к трендам, выбери лучшие компоненты</p>
-        <a asp-controller="Builder" asp-action="Index" class="btn btn-primary btn-large">
-            <i class="fas fa-tools"></i> Начать сборку
-        </a>
-    </section>
 </div>
+
+@section Scripts {
+<script>
+(function () {
+    // Animate score bars
+    document.querySelectorAll('.trending-build-score__bar-fill').forEach(function (el) {
+        var w = el.getAttribute('data-width') || 0;
+        setTimeout(function () { el.style.width = w + '%'; }, 300);
+    });
+
+    // Price trend chart
+    var ctx = document.getElementById('trend-price-chart');
+    if (ctx && typeof Chart !== 'undefined') {
+        var labels = [];
+        for (var i = 29; i >= 0; i--) {
+            var d = new Date();
+            d.setDate(d.getDate() - i);
+            labels.push(d.getDate() + '/' + (d.getMonth() + 1));
+        }
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'CPU (₽)',
+                        data: [30500,30200,30100,29900,29700,29800,29600,29500,29400,29300,29500,29600,29800,29700,29600,29400,29300,29200,29100,29000,29200,29400,29600,29800,29700,29600,29500,29400,29300,29990],
+                        borderColor: 'rgba(99,102,241,0.9)',
+                        backgroundColor: 'rgba(99,102,241,0.08)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 0
+                    },
+                    {
+                        label: 'GPU (₽)',
+                        data: [53000,53200,53100,53400,53600,53500,53800,54000,54200,54100,54300,54200,54000,53900,53800,54000,54100,54300,54500,54700,54600,54500,54400,54300,54400,54500,54700,54800,54900,54990],
+                        borderColor: 'rgba(34,197,94,0.9)',
+                        backgroundColor: 'rgba(34,197,94,0.06)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { labels: { color: 'rgba(255,255,255,0.6)', font: { size: 11 } } } },
+                scales: {
+                    x: { ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 8 }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                    y: { ticks: { color: 'rgba(255,255,255,0.4)' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                }
+            }
+        });
+    }
+})();
+</script>
+}

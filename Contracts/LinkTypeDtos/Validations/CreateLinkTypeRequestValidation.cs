@@ -1,20 +1,12 @@
 ﻿namespace Contracts.LinkTypeDtos.Validations;
 
-public class CreateLinkTypeRequestValidation : AbstractValidator<CreateLinkRequest>
+public class CreateLinkTypeRequestValidation : AbstractValidator<CreateLinkTypeRequest>
 {
     public CreateLinkTypeRequestValidation()
     {
-             RuleFor(cltrv => cltrv.ShopId)
-                 .NotEmpty()
-                 .WithMessage("ShopId не может быть пустым");
-             RuleFor(cltrv => cltrv.CategoryId)
-                 .NotEmpty()
-                 .WithMessage("CategoryId не может быть пустым");
-             RuleFor(cltrv => cltrv.LinkTypeId)
-                 .NotEmpty()
-                 .WithMessage("LinkTypeId не может быть пустым");
-             RuleFor(cltrv => cltrv.Url)
-                 .NotEmpty()
-                 .WithMessage("Url не может быть пустым");
+        RuleFor(cltrv => cltrv.Type)
+            .NotEmpty()
+            .WithMessage("Type не может быть пустым")
+            .MaximumLength(100).WithMessage("Type не больше 100 символов");
     }
 }

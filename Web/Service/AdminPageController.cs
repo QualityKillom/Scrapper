@@ -4,6 +4,7 @@ using Contracts.LinkDtos;
 using Contracts.LinkTypeDtos;
 using Contracts.SettingDtos;
 using Contracts.ShopDtos;
+using FluentValidation;
 using Domain.Entities.ForLink;
 using Infrastructure_Scrapper.DAL;
 using Infrastructure_Scrapper.Repositories.LinkEntities;
@@ -23,17 +24,32 @@ public class AdminPageController : Controller
     private readonly HybridCache _cache;
     private readonly ILogger<AdminPageController> _logger;
     private readonly ServiceDbContext _context;
-    
+    private readonly IValidator<CreateShopRequest> _shopValidator;
+    private readonly IValidator<CreateCategoryRequest> _categoryValidator;
+    private readonly IValidator<CreateLinkTypeRequest> _linkTypeValidator;
+    private readonly IValidator<CreateSettingRequest> _settingValidator;
+    private readonly IValidator<CreateLinkRequest> _linkValidator;
+
     public AdminPageController(
         LinkRepository linkRepo,
         ILogger<AdminPageController> logger,
         HybridCache cache,
-        ServiceDbContext context)
+        ServiceDbContext context,
+        IValidator<CreateShopRequest> shopValidator,
+        IValidator<CreateCategoryRequest> categoryValidator,
+        IValidator<CreateLinkTypeRequest> linkTypeValidator,
+        IValidator<CreateSettingRequest> settingValidator,
+        IValidator<CreateLinkRequest> linkValidator)
     {
         _logger = logger;
         _linkRepo = linkRepo;
         _cache = cache;
         _context = context;
+        _shopValidator = shopValidator;
+        _categoryValidator = categoryValidator;
+        _linkTypeValidator = linkTypeValidator;
+        _settingValidator = settingValidator;
+        _linkValidator = linkValidator;
     }
 
     // ==================== ГЛАВНАЯ СТРАНИЦА ====================
@@ -96,6 +112,13 @@ public class AdminPageController : Controller
     [HttpPost]
     public async Task<IActionResult> CreateLink(CreateLinkRequest request)
     {
+        var validation = await _linkValidator.ValidateAsync(request);
+        if (!validation.IsValid)
+        {
+            TempData["ErrorMessage"] = string.Join("; ", validation.Errors.Select(e => e.ErrorMessage));
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
         try
         {
             await _linkRepo.CreateAsync(request);
@@ -105,7 +128,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка при добавлении ссылки");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -122,7 +145,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -139,7 +162,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -156,7 +179,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -165,6 +188,13 @@ public class AdminPageController : Controller
     [HttpPost]
     public async Task<IActionResult> CreateShop(string name, string domain)
     {
+        var validation = await _shopValidator.ValidateAsync(new CreateShopRequest(name, domain));
+        if (!validation.IsValid)
+        {
+            TempData["ErrorMessage"] = string.Join("; ", validation.Errors.Select(e => e.ErrorMessage));
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
         try
         {
             var shop = new Shop(name, domain);
@@ -176,7 +206,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка при добавлении магазина");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -197,7 +227,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -218,7 +248,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -239,7 +269,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -248,6 +278,13 @@ public class AdminPageController : Controller
     [HttpPost]
     public async Task<IActionResult> CreateCategory(string name, Guid settingId)
     {
+        var validation = await _categoryValidator.ValidateAsync(new CreateCategoryRequest(name, ""));
+        if (!validation.IsValid)
+        {
+            TempData["ErrorMessage"] = string.Join("; ", validation.Errors.Select(e => e.ErrorMessage));
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
         try
         {
             var category = new Category(name, settingId);
@@ -258,7 +295,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка при добавлении категории");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -279,7 +316,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -300,7 +337,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -321,7 +358,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -330,6 +367,13 @@ public class AdminPageController : Controller
     [HttpPost]
     public async Task<IActionResult> CreateLinkType(string type)
     {
+        var validation = await _linkTypeValidator.ValidateAsync(new CreateLinkTypeRequest(type));
+        if (!validation.IsValid)
+        {
+            TempData["ErrorMessage"] = string.Join("; ", validation.Errors.Select(e => e.ErrorMessage));
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
         try
         {
             var linkType = new LinkType(type);
@@ -340,7 +384,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка при добавлении типа ссылки");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -361,7 +405,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -382,7 +426,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -403,7 +447,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -411,6 +455,13 @@ public class AdminPageController : Controller
     [HttpPost]
     public async Task<IActionResult> CreatePattern(string pattern)
     {
+        var validation = await _settingValidator.ValidateAsync(new CreateSettingRequest(pattern));
+        if (!validation.IsValid)
+        {
+            TempData["ErrorMessage"] = string.Join("; ", validation.Errors.Select(e => e.ErrorMessage));
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
         try
         {
             var setting = new Setting(pattern);
@@ -421,7 +472,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка при добавлении паттерн");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -442,7 +493,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -463,7 +514,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }
@@ -484,7 +535,7 @@ public class AdminPageController : Controller
         catch (Exception ex)
         {
             _logger.LogError(ex, "Ошибка");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.InnerException?.Message ?? ex.InnerException?.Message ?? ex.Message}";
         }
         return RedirectToAction(nameof(AdminPanel));
     }

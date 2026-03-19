@@ -1,30 +1,94 @@
-﻿@{
-ViewData["Title"] = "PC Builder — Собери ПК мечты";
+@{
+    ViewData["Title"] = "PC Builder — Собери ПК мечты";
 }
 
+<!-- ======= HERO ======= -->
 <div class="hero-section">
+    <div id="hero-particles"></div>
+
     <div class="hero-content">
-        <h1 class="hero-title">Собери ПК мечты</h1>
-        <p class="hero-subtitle">Выбери компоненты, проверь совместимость, получи готовую сборку за 3 минуты</p>
-        <a asp-controller="Builder" asp-action="Index" class="btn btn-primary btn-hero">
-            <i class="fas fa-tools"></i> Начать сборку
-        </a>
+        <div class="hero-badge reveal">
+            <i class="fas fa-bolt"></i> Конструктор ПК #1 в СНГ
+        </div>
+        <h1 class="hero-title reveal">
+            Собери ПК
+            <span class="accent-line">своей мечты</span>
+        </h1>
+        <p class="hero-subtitle reveal">
+            Выбери компоненты, проверь совместимость, сравни цены в 50+ магазинах —
+            готовая сборка за&nbsp;3&nbsp;минуты
+        </p>
+        <div class="hero-actions">
+            <a asp-controller="Pages" asp-action="BuilderPc" class="btn-accent">
+                <i class="fas fa-tools"></i> Начать сборку
+            </a>
+            <a asp-controller="Pages" asp-action="AlreadyBuilds" class="btn-outline">
+                <i class="fas fa-desktop"></i> Готовые сборки
+            </a>
+        </div>
     </div>
+
     <div class="hero-visual">
         <div class="pc-animation">
-            <div class="cpu"></div>
-            <div class="gpu"></div>
-            <div class="ram"></div>
-            <div class="mobo"></div>
+            <div class="pc-component cpu">
+                <i class="fas fa-microchip"></i>
+                <span>CPU</span>
+            </div>
+            <div class="pc-component gpu">
+                <i class="fas fa-cubes"></i>
+                <span>GPU</span>
+            </div>
+            <div class="pc-component ram">
+                <i class="fas fa-memory"></i>
+                <span>RAM</span>
+            </div>
+            <div class="pc-component mobo">
+                <i class="fas fa-project-diagram"></i>
+                <span>Mobo</span>
+            </div>
         </div>
     </div>
 </div>
 
-<!-- Популярные категории -->
+<!-- ======= STATS ======= -->
+<section class="stats-section">
+    <div class="stats-grid stagger-children">
+        <div class="stat-card">
+            <i class="fas fa-store"></i>
+            <div class="stat-value" data-target="50+">50+</div>
+            <div class="stat-label">Магазинов</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-microchip"></i>
+            <div class="stat-value" data-target="10K+">10K+</div>
+            <div class="stat-label">Товаров</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-sync-alt"></i>
+            <div class="stat-value" data-target="6ч">6ч</div>
+            <div class="stat-label">Обновление цен</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <div class="stat-value" data-target="5K+">5K+</div>
+            <div class="stat-label">Пользователей</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-layer-group"></i>
+            <div class="stat-value" data-target="2K+">2K+</div>
+            <div class="stat-label">Сборок</div>
+        </div>
+    </div>
+</section>
+
+<!-- ======= CATEGORIES ======= -->
 <section class="categories-section">
     <div class="container">
-        <h2 class="section-title">Выбери компонент</h2>
-        <div class="categories-grid">
+        <div class="section-header">
+            <h2 class="section-title reveal">Выбери компонент</h2>
+            <p class="section-subtitle reveal">Процессоры, видеокарты, память — всё в одном месте</p>
+        </div>
+        <div class="categories-grid stagger-children">
             <a href="@Url.Action("Index", "Cpu")" class="category-card" data-component="cpu">
                 <i class="fas fa-microchip"></i>
                 <h3>Процессоры</h3>
@@ -45,41 +109,84 @@ ViewData["Title"] = "PC Builder — Собери ПК мечты";
                 <h3>Материнские платы</h3>
                 <p>AM4 / LGA1700</p>
             </a>
+            <a href="@Url.Action("Index", "Storage")" class="category-card" data-component="storage">
+                <i class="fas fa-hdd"></i>
+                <h3>Накопители</h3>
+                <p>SSD / HDD / NVMe</p>
+            </a>
+            <a href="@Url.Action("Index", "Cooling")" class="category-card" data-component="cooling">
+                <i class="fas fa-fan"></i>
+                <h3>Охлаждение</h3>
+                <p>Air / Liquid</p>
+            </a>
+            <a href="@Url.Action("Index", "Psu")" class="category-card" data-component="psu">
+                <i class="fas fa-plug"></i>
+                <h3>Блоки питания</h3>
+                <p>ATX / SFX</p>
+            </a>
+            <a href="@Url.Action("Index", "Case")" class="category-card" data-component="case">
+                <i class="fas fa-server"></i>
+                <h3>Корпуса</h3>
+                <p>ATX / mATX / ITX</p>
+            </a>
         </div>
     </div>
 </section>
 
-<!-- Преимущества -->
+<!-- ======= FEATURES ======= -->
 <section class="features-section">
     <div class="container">
-        <h2 class="section-title">Почему мы?</h2>
-        <div class="features-grid">
+        <div class="section-header">
+            <h2 class="section-title reveal">Почему QG Builder?</h2>
+            <p class="section-subtitle reveal">Всё необходимое для идеальной сборки</p>
+        </div>
+        <div class="features-grid stagger-children">
             <div class="feature">
                 <i class="fas fa-shield-alt"></i>
                 <h3>Совместимость 100%</h3>
-                <p>Автоматическая проверка сокета, чипсета, питания</p>
+                <p>Автоматическая проверка сокета, чипсета и питания перед оформлением</p>
             </div>
             <div class="feature">
                 <i class="fas fa-bolt"></i>
                 <h3>Мгновенная сборка</h3>
-                <p>Сохрани, поделись, экспортируй в PDF</p>
+                <p>Сохрани, поделись ссылкой или экспортируй в PDF за одно нажатие</p>
             </div>
             <div class="feature">
                 <i class="fas fa-chart-line"></i>
                 <h3>Актуальные цены</h3>
-                <p>Обновление каждые 6 часов</p>
+                <p>Парсинг цен из 50+ магазинов каждые 6 часов — всегда лучшее предложение</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Бенчмарки</h3>
+                <p>Сравни производительность на реальных тестах прямо в конструкторе</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-fire-alt"></i>
+                <h3>Тренды</h3>
+                <p>Смотри что покупают прямо сейчас и не переплачивай за устаревшее железо</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-users"></i>
+                <h3>Сообщество</h3>
+                <p>Форум, готовые сборки и советы от тысяч опытных пользователей</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Призыв к действию -->
+<!-- ======= CTA ======= -->
 <section class="cta-section">
     <div class="container">
-        <h2>Готов собрать?</h2>
-        <p>Тысячи пользователей уже создали свои ПК</p>
-        <a asp-controller="Builder" asp-action="Index" class="btn btn-primary btn-large">
-            <i class="fas fa-rocket"></i> Запустить конструктор
-        </a>
+        <h2 class="reveal">Готов собрать?</h2>
+        <p class="reveal">Тысячи пользователей уже создали ПК мечты</p>
+        <div class="hero-actions" style="justify-content:center;">
+            <a asp-controller="Pages" asp-action="BuilderPc" class="btn-accent btn-large reveal">
+                <i class="fas fa-rocket"></i> Запустить конструктор
+            </a>
+            <a asp-controller="Pages" asp-action="Trends" class="btn-outline btn-large reveal">
+                <i class="fas fa-arrow-trend-up"></i> Посмотреть тренды
+            </a>
+        </div>
     </div>
 </section>

@@ -1,144 +1,584 @@
-﻿@{
-ViewData["Title"] = "Продукты — PC Builder";
+@{
+    ViewData["Title"] = "Каталог — PC Builder";
 }
 
-<div class="products-container">
-    <!-- Заголовок -->
-    <div class="products-header">
-        <h1 class="header-title">
-            <i class="fas fa-microchip"></i> Каталог компонентов
-        </h1>
-        <p class="header-subtitle">Выбери идеальные компоненты для своей сборки</p>
+<div class="products-page">
+
+    <!-- ===== PAGE HEADER ===== -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Каталог компонентов</h1>
+            <p class="page-title-sub">Выбери идеальные компоненты для своей сборки</p>
+        </div>
+        <div class="page-header-right">
+            <span class="products-count" id="products-count">Показано: 10 товаров</span>
+        </div>
     </div>
 
-    <!-- Фильтры и поиск -->
+    <!-- ===== CONTROLS BAR ===== -->
     <div class="products-controls">
-        <div class="search-bar">
-            <input type="text" id="product-search" placeholder="Поиск компонентов...">
-            <i class="fas fa-search"></i>
+
+        <!-- Search -->
+        <div class="search-products">
+            <input type="text" id="product-search" placeholder="Поиск компонентов..." autocomplete="off">
+            <i class="fas fa-search search-icon"></i>
         </div>
+
+        <div class="controls-divider"></div>
+
+        <!-- Category filter -->
         <div class="filter-group">
-            <label for="category-filter">Категория:</label>
-            <select id="category-filter" class="filter-select">
-                <option value="all">Все</option>
-                <option value="cpu">Процессоры</option>
-                <option value="gpu">Видеокарты</option>
-                <option value="ram">ОЗУ</option>
-                <option value="motherboard">Материнские платы</option>
-                <option value="ssd">SSD</option>
-                <option value="psu">Блоки питания</option>
-                <option value="case">Корпуса</option>
+            <span class="filter-label">Категория</span>
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="cpu">
+                <i class="fas fa-microchip"></i> Процессоры
+            </button>
+            <button class="filter-btn" data-filter="gpu">
+                <i class="fas fa-tv"></i> Видеокарты
+            </button>
+            <button class="filter-btn" data-filter="ram">
+                <i class="fas fa-memory"></i> ОЗУ
+            </button>
+            <button class="filter-btn" data-filter="motherboard">
+                <i class="fas fa-project-diagram"></i> Матплаты
+            </button>
+            <button class="filter-btn" data-filter="ssd">
+                <i class="fas fa-hdd"></i> SSD
+            </button>
+            <button class="filter-btn" data-filter="psu">
+                <i class="fas fa-bolt"></i> Питание
+            </button>
+        </div>
+
+        <div class="controls-divider"></div>
+
+        <!-- Sort -->
+        <div class="filter-group">
+            <span class="filter-label">Сортировка</span>
+            <select class="sort-select" id="sort-select">
+                <option value="popular">По популярности</option>
+                <option value="price-asc">Цена: по возрастанию</option>
+                <option value="price-desc">Цена: по убыванию</option>
+                <option value="name">По названию</option>
             </select>
         </div>
-        <div class="filter-group">
-            <label for="price-filter">Цена:</label>
-            <select id="price-filter" class="filter-select">
-                <option value="all">Любая</option>
-                <option value="0-10000">До 10,000 ₽</option>
-                <option value="10000-30000">10,000–30,000 ₽</option>
-                <option value="30000-60000">30,000–60,000 ₽</option>
-                <option value="60000+">60,000+ ₽</option>
-            </select>
+
+    </div>
+
+    <!-- ===== PRODUCTS GRID ===== -->
+    <div class="products-grid" id="products-grid">
+
+        <!-- ── CPU: AMD Ryzen 7 7800X3D ── -->
+        <article class="product-card reveal" data-category="cpu" data-price="35000" data-id="7800x3d">
+            <input type="checkbox" class="product-compare-check" title="Добавить в сравнение" data-id="7800x3d" data-name="AMD Ryzen 7 7800X3D">
+
+            <div class="product-card-header">
+                <span class="product-icon"><i class="fas fa-microchip"></i></span>
+                <span class="product-category-badge">Процессор</span>
+            </div>
+
+            <div class="product-card-body">
+                <h3 class="product-name">AMD Ryzen 7 7800X3D</h3>
+
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <span class="spec-label">Ядра / потоки</span>
+                        <span class="spec-value">8C / 16T</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Частота</span>
+                        <span class="spec-value">4.2–5.0 GHz</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Сокет</span>
+                        <span class="spec-value">AM5</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">TDP</span>
+                        <span class="spec-value">120W</span>
+                    </div>
+                </div>
+
+                <div class="product-perf-bar">
+                    <div class="perf-bar-label">
+                        <span class="perf-bar-name">Производительность</span>
+                        <span class="perf-bar-pct">92%</span>
+                    </div>
+                    <div class="perf-bar-track">
+                        <div class="perf-bar-fill" style="--perf: 92%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-footer">
+                <span class="product-price">35 000 ₽</span>
+                <div class="product-actions">
+                    <a href="@Url.Action("Details", "Products", new { id = "7800x3d" })" class="product-action-btn" title="Подробнее">
+                        <i class="fas fa-info"></i>
+                    </a>
+                    <button class="product-action-btn btn-add-build" data-id="7800x3d" title="Добавить в сборку">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="product-action-btn btn-wishlist" data-id="7800x3d" title="В избранное">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- ── GPU: NVIDIA RTX 4070 ── -->
+        <article class="product-card reveal" data-category="gpu" data-price="55000" data-id="rtx4070">
+            <input type="checkbox" class="product-compare-check" title="Добавить в сравнение" data-id="rtx4070" data-name="NVIDIA RTX 4070">
+
+            <div class="product-card-header">
+                <span class="product-icon"><i class="fas fa-tv"></i></span>
+                <span class="product-category-badge">Видеокарта</span>
+            </div>
+
+            <div class="product-card-body">
+                <h3 class="product-name">NVIDIA GeForce RTX 4070</h3>
+
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <span class="spec-label">Память</span>
+                        <span class="spec-value">12 GB GDDR6X</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">CUDA ядра</span>
+                        <span class="spec-value">5888</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Шина памяти</span>
+                        <span class="spec-value">192-bit</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">TDP</span>
+                        <span class="spec-value">200W</span>
+                    </div>
+                </div>
+
+                <div class="product-perf-bar">
+                    <div class="perf-bar-label">
+                        <span class="perf-bar-name">Игровая производительность</span>
+                        <span class="perf-bar-pct">85%</span>
+                    </div>
+                    <div class="perf-bar-track">
+                        <div class="perf-bar-fill" style="--perf: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-footer">
+                <span class="product-price">55 000 ₽</span>
+                <div class="product-actions">
+                    <a href="@Url.Action("Details", "Products", new { id = "rtx4070" })" class="product-action-btn" title="Подробнее">
+                        <i class="fas fa-info"></i>
+                    </a>
+                    <button class="product-action-btn btn-add-build" data-id="rtx4070" title="Добавить в сборку">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="product-action-btn btn-wishlist" data-id="rtx4070" title="В избранное">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- ── RAM: Kingston Fury 32GB DDR5 ── -->
+        <article class="product-card reveal" data-category="ram" data-price="12000" data-id="ddr5-6000">
+            <input type="checkbox" class="product-compare-check" title="Добавить в сравнение" data-id="ddr5-6000" data-name="Kingston Fury 32GB DDR5">
+
+            <div class="product-card-header">
+                <span class="product-icon"><i class="fas fa-memory"></i></span>
+                <span class="product-category-badge">ОЗУ</span>
+            </div>
+
+            <div class="product-card-body">
+                <h3 class="product-name">Kingston Fury Beast 32GB DDR5</h3>
+
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <span class="spec-label">Объём</span>
+                        <span class="spec-value">32 GB (2×16)</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Частота</span>
+                        <span class="spec-value">6000 MHz</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Тайминги</span>
+                        <span class="spec-value">CL36</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Тип</span>
+                        <span class="spec-value">DDR5</span>
+                    </div>
+                </div>
+
+                <div class="product-perf-bar">
+                    <div class="perf-bar-label">
+                        <span class="perf-bar-name">Пропускная способность</span>
+                        <span class="perf-bar-pct">78%</span>
+                    </div>
+                    <div class="perf-bar-track">
+                        <div class="perf-bar-fill" style="--perf: 78%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-footer">
+                <span class="product-price">12 000 ₽</span>
+                <div class="product-actions">
+                    <a href="@Url.Action("Details", "Products", new { id = "ddr5-6000" })" class="product-action-btn" title="Подробнее">
+                        <i class="fas fa-info"></i>
+                    </a>
+                    <button class="product-action-btn btn-add-build" data-id="ddr5-6000" title="Добавить в сборку">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="product-action-btn btn-wishlist" data-id="ddr5-6000" title="В избранное">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- ── Motherboard: MSI B650 Tomahawk ── -->
+        <article class="product-card reveal" data-category="motherboard" data-price="18000" data-id="b650-tomahawk">
+            <input type="checkbox" class="product-compare-check" title="Добавить в сравнение" data-id="b650-tomahawk" data-name="MSI MAG B650 Tomahawk">
+
+            <div class="product-card-header">
+                <span class="product-icon"><i class="fas fa-project-diagram"></i></span>
+                <span class="product-category-badge">Матплата</span>
+            </div>
+
+            <div class="product-card-body">
+                <h3 class="product-name">MSI MAG B650 Tomahawk WiFi</h3>
+
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <span class="spec-label">Сокет</span>
+                        <span class="spec-value">AM5</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Форм-фактор</span>
+                        <span class="spec-value">ATX</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Wi-Fi</span>
+                        <span class="spec-value">Wi-Fi 6E</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">DDR5</span>
+                        <span class="spec-value">до 6400 MHz</span>
+                    </div>
+                </div>
+
+                <div class="product-perf-bar">
+                    <div class="perf-bar-label">
+                        <span class="perf-bar-name">Функциональность</span>
+                        <span class="perf-bar-pct">74%</span>
+                    </div>
+                    <div class="perf-bar-track">
+                        <div class="perf-bar-fill" style="--perf: 74%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-footer">
+                <span class="product-price">18 000 ₽</span>
+                <div class="product-actions">
+                    <a href="@Url.Action("Details", "Products", new { id = "b650-tomahawk" })" class="product-action-btn" title="Подробнее">
+                        <i class="fas fa-info"></i>
+                    </a>
+                    <button class="product-action-btn btn-add-build" data-id="b650-tomahawk" title="Добавить в сборку">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="product-action-btn btn-wishlist" data-id="b650-tomahawk" title="В избранное">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- ── SSD: Samsung 990 Pro ── -->
+        <article class="product-card reveal" data-category="ssd" data-price="9500" data-id="990pro-1tb">
+            <input type="checkbox" class="product-compare-check" title="Добавить в сравнение" data-id="990pro-1tb" data-name="Samsung 990 Pro 1TB">
+
+            <div class="product-card-header">
+                <span class="product-icon"><i class="fas fa-hdd"></i></span>
+                <span class="product-category-badge">SSD</span>
+            </div>
+
+            <div class="product-card-body">
+                <h3 class="product-name">Samsung 990 Pro NVMe 1TB</h3>
+
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <span class="spec-label">Объём</span>
+                        <span class="spec-value">1 TB</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Интерфейс</span>
+                        <span class="spec-value">PCIe 4.0 x4</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Чтение</span>
+                        <span class="spec-value">7450 MB/s</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Запись</span>
+                        <span class="spec-value">6900 MB/s</span>
+                    </div>
+                </div>
+
+                <div class="product-perf-bar">
+                    <div class="perf-bar-label">
+                        <span class="perf-bar-name">Скорость</span>
+                        <span class="perf-bar-pct">96%</span>
+                    </div>
+                    <div class="perf-bar-track">
+                        <div class="perf-bar-fill" style="--perf: 96%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-footer">
+                <span class="product-price">9 500 ₽</span>
+                <div class="product-actions">
+                    <a href="@Url.Action("Details", "Products", new { id = "990pro-1tb" })" class="product-action-btn" title="Подробнее">
+                        <i class="fas fa-info"></i>
+                    </a>
+                    <button class="product-action-btn btn-add-build" data-id="990pro-1tb" title="Добавить в сборку">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="product-action-btn btn-wishlist" data-id="990pro-1tb" title="В избранное">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- ── PSU: Corsair RM850x ── -->
+        <article class="product-card reveal" data-category="psu" data-price="11000" data-id="rm850x">
+            <input type="checkbox" class="product-compare-check" title="Добавить в сравнение" data-id="rm850x" data-name="Corsair RM850x">
+
+            <div class="product-card-header">
+                <span class="product-icon"><i class="fas fa-bolt"></i></span>
+                <span class="product-category-badge">Питание</span>
+            </div>
+
+            <div class="product-card-body">
+                <h3 class="product-name">Corsair RM850x 850W 80+ Gold</h3>
+
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <span class="spec-label">Мощность</span>
+                        <span class="spec-value">850 W</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Сертификат</span>
+                        <span class="spec-value">80+ Gold</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Модульность</span>
+                        <span class="spec-value">Полная</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Гарантия</span>
+                        <span class="spec-value">10 лет</span>
+                    </div>
+                </div>
+
+                <div class="product-perf-bar">
+                    <div class="perf-bar-label">
+                        <span class="perf-bar-name">Надёжность</span>
+                        <span class="perf-bar-pct">89%</span>
+                    </div>
+                    <div class="perf-bar-track">
+                        <div class="perf-bar-fill" style="--perf: 89%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card-footer">
+                <span class="product-price">11 000 ₽</span>
+                <div class="product-actions">
+                    <a href="@Url.Action("Details", "Products", new { id = "rm850x" })" class="product-action-btn" title="Подробнее">
+                        <i class="fas fa-info"></i>
+                    </a>
+                    <button class="product-action-btn btn-add-build" data-id="rm850x" title="Добавить в сборку">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="product-action-btn btn-wishlist" data-id="rm850x" title="В избранное">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- ── Empty state (shown by JS when no results) ── -->
+        <div class="products-empty" id="products-empty" style="display:none">
+            <div class="products-empty-icon"><i class="fas fa-search"></i></div>
+            <p class="products-empty-title">Ничего не найдено</p>
+            <p class="products-empty-text">Попробуй изменить фильтры или поисковый запрос</p>
         </div>
-        <button class="btn btn-compare" id="compare-btn" disabled>
-            <i class="fas fa-balance-scale"></i> Сравнить (<span id="compare-count">0</span>)
+
+    </div><!-- /products-grid -->
+
+</div><!-- /products-page -->
+
+<!-- ===== COMPARE BAR ===== -->
+<div class="compare-bar" id="compare-bar">
+    <span class="compare-bar-label">Сравнение</span>
+    <div class="compare-selected" id="compare-selected">
+        <!-- compare-chip items added by JS -->
+    </div>
+    <div class="compare-bar-actions">
+        <button class="btn-compare-clear" id="btn-compare-clear">
+            <i class="fas fa-times"></i> Очистить
+        </button>
+        <button class="btn-compare-now" id="btn-compare-now">
+            <i class="fas fa-balance-scale"></i> Сравнить
         </button>
     </div>
+</div>
 
-    <!-- Список компонентов -->
-    <section class="products-grid">
-        <div class="product-card" data-category="cpu" data-price="35000" data-name="AMD Ryzen 7 7800X3D" data-id="7800x3d">
-            <div class="product-image"><i class="fas fa-microchip"></i></div>
-            <div class="product-info">
-                <h3>AMD Ryzen 7 7800X3D</h3>
-                <p>8 ядер, 16 потоков, 4.2–5.0 GHz, AM5</p>
-                <span class="product-price">35,000 ₽</span>
-                <span class="product-rating"><i class="fas fa-star"></i> 4.8</span>
-            </div>
-            <div class="product-performance">
-                <canvas class="perf-chart" data-scores="[20000, 1800, 120]"></canvas>
-            </div>
-            <div class="product-actions">
-                <button class="btn btn-primary btn-add-to-build" data-id="7800x3d">Добавить в сборку</button>
-                <button class="btn btn-secondary btn-compare-toggle" data-id="7800x3d">Сравнить</button>
-            </div>
+<!-- ===== COMPARISON MODAL ===== -->
+<div class="comparison-modal-overlay" id="comparison-modal-overlay">
+    <div class="comparison-modal">
+        <div class="comparison-modal-header">
+            <span class="comparison-modal-title">Сравнение компонентов</span>
+            <button class="modal-close-btn" id="comparison-modal-close">
+                <i class="fas fa-times"></i>
+            </button>
         </div>
-        <div class="product-card" data-category="gpu" data-price="55000" data-name="NVIDIA RTX 4070" data-id="4070">
-            <div class="product-image"><i class="fas fa-cubes"></i></div>
-            <div class="product-info">
-                <h3>NVIDIA RTX 4070</h3>
-                <p>14GB GDDR6X, 5888 CUDA, DLSS 3</p>
-                <span class="product-price">55,000 ₽</span>
-                <span class="product-rating"><i class="fas fa-star"></i> 4.7</span>
-            </div>
-            <div class="product-performance">
-                <canvas class="perf-chart" data-scores="[16500, 40, 90]"></canvas>
-            </div>
-            <div class="product-actions">
-                <button class="btn btn-primary btn-add-to-build" data-id="4070">Добавить в сборку</button>
-                <button class="btn btn-secondary btn-compare-toggle" data-id="4070">Сравнить</button>
-            </div>
-        </div>
-        <div class="product-card" data-category="ram" data-price="12000" data-name="Kingston Fury 32GB DDR5" data-id="ddr5-6000">
-            <div class="product-image"><i class="fas fa-memory"></i></div>
-            <div class="product-info">
-                <h3>Kingston Fury 32GB DDR5</h3>
-                <p>6000MHz, CL36, 2x16GB</p>
-                <span class="product-price">12,000 ₽</span>
-                <span class="product-rating"><i class="fas fa-star"></i> 4.5</span>
-            </div>
-            <div class="product-performance">
-                <canvas class="perf-chart" data-scores="[6000, 0, 0]"></canvas>
-            </div>
-            <div class="product-actions">
-                <button class="btn btn-primary btn-add-to-build" data-id="ddr5-6000">Добавить в сборку</button>
-                <button class="btn btn-secondary btn-compare-toggle" data-id="ddr5-6000">Сравнить</button>
-            </div>
-        </div>
-        <div class="product-card" data-category="motherboard" data-price="18000" data-name="MSI B650 Tomahawk" data-id="b650-tomahawk">
-            <div class="product-image"><i class="fas fa-project-diagram"></i></div>
-            <div class="product-info">
-                <h3>MSI B650 Tomahawk</h3>
-                <p>AM5, Wi-Fi 6E, ATX</p>
-                <span class="product-price">18,000 ₽</span>
-                <span class="product-rating"><i class="fas fa-star"></i> 4.6</span>
-            </div>
-            <div class="product-performance">
-                <canvas class="perf-chart" data-scores="[0, 0, 0]"></canvas>
-            </div>
-            <div class="product-actions">
-                <button class="btn btn-primary btn-add-to-build" data-id="b650-tomahawk">Добавить в сборку</button>
-                <button class="btn btn-secondary btn-compare-toggle" data-id="b650-tomahawk">Сравнить</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Модальное окно сравнения -->
-    <div class="modal" id="compare-modal">
-        <div class="modal-content">
-            <span class="modal-close">×</span>
-            <h3>Сравнение компонентов</h3>
-            <div class="compare-table">
-                <table>
-                    <thead>
+        <div class="comparison-modal-body">
+            <table class="comparison-table" id="comparison-table">
+                <thead>
                     <tr>
                         <th>Характеристика</th>
-                        <th id="compare-item-1">—</th>
-                        <th id="compare-item-2">—</th>
-                        <th id="compare-item-3">—</th>
+                        <th id="compare-col-1">—</th>
+                        <th id="compare-col-2">—</th>
+                        <th id="compare-col-3">—</th>
                     </tr>
-                    </thead>
-                    <tbody id="compare-table-body"></tbody>
-                </table>
-            </div>
-            <div class="compare-chart">
-                <canvas id="compare-chart" width="400" height="200"></canvas>
-            </div>
-            <div class="modal-actions">
-                <button class="btn btn-secondary" id="clear-compare">Очистить</button>
-                <button class="btn btn-primary" id="modal-close-btn">Закрыть</button>
-            </div>
+                </thead>
+                <tbody id="comparison-table-body">
+                    <!-- rows generated by JS -->
+                </tbody>
+            </table>
         </div>
     </div>
-    <div class="overlay" id="modal-overlay"></div>
 </div>
+
+@section Scripts {
+<script>
+(function () {
+    // ── Staggered reveal via IntersectionObserver ──────────────────────────
+    const cards = document.querySelectorAll('.product-card.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    cards.forEach(c => observer.observe(c));
+
+    // ── Filter buttons ─────────────────────────────────────────────────────
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterProducts();
+        });
+    });
+
+    // ── Search ─────────────────────────────────────────────────────────────
+    document.getElementById('product-search').addEventListener('input', filterProducts);
+
+    // ── Sort ───────────────────────────────────────────────────────────────
+    document.getElementById('sort-select').addEventListener('change', filterProducts);
+
+    function filterProducts() {
+        const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+        const query = document.getElementById('product-search').value.toLowerCase();
+        const allCards = document.querySelectorAll('.product-card[data-category]');
+        let visible = 0;
+        allCards.forEach(card => {
+            const catMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
+            const nameMatch = card.querySelector('.product-name').textContent.toLowerCase().includes(query);
+            const show = catMatch && nameMatch;
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+        document.getElementById('products-count').textContent = 'Показано: ' + visible + ' товаров';
+        document.getElementById('products-empty').style.display = visible === 0 ? 'flex' : 'none';
+    }
+
+    // ── Compare checkboxes ─────────────────────────────────────────────────
+    const compareBar = document.getElementById('compare-bar');
+    const compareSelected = document.getElementById('compare-selected');
+    const MAX_COMPARE = 3;
+    const selected = new Map();
+
+    document.querySelectorAll('.product-compare-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+            const id = cb.dataset.id;
+            const name = cb.dataset.name;
+            if (cb.checked) {
+                if (selected.size >= MAX_COMPARE) { cb.checked = false; return; }
+                selected.set(id, name);
+            } else {
+                selected.delete(id);
+            }
+            renderCompareBar();
+        });
+    });
+
+    function renderCompareBar() {
+        compareSelected.innerHTML = '';
+        selected.forEach((name, id) => {
+            const chip = document.createElement('span');
+            chip.className = 'compare-chip';
+            chip.innerHTML = `${name}<span class="compare-chip-remove" data-id="${id}"><i class="fas fa-times"></i></span>`;
+            compareSelected.appendChild(chip);
+        });
+        compareBar.classList.toggle('visible', selected.size > 0);
+    }
+
+    compareSelected.addEventListener('click', e => {
+        const removeBtn = e.target.closest('.compare-chip-remove');
+        if (!removeBtn) return;
+        const id = removeBtn.dataset.id;
+        selected.delete(id);
+        const cb = document.querySelector(`.product-compare-check[data-id="${id}"]`);
+        if (cb) cb.checked = false;
+        renderCompareBar();
+    });
+
+    document.getElementById('btn-compare-clear').addEventListener('click', () => {
+        selected.clear();
+        document.querySelectorAll('.product-compare-check').forEach(cb => cb.checked = false);
+        renderCompareBar();
+    });
+
+    // ── Comparison modal ───────────────────────────────────────────────────
+    const overlay = document.getElementById('comparison-modal-overlay');
+    document.getElementById('btn-compare-now').addEventListener('click', openCompareModal);
+    document.getElementById('comparison-modal-close').addEventListener('click', () => overlay.classList.remove('open'));
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+
+    function openCompareModal() {
+        const ids = [...selected.keys()];
+        const names = [...selected.values()];
+        // Set column headers
+        ids.forEach((id, i) => {
+            const col = document.getElementById('compare-col-' + (i + 1));
+            if (col) col.textContent = names[i];
+        });
+        overlay.classList.add('open');
+    }
+}());
+</script>
+}

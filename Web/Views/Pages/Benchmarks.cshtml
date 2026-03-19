@@ -1,187 +1,254 @@
-﻿@{
-ViewData["Title"] = "Бенчмарки — PC Builder";
+@{
+    ViewData["Title"] = "Бенчмарки — PC Builder";
 }
 
-<div class="benchmarks-container">
-    <!-- Левая панель: Выбор теста и компонентов -->
-    <div class="benchmark-panel">
-        <h2 class="panel-title">
-            <i class="fas fa-chart-line"></i> Тестирование
-        </h2>
+<div class="benchmarks-page">
 
-        <!-- Выбор теста -->
-        <div class="test-selector">
-            <h3>Выбери тест</h3>
-            <div class="test-tabs">
-                <button class="test-tab active" data-test="cinebench">
-                    <i class="fas fa-microchip"></i> Cinebench R23
-                    <span class="test-desc">CPU</span>
-                </button>
-                <button class="test-tab" data-test="3dmark">
-                    <i class="fas fa-cubes"></i> 3DMark Time Spy
-                    <span class="test-desc">GPU</span>
-                </button>
-                <button class="test-tab" data-test="blender">
-                    <i class="fas fa-cube"></i> Blender Render
-                    <span class="test-desc">CPU+GPU</span>
-                </button>
-                <button class="test-tab" data-test="gaming">
-                    <i class="fas fa-gamepad"></i> Gaming FPS
-                    <span class="test-desc">GPU+CPU</span>
-                </button>
-            </div>
+    <!-- Left: test selector -->
+    <div class="test-selector">
+        <div class="test-selector__title">Выбор теста</div>
+
+        <div class="test-tabs">
+            <button class="test-tab active" data-test="cinebench">
+                <i class="fas fa-microchip"></i> Cinebench R23
+            </button>
+            <button class="test-tab" data-test="3dmark">
+                <i class="fas fa-tv"></i> 3DMark Time Spy
+            </button>
+            <button class="test-tab" data-test="blender">
+                <i class="fas fa-cube"></i> Blender Benchmark
+            </button>
+            <button class="test-tab" data-test="gaming">
+                <i class="fas fa-gamepad"></i> Gaming FPS
+            </button>
+            <button class="test-tab" data-test="memory">
+                <i class="fas fa-memory"></i> Memory Bandwidth
+            </button>
+            <button class="test-tab" data-test="storage">
+                <i class="fas fa-hdd"></i> Storage Speed
+            </button>
         </div>
 
-        <!-- Текущая сборка -->
-        <div class="build-preview">
-            <h3>Твоя сборка</h3>
-            <div class="build-items">
-                <div class="build-item">
+        <div class="current-build-preview">
+            <div class="current-build-preview__label">Текущая сборка</div>
+            <div class="build-chip-list">
+                <div class="build-chip">
                     <i class="fas fa-microchip"></i>
-                    <span id="bench-cpu">—</span>
+                    <span class="build-chip__text" id="bench-cpu">AMD Ryzen 7 7800X3D</span>
                 </div>
-                <div class="build-item">
-                    <i class="fas fa-cubes"></i>
-                    <span id="bench-gpu">—</span>
+                <div class="build-chip">
+                    <i class="fas fa-tv"></i>
+                    <span class="build-chip__text" id="bench-gpu">NVIDIA RTX 4070</span>
                 </div>
-                <div class="build-item">
+                <div class="build-chip">
                     <i class="fas fa-memory"></i>
-                    <span id="bench-ram">—</span>
+                    <span class="build-chip__text" id="bench-ram">32GB DDR5 6000MHz</span>
+                </div>
+                <div class="build-chip">
+                    <i class="fas fa-hdd"></i>
+                    <span class="build-chip__text">Samsung 990 Pro 1TB</span>
                 </div>
             </div>
-            <a asp-controller="Builder" asp-action="Index" class="btn btn-secondary">
-                <i class="fas fa-edit"></i> Изменить сборку
-            </a>
         </div>
+    </div>
 
-        <!-- Кнопки действий -->
-        <div class="benchmark-actions">
-            <button class="btn btn-primary" id="run-benchmark">
+    <!-- Right: results panel -->
+    <div class="results-panel">
+
+        <!-- Results header -->
+        <div class="results-header">
+            <span class="results-header__title">Cinebench R23 — CPU</span>
+            <button class="btn-run-test" id="run-benchmark">
                 <i class="fas fa-play"></i> Запустить тест
             </button>
-            <button class="btn btn-secondary" id="compare-btn">
-                <i class="fas fa-balance-scale"></i> Сравнить
-            </button>
-            <button class="btn btn-danger" id="clear-results">
-                <i class="fas fa-trash"></i> Очистить
-            </button>
         </div>
-    </div>
 
-    <!-- Правая панель: Результаты и графики -->
-    <div class="results-panel">
-        <div class="results-header">
-            <h2 class="panel-title">
-                <i class="fas fa-trophy"></i> Результаты
-            </h2>
-            <div class="score-summary">
-                <div class="overall-score">
-                    <span class="score-label">Общий балл:</span>
-                    <div class="score-circle" id="overall-score">
-                        <span class="score-value">0</span>
-                        <span class="score-type">PTS</span>
-                    </div>
+        <!-- Score display with SVG circle -->
+        <div class="score-display" id="score-display">
+            <div class="score-circle-wrapper">
+                <svg class="score-circle" viewBox="0 0 140 140">
+                    <defs>
+                        <linearGradient id="score-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="var(--accent)" />
+                            <stop offset="100%" stop-color="var(--accent-end, #818cf8)" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="score-circle__track" cx="70" cy="70" r="55" />
+                    <circle class="score-circle__fill" id="score-arc" cx="70" cy="70" r="55" />
+                </svg>
+                <div class="score-circle-center">
+                    <span class="score-circle-center__value" id="score-value">24 180</span>
+                    <span class="score-circle-center__label">pts</span>
                 </div>
-                <div class="rank-info">
-                    <span class="rank-text">Ранг: <span id="rank-text">—</span></span>
-                    <div class="rank-bar">
-                        <div class="rank-fill" id="rank-fill"></div>
-                    </div>
-                </div>
+            </div>
+            <div class="score-rank-badge">
+                <i class="fas fa-trophy"></i> Топ 15% · Высокий класс
             </div>
         </div>
 
-        <!-- График результатов -->
-        <div class="chart-container">
-            <canvas id="benchmark-chart" width="400" height="200"></canvas>
-        </div>
-
-        <!-- Детальные результаты -->
-        <div class="detailed-results">
-            <h3>Детализация</h3>
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <i class="fas fa-microchip"></i>
-                    <span class="metric-label">CPU Score</span>
-                    <span class="metric-value" id="cpu-score">0</span>
-                </div>
-                <div class="metric-card">
-                    <i class="fas fa-cubes"></i>
-                    <span class="metric-label">GPU Score</span>
-                    <span class="metric-value" id="gpu-score">0</span>
-                </div>
-                <div class="metric-card">
-                    <i class="fas fa-clock"></i>
-                    <span class="metric-label">Время теста</span>
-                    <span class="metric-value" id="test-time">0:00</span>
-                </div>
-                <div class="metric-card">
-                    <i class="fas fa-thermometer-half"></i>
-                    <span class="metric-label">Температура</span>
-                    <span class="metric-value" id="temperature">—</span>
-                </div>
+        <!-- Metrics grid -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <i class="fas fa-microchip metric-icon"></i>
+                <span class="metric-value" id="cpu-score">24 180</span>
+                <span class="metric-label">CPU Multi-Core</span>
+                <div class="metric-bar"><div class="metric-bar__fill" data-width="82"></div></div>
+            </div>
+            <div class="metric-card">
+                <i class="fas fa-bolt metric-icon"></i>
+                <span class="metric-value">3 210</span>
+                <span class="metric-label">CPU Single-Core</span>
+                <div class="metric-bar"><div class="metric-bar__fill" data-width="78"></div></div>
+            </div>
+            <div class="metric-card">
+                <i class="fas fa-thermometer-half metric-icon"></i>
+                <span class="metric-value">72°C</span>
+                <span class="metric-label">Макс. температура</span>
+                <div class="metric-bar"><div class="metric-bar__fill" data-width="60"></div></div>
+            </div>
+            <div class="metric-card">
+                <i class="fas fa-clock metric-icon"></i>
+                <span class="metric-value">10 мин</span>
+                <span class="metric-label">Время теста</span>
+                <div class="metric-bar"><div class="metric-bar__fill" data-width="45"></div></div>
+            </div>
+            <div class="metric-card">
+                <i class="fas fa-tachometer-alt metric-icon"></i>
+                <span class="metric-value">4.9 GHz</span>
+                <span class="metric-label">Boost частота</span>
+                <div class="metric-bar"><div class="metric-bar__fill" data-width="90"></div></div>
+            </div>
+            <div class="metric-card">
+                <i class="fas fa-memory metric-icon"></i>
+                <span class="metric-value">94%</span>
+                <span class="metric-label">Загрузка CPU</span>
+                <div class="metric-bar"><div class="metric-bar__fill" data-width="94"></div></div>
             </div>
         </div>
 
-        <!-- Сравнение -->
-        <div class="comparison-section" id="comparison-section" style="display:none;">
-            <h3>Сравнение с популярными сборками</h3>
-            <div class="comparison-grid">
-                <div class="comp-item">
-                    <div class="comp-header">
-                        <span>Бюджетный гейминг</span>
-                        <span class="comp-score">2450 PTS</span>
-                    </div>
-                    <div class="comp-bar">
-                        <div class="comp-fill" style="width: 65%"></div>
-                    </div>
-                </div>
-                <div class="comp-item">
-                    <div class="comp-header">
-                        <span>Средний класс</span>
-                        <span class="comp-score">3870 PTS</span>
-                    </div>
-                    <div class="comp-bar">
-                        <div class="comp-fill" style="width: 90%"></div>
-                    </div>
-                </div>
-                <div class="comp-item">
-                    <div class="comp-header">
-                        <span>Премиум</span>
-                        <span class="comp-score">5120 PTS</span>
-                    </div>
-                    <div class="comp-bar">
-                        <div class="comp-fill" style="width: 100%"></div>
-                    </div>
-                </div>
-            </div>
+        <!-- Comparison table -->
+        <div class="comparison-section">
+            <div class="comparison-section__title">Сравнение с другими CPU</div>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Процессор</th>
+                        <th>Multi-Core</th>
+                        <th class="col-score">Разница</th>
+                        <th>Цена</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>AMD Ryzen 7 7800X3D <strong>(Ваш)</strong></td>
+                        <td class="col-score">24 180</td>
+                        <td class="col-best">—</td>
+                        <td>29 990 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Intel Core i9-13900K</td>
+                        <td class="col-score">40 420</td>
+                        <td>+67%</td>
+                        <td>52 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>AMD Ryzen 9 7950X</td>
+                        <td class="col-score">38 210</td>
+                        <td>+58%</td>
+                        <td>58 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Intel Core i7-13700K</td>
+                        <td class="col-score">27 360</td>
+                        <td>+13%</td>
+                        <td>35 000 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>AMD Ryzen 5 7600X</td>
+                        <td class="col-score">15 820</td>
+                        <td>−35%</td>
+                        <td>19 500 ₽</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-    </div>
-</div>
 
-<!-- Модальное окно результатов -->
-<div class="modal" id="results-modal">
-    <div class="modal-content">
-        <span class="modal-close">×</span>
-        <h3 id="modal-test-name">Результаты теста</h3>
-        <div class="test-results">
-            <div class="result-item">
-                <span class="result-label">Общий балл:</span>
-                <span class="result-value" id="modal-score">0 PTS</span>
-            </div>
-            <div class="result-item">
-                <span class="result-label">Время:</span>
-                <span class="result-value" id="modal-time">0:00</span>
-            </div>
-            <div class="result-item">
-                <span class="result-label">Ранг:</span>
-                <span class="result-value" id="modal-rank">—</span>
-            </div>
+        <!-- Result chart -->
+        <div class="result-chart">
+            <div class="result-chart__title">Производительность по ядрам</div>
+            <canvas id="benchmark-chart"></canvas>
         </div>
-        <div class="modal-actions">
-            <button class="btn btn-primary" id="save-result">Сохранить</button>
-            <button class="btn btn-secondary" id="share-result">Поделиться</button>
-        </div>
+
     </div>
 </div>
-<div class="overlay" id="modal-overlay"></div>
+
+@section Scripts {
+<script>
+(function () {
+    // Animate metric bars
+    setTimeout(function () {
+        document.querySelectorAll('.metric-bar__fill').forEach(function (el) {
+            el.style.width = (el.getAttribute('data-width') || 0) + '%';
+        });
+        document.querySelectorAll('.metric-card').forEach(function (el, i) {
+            setTimeout(function () { el.classList.add('visible'); }, i * 80);
+        });
+        // Score arc
+        var arc = document.getElementById('score-arc');
+        if (arc) {
+            var pct = 0.82;
+            arc.style.strokeDashoffset = (345 * (1 - pct)).toString();
+        }
+    }, 300);
+
+    // Tab switching
+    document.querySelectorAll('.test-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.test-tab').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+        });
+    });
+
+    // Run test button
+    var runBtn = document.getElementById('run-benchmark');
+    var scoreDisplay = document.getElementById('score-display');
+    if (runBtn) {
+        runBtn.addEventListener('click', function () {
+            runBtn.classList.toggle('running');
+            if (scoreDisplay) scoreDisplay.classList.toggle('running');
+        });
+    }
+
+    // Benchmark bar chart
+    var ctx = document.getElementById('benchmark-chart');
+    if (ctx && typeof Chart !== 'undefined') {
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Ryzen 7 7800X3D', 'i9-13900K', 'Ryzen 9 7950X', 'i7-13700K', 'Ryzen 5 7600X'],
+                datasets: [{
+                    label: 'Cinebench R23 Multi-Core',
+                    data: [24180, 40420, 38210, 27360, 15820],
+                    backgroundColor: [
+                        'rgba(99,102,241,0.85)',
+                        'rgba(99,102,241,0.35)',
+                        'rgba(99,102,241,0.35)',
+                        'rgba(99,102,241,0.35)',
+                        'rgba(99,102,241,0.35)'
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { color: 'rgba(255,255,255,0.5)' }, grid: { display: false } },
+                    y: { ticks: { color: 'rgba(255,255,255,0.4)' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                }
+            }
+        });
+    }
+})();
+</script>
+}

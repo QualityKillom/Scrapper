@@ -1,3 +1,14 @@
+using Contracts.CategoryDtos;
+using Contracts.CategoryDtos.Validations;
+using Contracts.LinkDtos;
+using Contracts.LinkDtos.Validations;
+using Contracts.LinkTypeDtos;
+using Contracts.LinkTypeDtos.Validations;
+using Contracts.SettingDtos;
+using Contracts.SettingDtos.Validations;
+using Contracts.ShopDtos;
+using Contracts.ShopDtos.Validations;
+using FluentValidation;
 using Infrastructure_Scrapper.DAL;
 using Infrastructure_Scrapper.Repositories.LinkEntities;
 using Microsoft.AspNetCore.Identity;
@@ -44,9 +55,23 @@ builder.Services.AddHybridCache(options =>
     };
 });
 
+builder.Services.AddScoped<IValidator<CreateShopRequest>, CreateShopRequestValidation>();
+builder.Services.AddScoped<IValidator<CreateCategoryRequest>, CreateCategoryRequestValidation>();
+builder.Services.AddScoped<IValidator<CreateLinkTypeRequest>, CreateLinkTypeRequestValidation>();
+builder.Services.AddScoped<IValidator<CreateSettingRequest>, CreateSettingRequestValidation>();
+builder.Services.AddScoped<IValidator<CreateLinkRequest>, CreateLinkRequestValidation>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+
+// Удаляем устаревший столбец SettingId1, оставшийся от старой EF-модели
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ServiceDbContext>();
+    await db.Database.ExecuteSqlRawAsync("""
+        ALTER TABLE "Category" DROP COLUMN IF EXISTS "SettingId1";
+    """);
+}
 
 app.UseAuthentication();
 app.UseAuthorization();

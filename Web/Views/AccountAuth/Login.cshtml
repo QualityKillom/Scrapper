@@ -1,16 +1,64 @@
-﻿<div class="auth-container">
-    <h2>Вход в QualityGoods</h2>
-    <form asp-action="Login" asp-controller="AccountAuth" method="post" class="space-y-4">
-        @Html.AntiForgeryToken()
-        <div>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Введите email" required>
+@model Web.Models.Pages.LoginViewModel
+
+<div class="auth-page-wrapper">
+    <div class="auth-wrapper">
+
+        <!-- Левая декоративная панель -->
+        <div class="auth-left">
+            <div class="auth-orb auth-orb-1"></div>
+            <div class="auth-orb auth-orb-2"></div>
+            <div class="auth-brand">
+                <span class="auth-brand-logo">QG</span>
+                <p class="auth-brand-title">QualityGoods</p>
+                <p class="auth-brand-sub">Лучшие комплектующие для ПК по актуальным ценам</p>
+            </div>
+            <ul class="auth-features">
+                <li><i class="fas fa-shield-alt"></i> Проверка совместимости</li>
+                <li><i class="fas fa-bolt"></i> Актуальные цены</li>
+                <li><i class="fas fa-desktop"></i> Готовые сборки</li>
+                <li><i class="fas fa-chart-line"></i> Тренды и тесты</li>
+            </ul>
         </div>
-        <div>
-            <label for="password">Пароль</label>
-            <input type="password" id="password" name="password" placeholder="Введите пароль" required>
+
+        <!-- Правая панель с формой -->
+        <div class="auth-right">
+            <div class="auth-form-inner">
+                <h2 class="auth-title">Вход</h2>
+                <p class="auth-subtitle">Войдите в свой аккаунт</p>
+
+                <form asp-action="Login" asp-controller="AccountAuth" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="auth-validation"></div>
+
+                    <div class="auth-field">
+                        <label asp-for="Email">Email</label>
+                        <div class="input-icon-wrap">
+                            <i class="fas fa-envelope field-icon"></i>
+                            <input asp-for="Email" type="email" placeholder="example@mail.com">
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label asp-for="Password">Пароль</label>
+                        <div class="input-icon-wrap">
+                            <i class="fas fa-lock field-icon"></i>
+                            <input asp-for="Password" type="password" placeholder="••••••••">
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                </form>
+
+                <p class="auth-footer-text">
+                    Нет аккаунта? <a asp-action="Register" asp-controller="AccountAuth">Зарегистрироваться</a>
+                </p>
+            </div>
         </div>
-        <button type="submit">Войти</button>
-    </form>
-    <p>Нет аккаунта? <a asp-action="Register" asp-controller="AccountAuth">Зарегистрироваться</a></p>
+
+    </div>
 </div>

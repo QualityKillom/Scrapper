@@ -1,40 +1,82 @@
-﻿@model Web.Models.Pages.RegisterViewModel
+@model Web.Models.Pages.RegisterViewModel
 
-<div class="auth-container">
-    <h2>Регистрация на QualityGoods</h2>
+<div class="auth-page-wrapper">
+    <div class="auth-wrapper">
 
-    <form asp-action="Register" asp-controller="AccountAuth" method="post">
-        @Html.AntiForgeryToken()
-
-        <div>
-            <label asp-for="Name"></label>
-            <input asp-for="Name" />
-            <span asp-validation-for="Name"></span>
+        <!-- Левая декоративная панель -->
+        <div class="auth-left">
+            <div class="auth-orb auth-orb-1"></div>
+            <div class="auth-orb auth-orb-2"></div>
+            <div class="auth-brand">
+                <span class="auth-brand-logo">QG</span>
+                <p class="auth-brand-title">QualityGoods</p>
+                <p class="auth-brand-sub">Создай аккаунт и получи доступ ко всем функциям платформы</p>
+            </div>
+            <ul class="auth-features">
+                <li><i class="fas fa-user-circle"></i> Личный кабинет</li>
+                <li><i class="fas fa-heart"></i> Сохранённые сборки</li>
+                <li><i class="fas fa-bell"></i> Уведомления о ценах</li>
+                <li><i class="fas fa-users"></i> Доступ к форуму</li>
+            </ul>
         </div>
 
-        <div>
-            <label asp-for="Email"></label>
-            <input asp-for="Email" />
-            <span asp-validation-for="Email"></span>
+        <!-- Правая панель с формой -->
+        <div class="auth-right">
+            <div class="auth-form-inner">
+                <h2 class="auth-title">Регистрация</h2>
+                <p class="auth-subtitle">Создайте новый аккаунт</p>
+
+                <form asp-action="Register" asp-controller="AccountAuth" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="auth-validation"></div>
+
+                    <div class="auth-field">
+                        <label asp-for="Name">Имя</label>
+                        <div class="input-icon-wrap">
+                            <i class="fas fa-user field-icon"></i>
+                            <input asp-for="Name" placeholder="Ваше имя">
+                        </div>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label asp-for="Email">Email</label>
+                        <div class="input-icon-wrap">
+                            <i class="fas fa-envelope field-icon"></i>
+                            <input asp-for="Email" placeholder="example@mail.com">
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label asp-for="Password">Пароль</label>
+                        <div class="input-icon-wrap">
+                            <i class="fas fa-lock field-icon"></i>
+                            <input asp-for="Password" type="password" placeholder="••••••••">
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="auth-field">
+                        <label asp-for="ConfirmPassword">Подтвердите пароль</label>
+                        <div class="input-icon-wrap">
+                            <i class="fas fa-lock field-icon"></i>
+                            <input asp-for="ConfirmPassword" type="password" placeholder="••••••••">
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        <i class="fas fa-user-plus"></i> Зарегистрироваться
+                    </button>
+                </form>
+
+                <p class="auth-footer-text">
+                    Уже есть аккаунт? <a asp-action="Login" asp-controller="AccountAuth">Войти</a>
+                </p>
+            </div>
         </div>
 
-        <div>
-            <label asp-for="Password"></label>
-            <input asp-for="Password" type="password" />
-            <span asp-validation-for="Password"></span>
-        </div>
-
-        <div>
-            <label asp-for="ConfirmPassword"></label>
-            <input asp-for="ConfirmPassword" type="password" />
-            <span asp-validation-for="ConfirmPassword"></span>
-        </div>
-
-        <button type="submit">Зарегистрироваться</button>
-    </form>
-
-    <p>
-        Уже есть аккаунт?
-        <a asp-action="Login" asp-controller="AccountAuth">Войти</a>
-    </p>
+    </div>
 </div>

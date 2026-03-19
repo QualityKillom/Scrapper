@@ -24,5 +24,11 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
         // Уникальная категория по имени
         b.HasIndex(x => x.Name)
             .IsUnique();
+
+        // Category -> Setting (каждая категория привязана к одному паттерну)
+        b.HasOne(c => c.Setting)
+            .WithMany()
+            .HasForeignKey(c => c.SettingId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

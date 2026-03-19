@@ -48,6 +48,7 @@ public class LinkRepository
         var links = await _context.Set<Link>()
             .Include(l => l.Shop)
             .Include(l => l.Category)
+                .ThenInclude(c => c.Setting)
             .Include(l => l.LinkType)
             .AsNoTracking()
             .ToListAsync();
