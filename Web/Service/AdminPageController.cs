@@ -26,6 +26,7 @@ public class AdminPageController : Controller
     private readonly ILogger<AdminPageController> _logger;
     private readonly ServiceDbContext _context;
     private readonly IScraperService _scraper;
+    private readonly ScraperCancellation _scraperCancellation;
     private readonly IValidator<CreateShopRequest> _shopValidator;
     private readonly IValidator<CreateCategoryRequest> _categoryValidator;
     private readonly IValidator<CreateLinkTypeRequest> _linkTypeValidator;
@@ -38,6 +39,7 @@ public class AdminPageController : Controller
         HybridCache cache,
         ServiceDbContext context,
         IScraperService scraper,
+        ScraperCancellation scraperCancellation,
         IValidator<CreateShopRequest> shopValidator,
         IValidator<CreateCategoryRequest> categoryValidator,
         IValidator<CreateLinkTypeRequest> linkTypeValidator,
@@ -49,6 +51,7 @@ public class AdminPageController : Controller
         _cache = cache;
         _context = context;
         _scraper = scraper;
+        _scraperCancellation = scraperCancellation;
         _shopValidator = shopValidator;
         _categoryValidator = categoryValidator;
         _linkTypeValidator = linkTypeValidator;
@@ -579,9 +582,10 @@ public class AdminPageController : Controller
     [HttpPost]
     public async Task<IActionResult> ScrapeLink(Guid linkId)
     {
+        _scraperCancellation.Start();
         try
         {
-            var result = await _scraper.ScrapeAsync(linkId);
+            var result = await _scraper.ScrapeAsync(linkId, _scraperCancellation.Token);
             TempData["SuccessMessage"] =
                 $"Готово: найдено {result.ProductUrlsFound} URL, " +
                 $"скрапено {result.ProductsScraped}, пропущено {result.Skipped}.";
@@ -589,24 +593,30 @@ public class AdminPageController : Controller
             if (result.Errors.Count > 0)
                 TempData["ErrorMessage"] = string.Join("; ", result.Errors.Take(5));
         }
+        catch (OperationCanceledException)
+        {
+            TempData["ErrorMessage"] = "Парсинг остановлен вручную.";
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "ScrapeLink failed for {LinkId}", linkId);
             TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
         }
+        finally
+        {
+            _scraperCancellation.Complete();
+        }
 
         return RedirectToAction(nameof(AdminPanel));
     }
 
-    /// <summary>
-    /// Запускает скрапинг всех активных Links.
-    /// </summary>
     [HttpPost]
     public async Task<IActionResult> ScrapeAll()
     {
+        _scraperCancellation.Start();
         try
         {
-            var result = await _scraper.ScrapeAllActiveAsync();
+            var result = await _scraper.ScrapeAllActiveAsync(_scraperCancellation.Token);
             TempData["SuccessMessage"] =
                 $"Готово: найдено {result.ProductUrlsFound} URL, " +
                 $"скрапено {result.ProductsScraped}, пропущено {result.Skipped}.";
@@ -614,12 +624,28 @@ public class AdminPageController : Controller
             if (result.Errors.Count > 0)
                 TempData["ErrorMessage"] = string.Join("; ", result.Errors.Take(10));
         }
+        catch (OperationCanceledException)
+        {
+            TempData["ErrorMessage"] = "Парсинг остановлен вручную.";
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "ScrapeAll failed");
             TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
         }
+        finally
+        {
+            _scraperCancellation.Complete();
+        }
 
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public IActionResult StopScraping()
+    {
+        _scraperCancellation.Stop();
+        TempData["SuccessMessage"] = "Сигнал остановки отправлен. Парсинг завершится после текущего товара.";
         return RedirectToAction(nameof(AdminPanel));
     }
 

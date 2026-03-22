@@ -82,6 +82,7 @@ if (!string.IsNullOrEmpty(googleClientId))
 // ── App services ───────────────────────────────────────────────────────
 builder.Services.AddScoped<LinkRepository>();
 builder.Services.AddScoped<IScraperService, ScraperService>();
+builder.Services.AddSingleton<ScraperCancellation>();
 builder.Services.AddHttpClient("Scraper", c => c.Timeout = TimeSpan.FromSeconds(30));
 
 builder.Logging.AddConsole();

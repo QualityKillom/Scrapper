@@ -852,6 +852,27 @@ tbody tr:hover {
     background: rgba(255,255,255,0.1);
     color: #e0e0e0;
 }
+.btn-admin--stop {
+    background: rgba(255,82,82,.15);
+    color: #ff5252;
+    border: 1px solid rgba(255,82,82,.35);
+}
+.btn-admin--stop:hover {
+    background: rgba(255,82,82,.25);
+    box-shadow: 0 0 12px rgba(255,82,82,.3);
+}
+.scraper-status--running {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .78rem;
+    color: #ffd740;
+    font-weight: 600;
+    padding: .3rem .7rem;
+    background: rgba(255,215,64,.08);
+    border: 1px solid rgba(255,215,64,.2);
+    border-radius: 20px;
+}
 
 .btn-admin--primary {
     background: linear-gradient(135deg, #00ff88, #00cc66);
