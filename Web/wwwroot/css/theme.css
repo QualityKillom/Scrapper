@@ -175,6 +175,13 @@
   margin-bottom: 3rem;
 }
 
+/* --- Global theme transition --- */
+*, *::before, *::after {
+  transition: background-color var(--transition-normal),
+              border-color var(--transition-normal),
+              color var(--transition-fast);
+}
+
 /* --- Scroll Reveal Animations --- */
 .reveal {
   opacity:    0;

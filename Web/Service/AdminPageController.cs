@@ -8,6 +8,7 @@ using FluentValidation;
 using Domain.Entities.ForLink;
 using Infrastructure_Scrapper.DAL;
 using Infrastructure_Scrapper.Repositories.LinkEntities;
+using Infrastructure_Scrapper.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +25,7 @@ public class AdminPageController : Controller
     private readonly HybridCache _cache;
     private readonly ILogger<AdminPageController> _logger;
     private readonly ServiceDbContext _context;
+    private readonly IScraperService _scraper;
     private readonly IValidator<CreateShopRequest> _shopValidator;
     private readonly IValidator<CreateCategoryRequest> _categoryValidator;
     private readonly IValidator<CreateLinkTypeRequest> _linkTypeValidator;
@@ -35,6 +37,7 @@ public class AdminPageController : Controller
         ILogger<AdminPageController> logger,
         HybridCache cache,
         ServiceDbContext context,
+        IScraperService scraper,
         IValidator<CreateShopRequest> shopValidator,
         IValidator<CreateCategoryRequest> categoryValidator,
         IValidator<CreateLinkTypeRequest> linkTypeValidator,
@@ -45,6 +48,7 @@ public class AdminPageController : Controller
         _linkRepo = linkRepo;
         _cache = cache;
         _context = context;
+        _scraper = scraper;
         _shopValidator = shopValidator;
         _categoryValidator = categoryValidator;
         _linkTypeValidator = linkTypeValidator;
@@ -549,6 +553,76 @@ public class AdminPageController : Controller
         return RedirectToAction(nameof(AdminPanel));
     }
     
+    // ==================== SEED DATA ====================
+    [HttpPost]
+    public async Task<IActionResult> SeedData()
+    {
+        try
+        {
+            await Infrastructure_Scrapper.Services.DataSeeder.SeedAsync(_context);
+            await _cache.RemoveAsync("all_links");
+            TempData["SuccessMessage"] = "Данные успешно загружены!";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "SeedData failed");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.InnerException?.Message ?? ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    // ==================== СКРАПЕР ====================
+
+    /// <summary>
+    /// Запускает скрапинг одного Link (категорийный URL → товары → характеристики).
+    /// </summary>
+    [HttpPost]
+    public async Task<IActionResult> ScrapeLink(Guid linkId)
+    {
+        try
+        {
+            var result = await _scraper.ScrapeAsync(linkId);
+            TempData["SuccessMessage"] =
+                $"Готово: найдено {result.ProductUrlsFound} URL, " +
+                $"скрапено {result.ProductsScraped}, пропущено {result.Skipped}.";
+
+            if (result.Errors.Count > 0)
+                TempData["ErrorMessage"] = string.Join("; ", result.Errors.Take(5));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "ScrapeLink failed for {LinkId}", linkId);
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    /// <summary>
+    /// Запускает скрапинг всех активных Links.
+    /// </summary>
+    [HttpPost]
+    public async Task<IActionResult> ScrapeAll()
+    {
+        try
+        {
+            var result = await _scraper.ScrapeAllActiveAsync();
+            TempData["SuccessMessage"] =
+                $"Готово: найдено {result.ProductUrlsFound} URL, " +
+                $"скрапено {result.ProductsScraped}, пропущено {result.Skipped}.";
+
+            if (result.Errors.Count > 0)
+                TempData["ErrorMessage"] = string.Join("; ", result.Errors.Take(10));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "ScrapeAll failed");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

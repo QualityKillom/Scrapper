@@ -1,5 +1,11 @@
-﻿using Microsoft.AspNetCore.Identity;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 using Web.Identity.Entities;
 using Web.Models.Pages;
 
@@ -9,84 +15,65 @@ public class AccountAuthController : Controller
 {
     private readonly UserManager<WebUser> _userManager;
     private readonly SignInManager<WebUser> _signInManager;
+    private readonly IConfiguration _config;
 
     public AccountAuthController(
         UserManager<WebUser> userManager,
-        SignInManager<WebUser> signInManager)
+        SignInManager<WebUser> signInManager,
+        IConfiguration config)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _config = config;
     }
 
-    // =========================
+    // ─────────────────────────────────────────────────────────────
     // REGISTER
-    // =========================
-
+    // ─────────────────────────────────────────────────────────────
     [HttpGet]
-    public IActionResult Register() => View();
+    public IActionResult Register() =>
+        User.Identity?.IsAuthenticated == true ? RedirectToAction(nameof(Profile)) : View();
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
-        if (!ModelState.IsValid)
-            return View(model);
+        if (!ModelState.IsValid) return View(model);
 
         var user = new WebUser
         {
             UserName = model.Email,
-            Email = model.Email
+            Email    = model.Email,
+            Nick     = model.Name
         };
 
         var result = await _userManager.CreateAsync(user, model.Password);
-
         if (!result.Succeeded)
         {
-            foreach (var error in result.Errors)
-                ModelState.AddModelError("", error.Description);
-
+            foreach (var e in result.Errors)
+                ModelState.AddModelError("", e.Description);
             return View(model);
         }
 
-        var createdUser = await _userManager.FindByEmailAsync(model.Email);
-
-        if (createdUser == null)
-        {
-            ModelState.AddModelError("", "Ошибка: пользователь не был сохранён в базе данных");
-            return View(model);
-        }
-
-        if (!result.Succeeded)
-        {
-            foreach (var error in result.Errors)
-                ModelState.AddModelError("", error.Description);
-
-            return View(model);
-        }
-
-        await _signInManager.SignInAsync(user, false);
-        return RedirectToAction("Main", "Pages");
+        await _signInManager.SignInAsync(user, isPersistent: false);
+        return RedirectToAction(nameof(Profile));
     }
 
-    // =========================
+    // ─────────────────────────────────────────────────────────────
     // LOGIN
-    // =========================
-
+    // ─────────────────────────────────────────────────────────────
     [HttpGet]
-    public IActionResult Login() => View();
+    public IActionResult Login() =>
+        User.Identity?.IsAuthenticated == true ? RedirectToAction(nameof(Profile)) : View();
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
-        if (!ModelState.IsValid)
-            return View(model);
+        if (!ModelState.IsValid) return View(model);
 
         var result = await _signInManager.PasswordSignInAsync(
-            model.Email,
-            model.Password,
-            model.RememberMe,
-            lockoutOnFailure: false);
+            model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
 
         if (!result.Succeeded)
         {
@@ -94,6 +81,220 @@ public class AccountAuthController : Controller
             return View(model);
         }
 
+        return RedirectToAction(nameof(Profile));
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // LOGOUT
+    // ─────────────────────────────────────────────────────────────
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Logout()
+    {
+        await _signInManager.SignOutAsync();
         return RedirectToAction("Main", "Pages");
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // PROFILE (GET)
+    // ─────────────────────────────────────────────────────────────
+    [HttpGet]
+    [Authorize]
+    public async Task<IActionResult> Profile()
+    {
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null) return RedirectToAction(nameof(Login));
+
+        var logins      = await _userManager.GetLoginsAsync(user);
+        var hasGoogle   = logins.Any(l => l.LoginProvider == "Google");
+        var token       = GenerateJwt(user);
+
+        var vm = new ProfileViewModel
+        {
+            Id              = user.Id,
+            Nick            = user.Nick,
+            Email           = user.Email,
+            PhoneNumber     = user.PhoneNumber,
+            Avatar          = user.Avatar,
+            Description     = user.Description,
+            CreatedAt       = user.CreatedAt,
+            HasGoogleLogin  = hasGoogle,
+            GoogleConfigured = !string.IsNullOrEmpty(_config["Google:ClientId"]),
+            JwtToken        = token
+        };
+
+        return View(vm);
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // PROFILE (POST — update)
+    // ─────────────────────────────────────────────────────────────
+    [HttpPost]
+    [Authorize]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdateProfile(UpdateProfileViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            TempData["ProfileError"] = "Проверьте правильность введённых данных.";
+            return RedirectToAction(nameof(Profile));
+        }
+
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null) return RedirectToAction(nameof(Login));
+
+        user.Nick        = model.Nick ?? user.Nick;
+        user.Description = model.Description ?? user.Description;
+        user.PhoneNumber = model.PhoneNumber ?? user.PhoneNumber;
+        user.Avatar      = model.Avatar ?? user.Avatar;
+        user.UpdatedAt   = DateTime.UtcNow;
+
+        var result = await _userManager.UpdateAsync(user);
+        TempData[result.Succeeded ? "ProfileSuccess" : "ProfileError"] =
+            result.Succeeded ? "Профиль обновлён!" :
+            string.Join("; ", result.Errors.Select(e => e.Description));
+
+        return RedirectToAction(nameof(Profile));
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // GOOGLE OAUTH — Link / External Login
+    // ─────────────────────────────────────────────────────────────
+    [HttpGet]
+    public IActionResult LinkGoogle()
+    {
+        if (string.IsNullOrEmpty(_config["Google:ClientId"]))
+        {
+            TempData["ProfileError"] = "Google OAuth не настроен. Добавьте ClientId и ClientSecret в appsettings.json.";
+            return RedirectToAction(nameof(Profile));
+        }
+        var redirectUrl = Url.Action(nameof(GoogleCallback), "AccountAuth");
+        var props = _signInManager.ConfigureExternalAuthenticationProperties("Google", redirectUrl);
+        return Challenge(props, "Google");
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GoogleCallback()
+    {
+        var info = await _signInManager.GetExternalLoginInfoAsync();
+        if (info == null)
+        {
+            TempData["ProfileError"] = "Не удалось получить данные от Google.";
+            return RedirectToAction(nameof(Profile));
+        }
+
+        // If user is already logged in — link the external login
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user != null)
+            {
+                var existing = await _userManager.FindByLoginAsync("Google", info.ProviderKey);
+                if (existing != null && existing.Id != user.Id)
+                {
+                    TempData["ProfileError"] = "Этот Google аккаунт уже привязан к другому пользователю.";
+                    return RedirectToAction(nameof(Profile));
+                }
+
+                var addResult = await _userManager.AddLoginAsync(user, info);
+                TempData[addResult.Succeeded ? "ProfileSuccess" : "ProfileError"] =
+                    addResult.Succeeded ? "Google аккаунт привязан!" :
+                    string.Join("; ", addResult.Errors.Select(e => e.Description));
+            }
+            return RedirectToAction(nameof(Profile));
+        }
+
+        // If not logged in — try sign in via Google
+        var signInResult = await _signInManager.ExternalLoginSignInAsync(
+            info.LoginProvider, info.ProviderKey, isPersistent: false);
+
+        if (signInResult.Succeeded)
+            return RedirectToAction(nameof(Profile));
+
+        // Register new user via Google
+        var email = info.Principal.FindFirstValue(ClaimTypes.Email);
+        var name  = info.Principal.FindFirstValue(ClaimTypes.Name);
+        if (email == null) return RedirectToAction(nameof(Login));
+
+        var newUser = new WebUser
+        {
+            UserName = email,
+            Email    = email,
+            Nick     = name,
+            Avatar   = info.Principal.FindFirstValue("picture")
+        };
+
+        var createResult = await _userManager.CreateAsync(newUser);
+        if (createResult.Succeeded)
+        {
+            await _userManager.AddLoginAsync(newUser, info);
+            await _signInManager.SignInAsync(newUser, isPersistent: false);
+            return RedirectToAction(nameof(Profile));
+        }
+
+        TempData["ProfileError"] = string.Join("; ", createResult.Errors.Select(e => e.Description));
+        return RedirectToAction(nameof(Login));
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // UNLINK GOOGLE
+    // ─────────────────────────────────────────────────────────────
+    [HttpPost]
+    [Authorize]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UnlinkGoogle()
+    {
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null) return RedirectToAction(nameof(Login));
+
+        var result = await _userManager.RemoveLoginAsync(user, "Google",
+            (await _userManager.GetLoginsAsync(user))
+            .FirstOrDefault(l => l.LoginProvider == "Google")?.ProviderKey ?? "");
+
+        TempData[result.Succeeded ? "ProfileSuccess" : "ProfileError"] =
+            result.Succeeded ? "Google аккаунт отвязан." :
+            string.Join("; ", result.Errors.Select(e => e.Description));
+
+        return RedirectToAction(nameof(Profile));
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // JWT TOKEN API ENDPOINT
+    // ─────────────────────────────────────────────────────────────
+    [HttpGet]
+    [Authorize]
+    public async Task<IActionResult> GetToken()
+    {
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null) return Unauthorized();
+        return Ok(new { token = GenerateJwt(user), expiresIn = 1440 * 60 });
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // HELPER
+    // ─────────────────────────────────────────────────────────────
+    private string GenerateJwt(WebUser user)
+    {
+        var key     = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
+        var creds   = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+        var expires = DateTime.UtcNow.AddMinutes(
+            double.Parse(_config["Jwt:ExpiresInMinutes"] ?? "1440"));
+
+        var claims = new[]
+        {
+            new Claim(JwtRegisteredClaimNames.Sub,   user.Id.ToString()),
+            new Claim(JwtRegisteredClaimNames.Email, user.Email ?? ""),
+            new Claim(JwtRegisteredClaimNames.Jti,   Guid.NewGuid().ToString()),
+            new Claim("nick",                         user.Nick ?? ""),
+        };
+
+        var token = new JwtSecurityToken(
+            issuer:             _config["Jwt:Issuer"],
+            audience:           _config["Jwt:Audience"],
+            claims:             claims,
+            expires:            expires,
+            signingCredentials: creds);
+
+        return new JwtSecurityTokenHandler().WriteToken(token);
     }
 }

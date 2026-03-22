@@ -10,7 +10,20 @@ public class ComponentConfiguration : IEntityTypeConfiguration<Component>
 
         b.Property(x => x.Name)
             .IsRequired()
-            .HasMaxLength(200);
+            .HasMaxLength(500);
+
+        b.Property(x => x.Url)
+            .HasMaxLength(2000);
+
+        b.Property(x => x.Price)
+            .HasPrecision(12, 2);
+
+        b.Property(x => x.ImageUrl)
+            .HasMaxLength(2000);
+
+        b.Property(x => x.SpecsJson)
+            .HasColumnType("text")
+            .HasDefaultValue("{}");
 
         b.Property(x => x.CreatedAt)
             .IsRequired();
@@ -39,8 +52,8 @@ public class ComponentConfiguration : IEntityTypeConfiguration<Component>
             .HasForeignKey(x => x.LinkTypeId)
             .OnDelete(DeleteBehavior.Restrict);
         
-        // Уникальность компонента в рамках магазина
-        b.HasIndex(x => new { x.ShopId, x.Name })
-            .IsUnique();
+        b.HasIndex(x => x.Url)
+            .IsUnique()
+            .HasFilter("\"Url\" IS NOT NULL");
     }
 }

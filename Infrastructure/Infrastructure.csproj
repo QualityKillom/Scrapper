@@ -9,6 +9,8 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <PackageReference Include="AngleSharp" Version="1.2.0" />
+      <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.0" />
 <PackageReference Include="Mapster" Version="9.0.0-pre01" />
       <PackageReference Include="Mapster.Core" Version="9.0.0-pre01" />
       <PackageReference Include="Mapster.DependencyInjection" Version="9.0.0-pre01" />
