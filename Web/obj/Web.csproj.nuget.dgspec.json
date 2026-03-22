@@ -1,33 +1,35 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\Web.csproj": {}
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\Web.csproj": {}
   },
   "projects": {
-    "C:\\Users\\User\\RiderProjects\\Scrapper\\Contracts\\Contracts.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\Contracts.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\RiderProjects\\Scrapper\\Contracts\\Contracts.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\Contracts.csproj",
         "projectName": "Contracts",
-        "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Contracts\\Contracts.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Contracts\\obj\\",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\Contracts.csproj",
+        "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\User\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Domain\\Domain.csproj"
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj"
               }
             }
           }
@@ -76,26 +78,28 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Users\\User\\.dotnet\\sdk\\8.0.417/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\User\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\RiderProjects\\Scrapper\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Domain\\Domain.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Domain\\obj\\",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj",
+        "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -150,37 +154,39 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Users\\User\\.dotnet\\sdk\\8.0.417/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\User\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Infrastructure\\obj\\",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\User\\RiderProjects\\Scrapper\\Contracts\\Contracts.csproj": {
-                "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Contracts\\Contracts.csproj"
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\Contracts.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\Contracts.csproj"
               },
-              "C:\\Users\\User\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Domain\\Domain.csproj"
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj"
               }
             }
           }
@@ -200,13 +206,9 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
-            "AutoMapper.Collection": {
+            "AngleSharp": {
               "target": "Package",
-              "version": "[12.0.0, )"
-            },
-            "AutoMapper.Extensions.Microsoft.DependencyInjection": {
-              "target": "Package",
-              "version": "[12.0.1, )"
+              "version": "[1.2.0, )"
             },
             "Mapster": {
               "target": "Package",
@@ -244,6 +246,10 @@
               "target": "Package",
               "version": "[9.0.0, )"
             },
+            "Microsoft.Extensions.Http": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
             "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
               "version": "[9.0.4, )"
@@ -265,34 +271,36 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Users\\User\\.dotnet\\sdk\\8.0.417/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\Web.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\Web.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\Web.csproj",
         "projectName": "Web",
-        "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\Web.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\obj\\",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\Web.csproj",
+        "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\User\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj"
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }
@@ -312,6 +320,18 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[12.1.1, )"
+            },
+            "Microsoft.AspNetCore.Authentication.Google": {
+              "target": "Package",
+              "version": "[8.0.22, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[8.0.22, )"
+            },
             "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
               "target": "Package",
               "version": "[8.0.22, )"
@@ -345,6 +365,10 @@
             "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
               "version": "[9.0.4, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[8.0.2, )"
             }
           },
           "imports": [
@@ -366,7 +390,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Users\\User\\.dotnet\\sdk\\8.0.417/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

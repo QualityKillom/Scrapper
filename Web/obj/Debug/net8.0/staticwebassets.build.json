@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "vKGBNteTcxbeP9I85jxV2rfWVC1Qe1P5wxUz9TcEoUA=",
+  "Hash": "bzFUfd2abcR6jk7gdUl36PZ3hdf/X/v65ZOK+MNlh70=",
   "Source": "Web",
   "BasePath": "_content/Web",
   "Mode": "Default",
@@ -10,17 +10,17 @@
     {
       "Name": "Web\\wwwroot",
       "Source": "Web",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "Pattern": "**"
     }
   ],
   "Assets": [
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\Web.styles.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\Web.styles.css",
       "SourceId": "Web",
       "SourceType": "Computed",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\",
       "BasePath": "_content/Web",
       "RelativePath": "Web.styles.css",
       "AssetKind": "All",
@@ -33,13 +33,13 @@
       "AssetTraitValue": "ApplicationBundle",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\Web.styles.css"
+      "OriginalItemSpec": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\Web.styles.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Web.bundle.scp.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Web.bundle.scp.css",
       "SourceId": "Web",
       "SourceType": "Computed",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\",
       "BasePath": "_content/Web",
       "RelativePath": "Web.bundle.scp.css",
       "AssetKind": "All",
@@ -52,13 +52,13 @@
       "AssetTraitValue": "ProjectBundle",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
-      "OriginalItemSpec": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Web.bundle.scp.css"
+      "OriginalItemSpec": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\Web.bundle.scp.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\admin.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\admin.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/admin.css",
       "AssetKind": "All",
@@ -74,10 +74,10 @@
       "OriginalItemSpec": "wwwroot\\css\\admin.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\AlreadyBuilds.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\AlreadyBuilds.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/AlreadyBuilds.css",
       "AssetKind": "All",
@@ -93,10 +93,10 @@
       "OriginalItemSpec": "wwwroot\\css\\AlreadyBuilds.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Auth.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\Auth.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/Auth.css",
       "AssetKind": "All",
@@ -112,10 +112,10 @@
       "OriginalItemSpec": "wwwroot\\css\\Auth.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Benchmarks.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\Benchmarks.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/Benchmarks.css",
       "AssetKind": "All",
@@ -131,10 +131,10 @@
       "OriginalItemSpec": "wwwroot\\css\\Benchmarks.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\BuilderPc.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\BuilderPc.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/BuilderPc.css",
       "AssetKind": "All",
@@ -150,10 +150,10 @@
       "OriginalItemSpec": "wwwroot\\css\\BuilderPc.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Forum.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\Forum.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/Forum.css",
       "AssetKind": "All",
@@ -169,10 +169,10 @@
       "OriginalItemSpec": "wwwroot\\css\\Forum.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Guids.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\Guids.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/Guids.css",
       "AssetKind": "All",
@@ -188,10 +188,10 @@
       "OriginalItemSpec": "wwwroot\\css\\Guids.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Header.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\Header.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/Header.css",
       "AssetKind": "All",
@@ -207,10 +207,10 @@
       "OriginalItemSpec": "wwwroot\\css\\Header.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Products.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\Products.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/Products.css",
       "AssetKind": "All",
@@ -226,10 +226,29 @@
       "OriginalItemSpec": "wwwroot\\css\\Products.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\site.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\Profile.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
+      "BasePath": "_content/Web",
+      "RelativePath": "css/Profile.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\Profile.css"
+    },
+    {
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\site.css",
+      "SourceId": "Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/site.css",
       "AssetKind": "All",
@@ -245,10 +264,29 @@
       "OriginalItemSpec": "wwwroot\\css\\site.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\css\\Trends.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\theme.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
+      "BasePath": "_content/Web",
+      "RelativePath": "css/theme.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\theme.css"
+    },
+    {
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\css\\Trends.css",
+      "SourceId": "Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "css/Trends.css",
       "AssetKind": "All",
@@ -264,10 +302,10 @@
       "OriginalItemSpec": "wwwroot\\css\\Trends.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\favicon.ico",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\favicon.ico",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "favicon.ico",
       "AssetKind": "All",
@@ -283,10 +321,10 @@
       "OriginalItemSpec": "wwwroot\\favicon.ico"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\Image\\logo-w.svg",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\Image\\logo-w.svg",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "Image/logo-w.svg",
       "AssetKind": "All",
@@ -302,10 +340,10 @@
       "OriginalItemSpec": "wwwroot\\Image\\logo-w.svg"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\admin.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\js\\admin.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "js/admin.js",
       "AssetKind": "All",
@@ -321,10 +359,10 @@
       "OriginalItemSpec": "wwwroot\\js\\admin.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\AlreadyBuilds.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\js\\AlreadyBuilds.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "js/AlreadyBuilds.js",
       "AssetKind": "All",
@@ -340,10 +378,29 @@
       "OriginalItemSpec": "wwwroot\\js\\AlreadyBuilds.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Benchmarks.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\js\\animations.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
+      "BasePath": "_content/Web",
+      "RelativePath": "js/animations.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\animations.js"
+    },
+    {
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\js\\Benchmarks.js",
+      "SourceId": "Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "js/Benchmarks.js",
       "AssetKind": "All",
@@ -359,10 +416,10 @@
       "OriginalItemSpec": "wwwroot\\js\\Benchmarks.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\BuilderPc.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\js\\BuilderPc.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "js/BuilderPc.js",
       "AssetKind": "All",
@@ -378,10 +435,10 @@
       "OriginalItemSpec": "wwwroot\\js\\BuilderPc.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Forum.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\js\\Forum.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "js/Forum.js",
       "AssetKind": "All",
@@ -397,10 +454,10 @@
       "OriginalItemSpec": "wwwroot\\js\\Forum.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Guids.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\js\\Guids.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "js/Guids.js",
       "AssetKind": "All",
@@ -416,10 +473,10 @@
       "OriginalItemSpec": "wwwroot\\js\\Guids.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Header.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\js\\Header.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "js/Header.js",
       "AssetKind": "All",
@@ -435,10 +492,10 @@
       "OriginalItemSpec": "wwwroot\\js\\Header.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Products.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\js\\Products.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "js/Products.js",
       "AssetKind": "All",
@@ -454,10 +511,10 @@
       "OriginalItemSpec": "wwwroot\\js\\Products.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\js\\Trends.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\js\\Trends.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "js/Trends.js",
       "AssetKind": "All",
@@ -473,10 +530,10 @@
       "OriginalItemSpec": "wwwroot\\js\\Trends.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.css",
       "AssetKind": "All",
@@ -492,10 +549,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.css.map",
       "AssetKind": "All",
@@ -511,10 +568,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.min.css",
       "AssetKind": "All",
@@ -530,10 +587,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.min.css.map",
       "AssetKind": "All",
@@ -549,10 +606,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.css",
       "AssetKind": "All",
@@ -568,10 +625,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.css.map",
       "AssetKind": "All",
@@ -587,10 +644,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css",
       "AssetKind": "All",
@@ -606,10 +663,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css.map",
       "AssetKind": "All",
@@ -625,10 +682,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.css",
       "AssetKind": "All",
@@ -644,10 +701,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.css.map",
       "AssetKind": "All",
@@ -663,10 +720,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.min.css",
       "AssetKind": "All",
@@ -682,10 +739,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.min.css.map",
       "AssetKind": "All",
@@ -701,10 +758,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.css",
       "AssetKind": "All",
@@ -720,10 +777,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.css.map",
       "AssetKind": "All",
@@ -739,10 +796,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css",
       "AssetKind": "All",
@@ -758,10 +815,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css.map",
       "AssetKind": "All",
@@ -777,10 +834,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.css",
       "AssetKind": "All",
@@ -796,10 +853,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.css.map",
       "AssetKind": "All",
@@ -815,10 +872,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.min.css",
       "AssetKind": "All",
@@ -834,10 +891,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.min.css.map",
       "AssetKind": "All",
@@ -853,10 +910,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.css",
       "AssetKind": "All",
@@ -872,10 +929,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.css.map",
       "AssetKind": "All",
@@ -891,10 +948,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css",
       "AssetKind": "All",
@@ -910,10 +967,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css.map",
       "AssetKind": "All",
@@ -929,10 +986,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.css",
       "AssetKind": "All",
@@ -948,10 +1005,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.css.map",
       "AssetKind": "All",
@@ -967,10 +1024,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.min.css",
       "AssetKind": "All",
@@ -986,10 +1043,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.min.css.map",
       "AssetKind": "All",
@@ -1005,10 +1062,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.css",
       "AssetKind": "All",
@@ -1024,10 +1081,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.css.map",
       "AssetKind": "All",
@@ -1043,10 +1100,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.min.css",
       "AssetKind": "All",
@@ -1062,10 +1119,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/css/bootstrap.rtl.min.css.map",
       "AssetKind": "All",
@@ -1081,10 +1138,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.js",
       "AssetKind": "All",
@@ -1100,10 +1157,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.js.map",
       "AssetKind": "All",
@@ -1119,10 +1176,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.min.js",
       "AssetKind": "All",
@@ -1138,10 +1195,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.bundle.min.js.map",
       "AssetKind": "All",
@@ -1157,10 +1214,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.js",
       "AssetKind": "All",
@@ -1176,10 +1233,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.js.map",
       "AssetKind": "All",
@@ -1195,10 +1252,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.min.js",
       "AssetKind": "All",
@@ -1214,10 +1271,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.esm.min.js.map",
       "AssetKind": "All",
@@ -1233,10 +1290,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.js",
       "AssetKind": "All",
@@ -1252,10 +1309,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.js.map",
       "AssetKind": "All",
@@ -1271,10 +1328,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.min.js",
       "AssetKind": "All",
@@ -1290,10 +1347,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/dist/js/bootstrap.min.js.map",
       "AssetKind": "All",
@@ -1309,10 +1366,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\bootstrap\\LICENSE",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/bootstrap/LICENSE",
       "AssetKind": "All",
@@ -1328,10 +1385,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\bootstrap\\LICENSE"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\css\\font-awesome.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\css\\font-awesome.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/css/font-awesome.css",
       "AssetKind": "All",
@@ -1347,10 +1404,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\css\\font-awesome.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\css\\font-awesome.min.css",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\css\\font-awesome.min.css",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/css/font-awesome.min.css",
       "AssetKind": "All",
@@ -1366,10 +1423,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\css\\font-awesome.min.css"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.eot",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.eot",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/fonts/fontawesome-webfont.eot",
       "AssetKind": "All",
@@ -1385,10 +1442,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.eot"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.svg",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.svg",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/fonts/fontawesome-webfont.svg",
       "AssetKind": "All",
@@ -1404,10 +1461,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.svg"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.ttf",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.ttf",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/fonts/fontawesome-webfont.ttf",
       "AssetKind": "All",
@@ -1423,10 +1480,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.ttf"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/fonts/fontawesome-webfont.woff",
       "AssetKind": "All",
@@ -1442,10 +1499,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff2",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff2",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/fonts/fontawesome-webfont.woff2",
       "AssetKind": "All",
@@ -1461,10 +1518,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\fonts\\fontawesome-webfont.woff2"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\FontAwesome.otf",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\fonts\\FontAwesome.otf",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/fonts/FontAwesome.otf",
       "AssetKind": "All",
@@ -1480,10 +1537,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\fonts\\FontAwesome.otf"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\HELP-US-OUT.txt",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\HELP-US-OUT.txt",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/HELP-US-OUT.txt",
       "AssetKind": "All",
@@ -1499,10 +1556,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\HELP-US-OUT.txt"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\animated.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\animated.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/animated.less",
       "AssetKind": "All",
@@ -1518,10 +1575,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\animated.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\bordered-pulled.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\bordered-pulled.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/bordered-pulled.less",
       "AssetKind": "All",
@@ -1537,10 +1594,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\bordered-pulled.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\core.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\core.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/core.less",
       "AssetKind": "All",
@@ -1556,10 +1613,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\core.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\fixed-width.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\fixed-width.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/fixed-width.less",
       "AssetKind": "All",
@@ -1575,10 +1632,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\fixed-width.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\font-awesome.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\font-awesome.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/font-awesome.less",
       "AssetKind": "All",
@@ -1594,10 +1651,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\font-awesome.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\icons.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\icons.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/icons.less",
       "AssetKind": "All",
@@ -1613,10 +1670,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\icons.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\larger.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\larger.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/larger.less",
       "AssetKind": "All",
@@ -1632,10 +1689,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\larger.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\list.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\list.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/list.less",
       "AssetKind": "All",
@@ -1651,10 +1708,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\list.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\mixins.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\mixins.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/mixins.less",
       "AssetKind": "All",
@@ -1670,10 +1727,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\mixins.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\path.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\path.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/path.less",
       "AssetKind": "All",
@@ -1689,10 +1746,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\path.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\rotated-flipped.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\rotated-flipped.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/rotated-flipped.less",
       "AssetKind": "All",
@@ -1708,10 +1765,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\rotated-flipped.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\screen-reader.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\screen-reader.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/screen-reader.less",
       "AssetKind": "All",
@@ -1727,10 +1784,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\screen-reader.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\stacked.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\stacked.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/stacked.less",
       "AssetKind": "All",
@@ -1746,10 +1803,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\stacked.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\variables.less",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\less\\variables.less",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/less/variables.less",
       "AssetKind": "All",
@@ -1765,10 +1822,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\less\\variables.less"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_animated.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_animated.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_animated.scss",
       "AssetKind": "All",
@@ -1784,10 +1841,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_animated.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_bordered-pulled.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_bordered-pulled.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_bordered-pulled.scss",
       "AssetKind": "All",
@@ -1803,10 +1860,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_bordered-pulled.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_core.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_core.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_core.scss",
       "AssetKind": "All",
@@ -1822,10 +1879,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_core.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_fixed-width.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_fixed-width.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_fixed-width.scss",
       "AssetKind": "All",
@@ -1841,10 +1898,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_fixed-width.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_icons.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_icons.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_icons.scss",
       "AssetKind": "All",
@@ -1860,10 +1917,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_icons.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_larger.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_larger.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_larger.scss",
       "AssetKind": "All",
@@ -1879,10 +1936,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_larger.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_list.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_list.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_list.scss",
       "AssetKind": "All",
@@ -1898,10 +1955,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_list.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_mixins.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_mixins.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_mixins.scss",
       "AssetKind": "All",
@@ -1917,10 +1974,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_mixins.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_path.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_path.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_path.scss",
       "AssetKind": "All",
@@ -1936,10 +1993,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_path.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_rotated-flipped.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_rotated-flipped.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_rotated-flipped.scss",
       "AssetKind": "All",
@@ -1955,10 +2012,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_rotated-flipped.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_screen-reader.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_screen-reader.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_screen-reader.scss",
       "AssetKind": "All",
@@ -1974,10 +2031,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_screen-reader.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_stacked.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_stacked.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_stacked.scss",
       "AssetKind": "All",
@@ -1993,10 +2050,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_stacked.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_variables.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\_variables.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/_variables.scss",
       "AssetKind": "All",
@@ -2012,10 +2069,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\_variables.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\font-awesome.scss",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\font-awesome-4.7.0\\scss\\font-awesome.scss",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/font-awesome-4.7.0/scss/font-awesome.scss",
       "AssetKind": "All",
@@ -2031,10 +2088,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\font-awesome-4.7.0\\scss\\font-awesome.scss"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
       "AssetKind": "All",
@@ -2050,10 +2107,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
       "AssetKind": "All",
@@ -2069,10 +2126,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery-validation-unobtrusive/LICENSE.txt",
       "AssetKind": "All",
@@ -2088,10 +2145,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery-validation/dist/additional-methods.js",
       "AssetKind": "All",
@@ -2107,10 +2164,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery-validation/dist/additional-methods.min.js",
       "AssetKind": "All",
@@ -2126,10 +2183,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery-validation/dist/jquery.validate.js",
       "AssetKind": "All",
@@ -2145,10 +2202,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery-validation/dist/jquery.validate.min.js",
       "AssetKind": "All",
@@ -2164,10 +2221,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery-validation/LICENSE.md",
       "AssetKind": "All",
@@ -2183,10 +2240,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation\\LICENSE.md"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery/dist/jquery.js",
       "AssetKind": "All",
@@ -2202,10 +2259,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery\\dist\\jquery.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery/dist/jquery.min.js",
       "AssetKind": "All",
@@ -2221,10 +2278,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery\\dist\\jquery.min.js"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery/dist/jquery.min.map",
       "AssetKind": "All",
@@ -2240,10 +2297,10 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery\\dist\\jquery.min.map"
     },
     {
-      "Identity": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "Identity": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\lib\\jquery\\LICENSE.txt",
       "SourceId": "Web",
       "SourceType": "Discovered",
-      "ContentRoot": "C:\\Users\\User\\RiderProjects\\Scrapper\\Web\\wwwroot\\",
+      "ContentRoot": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Web\\wwwroot\\",
       "BasePath": "_content/Web",
       "RelativePath": "lib/jquery/LICENSE.txt",
       "AssetKind": "All",
