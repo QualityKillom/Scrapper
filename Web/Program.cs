@@ -74,7 +74,8 @@ if (!string.IsNullOrEmpty(googleClientId))
         {
             options.ClientId     = googleClientId;
             options.ClientSecret = config["Google:ClientSecret"] ?? "";
-            options.CallbackPath = "/AccountAuth/GoogleCallback";
+            // CallbackPath defaults to /signin-google — do NOT change to a controller action,
+            // the middleware must handle it before MVC routing to preserve the state cookie.
         });
 }
 
