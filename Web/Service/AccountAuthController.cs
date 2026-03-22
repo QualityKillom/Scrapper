@@ -161,9 +161,11 @@ public class AccountAuthController : Controller
     // GOOGLE OAUTH — Link / External Login
     // ─────────────────────────────────────────────────────────────
     [HttpGet]
-    public IActionResult LinkGoogle()
+    public async Task<IActionResult> LinkGoogle(
+        [FromServices] IAuthenticationSchemeProvider schemeProvider)
     {
-        if (string.IsNullOrEmpty(_config["Google:ClientId"]))
+        var scheme = await schemeProvider.GetSchemeAsync("Google");
+        if (scheme == null)
         {
             TempData["ProfileError"] = "Google OAuth не настроен. Добавьте ClientId и ClientSecret в appsettings.json.";
             return RedirectToAction(nameof(Profile));
