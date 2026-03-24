@@ -1531,3 +1531,24 @@ tbody tr:hover {
     background: rgba(255,82,82,.22);
     box-shadow: 0 0 12px rgba(255,82,82,.25);
 }
+
+/* ===================== CLEANUP PANEL ===================== */
+.cleanup-panel {
+    background: rgba(255,82,82,.06);
+    border: 1px solid rgba(255,82,82,.2);
+    border-radius: 10px;
+    padding: .75rem 1rem;
+    margin-bottom: .5rem;
+}
+.cleanup-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.cleanup-label {
+    font-size: .82rem;
+    font-weight: 600;
+    color: #ff5252;
+    white-space: nowrap;
+}

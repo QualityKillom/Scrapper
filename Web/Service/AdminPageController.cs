@@ -630,50 +630,74 @@ public class AdminPageController : Controller
         return RedirectToAction(nameof(AdminPanel));
     }
 
+    /// <summary>
+    /// Единый endpoint очистки ссылок.
+    /// mode: "invalid" | "products" | "shop" | "category" | "all"
+    /// </summary>
     [HttpPost]
-    public async Task<IActionResult> ClearInvalidLinks()
+    public async Task<IActionResult> CleanupLinks(
+        string mode,
+        Guid?  shopId     = null,
+        Guid?  categoryId = null,
+        Guid?  linkTypeId = null)
     {
-        // Delete links whose URL doesn't start with http(s):// or have no dot in host
-        var all = await _context.Set<Link>().ToListAsync();
-        var invalid = all.Where(l =>
+        IQueryable<Link> query = _context.Set<Link>();
+        string label;
+
+        switch (mode)
         {
-            if (string.IsNullOrWhiteSpace(l.Url)) return true;
-            if (!Uri.TryCreate(l.Url, UriKind.Absolute, out var uri)) return true;
-            if (uri.Scheme != "http" && uri.Scheme != "https") return true;
-            if (!uri.Host.Contains('.')) return true;
-            return false;
-        }).ToList();
+            case "invalid":
+                var all = await _context.Set<Link>().ToListAsync();
+                var invalid = all.Where(l =>
+                {
+                    if (string.IsNullOrWhiteSpace(l.Url)) return true;
+                    if (!Uri.TryCreate(l.Url, UriKind.Absolute, out var u)) return true;
+                    return (u.Scheme != "http" && u.Scheme != "https") || !u.Host.Contains('.');
+                }).ToList();
+                _context.Set<Link>().RemoveRange(invalid);
+                await _context.SaveChangesAsync();
+                await _cache.RemoveAsync("all_links");
+                TempData["SuccessMessage"] = $"Удалено {invalid.Count} сломанных ссылок.";
+                return RedirectToAction(nameof(AdminPanel));
 
-        _context.Set<Link>().RemoveRange(invalid);
-        await _context.SaveChangesAsync();
-        await _cache.RemoveAsync("all_links");
+            case "products":
+                var pt = await _context.Set<LinkType>().FirstOrDefaultAsync(lt => lt.Type == "ProductPage");
+                if (pt != null)
+                    query = query.Where(l => l.LinkTypeId == pt.Id);
+                label = "ProductPage";
+                break;
 
-        TempData["SuccessMessage"] = $"Удалено {invalid.Count} сломанных ссылок.";
-        return RedirectToAction(nameof(AdminPanel));
-    }
+            case "shop":
+                if (shopId == null) { TempData["ErrorMessage"] = "Не выбран магазин."; return RedirectToAction(nameof(AdminPanel)); }
+                query = query.Where(l => l.ShopId == shopId);
+                label = "по магазину";
+                break;
 
-    [HttpPost]
-    public async Task<IActionResult> ClearProductLinks()
-    {
-        var productType = await _context.Set<LinkType>()
-            .FirstOrDefaultAsync(lt => lt.Type == "ProductPage");
+            case "category":
+                if (categoryId == null) { TempData["ErrorMessage"] = "Не выбрана категория."; return RedirectToAction(nameof(AdminPanel)); }
+                query = query.Where(l => l.CategoryId == categoryId);
+                label = "по категории";
+                break;
 
-        if (productType is null)
-        {
-            TempData["ErrorMessage"] = "Тип ProductPage не найден.";
-            return RedirectToAction(nameof(AdminPanel));
+            case "linktype":
+                if (linkTypeId == null) { TempData["ErrorMessage"] = "Не выбран тип."; return RedirectToAction(nameof(AdminPanel)); }
+                query = query.Where(l => l.LinkTypeId == linkTypeId);
+                label = "по типу";
+                break;
+
+            case "all":
+                label = "всех";
+                break;
+
+            default:
+                TempData["ErrorMessage"] = "Неизвестный режим очистки.";
+                return RedirectToAction(nameof(AdminPanel));
         }
 
-        var count = await _context.Set<Link>()
-            .Where(l => l.LinkTypeId == productType.Id)
-            .CountAsync();
-
-        await _context.Set<Link>()
-            .Where(l => l.LinkTypeId == productType.Id)
-            .ExecuteDeleteAsync();
-
+        var count = await query.CountAsync();
+        await query.ExecuteDeleteAsync();
         await _cache.RemoveAsync("all_links");
-        TempData["SuccessMessage"] = $"Удалено {count} ProductPage ссылок.";
+        TempData["SuccessMessage"] = $"Удалено {count} ссылок ({label}).";
         return RedirectToAction(nameof(AdminPanel));
     }
 

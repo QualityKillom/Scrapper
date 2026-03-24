@@ -39,7 +39,7 @@
             <button type="submit" class="btn-admin btn-admin--scrape-all"
                     onclick="return confirm('Запустить скрапинг всех активных ссылок?')"
                     @(ScraperCancellation.IsScraping ? "disabled" : "")>
-                <i class="fas fa-spider"></i> Scrape All Active
+                <i class="fas fa-spider"></i> Scrape All
             </button>
         </form>
         @if (ScraperCancellation.IsScraping)
@@ -51,40 +51,79 @@
                 </button>
             </form>
         }
-        <form asp-action="ClearInvalidLinks" method="post" style="display:inline;"
-              onsubmit="return confirm('Удалить все сломанные ссылки (невалидные URL)?')">
-            <button type="submit" class="btn-admin btn-admin--stop">
-                <i class="fas fa-bug"></i> Очистить сломанные
-            </button>
-        </form>
-        <form asp-action="ClearProductLinks" method="post" style="display:inline;"
-              onsubmit="return confirm('Удалить ВСЕ ProductPage ссылки (отпаршенные товары)? CategoryPage ссылки останутся.')">
-            <button type="submit" class="btn-admin btn-admin--danger">
-                <i class="fas fa-trash-alt"></i> Очистить продукты
-            </button>
-        </form>
+        <button type="button" class="btn-admin btn-admin--danger" onclick="toggleCleanup()">
+            <i class="fas fa-trash-alt"></i> Очистить
+        </button>
         <form asp-action="ClearCache" method="post" style="display:inline;">
             <button type="submit" class="btn-admin btn-admin--cache">
-                <i class="fas fa-broom"></i> Очистить кэш
+                <i class="fas fa-broom"></i> Кэш
             </button>
         </form>
     </div>
 </div>
 
-<!-- ФИЛЬТРЫ (серверные, GET-форма) -->
+<!-- ПАНЕЛЬ ОЧИСТКИ -->
+<div class="cleanup-panel" id="cleanupPanel" style="display:none;">
+    <form asp-action="CleanupLinks" method="post" class="cleanup-form" id="cleanupForm">
+        <span class="cleanup-label"><i class="fas fa-trash"></i> Что удалить:</span>
+
+        <select name="mode" id="cleanupMode" class="filter-select" onchange="updateCleanupSelects()">
+            <option value="">— выберите —</option>
+            <option value="invalid">Сломанные ссылки (невалидные URL)</option>
+            <option value="products">Все ProductPage (отпаршенные)</option>
+            <option value="shop">По магазину</option>
+            <option value="category">По категории</option>
+            <option value="linktype">По типу ссылки</option>
+            <option value="all">ВСЕ ссылки</option>
+        </select>
+
+        <select name="shopId" id="cleanupShop" class="filter-select" style="display:none;">
+            <option value="">Выберите магазин</option>
+            @foreach (var shop in Model.Shops.OrderBy(s => s.Name))
+            {
+                <option value="@shop.Id">@shop.Name</option>
+            }
+        </select>
+
+        <select name="categoryId" id="cleanupCategory" class="filter-select" style="display:none;">
+            <option value="">Выберите категорию</option>
+            @foreach (var cat in Model.Categories.OrderBy(c => c.Name))
+            {
+                <option value="@cat.Id">@cat.Name</option>
+            }
+        </select>
+
+        <select name="linkTypeId" id="cleanupLinkType" class="filter-select" style="display:none;">
+            <option value="">Выберите тип</option>
+            @foreach (var lt in Model.LinkTypes.OrderBy(t => t.Type))
+            {
+                <option value="@lt.Id">@lt.Type</option>
+            }
+        </select>
+
+        <button type="button" class="btn-admin btn-admin--danger" onclick="submitCleanup()">
+            <i class="fas fa-check"></i> Удалить
+        </button>
+        <button type="button" class="btn-admin btn-admin--cache" onclick="toggleCleanup()">
+            <i class="fas fa-times"></i> Отмена
+        </button>
+    </form>
+</div>
+
+<!-- ФИЛЬТРЫ -->
 <form method="get" asp-action="AdminPanel" class="links-filters" id="filterForm">
     <input type="hidden" name="page" value="1" />
     <input type="hidden" name="pageSize" value="@Model.PageSize" />
+    <input type="hidden" name="filterIsActive" id="hiddenIsActive" value="@(Model.FilterIsActive.HasValue ? Model.FilterIsActive.Value.ToString().ToLower() : "")" />
 
     <div class="filter-search">
         <i class="fas fa-search filter-search__icon"></i>
         <input type="text" name="filterSearch" class="filter-search__input"
                placeholder="Поиск по URL..."
-               value="@Model.FilterSearch"
-               oninput="delayedSubmit()" />
+               value="@Model.FilterSearch" />
     </div>
 
-    <select name="filterShopId" class="filter-select" onchange="this.form.submit()">
+    <select name="filterShopId" class="filter-select">
         <option value="">Все магазины</option>
         @foreach (var shop in Model.Shops.OrderBy(s => s.Name))
         {
@@ -92,7 +131,7 @@
         }
     </select>
 
-    <select name="filterCategoryId" class="filter-select" onchange="this.form.submit()">
+    <select name="filterCategoryId" class="filter-select">
         <option value="">Все категории</option>
         @foreach (var cat in Model.Categories.OrderBy(c => c.Name))
         {
@@ -100,7 +139,7 @@
         }
     </select>
 
-    <select name="filterLinkTypeId" class="filter-select" onchange="this.form.submit()">
+    <select name="filterLinkTypeId" class="filter-select">
         <option value="">Все типы</option>
         @foreach (var lt in Model.LinkTypes.OrderBy(t => t.Type))
         {
@@ -109,17 +148,21 @@
     </select>
 
     <div class="filter-status-group">
-        <a href="@Url.Action("AdminPanel", new { page=1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterSearch=Model.FilterSearch })"
-           class="filter-status-btn @(Model.FilterIsActive == null ? "active" : "")">Все</a>
-        <a href="@Url.Action("AdminPanel", new { page=1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterSearch=Model.FilterSearch, filterIsActive=true })"
-           class="filter-status-btn @(Model.FilterIsActive == true ? "active" : "")">
+        <button type="button" class="filter-status-btn @(Model.FilterIsActive == null ? "active" : "")"
+                onclick="setIsActive('')">Все</button>
+        <button type="button" class="filter-status-btn @(Model.FilterIsActive == true ? "active" : "")"
+                onclick="setIsActive('true')">
             <i class="fas fa-circle" style="color:#00e676;font-size:.6rem"></i> Активные
-        </a>
-        <a href="@Url.Action("AdminPanel", new { page=1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterSearch=Model.FilterSearch, filterIsActive=false })"
-           class="filter-status-btn @(Model.FilterIsActive == false ? "active" : "")">
+        </button>
+        <button type="button" class="filter-status-btn @(Model.FilterIsActive == false ? "active" : "")"
+                onclick="setIsActive('false')">
             <i class="fas fa-circle" style="color:#ff5252;font-size:.6rem"></i> Неактивные
-        </a>
+        </button>
     </div>
+
+    <button type="submit" class="btn-admin btn-admin--primary" style="padding:.45rem 1rem;">
+        <i class="fas fa-filter"></i> Применить
+    </button>
 
     <a href="@Url.Action("AdminPanel")" class="filter-reset-btn">
         <i class="fas fa-times"></i> Сбросить
@@ -320,17 +363,52 @@
 </div>
 
 <script>
-    let searchTimer;
-    function delayedSubmit() {
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => document.getElementById('filterForm').submit(), 500);
-    }
-
+    // ── Add form toggle ──────────────────────────────
     function toggleAddForm() {
         const form    = document.getElementById('addLinkForm');
         const chevron = document.getElementById('addFormChevron');
         const open    = form.style.display === 'none';
         form.style.display      = open ? 'block' : 'none';
         chevron.style.transform = open ? 'rotate(180deg)' : '';
+    }
+
+    // ── Filter: isActive hidden field ────────────────
+    function setIsActive(val) {
+        document.getElementById('hiddenIsActive').value = val;
+        document.querySelectorAll('.filter-status-btn').forEach(b => b.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+    }
+
+    // ── Cleanup panel ────────────────────────────────
+    function toggleCleanup() {
+        const panel = document.getElementById('cleanupPanel');
+        panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        if (panel.style.display === 'block') {
+            document.getElementById('cleanupMode').value = '';
+            updateCleanupSelects();
+        }
+    }
+
+    function updateCleanupSelects() {
+        const mode = document.getElementById('cleanupMode').value;
+        document.getElementById('cleanupShop').style.display     = mode === 'shop'     ? '' : 'none';
+        document.getElementById('cleanupCategory').style.display = mode === 'category' ? '' : 'none';
+        document.getElementById('cleanupLinkType').style.display = mode === 'linktype' ? '' : 'none';
+    }
+
+    function submitCleanup() {
+        const mode = document.getElementById('cleanupMode').value;
+        if (!mode) { alert('Выберите что удалить.'); return; }
+
+        const labels = {
+            invalid:  'сломанные ссылки (невалидные URL)',
+            products: 'все ProductPage ссылки',
+            shop:     'все ссылки выбранного магазина',
+            category: 'все ссылки выбранной категории',
+            linktype: 'все ссылки выбранного типа',
+            all:      'ВСЕ ссылки из базы',
+        };
+        if (!confirm(`Удалить ${labels[mode]}?`)) return;
+        document.getElementById('cleanupForm').submit();
     }
 </script>
