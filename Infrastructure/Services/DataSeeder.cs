@@ -8,10 +8,17 @@ public static class DataSeeder
 {
     public static async Task SeedAsync(ServiceDbContext db)
     {
-        // Already seeded?
-        if (await db.Set<Shop>().CountAsync() >= 19 && await db.Set<Link>().CountAsync() >= 150) return;
+        // Already seeded with all 148 category links?
+        var categoryPageType = await db.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "CategoryPage");
+        if (categoryPageType is not null)
+        {
+            var catLinkCount = await db.Set<Link>()
+                .CountAsync(l => l.LinkTypeId == categoryPageType.Id);
+            if (catLinkCount >= 148) return;
+        }
 
-        // Clean partial data
+        // Clean everything and reseed
         db.Set<Link>().RemoveRange(await db.Set<Link>().ToListAsync());
         db.Set<Component>().RemoveRange(await db.Set<Component>().ToListAsync());
         db.Set<Category>().RemoveRange(await db.Set<Category>().ToListAsync());
@@ -22,6 +29,8 @@ public static class DataSeeder
 
         // ─────────────────────────────────────────────
         // 1. LinkTypes
+        //    CategoryPage — source links (added manually / seeded)
+        //    ProductPage  — scraped product links (created by ScraperService)
         // ─────────────────────────────────────────────
         var ltCategory = new LinkType("CategoryPage");  ltCategory.Activate();
         var ltProduct  = new LinkType("ProductPage");   ltProduct.Activate();

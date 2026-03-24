@@ -90,6 +90,18 @@ public class ScraperService : IScraperService
         var errors = new List<string>();
         List<string> productUrls;
 
+        // Resolve "ProductPage" link type — create it if missing
+        var productLinkType = await _context.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "ProductPage", ct);
+
+        if (productLinkType is null)
+        {
+            productLinkType = new LinkType("ProductPage");
+            productLinkType.Activate();
+            _context.Set<LinkType>().Add(productLinkType);
+            await _context.SaveChangesAsync(ct);
+        }
+
         try
         {
             productUrls = await CollectProductUrls(sourceLink, ct);
@@ -118,7 +130,7 @@ public class ScraperService : IScraperService
                 var newLink = new Link(
                     sourceLink.ShopId,
                     sourceLink.CategoryId,
-                    sourceLink.LinkTypeId,
+                    productLinkType.Id,
                     url);
 
                 newLink.Activate();
