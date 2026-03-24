@@ -630,6 +630,31 @@ public class AdminPageController : Controller
         return RedirectToAction(nameof(AdminPanel));
     }
 
+    [HttpPost]
+    public async Task<IActionResult> ClearProductLinks()
+    {
+        var productType = await _context.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "ProductPage");
+
+        if (productType is null)
+        {
+            TempData["ErrorMessage"] = "Тип ProductPage не найден.";
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
+        var count = await _context.Set<Link>()
+            .Where(l => l.LinkTypeId == productType.Id)
+            .CountAsync();
+
+        await _context.Set<Link>()
+            .Where(l => l.LinkTypeId == productType.Id)
+            .ExecuteDeleteAsync();
+
+        await _cache.RemoveAsync("all_links");
+        TempData["SuccessMessage"] = $"Удалено {count} ProductPage ссылок.";
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
     private Task RunInBackground(Func<IScraperService, CancellationToken, Task<ScraperResult>> work)
     {
         var ct = _scraperCancellation.Token;

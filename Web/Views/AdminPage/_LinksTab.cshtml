@@ -51,6 +51,12 @@
                 </button>
             </form>
         }
+        <form asp-action="ClearProductLinks" method="post" style="display:inline;"
+              onsubmit="return confirm('Удалить ВСЕ ProductPage ссылки (отпаршенные товары)? CategoryPage ссылки останутся.')">
+            <button type="submit" class="btn-admin btn-admin--danger">
+                <i class="fas fa-trash-alt"></i> Очистить продукты
+            </button>
+        </form>
         <form asp-action="ClearCache" method="post" style="display:inline;">
             <button type="submit" class="btn-admin btn-admin--cache">
                 <i class="fas fa-broom"></i> Очистить кэш

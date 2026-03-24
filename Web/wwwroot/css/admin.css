@@ -1522,3 +1522,12 @@ tbody tr:hover {
     color: var(--text-muted);
     font-size: .78rem;
 }
+.btn-admin--danger {
+    background: rgba(255,82,82,.12);
+    color: #ff5252;
+    border: 1px solid rgba(255,82,82,.3);
+}
+.btn-admin--danger:hover {
+    background: rgba(255,82,82,.22);
+    box-shadow: 0 0 12px rgba(255,82,82,.25);
+}
