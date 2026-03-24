@@ -48,23 +48,60 @@ public static class DataSeeder
         //  Empty = depth-only filter.
         // ─────────────────────────────────────────────
         // Patterns match full product URL.
-        // Format: <generic-product-path> | <category-name-in-path>
         //
-        // Generic part  — /products?/[slug]   covers atehno.md and similar shops
-        // Category part — category keyword in path covers xstore.md / enter.online etc.
+        // Two alternative formats (separated by |):
+        //   1) /products?/[slug-with-keywords]  — for shops like atehno.md (/products/slug)
+        //      The slug must contain category-specific keywords so we don't mix categories.
+        //   2) /category-keyword/[subpath]/slug  — for shops where category name is in the path
+        //      (xstore.md, enter.online, darwin.md, etc.)
         //
-        // The scraper applies regex first; depth-filter is a fallback.
+        // Scraper tries regex first; falls back to URL-depth filter.
         var patterns = new Dictionary<string, string>
         {
-            ["Case"]        = @"/products?/[^/?#]{5,}$|/(korpus|case|carcas|carcase|cases)[^/]*/[^/?#]+$",
-            ["CPU"]         = @"/products?/[^/?#]{5,}$|/(processor|protsessor|cpu|procesor|procesoare)[^/]*/[^/?#]+$",
-            ["GPU"]         = @"/products?/[^/?#]{5,}$|/(videokart|videocard|vga|placa.video|placavideo|gpu)[^/]*/[^/?#]+$",
-            ["Motherboard"] = @"/products?/[^/?#]{5,}$|/(materinsk|mainboard|motherboard|placa.de.baza|placi.de.baza)[^/]*/[^/?#]+$",
-            ["Cooling"]     = @"/products?/[^/?#]{5,}$|/(kuler|cooler|racire|cooling|sistemy.ohlazhdeniya|svo)[^/]*/[^/?#]+$",
-            ["PSU"]         = @"/products?/[^/?#]{5,}$|/(blok.pit|psu|sursa|power.supply|istochnik)[^/]*/[^/?#]+$",
-            ["RAM"]         = @"/products?/[^/?#]{5,}$|/(pamyat|memorie|ram|memory|operativn)[^/]*/[^/?#]+$",
-            ["StorageHDD"]  = @"/products?/[^/?#]{5,}$|/(zhestk|hdd|hard.driv|unitati.de.stocare)[^/]*/[^/?#]+$",
-            ["StorageSSD"]  = @"/products?/[^/?#]{5,}$|/(ssd|solid.state|nakopitel)[^/]*/[^/?#]+$",
+            // ── Case / Korpus ──────────────────────────────────────────────
+            ["Case"] =
+                @"/products?/[^/?#]*(korpus|case|carcas|carcase|tower|midi|mini.itx|atx|nzxt|fractal|phanteks|be.quiet|aerocool|deepcool.matrexx|cooler.master.masterbox)[^/?#]*$" +
+                @"|/(korpus|case|carcas|carcase|cases)[^/]*/[^/?#]+$",
+
+            // ── CPU / Processor ────────────────────────────────────────────
+            ["CPU"] =
+                @"/products?/[^/?#]*(ryzen|core.i\d|i\d-\d{4,}|intel.core|amd.ryzen|procesor|processor|cpu|athlon|pentium|celeron)[^/?#]*$" +
+                @"|/(processor|protsessor|cpu|procesor|procesoare)[^/]*/[^/?#]+$",
+
+            // ── GPU / Video card ───────────────────────────────────────────
+            ["GPU"] =
+                @"/products?/[^/?#]*(rtx.?\d{4}|gtx.?\d{4}|rx.?\d{4}|radeon|geforce|quadro|arc.?a\d|placa.video|videokart|vga)[^/?#]*$" +
+                @"|/(videokart|videocard|vga|placa.video|placavideo|gpu)[^/]*/[^/?#]+$",
+
+            // ── Motherboard ────────────────────────────────────────────────
+            ["Motherboard"] =
+                @"/products?/[^/?#]*(b\d{3}[mk]?|z\d{3}|x\d{3}|h\d{3}|a\d{3}|lga\d{4}|am[45]|tr4|motherboard|mainboard|materinsk|placa.de.baza)[^/?#]*$" +
+                @"|/(materinsk|mainboard|motherboard|placa.de.baza|placi.de.baza)[^/]*/[^/?#]+$",
+
+            // ── CPU Cooling ────────────────────────────────────────────────
+            ["Cooling"] =
+                @"/products?/[^/?#]*(cooler|kuler|cooling|racire|noctua|deepcool|be.quiet|thermalright|thermaltake|arctic|aio|\d{3}mm.?aio|liquid.cool|water.cool)[^/?#]*$" +
+                @"|/(kuler|cooler|racire|cooling|sistemy.ohlazhdeniya|svo)[^/]*/[^/?#]+$",
+
+            // ── PSU / Power Supply ─────────────────────────────────────────
+            ["PSU"] =
+                @"/products?/[^/?#]*(\d{3,4}.?w|watt|psu|sursa|blok.pit|power.supply|seasonic|corsair.r[mx]|evga.g\d|be.quiet.straight|xpg.core)[^/?#]*$" +
+                @"|/(blok.pit|psu|sursa|power.supply|istochnik)[^/]*/[^/?#]+$",
+
+            // ── RAM / Memory ───────────────────────────────────────────────
+            ["RAM"] =
+                @"/products?/[^/?#]*(ddr[45]|dimm|so.dimm|memorie|pamyat|memory|ram|\d{1,3}gb.?\d{4}mhz|corsair.vengeance|kingston.fury|g.skill)[^/?#]*$" +
+                @"|/(pamyat|memorie|ram|memory|operativn)[^/]*/[^/?#]+$",
+
+            // ── Storage HDD ────────────────────────────────────────────────
+            ["StorageHDD"] =
+                @"/products?/[^/?#]*(hdd|hard.driv|hard.disk|\d+tb.?\d{4}rpm|seagate|toshiba.?\d+tb|wd.?(red|blue|green|purple|gold))[^/?#]*$" +
+                @"|/(zhestk|hdd|hard.driv|unitati.de.stocare)[^/]*/[^/?#]+$",
+
+            // ── Storage SSD ────────────────────────────────────────────────
+            ["StorageSSD"] =
+                @"/products?/[^/?#]*(ssd|nvme|m\.2|solid.state|samsung.?(870|980|990)|kingston.a\d+|wd.?(sn|blue.sn)|crucial.p\d)[^/?#]*$" +
+                @"|/(ssd|solid.state|nakopitel)[^/]*/[^/?#]+$",
         };
 
         var settings = new Dictionary<string, Setting>();
