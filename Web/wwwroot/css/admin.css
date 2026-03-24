@@ -852,6 +852,18 @@ tbody tr:hover {
     background: rgba(255,255,255,0.1);
     color: #e0e0e0;
 }
+.pattern-code {
+    background: rgba(0,191,255,.1);
+    color: #00bfff;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: monospace;
+}
+[data-theme="light"] .pattern-code {
+    background: rgba(0,120,215,.08);
+    color: #0078d7;
+}
 .btn-admin--stop {
     background: rgba(255,82,82,.15);
     color: #ff5252;
@@ -1464,4 +1476,49 @@ tbody tr:hover {
 [data-theme="light"] .empty-state__text { color: #cbd5e1; }
 
 [data-theme="light"] .add-form__group label { color: #00a878; }
+}
+/* ===================== PAGINATION ===================== */
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: 1rem 1.2rem;
+    flex-wrap: wrap;
+}
+.page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 .6rem;
+    border-radius: 6px;
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: background .15s, color .15s;
+}
+.page-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+.page-btn--active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    pointer-events: none;
+}
+.page-dots {
+    color: var(--text-muted);
+    font-size: .85rem;
+    padding: 0 .2rem;
+}
+.page-size-label {
+    margin-left: .8rem;
+    color: var(--text-muted);
+    font-size: .78rem;
 }

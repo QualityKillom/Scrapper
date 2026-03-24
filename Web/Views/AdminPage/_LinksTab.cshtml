@@ -15,17 +15,17 @@
     </div>
 }
 
-<!-- SCRAPE ALL -->
+<!-- TOP BAR -->
 <div class="links-top-bar">
     <div class="links-top-bar__left">
         <span class="links-count-badge">
             <i class="fas fa-link"></i>
-            <span id="visibleCount">@Model.Links.Count</span> / @Model.Links.Count ссылок
+            Страница @Model.Page / @Model.TotalPages — всего @Model.TotalLinks ссылок
         </span>
         @if (ScraperCancellation.IsScraping)
         {
             <span class="scraper-status scraper-status--running">
-                <i class="fas fa-circle-notch fa-spin"></i> Парсинг идёт... (авто-обновление 5с)
+                <i class="fas fa-circle-notch fa-spin"></i> Парсинг идёт...
             </span>
         }
     </div>
@@ -59,52 +59,60 @@
     </div>
 </div>
 
-<!-- ФИЛЬТРЫ -->
-<div class="links-filters">
+<!-- ФИЛЬТРЫ (серверные, GET-форма) -->
+<form method="get" asp-action="AdminPanel" class="links-filters" id="filterForm">
+    <input type="hidden" name="page" value="1" />
+    <input type="hidden" name="pageSize" value="@Model.PageSize" />
+
     <div class="filter-search">
         <i class="fas fa-search filter-search__icon"></i>
-        <input type="text" id="filterSearch" class="filter-search__input"
-               placeholder="Поиск по URL..." oninput="applyFilters()">
+        <input type="text" name="filterSearch" class="filter-search__input"
+               placeholder="Поиск по URL..."
+               value="@Model.FilterSearch"
+               oninput="delayedSubmit()" />
     </div>
 
-    <select id="filterShop" class="filter-select" onchange="applyFilters()">
+    <select name="filterShopId" class="filter-select" onchange="this.form.submit()">
         <option value="">Все магазины</option>
         @foreach (var shop in Model.Shops.OrderBy(s => s.Name))
         {
-            <option value="@shop.Name.ToLower()">@shop.Name</option>
+            <option value="@shop.Id" selected="@(Model.FilterShopId == shop.Id)">@shop.Name</option>
         }
     </select>
 
-    <select id="filterCategory" class="filter-select" onchange="applyFilters()">
+    <select name="filterCategoryId" class="filter-select" onchange="this.form.submit()">
         <option value="">Все категории</option>
         @foreach (var cat in Model.Categories.OrderBy(c => c.Name))
         {
-            <option value="@cat.Name.ToLower()">@cat.Name</option>
+            <option value="@cat.Id" selected="@(Model.FilterCategoryId == cat.Id)">@cat.Name</option>
         }
     </select>
 
-    <select id="filterLinkType" class="filter-select" onchange="applyFilters()">
+    <select name="filterLinkTypeId" class="filter-select" onchange="this.form.submit()">
         <option value="">Все типы</option>
         @foreach (var lt in Model.LinkTypes.OrderBy(t => t.Type))
         {
-            <option value="@lt.Type.ToLower()">@lt.Type</option>
+            <option value="@lt.Id" selected="@(Model.FilterLinkTypeId == lt.Id)">@lt.Type</option>
         }
     </select>
 
     <div class="filter-status-group">
-        <button class="filter-status-btn active" data-status="all" onclick="setStatus('all', this)">Все</button>
-        <button class="filter-status-btn" data-status="active" onclick="setStatus('active', this)">
+        <a href="@Url.Action("AdminPanel", new { page=1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterSearch=Model.FilterSearch })"
+           class="filter-status-btn @(Model.FilterIsActive == null ? "active" : "")">Все</a>
+        <a href="@Url.Action("AdminPanel", new { page=1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterSearch=Model.FilterSearch, filterIsActive=true })"
+           class="filter-status-btn @(Model.FilterIsActive == true ? "active" : "")">
             <i class="fas fa-circle" style="color:#00e676;font-size:.6rem"></i> Активные
-        </button>
-        <button class="filter-status-btn" data-status="inactive" onclick="setStatus('inactive', this)">
+        </a>
+        <a href="@Url.Action("AdminPanel", new { page=1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterSearch=Model.FilterSearch, filterIsActive=false })"
+           class="filter-status-btn @(Model.FilterIsActive == false ? "active" : "")">
             <i class="fas fa-circle" style="color:#ff5252;font-size:.6rem"></i> Неактивные
-        </button>
+        </a>
     </div>
 
-    <button class="filter-reset-btn" onclick="resetFilters()">
+    <a href="@Url.Action("AdminPanel")" class="filter-reset-btn">
         <i class="fas fa-times"></i> Сбросить
-    </button>
-</div>
+    </a>
+</form>
 
 <!-- ФОРМА ДОБАВЛЕНИЯ -->
 <div class="admin-section admin-section--form">
@@ -164,13 +172,13 @@
         <div class="empty-state">
             <i class="fas fa-link empty-state__icon"></i>
             <div class="empty-state__title">Нет ссылок</div>
-            <div class="empty-state__text">Добавьте ссылки через форму выше или загрузите данные.</div>
+            <div class="empty-state__text">Добавьте ссылки или измените фильтры.</div>
         </div>
     }
     else
     {
         <div class="links-table-wrap">
-            <table class="links-table" id="linksTable">
+            <table class="links-table">
                 <thead>
                     <tr>
                         <th>Магазин</th>
@@ -183,61 +191,39 @@
                         <th>Действия</th>
                     </tr>
                 </thead>
-                <tbody id="linksBody">
+                <tbody>
                 @foreach (var link in Model.Links)
                 {
-                    <tr class="link-row"
-                        data-shop="@link.Shop?.Name?.ToLower()"
-                        data-category="@link.Category?.Name?.ToLower()"
-                        data-linktype="@link.LinkType?.Type?.ToLower()"
-                        data-active="@(link.IsActive ? "active" : "inactive")"
-                        data-url="@link.Url?.ToLower()">
-
-                        <td>
-                            <span class="shop-badge">
-                                <i class="fas fa-store"></i> @link.Shop?.Name
-                            </span>
-                        </td>
-                        <td>
-                            <span class="category-badge">@link.Category?.Name</span>
-                        </td>
-                        <td>
-                            <span class="type-badge">@link.LinkType?.Type</span>
-                        </td>
+                    <tr>
+                        <td><span class="shop-badge"><i class="fas fa-store"></i> @link.Shop?.Name</span></td>
+                        <td><span class="category-badge">@link.Category?.Name</span></td>
+                        <td><span class="type-badge">@link.LinkType?.Type</span></td>
                         <td class="url-cell">
-                            <a href="@link.Url" class="url-link" target="_blank" rel="noopener noreferrer"
-                               title="@link.Url">
-                                @(link.Url?.Length > 55 ? link.Url.Substring(0, 55) + "…" : link.Url)
+                            <a href="@link.Url" class="url-link" target="_blank" rel="noopener noreferrer" title="@link.Url">
+                                @(link.Url?.Length > 55 ? link.Url[..55] + "…" : link.Url)
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
                         </td>
                         <td>
                             @if (link.IsActive)
                             {
-                                <span class="status-pill status-pill--active">
-                                    <i class="fas fa-circle"></i> Активна
-                                </span>
+                                <span class="status-pill status-pill--active"><i class="fas fa-circle"></i> Активна</span>
                             }
                             else
                             {
-                                <span class="status-pill status-pill--inactive">
-                                    <i class="fas fa-circle"></i> Неактивна
-                                </span>
+                                <span class="status-pill status-pill--inactive"><i class="fas fa-circle"></i> Неактивна</span>
                             }
                         </td>
                         <td class="date-cell">@link.CreatedAt.ToString("dd.MM.yy HH:mm")</td>
                         <td class="date-cell">@link.UpdatedAt.ToString("dd.MM.yy HH:mm")</td>
                         <td>
                             <div class="row-actions">
-                                <!-- Scrape -->
                                 <form asp-action="ScrapeLink" asp-route-linkId="@link.Id" method="post" style="display:inline;"
-                                      onsubmit="return confirmScrape(this)">
-                                    <button type="submit" class="action-btn action-btn--scrape" title="Запустить скрапинг">
+                                      onsubmit="return confirm('Запустить скрапинг этой ссылки?')">
+                                    <button type="submit" class="action-btn action-btn--scrape" title="Скрапинг" @(ScraperCancellation.IsScraping ? "disabled" : "")>
                                         <i class="fas fa-spider"></i>
                                     </button>
                                 </form>
-
-                                <!-- Activate / Deactivate -->
                                 @if (link.IsActive)
                                 {
                                     <form asp-action="DeactivateLink" asp-route-id="@link.Id" method="post" style="display:inline;">
@@ -254,8 +240,6 @@
                                         </button>
                                     </form>
                                 }
-
-                                <!-- Delete -->
                                 <form asp-action="DeleteLink" asp-route-id="@link.Id" method="post" style="display:inline;"
                                       onsubmit="return confirm('Удалить ссылку?')">
                                     <button type="submit" class="action-btn action-btn--delete" title="Удалить">
@@ -268,71 +252,73 @@
                 }
                 </tbody>
             </table>
-            <div class="no-results-row" id="noResults" style="display:none;">
-                <i class="fas fa-filter"></i> Нет ссылок по выбранным фильтрам
-            </div>
         </div>
+
+        <!-- ПАГИНАЦИЯ -->
+        @if (Model.TotalPages > 1)
+        {
+            <div class="pagination">
+                @if (Model.Page > 1)
+                {
+                    <a class="page-btn" href="@Url.Action("AdminPanel", new { page=Model.Page-1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                }
+
+                @{
+                    int start = Math.Max(1, Model.Page - 2);
+                    int end   = Math.Min(Model.TotalPages, Model.Page + 2);
+                }
+                @if (start > 1)
+                {
+                    <a class="page-btn" href="@Url.Action("AdminPanel", new { page=1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">1</a>
+                    @if (start > 2) { <span class="page-dots">…</span> }
+                }
+                @for (int p = start; p <= end; p++)
+                {
+                    <a class="page-btn @(p == Model.Page ? "page-btn--active" : "")"
+                       href="@Url.Action("AdminPanel", new { page=p, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">
+                        @p
+                    </a>
+                }
+                @if (end < Model.TotalPages)
+                {
+                    @if (end < Model.TotalPages - 1) { <span class="page-dots">…</span> }
+                    <a class="page-btn" href="@Url.Action("AdminPanel", new { page=Model.TotalPages, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">@Model.TotalPages</a>
+                }
+
+                @if (Model.Page < Model.TotalPages)
+                {
+                    <a class="page-btn" href="@Url.Action("AdminPanel", new { page=Model.Page+1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                }
+
+                <span class="page-size-label">Строк на стр.:</span>
+                @foreach (var size in new[] { 10, 25, 50, 100 })
+                {
+                    <a class="page-btn @(Model.PageSize == size ? "page-btn--active" : "")"
+                       href="@Url.Action("AdminPanel", new { page=1, pageSize=size, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">
+                        @size
+                    </a>
+                }
+            </div>
+        }
     }
 </div>
 
 <script>
-    let currentStatus = 'all';
-
-    function applyFilters() {
-        const search   = document.getElementById('filterSearch').value.toLowerCase();
-        const shop     = document.getElementById('filterShop').value;
-        const category = document.getElementById('filterCategory').value;
-        const linkType = document.getElementById('filterLinkType').value;
-
-        const rows = document.querySelectorAll('.link-row');
-        let visible = 0;
-
-        rows.forEach(row => {
-            const matchSearch   = !search   || row.dataset.url?.includes(search) || row.dataset.shop?.includes(search);
-            const matchShop     = !shop     || row.dataset.shop     === shop;
-            const matchCategory = !category || row.dataset.category === category;
-            const matchType     = !linkType || row.dataset.linktype === linkType;
-            const matchStatus   = currentStatus === 'all' || row.dataset.active === currentStatus;
-
-            const show = matchSearch && matchShop && matchCategory && matchType && matchStatus;
-            row.style.display = show ? '' : 'none';
-            if (show) visible++;
-        });
-
-        document.getElementById('visibleCount').textContent = visible;
-        const noResults = document.getElementById('noResults');
-        if (noResults) noResults.style.display = visible === 0 ? 'flex' : 'none';
-    }
-
-    function setStatus(status, btn) {
-        currentStatus = status;
-        document.querySelectorAll('.filter-status-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        applyFilters();
-    }
-
-    function resetFilters() {
-        document.getElementById('filterSearch').value   = '';
-        document.getElementById('filterShop').value     = '';
-        document.getElementById('filterCategory').value = '';
-        document.getElementById('filterLinkType').value = '';
-        currentStatus = 'all';
-        document.querySelectorAll('.filter-status-btn').forEach(b => b.classList.remove('active'));
-        document.querySelector('.filter-status-btn[data-status="all"]').classList.add('active');
-        applyFilters();
+    let searchTimer;
+    function delayedSubmit() {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => document.getElementById('filterForm').submit(), 500);
     }
 
     function toggleAddForm() {
         const form    = document.getElementById('addLinkForm');
         const chevron = document.getElementById('addFormChevron');
         const open    = form.style.display === 'none';
-        form.style.display   = open ? 'block' : 'none';
+        form.style.display      = open ? 'block' : 'none';
         chevron.style.transform = open ? 'rotate(180deg)' : '';
-    }
-
-    function confirmScrape(form) {
-        const row = form.closest('tr');
-        const url = row?.querySelector('.url-link')?.textContent?.trim();
-        return confirm(`Запустить скрапинг:\n${url}?`);
     }
 </script>

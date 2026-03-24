@@ -41,43 +41,57 @@ public class LinkRepository
         return links.Adapt<List<LinkResponse>>();
     }
     // ===============================================
-//    LINKS Web
+//    LINKS Web (paginated + filtered)
 // ===============================================
-    public async Task<List<LinkResponse>> GetLinksWebAsync()
+    public async Task<(List<LinkResponse> Items, int TotalCount)> GetLinksWebPagedAsync(
+        int page,
+        int pageSize,
+        Guid?   shopId      = null,
+        Guid?   categoryId  = null,
+        Guid?   linkTypeId  = null,
+        bool?   isActive    = null,
+        string? search      = null)
     {
-        var links = await _context.Set<Link>()
+        var query = _context.Set<Link>()
             .Include(l => l.Shop)
             .Include(l => l.Category)
                 .ThenInclude(c => c.Setting)
             .Include(l => l.LinkType)
             .AsNoTracking()
+            .AsQueryable();
+
+        if (shopId.HasValue)
+            query = query.Where(l => l.ShopId == shopId.Value);
+        if (categoryId.HasValue)
+            query = query.Where(l => l.CategoryId == categoryId.Value);
+        if (linkTypeId.HasValue)
+            query = query.Where(l => l.LinkTypeId == linkTypeId.Value);
+        if (isActive.HasValue)
+            query = query.Where(l => l.IsActive == isActive.Value);
+        if (!string.IsNullOrWhiteSpace(search))
+            query = query.Where(l => l.Url.Contains(search));
+
+        var total = await query.CountAsync();
+
+        var links = await query
+            .OrderByDescending(l => l.CreatedAt)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync();
 
-        // Маппинг для record
-        return links.Select(l => new LinkResponse(
+        var items = links.Select(l => new LinkResponse(
             l.Id,
-            l.Shop != null ? new ShopResponseWeb(
-                l.Shop.Id,
-                l.Shop.Name,
-                l.Shop.Domain,
-                l.Shop.IsActive
-            ) : null,
-            l.Category != null ? new CategoryResponseWeb(
-                l.Category.Id,
-                l.Category.Name,
-                l.Category.IsActive,
-                l.Category.Setting.Pattern
-            ) : null,
-            l.LinkType != null ? new LinkTypeResponseWeb(
-                l.LinkType.Id,
-                l.LinkType.Type,
-                l.LinkType.IsActive
-            ) : null,
+            l.Shop != null ? new ShopResponseWeb(l.Shop.Id, l.Shop.Name, l.Shop.Domain, l.Shop.IsActive) : null,
+            l.Category != null ? new CategoryResponseWeb(l.Category.Id, l.Category.Name, l.Category.IsActive,
+                l.Category.Setting?.Pattern ?? "") : null,
+            l.LinkType != null ? new LinkTypeResponseWeb(l.LinkType.Id, l.LinkType.Type, l.LinkType.IsActive) : null,
             l.Url,
             l.IsActive,
             l.CreatedAt,
             l.UpdatedAt
         )).ToList();
+
+        return (items, total);
     }
     public async Task<LinkResponse?> GetByIdAsync(Guid id)
     {

@@ -60,57 +60,60 @@ public class AdminPageController : Controller
     }
 
     // ==================== ГЛАВНАЯ СТРАНИЦА ====================
-    public async Task<IActionResult> AdminPanel()
+    public async Task<IActionResult> AdminPanel(
+        int    page           = 1,
+        int    pageSize       = 25,
+        Guid?  filterShopId     = null,
+        Guid?  filterCategoryId = null,
+        Guid?  filterLinkTypeId = null,
+        bool?  filterIsActive   = null,
+        string? filterSearch    = null)
     {
-        var model = await LoadAdminData();
+        var model = await LoadAdminData(page, pageSize,
+            filterShopId, filterCategoryId, filterLinkTypeId, filterIsActive, filterSearch);
         return View(model);
     }
 
-    private async Task<AdminPanelViewModel> LoadAdminData()
+    private async Task<AdminPanelViewModel> LoadAdminData(
+        int     page           = 1,
+        int     pageSize       = 25,
+        Guid?   filterShopId     = null,
+        Guid?   filterCategoryId = null,
+        Guid?   filterLinkTypeId = null,
+        bool?   filterIsActive   = null,
+        string? filterSearch     = null)
     {
-        var links = await _cache.GetOrCreateAsync<List<LinkResponse>>(
-            key: "all_links",
-            factory: async ct => await _linkRepo.GetLinksWebAsync(),
-            options: new HybridCacheEntryOptions { LocalCacheExpiration = TimeSpan.FromMinutes(5) },
-            cancellationToken: CancellationToken.None
-        );
+        var (links, total) = await _linkRepo.GetLinksWebPagedAsync(
+            page, pageSize,
+            filterShopId, filterCategoryId, filterLinkTypeId, filterIsActive, filterSearch);
 
         return new AdminPanelViewModel
         {
-            Links = links ?? new List<LinkResponse>(),
-            
+            Links      = links,
+            TotalLinks = total,
+            Page       = page,
+            PageSize   = pageSize,
+            FilterShopId     = filterShopId,
+            FilterCategoryId = filterCategoryId,
+            FilterLinkTypeId = filterLinkTypeId,
+            FilterIsActive   = filterIsActive,
+            FilterSearch     = filterSearch,
+
             Shops = await _context.Set<Shop>()
-                .Select(s => new ShopResponseWeb(
-                    s.Id,
-                    s.Name,
-                    s.Domain,
-                    s.IsActive))
+                .Select(s => new ShopResponseWeb(s.Id, s.Name, s.Domain, s.IsActive))
                 .ToListAsync(),
-            
+
             Categories = await _context.Set<Category>()
                 .Include(s => s.Setting)
-                .Select(c => new CategoryResponseWeb(
-                    c.Id,
-                    c.Name,
-                    c.IsActive,
-                    c.Setting.Pattern
-                ))
+                .Select(c => new CategoryResponseWeb(c.Id, c.Name, c.IsActive, c.Setting.Pattern))
                 .ToListAsync(),
-            
+
             LinkTypes = await _context.Set<LinkType>()
-                .Select(lt => new LinkTypeResponseWeb(
-                    lt.Id,
-                    lt.Type,
-                    lt.IsActive
-                ))
+                .Select(lt => new LinkTypeResponseWeb(lt.Id, lt.Type, lt.IsActive))
                 .ToListAsync(),
-            
+
             Settings = await _context.Set<Setting>()
-                .Select(s => new SettingResponseWeb(
-                    s.Id,
-                    s.Pattern,
-                    s.IsActive
-                ))
+                .Select(s => new SettingResponseWeb(s.Id, s.Pattern, s.IsActive))
                 .ToListAsync()
         };
     }
