@@ -25,7 +25,7 @@ public class AdminPageController : Controller
     private readonly HybridCache _cache;
     private readonly ILogger<AdminPageController> _logger;
     private readonly ServiceDbContext _context;
-    private readonly IScraperService _scraper;
+    private readonly IServiceScopeFactory _scopeFactory;
     private readonly ScraperCancellation _scraperCancellation;
     private readonly IValidator<CreateShopRequest> _shopValidator;
     private readonly IValidator<CreateCategoryRequest> _categoryValidator;
@@ -38,7 +38,7 @@ public class AdminPageController : Controller
         ILogger<AdminPageController> logger,
         HybridCache cache,
         ServiceDbContext context,
-        IScraperService scraper,
+        IServiceScopeFactory scopeFactory,
         ScraperCancellation scraperCancellation,
         IValidator<CreateShopRequest> shopValidator,
         IValidator<CreateCategoryRequest> categoryValidator,
@@ -50,7 +50,7 @@ public class AdminPageController : Controller
         _linkRepo = linkRepo;
         _cache = cache;
         _context = context;
-        _scraper = scraper;
+        _scopeFactory = scopeFactory;
         _scraperCancellation = scraperCancellation;
         _shopValidator = shopValidator;
         _categoryValidator = categoryValidator;
@@ -580,64 +580,42 @@ public class AdminPageController : Controller
     /// Запускает скрапинг одного Link (категорийный URL → товары → характеристики).
     /// </summary>
     [HttpPost]
-    public async Task<IActionResult> ScrapeLink(Guid linkId)
+    public IActionResult ScrapeLink(Guid linkId)
     {
+        if (_scraperCancellation.IsScraping)
+        {
+            TempData["ErrorMessage"] = "Парсинг уже запущен. Дождитесь завершения или остановите.";
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
         _scraperCancellation.Start();
-        try
+        _ = RunInBackground(async (scraper, ct) =>
         {
-            var result = await _scraper.ScrapeAsync(linkId, _scraperCancellation.Token);
-            TempData["SuccessMessage"] =
-                $"Готово: найдено {result.ProductUrlsFound} URL, " +
-                $"скрапено {result.ProductsScraped}, пропущено {result.Skipped}.";
+            var result = await scraper.ScrapeAsync(linkId, ct);
+            return result;
+        });
 
-            if (result.Errors.Count > 0)
-                TempData["ErrorMessage"] = string.Join("; ", result.Errors.Take(5));
-        }
-        catch (OperationCanceledException)
-        {
-            TempData["ErrorMessage"] = "Парсинг остановлен вручную.";
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "ScrapeLink failed for {LinkId}", linkId);
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
-        }
-        finally
-        {
-            _scraperCancellation.Complete();
-        }
-
+        TempData["SuccessMessage"] = "Парсинг запущен в фоне. Обновите страницу чтобы видеть прогресс.";
         return RedirectToAction(nameof(AdminPanel));
     }
 
     [HttpPost]
-    public async Task<IActionResult> ScrapeAll()
+    public IActionResult ScrapeAll()
     {
+        if (_scraperCancellation.IsScraping)
+        {
+            TempData["ErrorMessage"] = "Парсинг уже запущен. Дождитесь завершения или остановите.";
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
         _scraperCancellation.Start();
-        try
+        _ = RunInBackground(async (scraper, ct) =>
         {
-            var result = await _scraper.ScrapeAllActiveAsync(_scraperCancellation.Token);
-            TempData["SuccessMessage"] =
-                $"Готово: найдено {result.ProductUrlsFound} URL, " +
-                $"скрапено {result.ProductsScraped}, пропущено {result.Skipped}.";
+            var result = await scraper.ScrapeAllActiveAsync(ct);
+            return result;
+        });
 
-            if (result.Errors.Count > 0)
-                TempData["ErrorMessage"] = string.Join("; ", result.Errors.Take(10));
-        }
-        catch (OperationCanceledException)
-        {
-            TempData["ErrorMessage"] = "Парсинг остановлен вручную.";
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "ScrapeAll failed");
-            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
-        }
-        finally
-        {
-            _scraperCancellation.Complete();
-        }
-
+        TempData["SuccessMessage"] = "Парсинг всех активных ссылок запущен в фоне.";
         return RedirectToAction(nameof(AdminPanel));
     }
 
@@ -645,8 +623,38 @@ public class AdminPageController : Controller
     public IActionResult StopScraping()
     {
         _scraperCancellation.Stop();
-        TempData["SuccessMessage"] = "Сигнал остановки отправлен. Парсинг завершится после текущего товара.";
+        TempData["SuccessMessage"] = "Сигнал остановки отправлен.";
         return RedirectToAction(nameof(AdminPanel));
+    }
+
+    private Task RunInBackground(Func<IScraperService, CancellationToken, Task<ScraperResult>> work)
+    {
+        var ct = _scraperCancellation.Token;
+        return Task.Run(async () =>
+        {
+            try
+            {
+                using var scope   = _scopeFactory.CreateScope();
+                var scraper       = scope.ServiceProvider.GetRequiredService<IScraperService>();
+                var cache         = scope.ServiceProvider.GetRequiredService<HybridCache>();
+                var result        = await work(scraper, ct);
+                var msg           = $"Готово: найдено {result.ProductUrlsFound} URL, " +
+                                    $"сохранено {result.ProductsScraped}, пропущено {result.Skipped}.";
+                if (result.Errors.Count > 0)
+                    msg += $" Ошибок: {result.Errors.Count}.";
+                _scraperCancellation.Complete(msg);
+                await cache.RemoveAsync("all_links");
+            }
+            catch (OperationCanceledException)
+            {
+                _scraperCancellation.Complete("Парсинг остановлен вручную.");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Background scrape failed");
+                _scraperCancellation.Complete($"Ошибка: {ex.Message}");
+            }
+        });
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

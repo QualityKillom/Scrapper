@@ -11,21 +11,26 @@ public sealed class ScraperCancellation
 
     public bool IsScraping { get; private set; }
 
+    public string? LastResult { get; private set; }
+
     public void Start()
     {
         if (_cts.IsCancellationRequested)
             _cts = new CancellationTokenSource();
         IsScraping = true;
+        LastResult = null;
     }
 
     public void Stop()
     {
         _cts.Cancel();
         IsScraping = false;
+        LastResult = "Парсинг остановлен вручную.";
     }
 
-    public void Complete()
+    public void Complete(string result)
     {
         IsScraping = false;
+        LastResult = result;
     }
 }
