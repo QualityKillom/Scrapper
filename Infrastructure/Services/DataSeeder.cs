@@ -8,10 +8,10 @@ public static class DataSeeder
 {
     public static async Task SeedAsync(ServiceDbContext db)
     {
-        // Уже засеяно полностью (19 магазинов + 160+ ссылок)?
+        // Already seeded?
         if (await db.Set<Shop>().CountAsync() >= 19 && await db.Set<Link>().CountAsync() >= 150) return;
 
-        // Очистка частично вставленных данных
+        // Clean partial data
         db.Set<Link>().RemoveRange(await db.Set<Link>().ToListAsync());
         db.Set<Component>().RemoveRange(await db.Set<Component>().ToListAsync());
         db.Set<Category>().RemoveRange(await db.Set<Category>().ToListAsync());
@@ -21,34 +21,42 @@ public static class DataSeeder
         await db.SaveChangesAsync();
 
         // ─────────────────────────────────────────────
-        // 1. LinkType
+        // 1. LinkTypes
         // ─────────────────────────────────────────────
-        var ltCat = new LinkType("CategoryPage");
-        ltCat.Activate();
-        db.Set<LinkType>().Add(ltCat);
+        var ltCategory = new LinkType("CategoryPage");  ltCategory.Activate();
+        var ltProduct  = new LinkType("ProductPage");   ltProduct.Activate();
+        db.Set<LinkType>().AddRange(ltCategory, ltProduct);
         await db.SaveChangesAsync();
 
         // ─────────────────────────────────────────────
-        // 2. Settings (pattern = CSS-selector для товарных ссылок)
-        //    Уникальные per-category
+        // 2. Settings — regex patterns applied to URLs
+        //
+        //  The scraper uses two-stage filtering:
+        //    1) URL-depth: link path deeper than category URL   (preferred)
+        //    2) Regex fallback: for shops with different URL structure
+        //
+        //  Pattern format: standard .NET regex applied to the full URL.
+        //  Empty = depth-only filter.
         // ─────────────────────────────────────────────
         var patterns = new Dictionary<string, string>
         {
-            ["Case"]        = "a[href*='korpu'], a[href*='case'], a[href*='carcas'], .product-item a, .product-name a, .product-title a",
-            ["CPU"]         = "a[href*='processor'], a[href*='protsess'], a[href*='cpu'], .product-item a, .product-name a, .product-title a",
-            ["GPU"]         = "a[href*='videokar'], a[href*='vga'], a[href*='placa-video'], .product-item a, .product-name a, .product-title a",
-            ["Motherboard"] = "a[href*='mater'], a[href*='mainboard'], a[href*='placi-de-baza'], .product-item a, .product-name a, .product-title a",
-            ["Cooling"]     = "a[href*='kuler'], a[href*='cooler'], a[href*='racire'], .product-item a, .product-name a, .product-title a",
-            ["PSU"]         = "a[href*='blok-pit'], a[href*='psu'], a[href*='sursa'], .product-item a, .product-name a, .product-title a",
-            ["RAM"]         = "a[href*='pamyat'], a[href*='memorie'], a[href*='ram'], .product-item a, .product-name a, .product-title a",
-            ["StorageHDD"]  = "a[href*='zhestk'], a[href*='hdd'], a[href*='hard-drive'], .product-item a, .product-name a, .product-title a",
-            ["StorageSSD"]  = "a[href*='ssd'], a[href*='solid-state'], .product-item a, .product-name a, .product-title a",
+            // Matches product-level slug segment (not pagination/filter)
+            ["Case"]        = @"/(korpus|case|carcas|carcase|cases)[^/]*/[^/?#]+$",
+            ["CPU"]         = @"/(processor|protsessor|cpu|procesor|procesoare)[^/]*/[^/?#]+$",
+            ["GPU"]         = @"/(videokart|videocard|vga|placa.video|placavideo|gpu)[^/]*/[^/?#]+$",
+            ["Motherboard"] = @"/(materinsk|mainboard|motherboard|placa.de.baza|placi.de.baza)[^/]*/[^/?#]+$",
+            ["Cooling"]     = @"/(kuler|cooler|racire|cooling|sistemy.ohlazhdeniya|svo)[^/]*/[^/?#]+$",
+            ["PSU"]         = @"/(blok.pit|psu|sursa|power.supply|istochnik)[^/]*/[^/?#]+$",
+            ["RAM"]         = @"/(pamyat|memorie|ram|memory|operativn)[^/]*/[^/?#]+$",
+            ["StorageHDD"]  = @"/(zhestk|hdd|hard.driv|unitati.de.stocare)[^/]*/[^/?#]+$",
+            ["StorageSSD"]  = @"/(ssd|solid.state|nakopitel)[^/]*/[^/?#]+$",
         };
 
         var settings = new Dictionary<string, Setting>();
         foreach (var (key, pat) in patterns)
         {
             var s = new Setting(pat);
+            s.Activate();
             db.Set<Setting>().Add(s);
             settings[key] = s;
         }
@@ -109,11 +117,11 @@ public static class DataSeeder
         await db.SaveChangesAsync();
 
         // ─────────────────────────────────────────────
-        // 5. Links  (shop, category, linkType, url)
+        // 5. Category-page Links (source URLs for scraping)
         // ─────────────────────────────────────────────
         var linkRows = new List<(string Shop, string Cat, string Url)>
         {
-            // ── CASE ────────────────────────────────────────────────────────
+            // ── CASE ──────────────────────────────────────────────────────────
             ("tiraet",      "Case", "https://tiraet.com/catalog/Komplektujuschie/komplektujuschie/Korpusa/"),
             ("xstore",      "Case", "https://xstore.md/ru/komplektuyushhie-pk/korpusa"),
             ("hi-tech",     "Case", "https://hi-tech.md/kompyuternaya-tehnika/komplektuyuschie/korpusa/"),
@@ -134,7 +142,7 @@ public static class DataSeeder
             ("smadshop",    "Case", "https://smadshop.md/kompyuternaya-tehnika/korpusa/"),
             ("optim",       "Case", "https://optim.md/ru/cat/computer-components/cases-computer-components/"),
 
-            // ── CPU ─────────────────────────────────────────────────────────
+            // ── CPU ───────────────────────────────────────────────────────────
             ("tiraet",      "CPU", "https://tiraet.com/catalog/Komplektujuschie/komplektujuschie/processory/"),
             ("xstore",      "CPU", "https://xstore.md/ru/komplektuyushhie-pk/processory"),
             ("hi-tech",     "CPU", "https://hi-tech.md/kompyuternaya-tehnika/komplektuyuschie/processory/"),
@@ -156,7 +164,7 @@ public static class DataSeeder
             ("smadshop",    "CPU", "https://smadshop.md/kompyuternaya-tehnika/processory/"),
             ("optim",       "CPU", "https://optim.md/ru/cat/computer-components/cpu-computer-components/"),
 
-            // ── GPU ─────────────────────────────────────────────────────────
+            // ── GPU ───────────────────────────────────────────────────────────
             ("tiraet",      "GPU", "https://tiraet.com/catalog/Komplektujuschie/komplektujuschie/videokarty/"),
             ("xstore",      "GPU", "https://xstore.md/ru/komplektuyushhie-pk/videokarty"),
             ("hi-tech",     "GPU", "https://hi-tech.md/kompyuternaya-tehnika/komplektuyuschie/videokarty/"),
@@ -177,7 +185,7 @@ public static class DataSeeder
             ("smadshop",    "GPU", "https://smadshop.md/kompyuternaya-tehnika/videokarty-dlya-igr-noutbuka-cena/"),
             ("optim",       "GPU", "https://optim.md/ru/cat/computer-components/vga-cards-computer-components/"),
 
-            // ── Motherboard ─────────────────────────────────────────────────
+            // ── Motherboard ───────────────────────────────────────────────────
             ("tiraet",      "Motherboard", "https://tiraet.com/catalog/Komplektujuschie/komplektujuschie/materinskie-platy/"),
             ("xstore",      "Motherboard", "https://xstore.md/ru/komplektuyushhie-pk/materinskie-platy"),
             ("hi-tech",     "Motherboard", "https://hi-tech.md/kompyuternaya-tehnika/komplektuyuschie/materinskie-platy/"),
@@ -199,7 +207,7 @@ public static class DataSeeder
             ("smadshop",    "Motherboard", "https://smadshop.md/kompyuternaya-tehnika/materinskie-platy/"),
             ("optim",       "Motherboard", "https://optim.md/ru/cat/computer-components/mainboards-computer-components/"),
 
-            // ── Cooling ─────────────────────────────────────────────────────
+            // ── Cooling ───────────────────────────────────────────────────────
             ("tiraet",      "Cooling", "https://tiraet.com/catalog/Komplektujuschie/komplektujuschie/ventiljator/"),
             ("xstore",      "Cooling", "https://xstore.md/ru/komplektuyushhie-pk/oxlazdenie"),
             ("hi-tech",     "Cooling", "https://hi-tech.md/kompyuternaya-tehnika/komplektuyuschie/sistemy-ohlazhdeniya/"),
@@ -220,28 +228,28 @@ public static class DataSeeder
             ("smadshop",    "Cooling", "https://smadshop.md/kompyuternaya-tehnika/sistema-ohlazhdeniya-pk/"),
             ("optim",       "Cooling", "https://optim.md/ru/cat/computer-components/cpu-coolers-computer-components/"),
 
-            // ── PSU ─────────────────────────────────────────────────────────
-            ("tiraet",      "PSU", "https://tiraet.com/catalog/Komplektujuschie/komplektujuschie/videokarty/"),
-            ("xstore",      "PSU", "https://xstore.md/ru/komplektuyushhie-pk/videokarty"),
-            ("hi-tech",     "PSU", "https://hi-tech.md/kompyuternaya-tehnika/komplektuyuschie/videokarty/"),
-            ("enter",       "PSU", "https://enter.online/ru/kompyutery/videokarta"),
-            ("darwin",      "PSU", "https://darwin.md/ru/komponenty-pc/videokarty"),
-            ("smart",       "PSU", "https://www.smart.md/ru/placi-video-pc-si-laptop"),
-            ("neocomputer", "PSU", "https://neocomputer.md/ru/pk-i-komponenty/komponenty/videokarty"),
-            ("fantastic",   "PSU", "https://www.fantastic.md/ru/category/componente-pentru-gameri/placa-video/958"),
-            ("pandashop",   "PSU", "https://www.pandashop.md/ru/catalog/electronics/orgtech/pc_components/vga_cards/?Texts=4682_32264"),
-            ("bomba",       "PSU", "https://bomba.md/ru/category/videokartyi-672284/"),
-            ("ultra",       "PSU", "https://ultra.md/ru/category/vga-cards"),
-            ("prime-pc",    "PSU", "https://prime-pc.md/catalog/videokarty"),
-            ("geek",        "PSU", "https://geek.md/kompyuternaya-tehnika/komplektuyushie-dlya-pk/videokarty"),
-            ("atehno",      "PSU", "https://atehno.md/catalog/vga-769"),
-            ("foxmart",     "PSU", "https://www.foxmart.md/Products/List/1629/1"),
-            ("wildmart",    "PSU", "https://wildmart.md/index.php?route=product/category&path=60_117_643"),
-            ("tehnoparc",   "PSU", "https://tehnoparc.md/ru/catalog/kompyuteri-i-periferiya/komplektuyushie/videokarti/"),
-            ("smadshop",    "PSU", "https://smadshop.md/kompyuternaya-tehnika/videokarty-dlya-igr-noutbuka-cena/"),
-            ("optim",       "PSU", "https://optim.md/ru/cat/computer-components/vga-cards-computer-components/"),
+            // ── PSU ───────────────────────────────────────────────────────────
+            ("tiraet",      "PSU", "https://tiraet.com/catalog/Komplektujuschie/komplektujuschie/bloki-pitaniya/"),
+            ("xstore",      "PSU", "https://xstore.md/ru/komplektuyushhie-pk/bloki-pitaniya"),
+            ("hi-tech",     "PSU", "https://hi-tech.md/kompyuternaya-tehnika/komplektuyuschie/bloki-pitaniya/"),
+            ("enter",       "PSU", "https://enter.online/ru/kompyutery/bloki-pitaniya"),
+            ("darwin",      "PSU", "https://darwin.md/ru/komponenty-pc/bloki-pitaniya"),
+            ("smart",       "PSU", "https://www.smart.md/ru/surse-de-alimentare"),
+            ("neocomputer", "PSU", "https://neocomputer.md/ru/pk-i-komponenty/komponenty/bloki-pitaniya"),
+            ("fantastic",   "PSU", "https://www.fantastic.md/ru/category/componente-pc/surse-de-alimentare/136"),
+            ("pandashop",   "PSU", "https://www.pandashop.md/ru/catalog/electronics/orgtech/pc_components/power_supply/"),
+            ("bomba",       "PSU", "https://bomba.md/ru/category/bloki-pitaniya-672291/"),
+            ("ultra",       "PSU", "https://ultra.md/ru/category/power-supply"),
+            ("prime-pc",    "PSU", "https://prime-pc.md/catalog/bloki-pitaniya"),
+            ("geek",        "PSU", "https://geek.md/kompyuternaya-tehnika/komplektuyushie-dlya-pk/bloki-pitaniya"),
+            ("atehno",      "PSU", "https://atehno.md/catalog/psu-756"),
+            ("foxmart",     "PSU", "https://www.foxmart.md/Products/List/1631"),
+            ("wildmart",    "PSU", "https://wildmart.md/index.php?route=product/category&path=60_117_645"),
+            ("tehnoparc",   "PSU", "https://tehnoparc.md/ru/catalog/kompyuteri-i-periferiya/komplektuyushie/bloki-pitaniya/"),
+            ("smadshop",    "PSU", "https://smadshop.md/kompyuternaya-tehnika/bloki-pitaniya/"),
+            ("optim",       "PSU", "https://optim.md/ru/cat/computer-components/psu-computer-components/"),
 
-            // ── RAM ─────────────────────────────────────────────────────────
+            // ── RAM ───────────────────────────────────────────────────────────
             ("tiraet",      "RAM", "https://tiraet.com/catalog/Komplektujuschie/komplektujuschie/moduli-pamjati/"),
             ("xstore",      "RAM", "https://xstore.md/ru/komplektuyushhie-pk/operativnaya-pamyat"),
             ("hi-tech",     "RAM", "https://hi-tech.md/kompyuternaya-tehnika/komplektuyuschie/moduli-pamyati/"),
@@ -260,8 +268,9 @@ public static class DataSeeder
             ("wildmart",    "RAM", "https://wildmart.md/index.php?route=product/category&path=60_117_644"),
             ("tehnoparc",   "RAM", "https://tehnoparc.md/ru/catalog/kompyuteri-i-periferiya/komplektuyushie/operativnaya-pamyat/"),
             ("smadshop",    "RAM", "https://smadshop.md/kompyuternaya-tehnika/operativnaya-pamyat/"),
+            ("optim",       "RAM", "https://optim.md/ru/cat/computer-components/ram-computer-components/"),
 
-            // ── Storage HDD ─────────────────────────────────────────────────
+            // ── Storage HDD ───────────────────────────────────────────────────
             ("tiraet",      "StorageHDD", "https://tiraet.com/catalog/Komplektujuschie/komplektujuschie/zhestkie-diski/"),
             ("hi-tech",     "StorageHDD", "https://hi-tech.md/kompyuternaya-tehnika/komplektuyuschie/nakopitel-hdd/"),
             ("enter",       "StorageHDD", "https://enter.online/ru/kompyutery/ustroistva-hranenia/hdd-nakopiteli"),
@@ -280,7 +289,7 @@ public static class DataSeeder
             ("smadshop",    "StorageHDD", "https://smadshop.md/kompyuternaya-tehnika/zhiostkie-diski-kupit/"),
             ("optim",       "StorageHDD", "https://optim.md/ru/cat/computer-components/storage-hdd-computer-components/"),
 
-            // ── Storage SSD ─────────────────────────────────────────────────
+            // ── Storage SSD ───────────────────────────────────────────────────
             ("tiraet",      "StorageSSD", "https://tiraet.com/catalog/Komplektujuschie/komplektujuschie/zhestkie-diski-ssd/"),
             ("hi-tech",     "StorageSSD", "https://hi-tech.md/kompyuternaya-tehnika/komplektuyuschie/nakopitel-ssd/"),
             ("enter",       "StorageSSD", "https://enter.online/ru/kompyutery/ustroistva-hranenia/ssd-nakopiteli"),
@@ -295,17 +304,18 @@ public static class DataSeeder
             ("geek",        "StorageSSD", "https://geek.md/kompyuternaya-tehnika/komplektuyushie-dlya-pk/vnutrennie-nakopiteli-ssd"),
             ("atehno",      "StorageSSD", "https://atehno.md/catalog/ssd-761"),
             ("wildmart",    "StorageSSD", "https://wildmart.md/index.php?route=product/category&path=60_117_899"),
+            ("tehnoparc",   "StorageSSD", "https://tehnoparc.md/ru/catalog/kompyuteri-i-periferiya/komplektuyushie/tverdotelnye-nakopiteli-ssd/"),
+            ("smadshop",    "StorageSSD", "https://smadshop.md/kompyuternaya-tehnika/ssd-nakopiteli/"),
             ("optim",       "StorageSSD", "https://optim.md/ru/cat/computer-components/storage-ssd-computer-components/"),
         };
 
-        // Дедупликация по (ShopId, Url) — PSU дублирует GPU в исходных данных
         var seen = new HashSet<(Guid shopId, string url)>();
         foreach (var (shopName, catKey, url) in linkRows)
         {
-            var shopId = shops[shopName].Id;
-            if (!seen.Add((shopId, url))) continue; // пропускаем дубликат
+            if (!shops.TryGetValue(shopName, out var shop)) continue;
+            if (!seen.Add((shop.Id, url))) continue;
 
-            var link = new Link(shopId, cats[catKey].Id, ltCat.Id, url);
+            var link = new Link(shop.Id, cats[catKey].Id, ltCategory.Id, url);
             link.Activate();
             db.Set<Link>().Add(link);
         }
