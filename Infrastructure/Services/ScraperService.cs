@@ -234,12 +234,19 @@ public class ScraperService : IScraperService
             if (absolute is null) continue;
 
             if (!Uri.TryCreate(absolute, UriKind.Absolute, out var uri)) continue;
+            if (uri.Scheme != "http" && uri.Scheme != "https") continue;
             if (!string.Equals(uri.Host, baseUri.Host, StringComparison.OrdinalIgnoreCase)) continue;
+
+            // Reject numeric-only or very short hosts (e.g. //123567 → https://123567)
+            if (!uri.Host.Contains('.')) continue;
 
             // Strip query string and fragment for deduplication
             var clean = uri.GetLeftPart(UriPartial.Path).TrimEnd('/');
-            if (!string.IsNullOrWhiteSpace(clean))
-                urls.Add(clean);
+
+            // Must have at least one path segment beyond the root
+            if (string.IsNullOrWhiteSpace(clean) || new Uri(clean).AbsolutePath == "/") continue;
+
+            urls.Add(clean);
         }
 
         return [.. urls];

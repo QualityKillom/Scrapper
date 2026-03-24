@@ -51,6 +51,12 @@
                 </button>
             </form>
         }
+        <form asp-action="ClearInvalidLinks" method="post" style="display:inline;"
+              onsubmit="return confirm('Удалить все сломанные ссылки (невалидные URL)?')">
+            <button type="submit" class="btn-admin btn-admin--stop">
+                <i class="fas fa-bug"></i> Очистить сломанные
+            </button>
+        </form>
         <form asp-action="ClearProductLinks" method="post" style="display:inline;"
               onsubmit="return confirm('Удалить ВСЕ ProductPage ссылки (отпаршенные товары)? CategoryPage ссылки останутся.')">
             <button type="submit" class="btn-admin btn-admin--danger">
