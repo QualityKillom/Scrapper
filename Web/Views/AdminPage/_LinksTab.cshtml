@@ -232,10 +232,32 @@
     }
     else
     {
+        <form asp-action="BulkAction" method="post" id="bulkForm">
+        <!-- BULK ACTION BAR (показывается при выборе) -->
+        <div class="bulk-bar" id="bulkBar" style="display:none;">
+            <span class="bulk-bar__count"><span id="selectedCount">0</span> выбрано</span>
+            <button type="button" class="btn-admin btn-admin--primary" onclick="bulkAction('activate')">
+                <i class="fas fa-play"></i> Включить
+            </button>
+            <button type="button" class="btn-admin btn-admin--stop" onclick="bulkAction('deactivate')">
+                <i class="fas fa-pause"></i> Выключить
+            </button>
+            <button type="button" class="btn-admin btn-admin--danger" onclick="bulkAction('delete')">
+                <i class="fas fa-trash"></i> Удалить
+            </button>
+            <button type="button" class="filter-reset-btn" onclick="clearSelection()">
+                <i class="fas fa-times"></i> Снять выбор
+            </button>
+            <input type="hidden" name="action" id="bulkActionInput" value="" />
+        </div>
+
         <div class="links-table-wrap">
             <table class="links-table">
                 <thead>
                     <tr>
+                        <th style="width:2rem;">
+                            <input type="checkbox" id="selectAll" class="row-checkbox" onchange="toggleAll(this)" title="Выбрать все">
+                        </th>
                         <th>Магазин</th>
                         <th>Категория</th>
                         <th>Тип</th>
@@ -250,6 +272,9 @@
                 @foreach (var link in Model.Links)
                 {
                     <tr>
+                        <td>
+                            <input type="checkbox" name="ids" value="@link.Id" class="row-checkbox link-checkbox" onchange="updateBulkBar()">
+                        </td>
                         <td><span class="shop-badge"><i class="fas fa-store"></i> @link.Shop?.Name</span></td>
                         <td><span class="category-badge">@link.Category?.Name</span></td>
                         <td><span class="type-badge">@link.LinkType?.Type</span></td>
@@ -308,6 +333,7 @@
                 </tbody>
             </table>
         </div>
+        </form>
 
         <!-- ПАГИНАЦИЯ -->
         @if (Model.TotalPages > 1)
@@ -410,5 +436,36 @@
         };
         if (!confirm(`Удалить ${labels[mode]}?`)) return;
         document.getElementById('cleanupForm').submit();
+    }
+
+    // ── Bulk checkboxes ──────────────────────────────
+    function updateBulkBar() {
+        const checked = document.querySelectorAll('.link-checkbox:checked');
+        const bar = document.getElementById('bulkBar');
+        document.getElementById('selectedCount').textContent = checked.length;
+        bar.style.display = checked.length > 0 ? 'flex' : 'none';
+
+        const all = document.querySelectorAll('.link-checkbox');
+        document.getElementById('selectAll').indeterminate = checked.length > 0 && checked.length < all.length;
+        document.getElementById('selectAll').checked = checked.length === all.length && all.length > 0;
+    }
+
+    function toggleAll(cb) {
+        document.querySelectorAll('.link-checkbox').forEach(c => c.checked = cb.checked);
+        updateBulkBar();
+    }
+
+    function clearSelection() {
+        document.querySelectorAll('.link-checkbox, #selectAll').forEach(c => c.checked = false);
+        document.getElementById('selectAll').indeterminate = false;
+        updateBulkBar();
+    }
+
+    function bulkAction(action) {
+        const labels = { activate: 'включить', deactivate: 'выключить', delete: 'удалить' };
+        const count  = document.querySelectorAll('.link-checkbox:checked').length;
+        if (!confirm(`${labels[action].charAt(0).toUpperCase() + labels[action].slice(1)} ${count} выбранных ссылок?`)) return;
+        document.getElementById('bulkActionInput').value = action;
+        document.getElementById('bulkForm').submit();
     }
 </script>

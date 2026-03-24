@@ -623,6 +623,49 @@ public class AdminPageController : Controller
     }
 
     [HttpPost]
+    public async Task<IActionResult> BulkAction(string action, List<Guid> ids)
+    {
+        if (ids == null || ids.Count == 0)
+        {
+            TempData["ErrorMessage"] = "Не выбрано ни одной ссылки.";
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
+        switch (action)
+        {
+            case "activate":
+                await _context.Set<Link>()
+                    .Where(l => ids.Contains(l.Id))
+                    .ExecuteUpdateAsync(s => s.SetProperty(l => l.IsActive, true)
+                                              .SetProperty(l => l.UpdatedAt, DateTime.UtcNow));
+                TempData["SuccessMessage"] = $"Активировано {ids.Count} ссылок.";
+                break;
+
+            case "deactivate":
+                await _context.Set<Link>()
+                    .Where(l => ids.Contains(l.Id))
+                    .ExecuteUpdateAsync(s => s.SetProperty(l => l.IsActive, false)
+                                              .SetProperty(l => l.UpdatedAt, DateTime.UtcNow));
+                TempData["SuccessMessage"] = $"Деактивировано {ids.Count} ссылок.";
+                break;
+
+            case "delete":
+                await _context.Set<Link>()
+                    .Where(l => ids.Contains(l.Id))
+                    .ExecuteDeleteAsync();
+                TempData["SuccessMessage"] = $"Удалено {ids.Count} ссылок.";
+                break;
+
+            default:
+                TempData["ErrorMessage"] = "Неизвестное действие.";
+                break;
+        }
+
+        await _cache.RemoveAsync("all_links");
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
     public IActionResult StopScraping()
     {
         _scraperCancellation.Stop();
