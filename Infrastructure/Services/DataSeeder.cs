@@ -47,18 +47,24 @@ public static class DataSeeder
         //  Pattern format: standard .NET regex applied to the full URL.
         //  Empty = depth-only filter.
         // ─────────────────────────────────────────────
+        // Patterns match full product URL.
+        // Format: <generic-product-path> | <category-name-in-path>
+        //
+        // Generic part  — /products?/[slug]   covers atehno.md and similar shops
+        // Category part — category keyword in path covers xstore.md / enter.online etc.
+        //
+        // The scraper applies regex first; depth-filter is a fallback.
         var patterns = new Dictionary<string, string>
         {
-            // Matches product-level slug segment (not pagination/filter)
-            ["Case"]        = @"/(korpus|case|carcas|carcase|cases)[^/]*/[^/?#]+$",
-            ["CPU"]         = @"/(processor|protsessor|cpu|procesor|procesoare)[^/]*/[^/?#]+$",
-            ["GPU"]         = @"/(videokart|videocard|vga|placa.video|placavideo|gpu)[^/]*/[^/?#]+$",
-            ["Motherboard"] = @"/(materinsk|mainboard|motherboard|placa.de.baza|placi.de.baza)[^/]*/[^/?#]+$",
-            ["Cooling"]     = @"/(kuler|cooler|racire|cooling|sistemy.ohlazhdeniya|svo)[^/]*/[^/?#]+$",
-            ["PSU"]         = @"/(blok.pit|psu|sursa|power.supply|istochnik)[^/]*/[^/?#]+$",
-            ["RAM"]         = @"/(pamyat|memorie|ram|memory|operativn)[^/]*/[^/?#]+$",
-            ["StorageHDD"]  = @"/(zhestk|hdd|hard.driv|unitati.de.stocare)[^/]*/[^/?#]+$",
-            ["StorageSSD"]  = @"/(ssd|solid.state|nakopitel)[^/]*/[^/?#]+$",
+            ["Case"]        = @"/products?/[^/?#]{5,}$|/(korpus|case|carcas|carcase|cases)[^/]*/[^/?#]+$",
+            ["CPU"]         = @"/products?/[^/?#]{5,}$|/(processor|protsessor|cpu|procesor|procesoare)[^/]*/[^/?#]+$",
+            ["GPU"]         = @"/products?/[^/?#]{5,}$|/(videokart|videocard|vga|placa.video|placavideo|gpu)[^/]*/[^/?#]+$",
+            ["Motherboard"] = @"/products?/[^/?#]{5,}$|/(materinsk|mainboard|motherboard|placa.de.baza|placi.de.baza)[^/]*/[^/?#]+$",
+            ["Cooling"]     = @"/products?/[^/?#]{5,}$|/(kuler|cooler|racire|cooling|sistemy.ohlazhdeniya|svo)[^/]*/[^/?#]+$",
+            ["PSU"]         = @"/products?/[^/?#]{5,}$|/(blok.pit|psu|sursa|power.supply|istochnik)[^/]*/[^/?#]+$",
+            ["RAM"]         = @"/products?/[^/?#]{5,}$|/(pamyat|memorie|ram|memory|operativn)[^/]*/[^/?#]+$",
+            ["StorageHDD"]  = @"/products?/[^/?#]{5,}$|/(zhestk|hdd|hard.driv|unitati.de.stocare)[^/]*/[^/?#]+$",
+            ["StorageSSD"]  = @"/products?/[^/?#]{5,}$|/(ssd|solid.state|nakopitel)[^/]*/[^/?#]+$",
         };
 
         var settings = new Dictionary<string, Setting>();

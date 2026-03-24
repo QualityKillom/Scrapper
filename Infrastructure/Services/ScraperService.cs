@@ -179,27 +179,32 @@ public class ScraperService : IScraperService
                 u.Contains(s, StringComparison.OrdinalIgnoreCase)))
             .ToList();
 
-        // Apply regex pattern if provided
-        List<string> regexMatched = filtered;
+        // ── Strategy 1: regex match (highest priority) ──────────────
         if (!string.IsNullOrWhiteSpace(pattern))
         {
             try
             {
                 var rx = new Regex(pattern, RegexOptions.IgnoreCase | RegexOptions.Compiled);
-                regexMatched = filtered.Where(u => rx.IsMatch(u)).ToList();
+                var regexMatched = filtered.Where(u => rx.IsMatch(u)).ToList();
                 _logger.LogDebug("Regex '{Pattern}' matched {Count}/{Total} links",
                     pattern, regexMatched.Count, filtered.Count);
+
+                if (regexMatched.Count > 0)
+                    return regexMatched;
+
+                _logger.LogInformation(
+                    "Regex found 0 results for {Url}, falling back to depth filter", link.Url);
             }
             catch (Exception ex)
             {
                 _logger.LogWarning("Invalid regex pattern '{Pattern}': {Error}", pattern, ex.Message);
-                // Fall through — use URL-depth filter instead
             }
         }
 
-        // URL-depth filter: link path must be strictly longer than category path
+        // ── Strategy 2: URL-depth filter (fallback) ──────────────
+        // Product path must start with the category path and be deeper
         var categoryPath = baseUri.AbsolutePath.TrimEnd('/');
-        var depthFiltered = regexMatched
+        var depthFiltered = filtered
             .Where(u =>
             {
                 if (!Uri.TryCreate(u, UriKind.Absolute, out var uri)) return false;
@@ -209,19 +214,8 @@ public class ScraperService : IScraperService
             })
             .ToList();
 
-        // If depth filter found results — use them (most accurate)
         if (depthFiltered.Count > 0)
             return depthFiltered;
-
-        // Fallback: use regex-matched results regardless of depth
-        // (handles shops where product URLs don't share the category prefix)
-        if (!string.IsNullOrWhiteSpace(pattern) && regexMatched.Count > 0)
-        {
-            _logger.LogInformation(
-                "URL-depth filter found 0 results for {Url}, falling back to regex-only ({Count} links)",
-                link.Url, regexMatched.Count);
-            return regexMatched;
-        }
 
         _logger.LogWarning("No product URLs found for {Url}. Category path: {Path}", link.Url, categoryPath);
         return [];
