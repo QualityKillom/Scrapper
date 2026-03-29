@@ -43,12 +43,12 @@ builder.Services
     .AddEntityFrameworkStores<WebDbContext>()
     .AddDefaultTokenProviders();
 
-// ── JWT Bearer ─────────────────────────────────────────────────────────
-var jwtKey   = config["Jwt:Key"]!;
-var jwtIssuer = config["Jwt:Issuer"]!;
+// ── JWT Bearer + Google OAuth (single AddAuthentication chain) ─────────
+var jwtKey      = config["Jwt:Key"]!;
+var jwtIssuer   = config["Jwt:Issuer"]!;
 var jwtAudience = config["Jwt:Audience"]!;
 
-builder.Services
+var authBuilder = builder.Services
     .AddAuthentication()
     .AddJwtBearer("Bearer", options =>
     {
@@ -62,21 +62,19 @@ builder.Services
             ValidAudience            = jwtAudience,
             IssuerSigningKey         = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
         };
-    })
-    ;
+    });
 
 // Google OAuth — только если ClientId задан
 var googleClientId = config["Google:ClientId"];
 if (!string.IsNullOrEmpty(googleClientId))
 {
-    builder.Services.AddAuthentication()
-        .AddGoogle(options =>
-        {
-            options.ClientId     = googleClientId;
-            options.ClientSecret = config["Google:ClientSecret"] ?? "";
-            // CallbackPath defaults to /signin-google — do NOT change to a controller action,
-            // the middleware must handle it before MVC routing to preserve the state cookie.
-        });
+    authBuilder.AddGoogle(options =>
+    {
+        options.ClientId     = googleClientId;
+        options.ClientSecret = config["Google:ClientSecret"] ?? "";
+        // CallbackPath defaults to /signin-google
+        // Registered in Google Console: http://localhost:5276/signin-google
+    });
 }
 
 // ── App services ───────────────────────────────────────────────────────
