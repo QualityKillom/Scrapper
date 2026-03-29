@@ -9,6 +9,7 @@ using Domain.Entities.ForLink;
 using Infrastructure_Scrapper.DAL;
 using Infrastructure_Scrapper.Repositories.LinkEntities;
 using Infrastructure_Scrapper.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -19,6 +20,7 @@ using WebApplication1.Models;
 
 namespace Web.Service;
 
+[Authorize(Roles = "Admin")]
 public class AdminPageController : Controller
 {
     private readonly LinkRepository _linkRepo;

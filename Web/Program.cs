@@ -40,6 +40,7 @@ builder.Services
         options.User.RequireUniqueEmail = true;
         options.SignIn.RequireConfirmedAccount = false;
     })
+    .AddRoles<IdentityRole<Guid>>()
     .AddEntityFrameworkStores<WebDbContext>()
     .AddDefaultTokenProviders();
 
@@ -208,6 +209,14 @@ using (var scope = app.Services.CreateScope())
             CONSTRAINT "FK_ListingComponents_Listing" FOREIGN KEY ("ListingId") REFERENCES "PcListings"("Id") ON DELETE CASCADE
         );
     """);
+
+    // ── Seed roles ──────────────────────────────────────────────────
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+    foreach (var roleName in new[] { "Admin", "Moderator", "User" })
+    {
+        if (!await roleManager.RoleExistsAsync(roleName))
+            await roleManager.CreateAsync(new IdentityRole<Guid>(roleName));
+    }
 
     // Add new WebUser columns safely
     var webDb = scope.ServiceProvider.GetRequiredService<WebDbContext>();

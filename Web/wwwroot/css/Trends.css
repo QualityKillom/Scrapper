@@ -192,6 +192,13 @@
   margin-bottom: 0.3rem;
 }
 
+.trend-link {
+  display: inline-flex; align-items: center; gap: .3rem;
+  font-size: .75rem; color: var(--accent); text-decoration: none; margin-top: .3rem;
+}
+.trend-link:hover { text-decoration: underline; }
+.trend-link i { font-size: .65rem; }
+
 .trend-change {
   display: inline-flex;
   align-items: center;

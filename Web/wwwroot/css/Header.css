@@ -67,6 +67,9 @@
   background: var(--bg-glass);
 }
 .nav-link.active { color: var(--accent); }
+.nav-link--admin { color: #ffc107 !important; }
+.nav-link--admin:hover { background: rgba(255,193,7,.1) !important; color: #ffc107 !important; }
+.nav-link--admin i { color: #ffc107; }
 
 /* SEARCH */
 .search-bar {

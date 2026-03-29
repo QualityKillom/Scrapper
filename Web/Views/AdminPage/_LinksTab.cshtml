@@ -30,6 +30,9 @@
         }
     </div>
     <div class="links-top-bar__right">
+        <a href="@Url.Action("Index","RoleManagement")" class="btn-admin btn-admin--roles">
+            <i class="fas fa-users-cog"></i> Пользователи и роли
+        </a>
         <form asp-action="SeedData" method="post" style="display:inline;">
             <button type="submit" class="btn-admin btn-admin--seed">
                 <i class="fas fa-database"></i> Загрузить данные

@@ -1,253 +1,159 @@
-@{
-    ViewData["Title"] = "Тренды — PC Builder";
-}
+@model Web.Models.ViewModels.Trends.TrendsViewModel
+@{ ViewData["Title"] = "Тренды — PC Builder"; }
 
 <div class="trends-page">
 
     <!-- Header -->
     <div class="trends-header">
         <h1 class="trends-header__title">Тренды рынка ПК</h1>
-        <p class="trends-header__subtitle">Популярные компоненты и сборки — обновляется в реальном времени</p>
-        <span class="trends-header__badge">Обновлено: сегодня</span>
+        <p class="trends-header__subtitle">Реальные данные из каталога — обновляется при парсинге</p>
+        <span class="trends-header__badge">Данные актуальны</span>
     </div>
 
     <!-- Stats row -->
     <div class="trends-stats-section">
         <div class="trends-stats-row">
             <div class="trends-stat-card">
-                <div class="trends-stat-card__label">Отслеживается компонентов</div>
-                <div class="trends-stat-card__value" data-target="1284">1284</div>
-                <div class="trends-stat-card__sub">+48 за неделю</div>
+                <div class="trends-stat-card__label">Компонентов в каталоге</div>
+                <div class="trends-stat-card__value">@Model.TotalComponents</div>
+                <div class="trends-stat-card__sub">со всех магазинов</div>
             </div>
             <div class="trends-stat-card">
                 <div class="trends-stat-card__label">Средняя цена CPU</div>
-                <div class="trends-stat-card__value" data-target="28400">28 400 ₽</div>
-                <div class="trends-stat-card__sub">↓ 1.2% с прошлой недели</div>
+                <div class="trends-stat-card__value">
+                    @(Model.AvgCpuPrice.HasValue ? Model.AvgCpuPrice.Value.ToString("N0") + " MDL" : "—")
+                </div>
+                <div class="trends-stat-card__sub">по каталогу</div>
             </div>
             <div class="trends-stat-card">
                 <div class="trends-stat-card__label">Средняя цена GPU</div>
-                <div class="trends-stat-card__value" data-target="52000">52 000 ₽</div>
-                <div class="trends-stat-card__sub">↑ 0.8% с прошлой недели</div>
+                <div class="trends-stat-card__value">
+                    @(Model.AvgGpuPrice.HasValue ? Model.AvgGpuPrice.Value.ToString("N0") + " MDL" : "—")
+                </div>
+                <div class="trends-stat-card__sub">по каталогу</div>
             </div>
             <div class="trends-stat-card">
-                <div class="trends-stat-card__label">Сборок создано</div>
-                <div class="trends-stat-card__value" data-target="9312">9 312</div>
-                <div class="trends-stat-card__sub">за последние 30 дней</div>
+                <div class="trends-stat-card__label">Активных объявлений</div>
+                <div class="trends-stat-card__value">@Model.TotalListings</div>
+                <div class="trends-stat-card__sub">на маркете</div>
             </div>
             <div class="trends-stat-card">
-                <div class="trends-stat-card__label">Самый популярный CPU</div>
-                <div class="trends-stat-card__value">7800X3D</div>
-                <div class="trends-stat-card__sub">82% выборов</div>
-            </div>
-            <div class="trends-stat-card">
-                <div class="trends-stat-card__label">Самый популярный GPU</div>
-                <div class="trends-stat-card__value">RTX 4070</div>
-                <div class="trends-stat-card__sub">75% выборов</div>
+                <div class="trends-stat-card__label">Категорий</div>
+                <div class="trends-stat-card__value">@Model.CategoryStats.Count</div>
+                <div class="trends-stat-card__sub">с ценами</div>
             </div>
         </div>
     </div>
 
-    <!-- Main grid: popular components + trending builds -->
+    <!-- Main grid -->
     <div class="trends-grid">
 
-        <!-- Left: popular component trend items -->
+        <!-- Left: top components from DB -->
         <div>
-            <div class="trends-column__title">Топ компонентов по популярности</div>
+            <div class="trends-column__title">Топ компонентов из каталога</div>
 
-            <!-- #1 -->
-            <div class="trend-item-card hot">
-                <span class="hot-badge"><span class="hot-badge__dot"></span> HOT</span>
-                <div class="trend-rank">1</div>
-                <div class="trend-icon"><i class="fas fa-microchip"></i></div>
-                <div class="trend-info">
-                    <div class="trend-info__name">AMD Ryzen 7 7800X3D</div>
-                    <div class="trend-info__category">CPU</div>
-                    <div class="trend-info__specs">8 ядер / 16 потоков · AM5 · 4.2 GHz</div>
+            @if (Model.TopComponents.Any())
+            {
+                @for (int i = 0; i < Model.TopComponents.Count; i++)
+                {
+                    var item = Model.TopComponents[i];
+                    <div class="trend-item-card @(i < 3 ? "hot" : "")">
+                        @if (i < 3)
+                        {
+                            <span class="hot-badge"><span class="hot-badge__dot"></span> HOT</span>
+                        }
+                        <div class="trend-rank">@(i + 1)</div>
+                        <div class="trend-icon"><i class="fas @item.Icon"></i></div>
+                        <div class="trend-info">
+                            <div class="trend-info__name">@item.Name</div>
+                            <div class="trend-info__category">@item.CategoryName</div>
+                        </div>
+                        <div class="trend-stat">
+                            @if (item.Price.HasValue)
+                            {
+                                <div class="trend-stat__price">@item.Price.Value.ToString("N0") MDL</div>
+                            }
+                            else
+                            {
+                                <div class="trend-stat__price" style="color:var(--text-secondary)">Нет цены</div>
+                            }
+                            @if (!string.IsNullOrEmpty(item.Url))
+                            {
+                                <a href="@Url.Action("Detail","Products", new{id=item.Id})" class="trend-link">
+                                    Подробнее <i class="fas fa-arrow-right"></i>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="market-empty">
+                    <i class="fas fa-box-open"></i>
+                    <p>Данных пока нет — запусти <strong>Scrape Specs</strong> в панели администратора.</p>
                 </div>
-                <div class="trend-stat">
-                    <div class="trend-stat__price">29 990 ₽</div>
-                    <span class="trend-change down"><i class="fas fa-arrow-down"></i> 2.1%</span>
-                </div>
-            </div>
-
-            <!-- #2 -->
-            <div class="trend-item-card hot">
-                <span class="hot-badge"><span class="hot-badge__dot"></span> HOT</span>
-                <div class="trend-rank">2</div>
-                <div class="trend-icon"><i class="fas fa-tv"></i></div>
-                <div class="trend-info">
-                    <div class="trend-info__name">NVIDIA RTX 4070</div>
-                    <div class="trend-info__category">GPU</div>
-                    <div class="trend-info__specs">12GB GDDR6X · 5888 CUDA · 200W TDP</div>
-                </div>
-                <div class="trend-stat">
-                    <div class="trend-stat__price">54 990 ₽</div>
-                    <span class="trend-change up"><i class="fas fa-arrow-up"></i> 0.9%</span>
-                </div>
-            </div>
-
-            <!-- #3 -->
-            <div class="trend-item-card hot">
-                <span class="hot-badge"><span class="hot-badge__dot"></span> HOT</span>
-                <div class="trend-rank">3</div>
-                <div class="trend-icon"><i class="fas fa-memory"></i></div>
-                <div class="trend-info">
-                    <div class="trend-info__name">Kingston Fury Beast 32GB DDR5</div>
-                    <div class="trend-info__category">RAM</div>
-                    <div class="trend-info__specs">6000 MHz · CL36 · XMP 3.0</div>
-                </div>
-                <div class="trend-stat">
-                    <div class="trend-stat__price">9 490 ₽</div>
-                    <span class="trend-change down"><i class="fas fa-arrow-down"></i> 3.4%</span>
-                </div>
-            </div>
-
-            <!-- #4 -->
-            <div class="trend-item-card">
-                <div class="trend-rank">4</div>
-                <div class="trend-icon"><i class="fas fa-server"></i></div>
-                <div class="trend-info">
-                    <div class="trend-info__name">MSI B650 TOMAHAWK WIFI</div>
-                    <div class="trend-info__category">Motherboard</div>
-                    <div class="trend-info__specs">AM5 · ATX · Wi-Fi 6E · PCIe 5.0</div>
-                </div>
-                <div class="trend-stat">
-                    <div class="trend-stat__price">18 990 ₽</div>
-                    <span class="trend-change down"><i class="fas fa-arrow-down"></i> 1.1%</span>
-                </div>
-            </div>
-
-            <!-- #5 -->
-            <div class="trend-item-card">
-                <div class="trend-rank">5</div>
-                <div class="trend-icon"><i class="fas fa-hdd"></i></div>
-                <div class="trend-info">
-                    <div class="trend-info__name">Samsung 990 Pro 1TB NVMe</div>
-                    <div class="trend-info__category">SSD</div>
-                    <div class="trend-info__specs">PCIe 4.0 · 7450 MB/s чтение</div>
-                </div>
-                <div class="trend-stat">
-                    <div class="trend-stat__price">8 290 ₽</div>
-                    <span class="trend-change up"><i class="fas fa-arrow-up"></i> 0.5%</span>
-                </div>
-            </div>
-
-            <!-- #6 -->
-            <div class="trend-item-card">
-                <div class="trend-rank">6</div>
-                <div class="trend-icon"><i class="fas fa-plug"></i></div>
-                <div class="trend-info">
-                    <div class="trend-info__name">Seasonic Focus GX-850W</div>
-                    <div class="trend-info__category">PSU</div>
-                    <div class="trend-info__specs">80+ Gold · Fully Modular · 850W</div>
-                </div>
-                <div class="trend-stat">
-                    <div class="trend-stat__price">12 490 ₽</div>
-                    <span class="trend-change down"><i class="fas fa-arrow-down"></i> 0.3%</span>
-                </div>
-            </div>
-
+            }
         </div>
 
-        <!-- Right: trending builds -->
+        <!-- Right: category stats -->
         <div>
-            <div class="trends-column__title">Трендовые сборки</div>
+            <div class="trends-column__title">Статистика по категориям</div>
             <div class="trending-builds-list">
-
-                <div class="trending-build-card">
-                    <div class="trending-build-rank">1</div>
-                    <div class="trending-build-info">
-                        <div class="trending-build-info__title">Гейминг 1080p</div>
-                        <div class="trending-build-info__specs">Ryzen 5 7600 · RTX 4060 · 16GB DDR5</div>
-                        <div class="trending-build-info__price">~85 000 ₽</div>
-                    </div>
-                    <div class="trending-build-score">
-                        <div class="trending-build-score__label">Рейтинг</div>
-                        <div class="trending-build-score__bar-track">
-                            <div class="trending-build-score__bar-fill" data-width="92"></div>
+                @foreach (var stat in Model.CategoryStats)
+                {
+                    var maxPrice = Model.CategoryStats.Max(s => s.AvgPrice ?? 0);
+                    var pct = maxPrice > 0 && stat.AvgPrice.HasValue
+                        ? (int)(stat.AvgPrice.Value / maxPrice * 100)
+                        : 10;
+                    <div class="trending-build-card">
+                        <div class="trending-build-info">
+                            <div class="trending-build-info__title">@stat.Name</div>
+                            <div class="trending-build-info__specs">
+                                @stat.Count компонент(ов)
+                                @if (stat.MinPrice.HasValue && stat.MaxPrice.HasValue)
+                                {
+                                    <span> · от @stat.MinPrice.Value.ToString("N0") до @stat.MaxPrice.Value.ToString("N0") MDL</span>
+                                }
+                            </div>
+                            @if (stat.AvgPrice.HasValue)
+                            {
+                                <div class="trending-build-info__price">Ср. @stat.AvgPrice.Value.ToString("N0") MDL</div>
+                            }
                         </div>
-                        <div class="trending-build-score__value">92</div>
-                    </div>
-                </div>
-
-                <div class="trending-build-card">
-                    <div class="trending-build-rank">2</div>
-                    <div class="trending-build-info">
-                        <div class="trending-build-info__title">4K Энтузиаст</div>
-                        <div class="trending-build-info__specs">Ryzen 7 7800X3D · RTX 4080 · 32GB DDR5</div>
-                        <div class="trending-build-info__price">~190 000 ₽</div>
-                    </div>
-                    <div class="trending-build-score">
-                        <div class="trending-build-score__label">Рейтинг</div>
-                        <div class="trending-build-score__bar-track">
-                            <div class="trending-build-score__bar-fill" data-width="88"></div>
+                        <div class="trending-build-score">
+                            <div class="trending-build-score__label">Доля</div>
+                            <div class="trending-build-score__bar-track">
+                                <div class="trending-build-score__bar-fill" data-width="@pct"></div>
+                            </div>
+                            <div class="trending-build-score__value">@stat.Count</div>
                         </div>
-                        <div class="trending-build-score__value">88</div>
                     </div>
-                </div>
-
-                <div class="trending-build-card">
-                    <div class="trending-build-rank">3</div>
-                    <div class="trending-build-info">
-                        <div class="trending-build-info__title">Бюджетный офис</div>
-                        <div class="trending-build-info__specs">i3-13100 · Arc A380 · 8GB DDR4</div>
-                        <div class="trending-build-info__price">~45 000 ₽</div>
+                }
+                @if (!Model.CategoryStats.Any())
+                {
+                    <div class="market-empty">
+                        <i class="fas fa-chart-bar"></i>
+                        <p>Статистика появится после скрапинга характеристик.</p>
                     </div>
-                    <div class="trending-build-score">
-                        <div class="trending-build-score__label">Рейтинг</div>
-                        <div class="trending-build-score__bar-track">
-                            <div class="trending-build-score__bar-fill" data-width="76"></div>
-                        </div>
-                        <div class="trending-build-score__value">76</div>
-                    </div>
-                </div>
-
-                <div class="trending-build-card">
-                    <div class="trending-build-rank">4</div>
-                    <div class="trending-build-info">
-                        <div class="trending-build-info__title">Видеомонтаж Pro</div>
-                        <div class="trending-build-info__specs">i9-13900K · RTX 4090 · 64GB DDR5</div>
-                        <div class="trending-build-info__price">~420 000 ₽</div>
-                    </div>
-                    <div class="trending-build-score">
-                        <div class="trending-build-score__label">Рейтинг</div>
-                        <div class="trending-build-score__bar-track">
-                            <div class="trending-build-score__bar-fill" data-width="95"></div>
-                        </div>
-                        <div class="trending-build-score__value">95</div>
-                    </div>
-                </div>
-
-                <div class="trending-build-card">
-                    <div class="trending-build-rank">5</div>
-                    <div class="trending-build-info">
-                        <div class="trending-build-info__title">Стриминг 1440p</div>
-                        <div class="trending-build-info__specs">Ryzen 7 7700X · RTX 4070 Ti · 32GB DDR5</div>
-                        <div class="trending-build-info__price">~165 000 ₽</div>
-                    </div>
-                    <div class="trending-build-score">
-                        <div class="trending-build-score__label">Рейтинг</div>
-                        <div class="trending-build-score__bar-track">
-                            <div class="trending-build-score__bar-fill" data-width="84"></div>
-                        </div>
-                        <div class="trending-build-score__value">84</div>
-                    </div>
-                </div>
-
+                }
             </div>
         </div>
 
     </div>
 
-    <!-- Chart section -->
-    <div class="trend-chart-section">
-        <div class="trend-chart-section__header">
-            <span class="trend-chart-section__title">Динамика цен за последние 30 дней</span>
+    <!-- Chart: price distribution -->
+    @if (Model.CpuPrices.Any() || Model.GpuPrices.Any())
+    {
+        <div class="trend-chart-section">
+            <div class="trend-chart-section__header">
+                <span class="trend-chart-section__title">Распределение цен по каталогу (MDL)</span>
+            </div>
+            <div class="trend-chart-wrapper">
+                <canvas id="trend-price-chart"></canvas>
+            </div>
         </div>
-        <div class="trend-chart-wrapper">
-            <canvas id="trend-price-chart"></canvas>
-        </div>
-    </div>
+    }
 
 </div>
 
@@ -260,46 +166,38 @@
         setTimeout(function () { el.style.width = w + '%'; }, 300);
     });
 
-    // Price trend chart
+    // Price chart — real data from server
+    var cpuPrices = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CpuPrices));
+    var gpuPrices = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.GpuPrices));
+
     var ctx = document.getElementById('trend-price-chart');
-    if (ctx && typeof Chart !== 'undefined') {
-        var labels = [];
-        for (var i = 29; i >= 0; i--) {
-            var d = new Date();
-            d.setDate(d.getDate() - i);
-            labels.push(d.getDate() + '/' + (d.getMonth() + 1));
-        }
+    if (ctx && typeof Chart !== 'undefined' && (cpuPrices.length || gpuPrices.length)) {
+        var maxLen = Math.max(cpuPrices.length, gpuPrices.length);
+        var labels = Array.from({length: maxLen}, function(_, i) { return '#' + (i + 1); });
+        var datasets = [];
+        if (cpuPrices.length) datasets.push({
+            label: 'CPU (MDL)',
+            data: cpuPrices,
+            borderColor: 'rgba(99,102,241,0.9)',
+            backgroundColor: 'rgba(99,102,241,0.08)',
+            tension: 0.4, fill: true, pointRadius: 3
+        });
+        if (gpuPrices.length) datasets.push({
+            label: 'GPU (MDL)',
+            data: gpuPrices,
+            borderColor: 'rgba(34,197,94,0.9)',
+            backgroundColor: 'rgba(34,197,94,0.06)',
+            tension: 0.4, fill: true, pointRadius: 3
+        });
         new Chart(ctx, {
             type: 'line',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: 'CPU (₽)',
-                        data: [30500,30200,30100,29900,29700,29800,29600,29500,29400,29300,29500,29600,29800,29700,29600,29400,29300,29200,29100,29000,29200,29400,29600,29800,29700,29600,29500,29400,29300,29990],
-                        borderColor: 'rgba(99,102,241,0.9)',
-                        backgroundColor: 'rgba(99,102,241,0.08)',
-                        tension: 0.4,
-                        fill: true,
-                        pointRadius: 0
-                    },
-                    {
-                        label: 'GPU (₽)',
-                        data: [53000,53200,53100,53400,53600,53500,53800,54000,54200,54100,54300,54200,54000,53900,53800,54000,54100,54300,54500,54700,54600,54500,54400,54300,54400,54500,54700,54800,54900,54990],
-                        borderColor: 'rgba(34,197,94,0.9)',
-                        backgroundColor: 'rgba(34,197,94,0.06)',
-                        tension: 0.4,
-                        fill: true,
-                        pointRadius: 0
-                    }
-                ]
-            },
+            data: { labels: labels, datasets: datasets },
             options: {
                 responsive: true,
                 plugins: { legend: { labels: { color: 'rgba(255,255,255,0.6)', font: { size: 11 } } } },
                 scales: {
-                    x: { ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 8 }, grid: { color: 'rgba(255,255,255,0.05)' } },
-                    y: { ticks: { color: 'rgba(255,255,255,0.4)' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    x: { ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 10 }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                    y: { ticks: { color: 'rgba(255,255,255,0.4)', callback: function(v){ return v.toLocaleString() + ' MDL'; } }, grid: { color: 'rgba(255,255,255,0.05)' } }
                 }
             }
         });
