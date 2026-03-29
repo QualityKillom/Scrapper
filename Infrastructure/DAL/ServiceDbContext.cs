@@ -1,20 +1,32 @@
-﻿namespace Infrastructure_Scrapper.DAL
+using Domain.Entities.Forum;
+using Domain.Entities.Marketplace;
+
+namespace Infrastructure_Scrapper.DAL
 {
     public class ServiceDbContext : DbContext
     {
-       public DbSet<Link> Links { get; set; }
-       public DbSet<Setting> Settings { get; set; }
-       public DbSet<Shop> Shops { get; set; }
-       public DbSet<Category> Categories { get; set; }
-       public DbSet<Component> Components { get; set; }
-       public DbSet<LinkType> LinkTypes { get; set; }
+        // Scraper
+        public DbSet<Link> Links { get; set; }
+        public DbSet<Setting> Settings { get; set; }
+        public DbSet<Shop> Shops { get; set; }
+        public DbSet<Category> Categories { get; set; }
+        public DbSet<Component> Components { get; set; }
+        public DbSet<LinkType> LinkTypes { get; set; }
 
-        public ServiceDbContext(DbContextOptions<ServiceDbContext> options)
-            : base(options)
-        {
-        }
+        // Forum
+        public DbSet<ForumCategory> ForumCategories { get; set; }
+        public DbSet<Domain.Entities.Forum.Thread> Threads { get; set; }
+        public DbSet<Post> Posts { get; set; }
+        public DbSet<PostLike> PostLikes { get; set; }
+        public DbSet<Tag> Tags { get; set; }
+        public DbSet<ThreadTag> ThreadTags { get; set; }
 
-        // Infrastructure/DAL/ServiceDbContext.cs
+        // Marketplace
+        public DbSet<PcListing> PcListings { get; set; }
+        public DbSet<ListingComponent> ListingComponents { get; set; }
+
+        public ServiceDbContext(DbContextOptions<ServiceDbContext> options) : base(options) { }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(ServiceDbContext).Assembly);

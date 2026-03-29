@@ -1,0 +1,54 @@
+@model Web.Models.ViewModels.Forum.CreateThreadViewModel
+@{ ViewData["Title"] = "Новая тема"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="forum-page">
+    <div class="forum-breadcrumb">
+        <a href="@Url.Action("Index","Forum")"><i class="fas fa-comments"></i> Форум</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Новая тема</span>
+    </div>
+
+    <div class="forum-create-card glass-card">
+        <h2 class="forum-create-card__title"><i class="fas fa-plus-circle"></i> Создать тему</h2>
+        <form asp-action="Create" asp-controller="Forum" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="CategoryId">
+
+            <div class="form-group">
+                <label class="form-label">Заголовок *</label>
+                <input asp-for="Title" class="form-input" placeholder="Тема вашего вопроса или обсуждения" required>
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Содержание *</label>
+                <textarea asp-for="Content" class="forum-textarea" rows="10" placeholder="Опишите вопрос или тему подробно..." required></textarea>
+            </div>
+
+            @if (Model.AllTags.Any())
+            {
+                <div class="form-group">
+                    <label class="form-label">Теги</label>
+                    <div class="forum-tag-picker">
+                        @foreach (var tag in Model.AllTags)
+                        {
+                            <label class="forum-tag-option">
+                                <input type="checkbox" name="SelectedTagIds" value="@tag.Id">
+                                <span class="forum-tag" style="--tag-color: @tag.Color">@tag.Name</span>
+                            </label>
+                        }
+                    </div>
+                </div>
+            }
+
+            <div style="display:flex;gap:1rem;margin-top:1.5rem">
+                <button type="submit" class="btn-forum btn-forum--primary">
+                    <i class="fas fa-paper-plane"></i> Создать тему
+                </button>
+                <a href="@Url.Action("Category","Forum", new{id=Model.CategoryId})" class="btn-forum">
+                    <i class="fas fa-times"></i> Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+@model Web.Models.ViewModels.Marketplace.MarketplaceIndexViewModel
+@{ ViewData["Title"] = "Маркет — продажа ПК"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="market-page">
+    <div class="market-hero">
+        <h1 class="market-hero__title"><i class="fas fa-store"></i> Маркет</h1>
+        <p class="market-hero__sub">Готовые ПК от пользователей сообщества</p>
+        <div class="market-hero__actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn-market btn-market--primary" href="@Url.Action("Create","Marketplace")">
+                    <i class="fas fa-plus"></i> Разместить объявление
+                </a>
+                <a class="btn-market" href="@Url.Action("MyListings","Marketplace")">
+                    <i class="fas fa-list-ul"></i> Мои объявления
+                </a>
+            }
+            else
+            {
+                <a class="btn-market btn-market--primary" href="@Url.Action("Login","AccountAuth")">
+                    <i class="fas fa-sign-in-alt"></i> Войти чтобы продать ПК
+                </a>
+            }
+        </div>
+    </div>
+
+    <!-- Search -->
+    <form class="market-search-form" method="get" action="@Url.Action("Index","Marketplace")">
+        <input type="text" name="search" value="@Model.Search" class="market-search-input" placeholder="Поиск объявлений...">
+        <button type="submit" class="btn-market btn-market--primary"><i class="fas fa-search"></i></button>
+    </form>
+
+    <!-- Grid -->
+    @if (Model.Listings.Any())
+    {
+        <div class="market-grid">
+            @foreach (var card in Model.Listings)
+            {
+                <a class="market-card" href="@Url.Action("Detail","Marketplace", new{id=card.Listing.Id})">
+                    <div class="market-card__img">
+                        @if (!string.IsNullOrEmpty(card.Listing.ImageUrl))
+                        { <img src="@card.Listing.ImageUrl" alt="@card.Listing.Title"> }
+                        else
+                        { <div class="market-card__img-placeholder"><i class="fas fa-desktop"></i></div> }
+                    </div>
+                    <div class="market-card__body">
+                        <div class="market-card__title">@card.Listing.Title</div>
+                        <div class="market-card__price">@card.Listing.Price.ToString("N0") MDL</div>
+                        <div class="market-card__meta">
+                            <span><i class="fas fa-user"></i> @card.SellerNick</span>
+                            <span><i class="fas fa-map-marker-alt"></i> @(card.Listing.ContactCity ?? "Молдова")</span>
+                        </div>
+                        <div class="market-card__components">
+                            @foreach (var c in card.Listing.Components.Take(3))
+                            { <span class="market-comp-badge">@c.CategoryName</span> }
+                            @if (card.Listing.Components.Count > 3)
+                            { <span class="market-comp-badge market-comp-badge--more">+@(card.Listing.Components.Count - 3)</span> }
+                        </div>
+                    </div>
+                    <div class="market-card__condition @(card.Listing.Condition == "New" ? "market-card__condition--new" : "")">
+                        @(card.Listing.Condition == "New" ? "Новый" : "Б/У")
+                    </div>
+                </a>
+            }
+        </div>
+
+        <!-- Pagination -->
+        @if (Model.TotalPages > 1)
+        {
+            <div class="pagination">
+                @for (int p = 1; p <= Model.TotalPages; p++)
+                {
+                    <a class="page-btn @(p == Model.Page ? "page-btn--active" : "")"
+                       href="@Url.Action("Index","Marketplace", new{page=p, search=Model.Search})">@p</a>
+                }
+            </div>
+        }
+    }
+    else
+    {
+        <div class="market-empty">
+            <i class="fas fa-store-slash"></i>
+            <p>Объявлений пока нет. @(User.Identity?.IsAuthenticated == true ? "Разместите первое!" : "Войдите чтобы разместить.")</p>
+        </div>
+    }
+</div>

@@ -1,0 +1,74 @@
+@model Web.Models.ViewModels.Products.ProductDetailViewModel
+@{ ViewData["Title"] = Model.Component.Name; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="products-page">
+    <div class="market-breadcrumb">
+        <a href="@Url.Action("Index","Products")"><i class="fas fa-microchip"></i> Комплектующие</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="@Url.Action("Index","Products", new{categoryId=Model.Component.CategoryId})">@Model.Component.Category?.Name</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>@Model.Component.Name</span>
+    </div>
+
+    <div class="product-detail-layout">
+        <div class="product-detail-left">
+            <div class="product-detail-img">
+                @if (!string.IsNullOrEmpty(Model.Component.ImageUrl))
+                { <img src="@Model.Component.ImageUrl" alt="@Model.Component.Name"> }
+                else
+                { <div class="product-detail-img-ph"><i class="fas fa-microchip"></i></div> }
+            </div>
+        </div>
+        <div class="product-detail-right">
+            <div class="product-detail-cat">@Model.Component.Category?.Name</div>
+            <h1 class="product-detail-name">@Model.Component.Name</h1>
+            @if (Model.Component.Price.HasValue)
+            { <div class="product-detail-price">@Model.Component.Price.Value.ToString("N0") MDL</div> }
+            <div class="product-detail-shop"><i class="fas fa-store"></i> @Model.Component.Shop?.Name</div>
+            <a class="btn-market btn-market--primary product-detail-link" href="@Model.Component.Url" target="_blank">
+                <i class="fas fa-external-link-alt"></i> Перейти в магазин
+            </a>
+        </div>
+    </div>
+
+    @if (Model.Specs.Any())
+    {
+        <div class="product-specs-card glass-card">
+            <h3 class="product-specs-title"><i class="fas fa-list-ul"></i> Характеристики</h3>
+            <div class="product-specs-table">
+                @foreach (var spec in Model.Specs)
+                {
+                    <div class="product-specs-row">
+                        <div class="product-specs-key">@spec.Key</div>
+                        <div class="product-specs-val">@spec.Value</div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (Model.RelatedComponents.Any())
+    {
+        <div class="product-related">
+            <h3><i class="fas fa-th-large"></i> Похожие товары</h3>
+            <div class="products-grid products-grid--sm">
+                @foreach (var c in Model.RelatedComponents)
+                {
+                    <a class="product-card" href="@Url.Action("Detail","Products", new{id=c.Id})">
+                        <div class="product-card__img">
+                            @if (!string.IsNullOrEmpty(c.ImageUrl))
+                            { <img src="@c.ImageUrl" alt="@c.Name"> }
+                            else
+                            { <div class="product-card__img-ph"><i class="fas fa-microchip"></i></div> }
+                        </div>
+                        <div class="product-card__body">
+                            <div class="product-card__name">@c.Name</div>
+                            @if (c.Price.HasValue)
+                            { <span class="product-card__price">@c.Price.Value.ToString("N0") MDL</span> }
+                        </div>
+                    </a>
+                }
+            </div>
+        </div>
+    }
+</div>

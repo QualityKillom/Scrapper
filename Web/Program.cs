@@ -81,6 +81,9 @@ if (!string.IsNullOrEmpty(googleClientId))
 
 // ── App services ───────────────────────────────────────────────────────
 builder.Services.AddScoped<LinkRepository>();
+builder.Services.AddScoped<Infrastructure_Scrapper.Repositories.Forum.ForumRepository>();
+builder.Services.AddScoped<Infrastructure_Scrapper.Repositories.Marketplace.MarketplaceRepository>();
+builder.Services.AddScoped<Infrastructure_Scrapper.Repositories.Components.ComponentRepository>();
 builder.Services.AddScoped<IScraperService, ScraperService>();
 builder.Services.AddSingleton<ScraperCancellation>();
 builder.Services.AddHttpClient("Scraper", c => c.Timeout = TimeSpan.FromSeconds(30));
@@ -131,6 +134,82 @@ using (var scope = app.Services.CreateScope())
         DROP INDEX IF EXISTS "IX_Component_ShopId_Name";
     """);
     await DataSeeder.SeedAsync(db);
+
+    // Apply Forum + Marketplace migration safely
+    await db.Database.ExecuteSqlRawAsync("""
+        CREATE TABLE IF NOT EXISTS "ForumCategories" (
+            "Id" uuid NOT NULL, "Name" varchar(100) NOT NULL, "Description" varchar(500) NOT NULL DEFAULT '',
+            "Icon" varchar(50) NOT NULL DEFAULT 'fa-comments', "SortOrder" int NOT NULL DEFAULT 0,
+            "IsActive" boolean NOT NULL DEFAULT true, "CreatedAt" timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_ForumCategories" PRIMARY KEY ("Id")
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS "IX_ForumCategories_Name" ON "ForumCategories"("Name");
+
+        CREATE TABLE IF NOT EXISTS "Tags" (
+            "Id" uuid NOT NULL, "Name" varchar(50) NOT NULL, "Color" varchar(20) NOT NULL DEFAULT '#7c4dff',
+            "CreatedAt" timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_Tags" PRIMARY KEY ("Id")
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS "IX_Tags_Name" ON "Tags"("Name");
+
+        CREATE TABLE IF NOT EXISTS "Threads" (
+            "Id" uuid NOT NULL, "CategoryId" uuid NOT NULL, "AuthorId" uuid NOT NULL,
+            "Title" varchar(300) NOT NULL, "Content" varchar(10000) NOT NULL,
+            "IsPinned" boolean NOT NULL DEFAULT false, "IsLocked" boolean NOT NULL DEFAULT false,
+            "IsActive" boolean NOT NULL DEFAULT true, "ViewCount" int NOT NULL DEFAULT 0,
+            "CreatedAt" timestamptz NOT NULL DEFAULT now(), "UpdatedAt" timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_Threads" PRIMARY KEY ("Id"),
+            CONSTRAINT "FK_Threads_ForumCategories" FOREIGN KEY ("CategoryId") REFERENCES "ForumCategories"("Id") ON DELETE CASCADE
+        );
+        CREATE INDEX IF NOT EXISTS "IX_Threads_CategoryId" ON "Threads"("CategoryId");
+        CREATE INDEX IF NOT EXISTS "IX_Threads_AuthorId"   ON "Threads"("AuthorId");
+        CREATE INDEX IF NOT EXISTS "IX_Threads_CreatedAt"  ON "Threads"("CreatedAt");
+
+        CREATE TABLE IF NOT EXISTS "ThreadTags" (
+            "ThreadId" uuid NOT NULL, "TagId" uuid NOT NULL,
+            CONSTRAINT "PK_ThreadTags" PRIMARY KEY ("ThreadId", "TagId"),
+            CONSTRAINT "FK_ThreadTags_Thread" FOREIGN KEY ("ThreadId") REFERENCES "Threads"("Id") ON DELETE CASCADE,
+            CONSTRAINT "FK_ThreadTags_Tag"    FOREIGN KEY ("TagId")    REFERENCES "Tags"("Id")    ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS "Posts" (
+            "Id" uuid NOT NULL, "ThreadId" uuid NOT NULL, "AuthorId" uuid NOT NULL,
+            "Content" varchar(10000) NOT NULL, "IsActive" boolean NOT NULL DEFAULT true,
+            "CreatedAt" timestamptz NOT NULL DEFAULT now(), "UpdatedAt" timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_Posts" PRIMARY KEY ("Id"),
+            CONSTRAINT "FK_Posts_Thread" FOREIGN KEY ("ThreadId") REFERENCES "Threads"("Id") ON DELETE CASCADE
+        );
+        CREATE INDEX IF NOT EXISTS "IX_Posts_ThreadId" ON "Posts"("ThreadId");
+        CREATE INDEX IF NOT EXISTS "IX_Posts_AuthorId" ON "Posts"("AuthorId");
+
+        CREATE TABLE IF NOT EXISTS "PostLikes" (
+            "PostId" uuid NOT NULL, "UserId" uuid NOT NULL,
+            "CreatedAt" timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_PostLikes" PRIMARY KEY ("PostId","UserId"),
+            CONSTRAINT "FK_PostLikes_Post" FOREIGN KEY ("PostId") REFERENCES "Posts"("Id") ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS "PcListings" (
+            "Id" uuid NOT NULL, "SellerId" uuid NOT NULL, "Title" varchar(200) NOT NULL,
+            "Description" varchar(5000) NOT NULL DEFAULT '', "Price" decimal(12,2) NOT NULL,
+            "ImageUrl" varchar(500), "Status" text NOT NULL DEFAULT 'Active',
+            "Condition" varchar(20) NOT NULL DEFAULT 'Used', "ContactPhone" varchar(30),
+            "ContactCity" varchar(100), "ViewCount" int NOT NULL DEFAULT 0,
+            "CreatedAt" timestamptz NOT NULL DEFAULT now(), "UpdatedAt" timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_PcListings" PRIMARY KEY ("Id")
+        );
+        CREATE INDEX IF NOT EXISTS "IX_PcListings_SellerId"  ON "PcListings"("SellerId");
+        CREATE INDEX IF NOT EXISTS "IX_PcListings_Status"    ON "PcListings"("Status");
+        CREATE INDEX IF NOT EXISTS "IX_PcListings_CreatedAt" ON "PcListings"("CreatedAt");
+
+        CREATE TABLE IF NOT EXISTS "ListingComponents" (
+            "Id" uuid NOT NULL, "ListingId" uuid NOT NULL,
+            "CategoryName" varchar(100) NOT NULL, "ComponentName" varchar(300) NOT NULL,
+            "ComponentUrl" varchar(500), "ComponentId" uuid,
+            CONSTRAINT "PK_ListingComponents" PRIMARY KEY ("Id"),
+            CONSTRAINT "FK_ListingComponents_Listing" FOREIGN KEY ("ListingId") REFERENCES "PcListings"("Id") ON DELETE CASCADE
+        );
+    """);
 
     // Add new WebUser columns safely
     var webDb = scope.ServiceProvider.GetRequiredService<WebDbContext>();

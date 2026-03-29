@@ -1,0 +1,107 @@
+@model Web.Models.ViewModels.Marketplace.ListingDetailViewModel
+@{ ViewData["Title"] = Model.Listing.Title; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="market-page">
+    <div class="market-breadcrumb">
+        <a href="@Url.Action("Index","Marketplace")"><i class="fas fa-store"></i> Маркет</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>@Model.Listing.Title</span>
+    </div>
+
+    <div class="market-detail-layout">
+        <!-- LEFT: image + price -->
+        <div class="market-detail-left">
+            <div class="market-detail-img">
+                @if (!string.IsNullOrEmpty(Model.Listing.ImageUrl))
+                { <img src="@Model.Listing.ImageUrl" alt="@Model.Listing.Title"> }
+                else
+                { <div class="market-detail-img-placeholder"><i class="fas fa-desktop"></i></div> }
+            </div>
+            <div class="market-detail-price-card glass-card">
+                <div class="market-detail-price">@Model.Listing.Price.ToString("N0") MDL</div>
+                <div class="market-detail-status @(Model.Listing.Status == Domain.Entities.Marketplace.ListingStatus.Sold ? "market-detail-status--sold" : "")">
+                    @(Model.Listing.Status == Domain.Entities.Marketplace.ListingStatus.Sold ? "Продано" : Model.Listing.Status == Domain.Entities.Marketplace.ListingStatus.Active ? "Активно" : "Архив")
+                </div>
+                <div class="market-detail-condition">@(Model.Listing.Condition == "New" ? "Состояние: Новое" : "Состояние: Б/У")</div>
+                @if (Model.Listing.ContactCity != null)
+                { <div class="market-detail-city"><i class="fas fa-map-marker-alt"></i> @Model.Listing.ContactCity</div> }
+                @if (Model.Listing.ContactPhone != null && User.Identity?.IsAuthenticated == true)
+                { <div class="market-detail-phone"><i class="fas fa-phone"></i> @Model.Listing.ContactPhone</div> }
+                @if (!User.Identity?.IsAuthenticated == true)
+                { <div class="market-detail-phone-hint">Войдите чтобы увидеть телефон</div> }
+
+                @if (Model.IsOwner)
+                {
+                    <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:1rem;">
+                        @if (Model.Listing.Status == Domain.Entities.Marketplace.ListingStatus.Active)
+                        {
+                            <form asp-action="MarkSold" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@Model.Listing.Id">
+                                <button type="submit" class="btn-market btn-market--full">
+                                    <i class="fas fa-check-circle"></i> Отметить как продано
+                                </button>
+                            </form>
+                        }
+                        <form asp-action="Delete" method="post" onsubmit="return confirm('Удалить объявление?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@Model.Listing.Id">
+                            <button type="submit" class="btn-market btn-market--danger btn-market--full">
+                                <i class="fas fa-trash"></i> Удалить
+                            </button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- RIGHT: info -->
+        <div class="market-detail-right">
+            <h1 class="market-detail-title">@Model.Listing.Title</h1>
+            <div class="market-detail-seller">
+                <div class="market-detail-seller__avatar" style="background:linear-gradient(135deg,var(--accent),#e040fb)">
+                    @(Model.SellerNick.Length > 0 ? Model.SellerNick[0].ToString().ToUpper() : "?")
+                </div>
+                <div>
+                    <div class="market-detail-seller__nick">@Model.SellerNick</div>
+                    <div class="market-detail-seller__date"><i class="fas fa-clock"></i> @Model.Listing.CreatedAt.ToString("dd.MM.yyyy")</div>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Listing.Description))
+            {
+                <div class="market-detail-section">
+                    <h3><i class="fas fa-align-left"></i> Описание</h3>
+                    <p class="market-detail-desc">@Html.Raw(Model.Listing.Description.Replace("\n","<br/>"))</p>
+                </div>
+            }
+
+            @if (Model.Listing.Components.Any())
+            {
+                <div class="market-detail-section">
+                    <h3><i class="fas fa-microchip"></i> Комплектующие</h3>
+                    <div class="market-components-list">
+                        @foreach (var comp in Model.Listing.Components)
+                        {
+                            <div class="market-component-row">
+                                <span class="market-component-cat">@comp.CategoryName</span>
+                                @if (!string.IsNullOrEmpty(comp.ComponentUrl))
+                                {
+                                    <a class="market-component-name" href="@comp.ComponentUrl" target="_blank">@comp.ComponentName <i class="fas fa-external-link-alt"></i></a>
+                                }
+                                else
+                                {
+                                    <span class="market-component-name">@comp.ComponentName</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <div class="market-detail-meta">
+                <span><i class="fas fa-eye"></i> @Model.Listing.ViewCount просмотров</span>
+            </div>
+        </div>
+    </div>
+</div>
