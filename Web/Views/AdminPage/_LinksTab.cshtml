@@ -42,6 +42,13 @@
                 <i class="fas fa-spider"></i> Scrape All
             </button>
         </form>
+        <form asp-action="ScrapeSpecs" method="post" style="display:inline;">
+            <button type="submit" class="btn-admin btn-admin--specs"
+                    onclick="return confirm('Скрапить характеристики со всех ProductPage ссылок?')"
+                    @(ScraperCancellation.IsScraping ? "disabled" : "")>
+                <i class="fas fa-list-ul"></i> Scrape Specs
+            </button>
+        </form>
         @if (ScraperCancellation.IsScraping)
         {
             <form asp-action="StopScraping" method="post" style="display:inline;">

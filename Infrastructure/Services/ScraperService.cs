@@ -4,6 +4,7 @@ using Domain.Entities.ForLink;
 using Infrastructure_Scrapper.DAL;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace Infrastructure_Scrapper.Services;
@@ -150,6 +151,242 @@ public class ScraperService : IScraperService
         }
 
         return new ScraperResult(productUrls.Count, saved, skipped, errors);
+    }
+
+    // ──────────────────────────────────────────────────────────────
+    //  Phase 2: visit every ProductPage link, scrape specs → Component
+    // ──────────────────────────────────────────────────────────────
+
+    public async Task<ScraperResult> ScrapeSpecsAsync(CancellationToken ct = default)
+    {
+        var productLinkType = await _context.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "ProductPage", ct);
+
+        if (productLinkType is null)
+            return new ScraperResult(0, 0, 0, ["ProductPage LinkType not found. Run category scrape first."]);
+
+        var productLinks = await _context.Set<Link>()
+            .Include(l => l.Category).ThenInclude(c => c!.Setting)
+            .Include(l => l.Shop)
+            .Where(l => l.LinkTypeId == productLinkType.Id && l.IsActive)
+            .ToListAsync(ct);
+
+        _logger.LogInformation("ScrapeSpecs: {Count} ProductPage links to process", productLinks.Count);
+
+        int saved = 0, skipped = 0;
+        var errors = new List<string>();
+
+        foreach (var link in productLinks)
+        {
+            if (ct.IsCancellationRequested) break;
+            if (string.IsNullOrWhiteSpace(link.Url)) { skipped++; continue; }
+
+            try
+            {
+                var existing = await _context.Set<Component>()
+                    .FirstOrDefaultAsync(c => c.Url == link.Url, ct);
+
+                var html     = await FetchHtml(link.Url, ct);
+                var document = await ParseHtml(html);
+
+                var name     = ExtractProductName(document);
+                var price    = ExtractPrice(document);
+                var imageUrl = ExtractImageUrl(document, new Uri(link.Url));
+                var specs    = ExtractSpecs(document);
+
+                if (string.IsNullOrWhiteSpace(name))
+                {
+                    _logger.LogWarning("Could not extract product name from {Url}", link.Url);
+                    skipped++;
+                    continue;
+                }
+
+                if (existing is not null)
+                {
+                    existing.SetName(name);
+                    existing.SetProductData(price, imageUrl, specs);
+                    _logger.LogInformation("Updated component: {Name}", name);
+                }
+                else
+                {
+                    var component = new Component(
+                        link.ShopId,
+                        link.CategoryId,
+                        productLinkType.Id,
+                        name,
+                        link.Url);
+                    component.SetProductData(price, imageUrl, specs);
+                    component.Activate();
+                    _context.Set<Component>().Add(component);
+                    _logger.LogInformation("Created component: {Name}", name);
+                    saved++;
+                }
+
+                await _context.SaveChangesAsync(ct);
+            }
+            catch (Exception ex)
+            {
+                errors.Add($"[{link.Url}]: {ex.Message}");
+                _logger.LogWarning(ex, "Failed to scrape specs from {Url}", link.Url);
+            }
+
+            // Polite delay to avoid hammering the server
+            await Task.Delay(300, ct);
+        }
+
+        return new ScraperResult(productLinks.Count, saved, skipped, errors);
+    }
+
+    // ──────────────────────────────────────────────────────────────
+    //  Spec extraction helpers
+    // ──────────────────────────────────────────────────────────────
+
+    private static string ExtractProductName(IDocument doc)
+    {
+        // Try itemprop first, then common selectors, then first h1
+        foreach (var sel in new[]
+        {
+            "[itemprop='name']", ".product-title", ".product-name",
+            ".item-title", ".goods-title", "h1.title", "h1"
+        })
+        {
+            var el = doc.QuerySelector(sel);
+            var text = el?.TextContent?.Trim();
+            if (!string.IsNullOrEmpty(text)) return text;
+        }
+        return "";
+    }
+
+    private static decimal? ExtractPrice(IDocument doc)
+    {
+        // Try meta[itemprop="price"], then visible price elements
+        var metaPrice = doc.QuerySelector("meta[itemprop='price']")?.GetAttribute("content")
+                     ?? doc.QuerySelector("[itemprop='price']")?.GetAttribute("content");
+        if (!string.IsNullOrEmpty(metaPrice) && decimal.TryParse(
+                metaPrice.Replace(",", "."), System.Globalization.NumberStyles.Any,
+                System.Globalization.CultureInfo.InvariantCulture, out var mp))
+            return mp;
+
+        foreach (var sel in new[]
+        {
+            ".current-price", ".product-price", ".price-current",
+            ".price__current", ".price", "[class*='price']"
+        })
+        {
+            var el = doc.QuerySelector(sel);
+            if (el is null) continue;
+            var raw = Regex.Replace(el.TextContent, @"[^\d,\.]", "")
+                           .Replace(",", ".");
+            if (decimal.TryParse(raw, System.Globalization.NumberStyles.Any,
+                    System.Globalization.CultureInfo.InvariantCulture, out var p) && p > 0)
+                return p;
+        }
+        return null;
+    }
+
+    private static string? ExtractImageUrl(IDocument doc, Uri baseUri)
+    {
+        // og:image meta tag
+        var og = doc.QuerySelector("meta[property='og:image']")?.GetAttribute("content");
+        if (!string.IsNullOrEmpty(og)) return og;
+
+        foreach (var sel in new[]
+        {
+            "[itemprop='image']", ".product-image img",
+            ".gallery-main img", ".product-photo img",
+            ".item-image img", "img.product-img"
+        })
+        {
+            var img = doc.QuerySelector(sel);
+            var src = img?.GetAttribute("src") ?? img?.GetAttribute("data-src");
+            if (string.IsNullOrEmpty(src)) continue;
+            return ToAbsolute(baseUri, src) ?? src;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Extracts specs from a product page.
+    /// Tries three strategies in order:
+    ///   1. &lt;table&gt; rows with 2 cells (key/value)
+    ///   2. &lt;dl&gt; dt+dd pairs
+    ///   3. Generic div-based key/value blocks
+    /// Section headers (rows/cells spanning full width) are used as prefixes.
+    /// </summary>
+    private static Dictionary<string, string> ExtractSpecs(IDocument doc)
+    {
+        var specs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        // Strategy 1: table rows
+        foreach (var table in doc.QuerySelectorAll("table"))
+        {
+            var section = "";
+            foreach (var row in table.QuerySelectorAll("tr"))
+            {
+                var cells = row.QuerySelectorAll("td, th").ToList();
+                if (cells.Count == 1)
+                {
+                    // Section header
+                    var hdr = cells[0].TextContent.Trim();
+                    if (!string.IsNullOrEmpty(hdr)) section = hdr;
+                    continue;
+                }
+                if (cells.Count < 2) continue;
+
+                var key = cells[0].TextContent.Trim().TrimEnd(':');
+                var val = cells[1].TextContent.Trim();
+
+                if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(val)) continue;
+
+                // Build the final key: "Section > Key" if section is known
+                var fullKey = string.IsNullOrEmpty(section) ? key : $"{section} > {key}";
+                specs.TryAdd(fullKey, val);
+            }
+
+            if (specs.Count > 3) return specs; // Found a real specs table
+        }
+
+        if (specs.Count > 0) return specs;
+
+        // Strategy 2: <dl>
+        foreach (var dl in doc.QuerySelectorAll("dl"))
+        {
+            IElement? lastDt = null;
+            foreach (var child in dl.Children)
+            {
+                if (child.TagName == "DT")
+                {
+                    lastDt = child;
+                }
+                else if (child.TagName == "DD" && lastDt is not null)
+                {
+                    var key = lastDt.TextContent.Trim().TrimEnd(':');
+                    var val = child.TextContent.Trim();
+                    if (!string.IsNullOrEmpty(key) && !string.IsNullOrEmpty(val))
+                        specs.TryAdd(key, val);
+                }
+            }
+        }
+
+        if (specs.Count > 0) return specs;
+
+        // Strategy 3: generic .spec-row / .characteristic divs
+        foreach (var sel in new[] { ".spec-row", ".specification-row", ".characteristic", ".specs-item", ".property" })
+        {
+            foreach (var row in doc.QuerySelectorAll(sel))
+            {
+                var keyEl = row.QuerySelector(".spec-name, .name, .key, .label, dt, :first-child");
+                var valEl = row.QuerySelector(".spec-value, .value, .val, dd, :last-child");
+                if (keyEl is null || valEl is null || keyEl == valEl) continue;
+                var key = keyEl.TextContent.Trim().TrimEnd(':');
+                var val = valEl.TextContent.Trim();
+                if (!string.IsNullOrEmpty(key) && !string.IsNullOrEmpty(val))
+                    specs.TryAdd(key, val);
+            }
+            if (specs.Count > 0) return specs;
+        }
+
+        return specs;
     }
 
     // ──────────────────────────────────────────────────────────────

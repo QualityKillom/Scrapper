@@ -666,6 +666,26 @@ public class AdminPageController : Controller
     }
 
     [HttpPost]
+    public IActionResult ScrapeSpecs()
+    {
+        if (_scraperCancellation.IsScraping)
+        {
+            TempData["ErrorMessage"] = "Парсинг уже запущен. Дождитесь завершения или остановите.";
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
+        _scraperCancellation.Start();
+        _ = RunInBackground(async (scraper, ct) =>
+        {
+            var result = await scraper.ScrapeSpecsAsync(ct);
+            return result;
+        });
+
+        TempData["SuccessMessage"] = "Скрапинг характеристик запущен в фоне.";
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
     public IActionResult StopScraping()
     {
         _scraperCancellation.Stop();

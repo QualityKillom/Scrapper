@@ -833,6 +833,17 @@ tbody tr:hover {
     transform: translateY(-1px);
 }
 
+.btn-admin--specs {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+}
+.btn-admin--specs:hover {
+    background: linear-gradient(135deg, #047857, #059669);
+    box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);
+    transform: translateY(-1px);
+}
+
 .btn-admin--seed {
     background: linear-gradient(135deg, #0ea5e9, #38bdf8);
     color: #fff;
