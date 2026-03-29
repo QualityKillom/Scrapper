@@ -220,6 +220,22 @@ using (var scope = app.Services.CreateScope())
             ADD COLUMN IF NOT EXISTS "UpdatedAt"   timestamp with time zone NOT NULL DEFAULT now(),
             ADD COLUMN IF NOT EXISTS "IsActive"    boolean NOT NULL DEFAULT true;
     """);
+
+    // Fix legacy CountComment column — set default 0 so inserts don't fail
+    await webDb.Database.ExecuteSqlRawAsync("""
+        DO $$
+        BEGIN
+            IF EXISTS (
+                SELECT 1 FROM information_schema.columns
+                WHERE table_name = 'AspNetUsers' AND column_name = 'CountComment'
+            ) THEN
+                ALTER TABLE "AspNetUsers"
+                    ALTER COLUMN "CountComment" SET DEFAULT 0,
+                    ALTER COLUMN "CountComment" SET NOT NULL;
+                UPDATE "AspNetUsers" SET "CountComment" = 0 WHERE "CountComment" IS NULL;
+            END IF;
+        END $$;
+    """);
 }
 
 // ── Middleware ─────────────────────────────────────────────────────────
