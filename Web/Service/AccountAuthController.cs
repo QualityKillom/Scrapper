@@ -146,7 +146,7 @@ public class AccountAuthController : Controller
         user.Nick        = model.Nick ?? user.Nick;
         user.Description = model.Description ?? user.Description;
         user.PhoneNumber = model.PhoneNumber ?? user.PhoneNumber;
-        user.Avatar      = model.Avatar ?? user.Avatar;
+        // Avatar is updated separately via UploadAvatar
         user.UpdatedAt   = DateTime.UtcNow;
 
         var result = await _userManager.UpdateAsync(user);
@@ -236,6 +236,64 @@ public class AccountAuthController : Controller
 
         TempData["ProfileError"] = string.Join("; ", createResult.Errors.Select(e => e.Description));
         return RedirectToAction(nameof(Login));
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // AVATAR UPLOAD
+    // ─────────────────────────────────────────────────────────────
+    [HttpPost]
+    [Authorize]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> UploadAvatar(IFormFile avatarFile,
+        [FromServices] IWebHostEnvironment env)
+    {
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null) return RedirectToAction(nameof(Login));
+
+        if (avatarFile == null || avatarFile.Length == 0)
+        {
+            TempData["ProfileError"] = "Файл не выбран.";
+            return RedirectToAction(nameof(Profile));
+        }
+
+        // Validate size (max 5 MB)
+        if (avatarFile.Length > 5 * 1024 * 1024)
+        {
+            TempData["ProfileError"] = "Файл слишком большой. Максимум 5 МБ.";
+            return RedirectToAction(nameof(Profile));
+        }
+
+        // Validate extension
+        var ext = Path.GetExtension(avatarFile.FileName).ToLowerInvariant();
+        if (!new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" }.Contains(ext))
+        {
+            TempData["ProfileError"] = "Разрешены только изображения: jpg, png, gif, webp.";
+            return RedirectToAction(nameof(Profile));
+        }
+
+        // Save to wwwroot/uploads/avatars/<userId><ext>
+        var uploadsDir = Path.Combine(env.WebRootPath, "uploads", "avatars");
+        Directory.CreateDirectory(uploadsDir);
+
+        // Delete old avatar file if it was a local upload
+        if (!string.IsNullOrEmpty(user.Avatar) && user.Avatar.StartsWith("/uploads/"))
+        {
+            var oldFile = Path.Combine(env.WebRootPath, user.Avatar.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
+            if (System.IO.File.Exists(oldFile))
+                System.IO.File.Delete(oldFile);
+        }
+
+        var fileName = $"{user.Id}{ext}";
+        var filePath = Path.Combine(uploadsDir, fileName);
+        await using var stream = new FileStream(filePath, FileMode.Create);
+        await avatarFile.CopyToAsync(stream);
+
+        user.Avatar    = $"/uploads/avatars/{fileName}";
+        user.UpdatedAt = DateTime.UtcNow;
+        await _userManager.UpdateAsync(user);
+
+        TempData["ProfileSuccess"] = "Аватар обновлён!";
+        return RedirectToAction(nameof(Profile));
     }
 
     // ─────────────────────────────────────────────────────────────

@@ -26,17 +26,33 @@
 
         <!-- LEFT — CARD -->
         <aside class="profile-card">
-            <div class="profile-avatar-wrap">
-                @if (!string.IsNullOrEmpty(Model.Avatar))
-                {
-                    <img src="@Model.Avatar" alt="avatar" class="profile-avatar-img">
-                }
-                else
-                {
-                    <div class="profile-avatar-placeholder">@initials</div>
-                }
-                <div class="profile-avatar-glow"></div>
-            </div>
+            <!-- Avatar upload zone -->
+            <form asp-action="UploadAvatar" method="post" enctype="multipart/form-data" id="avatarForm">
+                @Html.AntiForgeryToken()
+                <div class="profile-avatar-wrap" id="avatarZone" title="Нажмите чтобы загрузить аватар">
+                    <img id="avatarPreview"
+                         src="@(string.IsNullOrEmpty(Model.Avatar) ? "" : Model.Avatar)"
+                         alt="avatar"
+                         class="profile-avatar-img @(string.IsNullOrEmpty(Model.Avatar) ? "hidden" : "")">
+                    <div class="profile-avatar-placeholder @(!string.IsNullOrEmpty(Model.Avatar) ? "hidden" : "")"
+                         id="avatarInitials">@initials</div>
+                    <div class="avatar-upload-overlay">
+                        <i class="fas fa-camera"></i>
+                        <span>Загрузить</span>
+                    </div>
+                    <div class="profile-avatar-glow"></div>
+                </div>
+                <input type="file" id="avatarFileInput" name="avatarFile"
+                       accept=".jpg,.jpeg,.png,.gif,.webp" style="display:none">
+                <div id="avatarUploadBar" style="display:none; margin-top:.6rem; text-align:center;">
+                    <button type="submit" class="btn-avatar-upload">
+                        <i class="fas fa-check"></i> Сохранить аватар
+                    </button>
+                    <button type="button" onclick="cancelAvatarUpload()" class="btn-avatar-cancel">
+                        <i class="fas fa-times"></i> Отмена
+                    </button>
+                </div>
+            </form>
 
             <div class="profile-card__nick">@(Model.Nick ?? "Без ника")</div>
             <div class="profile-card__email">@Model.Email</div>
@@ -127,9 +143,11 @@
                                    value="@Model.PhoneNumber" placeholder="+373 xxx xxx xxx">
                         </div>
                         <div class="pf-group pf-group--full">
-                            <label class="pf-label">URL аватара</label>
-                            <input type="url" name="Avatar" class="pf-input"
-                                   value="@Model.Avatar" placeholder="https://example.com/avatar.jpg">
+                            <label class="pf-label">Аватар</label>
+                            <div class="pf-avatar-hint">
+                                <i class="fas fa-info-circle"></i>
+                                Нажмите на аватар слева чтобы загрузить фото с компьютера (jpg, png, gif, webp — до 5 МБ)
+                            </div>
                         </div>
                         <div class="pf-group pf-group--full">
                             <label class="pf-label">О себе</label>
@@ -191,7 +209,50 @@
 
 @section Scripts {
 <script>
-    // Hide token by default
+    // ── Avatar upload ──────────────────────────────────────────
+    const avatarZone      = document.getElementById('avatarZone');
+    const avatarInput     = document.getElementById('avatarFileInput');
+    const avatarPreview   = document.getElementById('avatarPreview');
+    const avatarInitials  = document.getElementById('avatarInitials');
+    const avatarUploadBar = document.getElementById('avatarUploadBar');
+    let originalSrc       = avatarPreview ? avatarPreview.src : '';
+
+    if (avatarZone) {
+        avatarZone.addEventListener('click', () => avatarInput.click());
+    }
+
+    if (avatarInput) {
+        avatarInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            // Size check client-side
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Файл слишком большой. Максимум 5 МБ.');
+                this.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                avatarPreview.src = e.target.result;
+                avatarPreview.classList.remove('hidden');
+                if (avatarInitials) avatarInitials.classList.add('hidden');
+                avatarUploadBar.style.display = 'flex';
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function cancelAvatarUpload() {
+        avatarInput.value = '';
+        avatarPreview.src = originalSrc;
+        if (!originalSrc) avatarPreview.classList.add('hidden');
+        if (avatarInitials && !originalSrc) avatarInitials.classList.remove('hidden');
+        avatarUploadBar.style.display = 'none';
+    }
+
+    // ── Hide token by default
     const tokenEl = document.getElementById('jwtToken');
     let tokenVisible = false;
     const fullToken = tokenEl.textContent.trim();
