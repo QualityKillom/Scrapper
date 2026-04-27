@@ -50,9 +50,9 @@
             <div class="gp-lb-list" id="gp-lb-list">
                 @if (Model.TopScores.Any())
                 {
-                    @{ string[] medals = ["🥇", "🥈", "🥉", "4", "5"];
-                       string[] cls    = ["gold", "silver", "bronze", "", ""]; }
-                    @for (int i = 0; i < Model.TopScores.Count; i++)
+                    string[] medals = ["🥇", "🥈", "🥉", "4", "5"];
+                    string[] cls    = ["gold", "silver", "bronze", "", ""];
+                    for (int i = 0; i < Model.TopScores.Count; i++)
                     {
                         var s = Model.TopScores[i];
                         <div class="gp-lb-row @cls[i]">
