@@ -448,33 +448,35 @@
 
 /* === LIGHT THEME — LEFT PANEL === */
 [data-theme="light"] .auth-left {
-    background: linear-gradient(145deg, #d8f5ec 0%, #c8eee0 40%, #d0e8f5 100%);
+    background: linear-gradient(145deg, #d8f5ec 0%, #c8eee0 40%, #d0e8f5 100%) !important;
 }
 [data-theme="light"] .auth-left::after {
     background-image:
         linear-gradient(rgba(0, 168, 120, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 168, 120, 0.06) 1px, transparent 1px);
+        linear-gradient(90deg, rgba(0, 168, 120, 0.06) 1px, transparent 1px) !important;
 }
 [data-theme="light"] .auth-orb-1 {
-    background: radial-gradient(circle, #00a878, transparent 70%);
+    background: radial-gradient(circle, #00a878, transparent 70%) !important;
     opacity: 0.18;
 }
 [data-theme="light"] .auth-orb-2 {
-    background: radial-gradient(circle, #0099bb, transparent 70%);
+    background: radial-gradient(circle, #0099bb, transparent 70%) !important;
     opacity: 0.18;
 }
 [data-theme="light"] .auth-brand-logo {
-    color: #00875a;
+    color: #00875a !important;
     text-shadow:
         0 0 20px rgba(0, 168, 120, 0.5),
-        0 0 50px rgba(0, 168, 120, 0.2);
+        0 0 50px rgba(0, 168, 120, 0.2) !important;
 }
 [data-theme="light"] .auth-brand::before {
-    background: linear-gradient(90deg, transparent, #00a878, transparent);
+    background: linear-gradient(90deg, transparent, #00a878, transparent) !important;
 }
-[data-theme="light"] .auth-brand-sub   { color: #4a6a5a; }
-[data-theme="light"] .auth-features li { color: #3a5a4a; border-bottom-color: rgba(0,0,0,.08); }
-[data-theme="light"] .auth-features li i { color: #00875a; }
+/* fix: was #f0f6ff (near-white, invisible on light bg) */
+[data-theme="light"] .auth-brand-title { color: #0f2a1a !important; }
+[data-theme="light"] .auth-brand-sub   { color: #2d5040 !important; }
+[data-theme="light"] .auth-features li { color: #1a3a2a !important; border-bottom-color: rgba(0,0,0,.08); }
+[data-theme="light"] .auth-features li i { color: #00875a !important; }
 
 /* === RESPONSIVE === */
 @media (max-width: 768px) {

@@ -7,10 +7,10 @@
 <div class="game-upload-page">
     <div class="gu-header">
         <h1 class="gu-title"><i class="fas fa-upload"></i> Загрузить игру</h1>
-        <p class="gu-sub">Добавьте HTML5-игру. Вставьте полный HTML + JS код.</p>
+        <p class="gu-sub">HTML5-игра в виде файла (.html, .zip) или кода</p>
     </div>
 
-    <form asp-action="Upload" method="post" class="gu-form">
+    <form asp-action="Upload" method="post" enctype="multipart/form-data" class="gu-form">
         @Html.AntiForgeryToken()
 
         <div class="gu-field">
@@ -19,36 +19,83 @@
             <span asp-validation-for="Title" class="gu-error"></span>
         </div>
 
-        <div class="gu-field">
-            <label asp-for="Description">Описание</label>
-            <textarea asp-for="Description" placeholder="Об игре, управление…" rows="3" maxlength="2000"></textarea>
+        <div class="gu-two-col">
+            <div class="gu-field">
+                <label asp-for="Genre">Жанр</label>
+                <select asp-for="Genre" class="gu-select">
+                    <option value="Arcade">Аркада</option>
+                    <option value="Puzzle">Головоломка</option>
+                    <option value="Action">Экшн</option>
+                    <option value="Strategy">Стратегия</option>
+                    <option value="Other" selected>Другое</option>
+                </select>
+            </div>
+            <div class="gu-field">
+                <label asp-for="Description">Описание</label>
+                <input asp-for="Description" placeholder="Об игре, управление…" maxlength="200">
+            </div>
         </div>
 
-        <div class="gu-field">
-            <label asp-for="Genre">Жанр</label>
-            <select asp-for="Genre" class="gu-select">
-                <option value="Arcade">Аркада</option>
-                <option value="Puzzle">Головоломка</option>
-                <option value="Action">Экшн</option>
-                <option value="Strategy">Стратегия</option>
-                <option value="Other" selected>Другое</option>
-            </select>
-        </div>
-
-        <div class="gu-field">
-            <label asp-for="GameHtml">HTML код игры <span class="req">*</span></label>
-            <textarea asp-for="GameHtml" id="game-html-input" placeholder="&lt;!DOCTYPE html&gt;&#10;&lt;html&gt;...полный код игры...&lt;/html&gt;" rows="16" style="font-family:monospace;font-size:0.82rem;" maxlength="500000"></textarea>
-            <span asp-validation-for="GameHtml" class="gu-error"></span>
-            <small class="gu-hint">Код запускается в изолированном iframe</small>
-        </div>
-
-        <div class="gu-field">
-            <label>Предпросмотр</label>
-            <button type="button" class="gu-preview-btn" id="preview-btn">
-                <i class="fas fa-eye"></i> Запустить предпросмотр
+        <!-- Mode toggle -->
+        <div class="gu-mode-toggle">
+            <button type="button" class="gu-mode-btn active" id="mode-file" onclick="setMode('file')">
+                <i class="fas fa-file-archive"></i> Файл
             </button>
-            <div class="gu-preview-wrap" id="preview-wrap" style="display:none">
-                <iframe id="preview-frame" class="gu-preview-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+            <button type="button" class="gu-mode-btn" id="mode-code" onclick="setMode('code')">
+                <i class="fas fa-code"></i> HTML код
+            </button>
+        </div>
+
+        <!-- FILE mode -->
+        <div id="section-file">
+            <div class="gu-field">
+                <label>Файл игры <span class="req">*</span></label>
+
+                <!-- Drop zone -->
+                <div class="gu-dropzone" id="dropzone">
+                    <input type="file" asp-for="GameFile" id="game-file-input"
+                           accept=".html,.htm,.zip" style="display:none">
+                    <div class="gu-drop-inner" id="drop-inner">
+                        <i class="fas fa-cloud-upload-alt gu-drop-icon"></i>
+                        <p class="gu-drop-title">Перетащите файл сюда</p>
+                        <p class="gu-drop-sub">или</p>
+                        <button type="button" class="gu-drop-btn" onclick="document.getElementById('game-file-input').click()">
+                            Выбрать файл
+                        </button>
+                        <p class="gu-drop-hint">.html, .htm, .zip — максимум 3 МБ</p>
+                    </div>
+                    <div class="gu-drop-selected" id="drop-selected" style="display:none">
+                        <i class="fas fa-file-code gu-drop-file-icon"></i>
+                        <span id="drop-filename">—</span>
+                        <button type="button" class="gu-drop-clear" onclick="clearFile()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <span class="gu-error" id="file-error">
+                    @Html.ValidationMessage("GameFile")
+                </span>
+            </div>
+        </div>
+
+        <!-- CODE mode -->
+        <div id="section-code" style="display:none">
+            <div class="gu-field">
+                <label asp-for="GameHtml">HTML код игры</label>
+                <textarea asp-for="GameHtml" id="game-html-input"
+                          placeholder="&lt;!DOCTYPE html&gt;&#10;&lt;html&gt;...полный код...&lt;/html&gt;"
+                          rows="14" style="font-family:monospace;font-size:0.82rem;" maxlength="500000"></textarea>
+                <small class="gu-hint">Код запускается в изолированном iframe (sandbox)</small>
+            </div>
+
+            <div class="gu-field">
+                <label>Предпросмотр</label>
+                <button type="button" class="gu-preview-btn" id="preview-btn">
+                    <i class="fas fa-eye"></i> Запустить предпросмотр
+                </button>
+                <div class="gu-preview-wrap" id="preview-wrap" style="display:none">
+                    <iframe id="preview-frame" class="gu-preview-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+                </div>
             </div>
         </div>
 
@@ -63,15 +110,68 @@
 
 @section Scripts {
 <script>
+function setMode(mode) {
+    const isFile = mode === 'file';
+    document.getElementById('section-file').style.display = isFile ? '' : 'none';
+    document.getElementById('section-code').style.display = isFile ? 'none' : '';
+    document.getElementById('mode-file').classList.toggle('active', isFile);
+    document.getElementById('mode-code').classList.toggle('active', !isFile);
+}
+
+// ── Drag & drop ─────────────────────────────────────────────────
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('game-file-input');
+
+dropzone?.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+dropzone?.addEventListener('drop', e => {
+    e.preventDefault();
+    dropzone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) applyFile(file);
+});
+
+fileInput?.addEventListener('change', function() {
+    if (this.files[0]) applyFile(this.files[0]);
+});
+
+function applyFile(file) {
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (!['html','htm','zip'].includes(ext)) {
+        document.getElementById('file-error').textContent = 'Только .html или .zip';
+        return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+        document.getElementById('file-error').textContent = 'Файл слишком большой (максимум 3 МБ)';
+        return;
+    }
+    // Assign to the real file input via DataTransfer
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    fileInput.files = dt.files;
+
+    document.getElementById('drop-inner').style.display    = 'none';
+    document.getElementById('drop-selected').style.display = 'flex';
+    document.getElementById('drop-filename').textContent   = file.name;
+    document.getElementById('file-error').textContent      = '';
+}
+
+function clearFile() {
+    fileInput.value = '';
+    document.getElementById('drop-inner').style.display    = '';
+    document.getElementById('drop-selected').style.display = 'none';
+    document.getElementById('drop-filename').textContent   = '—';
+}
+
+// ── Preview ─────────────────────────────────────────────────────
 document.getElementById('preview-btn')?.addEventListener('click', function(){
-    const html  = document.getElementById('game-html-input').value;
+    const html  = document.getElementById('game-html-input')?.value;
     const wrap  = document.getElementById('preview-wrap');
     const frame = document.getElementById('preview-frame');
-    if (!html.trim()) return;
+    if (!html?.trim()) return;
     frame.srcdoc = html;
     wrap.style.display = '';
-    this.textContent = 'Обновить предпросмотр';
-    this.prepend(Object.assign(document.createElement('i'),{className:'fas fa-sync-alt'}));
+    this.innerHTML = '<i class="fas fa-sync-alt"></i> Обновить';
 });
 </script>
 }

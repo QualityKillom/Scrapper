@@ -4,6 +4,8 @@
     ViewData["Title"] = Model.Title + " — играть";
 }
 
+@Html.AntiForgeryToken()
+
 <div class="game-play-page">
     <div class="gp-header">
         <a class="gp-back" asp-controller="Games" asp-action="Index">
@@ -33,13 +35,61 @@
                 allowfullscreen></iframe>
     </div>
 
-    @if (!string.IsNullOrWhiteSpace(Model.Description))
-    {
-        <div class="gp-desc-block">
-            <h2 class="gp-section-title"><i class="fas fa-info-circle"></i> Описание</h2>
-            <p class="gp-desc">@Model.Description</p>
+    <!-- Score toast (shown after game over) -->
+    <div class="gp-score-toast" id="gp-score-toast" style="display:none">
+        <i class="fas fa-trophy"></i>
+        <span id="gp-score-toast-text">Рекорд сохранён!</span>
+    </div>
+
+    <!-- Leaderboard + Description side by side -->
+    <div class="gp-below-grid">
+
+        <!-- Leaderboard -->
+        <div class="gp-leaderboard">
+            <h2 class="gp-section-title"><i class="fas fa-trophy"></i> Топ 5</h2>
+            <div class="gp-lb-list" id="gp-lb-list">
+                @if (Model.TopScores.Any())
+                {
+                    @{ string[] medals = ["🥇", "🥈", "🥉", "4", "5"];
+                       string[] cls    = ["gold", "silver", "bronze", "", ""]; }
+                    @for (int i = 0; i < Model.TopScores.Count; i++)
+                    {
+                        var s = Model.TopScores[i];
+                        <div class="gp-lb-row @cls[i]">
+                            <span class="gp-lb-rank">@(i < 3 ? medals[i] : $"#{i + 1}")</span>
+                            <span class="gp-lb-name">@s.UserName</span>
+                            <span class="gp-lb-score">@s.Score.ToString("N0")</span>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="gp-lb-empty">Будь первым!</p>
+                }
+            </div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <p class="gp-lb-hint">
+                    <i class="fas fa-info-circle"></i>
+                    Рекорд сохраняется автоматически
+                </p>
+            }
+            else
+            {
+                <p class="gp-lb-hint">
+                    <a asp-controller="AccountAuth" asp-action="Login">Войдите</a>, чтобы попасть в топ
+                </p>
+            }
         </div>
-    }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <div class="gp-desc-block">
+                <h2 class="gp-section-title"><i class="fas fa-info-circle"></i> Описание</h2>
+                <p class="gp-desc">@Model.Description</p>
+            </div>
+        }
+    </div>
 
     <!-- Comments -->
     <div class="gp-comments">
@@ -71,46 +121,98 @@
 @section Scripts {
 <script>
 (function(){
-    // Inject game HTML safely via srcdoc
-    const html = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.GameHtml));
+    // ── Inject game HTML via srcdoc ────────────────────────────────
+    const html  = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.GameHtml));
     const frame = document.getElementById('game-frame');
     if (frame) frame.srcdoc = html;
 
     const gameId = '@Model.Id';
+    const isAuth = @Html.Raw(User.Identity?.IsAuthenticated == true ? "true" : "false");
+    const csrf   = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
 
-    // Like
+    // ── Like ─────────────────────────────────────────────────────
     document.getElementById('gp-like')?.addEventListener('click', async function(){
-        const resp = await fetch('/Games/Like/' + gameId, { method:'POST',
-            headers:{'RequestVerificationToken':document.querySelector('input[name="__RequestVerificationToken"]')?.value||''}});
-        if (resp.status === 401) { location.href='/AccountAuth/Login'; return; }
+        const resp = await fetch('/Games/Like/' + gameId, {
+            method: 'POST', headers: { 'RequestVerificationToken': csrf }
+        });
+        if (resp.status === 401) { location.href = '/AccountAuth/Login'; return; }
         if (!resp.ok) return;
         const d = await resp.json();
         this.classList.toggle('liked', d.liked);
         document.getElementById('gp-like-count').textContent = d.count;
     });
 
-    // Comment
+    // ── Comment ──────────────────────────────────────────────────
     document.getElementById('gp-comment-submit')?.addEventListener('click', async function(){
-        const input = document.getElementById('gp-comment-input');
+        const input   = document.getElementById('gp-comment-input');
         const content = input?.value.trim();
         if (!content) return;
         this.disabled = true;
         const resp = await fetch('/Games/Comment', {
-            method:'POST', headers:{'Content-Type':'application/json',
-            'RequestVerificationToken':document.querySelector('input[name="__RequestVerificationToken"]')?.value||''},
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': csrf },
             body: JSON.stringify({ gameId, content })
         });
-        if (resp.status === 401) { location.href='/AccountAuth/Login'; return; }
+        if (resp.status === 401) { location.href = '/AccountAuth/Login'; return; }
         if (!resp.ok) { this.disabled = false; return; }
         const c = await resp.json();
         const list = document.getElementById('gp-comment-list');
-        const div = document.createElement('div');
+        const div  = document.createElement('div');
         div.className = 'gp-comment new-comment';
         div.innerHTML = `<span class="gp-comment__author"><i class="fas fa-user-circle"></i> ${c.authorName}</span><span class="gp-comment__date">${c.createdAt}</span><p class="gp-comment__text">${c.content}</p>`;
         list.appendChild(div);
-        input.value = '';
+        input.value   = '';
         this.disabled = false;
     });
+
+    // ── Score via postMessage from iframe ────────────────────────
+    window.addEventListener('message', async function(e) {
+        if (!e.data || e.data.type !== 'gameScore') return;
+        const score = parseInt(e.data.score, 10);
+        if (!score || score <= 0) return;
+
+        if (!isAuth) return; // guest — no score saved
+
+        try {
+            const resp = await fetch('/Games/SubmitScore', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': csrf },
+                body: JSON.stringify({ gameId, score })
+            });
+            if (!resp.ok) return;
+            const data = await resp.json();
+
+            // Refresh leaderboard
+            renderLeaderboard(data.top);
+
+            // Show toast
+            showScoreToast(score);
+        } catch {}
+    });
+
+    function renderLeaderboard(top) {
+        const list = document.getElementById('gp-lb-list');
+        if (!list || !top?.length) return;
+        const medals = ['🥇', '🥈', '🥉'];
+        const cls    = ['gold', 'silver', 'bronze'];
+        list.innerHTML = top.map((s, i) => `
+            <div class="gp-lb-row ${cls[i] || ''}">
+                <span class="gp-lb-rank">${i < 3 ? medals[i] : '#' + (i + 1)}</span>
+                <span class="gp-lb-name">${s.userName}</span>
+                <span class="gp-lb-score">${s.score.toLocaleString('ru-RU')}</span>
+            </div>
+        `).join('');
+    }
+
+    function showScoreToast(score) {
+        const toast = document.getElementById('gp-score-toast');
+        const txt   = document.getElementById('gp-score-toast-text');
+        if (!toast) return;
+        txt.textContent = `Рекорд сохранён: ${score.toLocaleString('ru-RU')} очков!`;
+        toast.style.display = 'flex';
+        setTimeout(() => { toast.style.opacity = '0'; }, 3000);
+        setTimeout(() => { toast.style.display = 'none'; toast.style.opacity = '1'; }, 3500);
+    }
 })();
 </script>
 }

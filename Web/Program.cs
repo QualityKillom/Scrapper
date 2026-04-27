@@ -341,6 +341,19 @@ using (var scope = app.Services.CreateScope())
             CONSTRAINT "PK_GameComments" PRIMARY KEY ("Id"),
             CONSTRAINT "FK_GameComments_Games" FOREIGN KEY ("GameId") REFERENCES "Games"("Id") ON DELETE CASCADE
         );
+        CREATE TABLE IF NOT EXISTS "GameScores" (
+            "Id"        uuid NOT NULL,
+            "GameId"    uuid NOT NULL,
+            "UserId"    uuid NOT NULL,
+            "UserName"  varchar(100) NOT NULL DEFAULT '',
+            "Score"     integer NOT NULL DEFAULT 0,
+            "CreatedAt" timestamptz NOT NULL DEFAULT now(),
+            "UpdatedAt" timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_GameScores" PRIMARY KEY ("Id"),
+            CONSTRAINT "FK_GameScores_Games" FOREIGN KEY ("GameId") REFERENCES "Games"("Id") ON DELETE CASCADE
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS "IX_GameScores_GameId_UserId" ON "GameScores"("GameId","UserId");
+        CREATE INDEX IF NOT EXISTS "IX_GameScores_Score" ON "GameScores"("Score" DESC);
     """);
 
     // ── Seed Tetris demo game ────────────────────────────────────────
