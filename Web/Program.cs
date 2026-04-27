@@ -258,7 +258,7 @@ using (var scope = app.Services.CreateScope())
             "AuthorName"     text         NOT NULL DEFAULT '',
             "Name"           varchar(100) NOT NULL,
             "Description"    varchar(2000) NOT NULL DEFAULT '',
-            "BuildJson"      text         NOT NULL DEFAULT '{}',
+            "BuildJson"      text         NOT NULL DEFAULT '{{}}',
             "TotalPrice"     decimal(12,2) NOT NULL DEFAULT 0,
             "ComponentCount" integer      NOT NULL DEFAULT 0,
             "ViewCount"      integer      NOT NULL DEFAULT 0,
