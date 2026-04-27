@@ -1,50 +1,105 @@
-﻿<!DOCTYPE html>
-<html lang="ru">
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
-    <meta name="keywords" content="">
+    <meta name="description" content="QG — Конструктор ПК: сборки, сравнение, тренды">
+    <meta name="keywords" content="PC builder, сборка ПК, комплектующие, процессор, видеокарта">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Unbounded:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>@ViewData["Title"] | QG Builder</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Bootstrap -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+
+    <!-- Apply saved theme + accent BEFORE CSS renders (prevents flash) -->
+    <script>(function(){
+        var t=localStorage.getItem('qg-theme')||'dark';
+        document.documentElement.setAttribute('data-theme',t);
+        var c=localStorage.getItem('qg-accent');
+        if(c){
+            var m=c.match(/^#([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+            if(m){
+                var r=parseInt(m[1],16),g=parseInt(m[2],16),b=parseInt(m[3],16);
+                var s=document.documentElement.style;
+                s.setProperty('--accent',c);
+                s.setProperty('--accent-rgb',r+','+g+','+b);
+                s.setProperty('--accent-gradient','linear-gradient(135deg,'+c+','+shade(c,-10)+')');
+                s.setProperty('--accent-hover',shade(c,-12));
+                s.setProperty('--border','rgba('+r+','+g+','+b+',0.15)');
+                s.setProperty('--shadow-hover','0 8px 40px rgba('+r+','+g+','+b+',0.15)');
+                s.setProperty('--shadow-glow','0 0 30px rgba('+r+','+g+','+b+',0.25)');
+            }
+        }
+        function shade(hex,p){
+            var n=parseInt(hex.slice(1),16),t=p<0?0:255,P=p<0?p*-1:p;
+            var R=n>>16,G=(n>>8)&0xff,B=n&0xff;
+            R=Math.round((t-R)*P/100)+R;G=Math.round((t-G)*P/100)+G;B=Math.round((t-B)*P/100)+B;
+            return '#'+(0x1000000+R*0x10000+G*0x100+B).toString(16).slice(1);
+        }
+    })()</script>
+
+    <!-- Theme variables FIRST -->
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true"/>
+
+    <!-- Global + pages -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
-    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Header.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/css/Auth.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Products.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/css/BuilderPc.css" asp-append-version="true"/>
-    <link rel="stylesheet" href="~/css/Benchmarks.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/Trends.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/Products.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/Guids.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/Forum.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/Header.css" asp-append-version="true" />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-    
-    <link rel="stylesheet" href="~/lib/font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/css/AlreadyBuilds.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Benchmarks.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Trends.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Forum.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Marketplace.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Guids.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Profile.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Support.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Messenger.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Games.css" asp-append-version="true"/>
 </head>
 <body>
 @await Html.PartialAsync("Header")
 <main role="main">
     @RenderBody()
 </main>
-<form id="logout-form" style="display: none;">
+<form id="logout-form" asp-controller="AccountAuth" asp-action="Logout" method="post" style="display: none;">
     @Html.AntiForgeryToken()
 </form>
 @await Html.PartialAsync("Footer")
+@await Html.PartialAsync("_SupportButton")
+@await Html.PartialAsync("_LogoutConfirm")
+@await Html.PartialAsync("_ThemeCustomizer")
+
+<!-- JS -->
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
 <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js" integrity="sha512-TPh2Oxlg1zp+kz3nFA0C5vVC6leG/6mm1z9+mA81MI5eaUVqasPLO8Cuk4gMF4gUfP5etR73rgU/8PNMsSesoQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.min.js" integrity="sha512-nKXmKvJyiGQy343jatQlzDprflyB5c+tKCzGP3Uq67v+lmzfnZUi/ZT+fc6ITZfSC5HhaBKUIvr/nTLCV+7F+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="~/js/BuilderPc.js" asp-append-version="true"></script>
-<script src="~/js/admin.js" asp-append-version="true"></script>
-<script src="~/js/Trends.js" asp-append-version="true"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="~/js/Benchmarks.js" asp-append-version="true"></script>    
-<script src="~/js/Guids.js" asp-append-version="true"></script>
+
+<!-- App JS -->
+<script src="~/js/Header.js" asp-append-version="true"></script>
+<script src="~/js/animations.js" asp-append-version="true"></script>
+<script src="~/js/BuilderPc.js" asp-append-version="true"></script>
 <script src="~/js/Products.js" asp-append-version="true"></script>
+<script src="~/js/Trends.js" asp-append-version="true"></script>
+<script src="~/js/Benchmarks.js" asp-append-version="true"></script>
+<script src="~/js/Forum.js" asp-append-version="true"></script>
+<script src="~/js/Guids.js" asp-append-version="true"></script>
+<script src="~/js/AlreadyBuilds.js" asp-append-version="true"></script>
+<script src="~/js/admin.js" asp-append-version="true"></script>
+
 @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

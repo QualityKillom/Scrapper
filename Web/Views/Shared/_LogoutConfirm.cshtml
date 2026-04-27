@@ -1,0 +1,242 @@
+@* Модалка подтверждения выхода + анимация частиц *@
+@if (User.Identity?.IsAuthenticated == true)
+{
+<div id="logoutModal" class="lg-modal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+    <div class="lg-modal__backdrop"></div>
+
+    <!-- Летающие символы на фоне -->
+    <div class="lg-particles" aria-hidden="true">
+        <i class="fas fa-user-astronaut lg-particle" style="--d:0s;  --x:-220px; --y:-160px; --r:-25deg;"></i>
+        <i class="fas fa-rocket          lg-particle" style="--d:.15s;--x: 180px; --y:-220px; --r: 35deg;"></i>
+        <i class="fas fa-heart           lg-particle" style="--d:.3s; --x:-280px; --y: 160px; --r:-15deg;"></i>
+        <i class="fas fa-star            lg-particle" style="--d:.45s;--x: 260px; --y: 180px; --r: 50deg;"></i>
+        <i class="fas fa-moon            lg-particle" style="--d:.6s; --x:-140px; --y: 240px; --r:-40deg;"></i>
+        <i class="fas fa-gem             lg-particle" style="--d:.75s;--x: 120px; --y:-260px; --r: 25deg;"></i>
+    </div>
+
+    <div class="lg-modal__box">
+        <button type="button" class="lg-modal__x" aria-label="Закрыть">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="lg-modal__icon">
+            <i class="fas fa-door-open"></i>
+            <span class="lg-modal__icon-ring"></span>
+            <span class="lg-modal__icon-ring lg-modal__icon-ring--2"></span>
+        </div>
+
+        <h2 id="logoutTitle" class="lg-modal__title">До встречи?</h2>
+        <p class="lg-modal__sub">
+            Здравствуйте,
+            <span class="lg-modal__nick">@User.Identity.Name</span>.
+            <br>Вы уверены, что хотите выйти?
+        </p>
+
+        <div class="lg-modal__actions">
+            <button type="button" class="lg-btn lg-btn--cancel" id="logoutCancel">
+                <i class="fas fa-arrow-left"></i>
+                <span>Остаться</span>
+            </button>
+            <button type="button" class="lg-btn lg-btn--go" id="logoutConfirm">
+                <span class="lg-btn__label">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Выйти</span>
+                </span>
+                <span class="lg-btn__progress"></span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+.lg-modal{
+    position:fixed; inset:0; z-index:9500;
+    display:none; align-items:center; justify-content:center;
+    padding:1rem;
+}
+.lg-modal.is-open{ display:flex; }
+
+.lg-modal__backdrop{
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at center,
+                rgba(var(--accent-rgb),.08) 0%, rgba(0,0,0,.8) 60%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: lg-fade .35s ease-out;
+}
+
+.lg-modal__box{
+    position:relative;
+    width:100%;
+    max-width:440px;
+    padding:2.5rem 2rem 2rem;
+    background: var(--bg-card);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border:1px solid var(--border);
+    border-radius: var(--radius-xl);
+    text-align:center;
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.5),
+        0 0 80px rgba(var(--accent-rgb),.15);
+    animation: lg-pop .5s cubic-bezier(.34,1.56,.64,1);
+    overflow:hidden;
+}
+.lg-modal__box::before{
+    content:'';
+    position:absolute; top:-40%; left:50%;
+    width:280px; height:280px;
+    background: radial-gradient(circle, rgba(var(--accent-rgb),.18), transparent 70%);
+    transform: translateX(-50%);
+    pointer-events:none;
+}
+
+.lg-modal__x{
+    position:absolute; top:.85rem; right:.85rem;
+    width:34px; height:34px;
+    border:none; border-radius:50%;
+    background: var(--bg-glass);
+    color: var(--text-secondary);
+    cursor:pointer;
+    transition: all .2s;
+    z-index:2;
+}
+.lg-modal__x:hover{ background: rgba(255,77,109,.15); color:#ff4d6d; transform: rotate(90deg); }
+
+.lg-modal__icon{
+    position:relative;
+    width:86px; height:86px;
+    margin:0 auto 1.25rem;
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem;
+    color: var(--accent);
+    background: var(--bg-glass);
+    border-radius:50%;
+    z-index:1;
+}
+.lg-modal__icon-ring{
+    position:absolute; inset:0;
+    border-radius:50%;
+    border:2px solid rgba(var(--accent-rgb),.5);
+    animation: lg-ring 2s ease-out infinite;
+}
+.lg-modal__icon-ring--2{ animation-delay:1s; }
+@@keyframes lg-ring{
+    0%  { transform:scale(1);   opacity:.7; }
+    100%{ transform:scale(1.8); opacity:0; }
+}
+
+.lg-modal__title{
+    font-family:'Unbounded', sans-serif;
+    font-weight:700;
+    font-size:1.7rem;
+    color: var(--text-primary);
+    margin:0 0 .5rem;
+    position:relative; z-index:1;
+}
+.lg-modal__sub{
+    color: var(--text-secondary);
+    font-size:.95rem;
+    line-height:1.5;
+    margin:0 0 1.75rem;
+    position:relative; z-index:1;
+}
+.lg-modal__nick{
+    color: var(--accent);
+    font-weight:600;
+}
+
+.lg-modal__actions{
+    display:flex;
+    gap:.6rem;
+    justify-content:center;
+    position:relative; z-index:1;
+}
+.lg-btn{
+    display:inline-flex;
+    align-items:center; justify-content:center;
+    gap:.5rem;
+    padding:.75rem 1.4rem;
+    border-radius: var(--radius-md);
+    font-family:'Inter', sans-serif;
+    font-size:.9rem;
+    font-weight:600;
+    cursor:pointer;
+    border:none;
+    transition: all .3s cubic-bezier(.34,1.56,.64,1);
+    position:relative;
+    overflow:hidden;
+}
+.lg-btn--cancel{
+    background: var(--bg-glass);
+    color: var(--text-primary);
+    border:1px solid var(--border-subtle);
+}
+.lg-btn--cancel:hover{
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.lg-btn--go{
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color:#fff;
+    min-width:140px;
+    box-shadow: 0 8px 24px -6px rgba(255,77,109,.6);
+}
+.lg-btn--go:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -6px rgba(255,77,109,.75);
+    filter: brightness(1.05);
+}
+.lg-btn__label{
+    display:inline-flex; align-items:center; gap:.5rem;
+    position:relative; z-index:1;
+}
+.lg-btn__progress{
+    position:absolute; inset:0;
+    background: linear-gradient(90deg, rgba(255,255,255,.3), rgba(255,255,255,.1));
+    transform: translateX(-101%);
+    transition: transform .6s ease;
+}
+.lg-btn--go.is-leaving .lg-btn__progress{ transform: translateX(0); }
+.lg-btn--go.is-leaving{ pointer-events:none; }
+
+/* ─── Частицы ─── */
+.lg-particles{
+    position:absolute; inset:0;
+    pointer-events:none;
+    display:flex; align-items:center; justify-content:center;
+}
+.lg-particle{
+    position:absolute;
+    font-size:1.5rem;
+    color: var(--accent);
+    opacity:0;
+    filter: drop-shadow(0 0 8px rgba(var(--accent-rgb),.6));
+}
+.lg-modal.is-open .lg-particle{
+    animation: lg-fly 1.4s cubic-bezier(.34,1.56,.64,1) var(--d) forwards;
+}
+@@keyframes lg-fly{
+    0%  { opacity:0; transform: translate(0,0) scale(.3) rotate(0); }
+    30% { opacity:1; }
+    100%{ opacity:0; transform: translate(var(--x),var(--y)) scale(1.2) rotate(var(--r)); }
+}
+
+@@keyframes lg-fade{
+    from{ opacity:0; }
+    to{ opacity:1; }
+}
+@@keyframes lg-pop{
+    from{ opacity:0; transform: scale(.85) translateY(20px); }
+    to{ opacity:1; transform: scale(1) translateY(0); }
+}
+
+/* Light theme */
+[data-theme="light"] .lg-modal__backdrop{
+    background: radial-gradient(ellipse at center,
+                rgba(var(--accent-rgb),.1) 0%, rgba(15,23,42,.5) 60%);
+}
+</style>
+}

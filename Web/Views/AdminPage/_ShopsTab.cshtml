@@ -1,0 +1,179 @@
+@model Web.Models.Pages.AdminPanelViewModel
+
+<!-- ==================== ВКЛАДКА: МАГАЗИНЫ ==================== -->
+
+<div class="links-top-bar">
+    <div class="links-top-bar__left">
+        <span class="links-count-badge">
+            <i class="fas fa-store"></i>
+            <span id="shopsVisibleCount">@Model.Shops.Count</span> / @Model.Shops.Count магазинов
+        </span>
+    </div>
+</div>
+
+<!-- ФИЛЬТР -->
+<div class="links-filters">
+    <div class="filter-search">
+        <i class="fas fa-search filter-search__icon"></i>
+        <input type="text" id="shopSearch" class="filter-search__input"
+               placeholder="Поиск по названию / домену..." oninput="applyShopFilters()">
+    </div>
+    <div class="filter-status-group">
+        <button class="filter-status-btn active" data-status="all" onclick="setShopStatus('all', this)">Все</button>
+        <button class="filter-status-btn" data-status="active" onclick="setShopStatus('active', this)">
+            <i class="fas fa-circle" style="color:#00e676;font-size:.6rem"></i> Активные
+        </button>
+        <button class="filter-status-btn" data-status="inactive" onclick="setShopStatus('inactive', this)">
+            <i class="fas fa-circle" style="color:#ff5252;font-size:.6rem"></i> Неактивные
+        </button>
+    </div>
+    <button class="filter-reset-btn" onclick="resetShopFilters()">
+        <i class="fas fa-times"></i> Сбросить
+    </button>
+</div>
+
+<!-- ФОРМА ДОБАВЛЕНИЯ -->
+<div class="admin-section admin-section--form">
+    <div class="admin-section__header" onclick="toggleShopForm()">
+        <span><i class="fas fa-plus-circle"></i> Добавить новый магазин</span>
+        <i class="fas fa-chevron-down" id="shopFormChevron"></i>
+    </div>
+    <div class="admin-section__body" id="addShopForm" style="display:none;">
+        <form asp-action="CreateShop" method="post" class="add-form">
+            <div class="add-form__row">
+                <div class="add-form__group">
+                    <label>Название магазина</label>
+                    <input type="text" name="Name" class="form-input" placeholder="Например: DNS, Ситилинк" required>
+                </div>
+                <div class="add-form__group">
+                    <label>Домен</label>
+                    <input type="text" name="Domain" class="form-input" placeholder="hi-tech.md" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-admin btn-admin--primary">
+                <i class="fas fa-plus"></i> Добавить магазин
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ТАБЛИЦА -->
+<div class="admin-section">
+    @if (!Model.Shops.Any())
+    {
+        <div class="empty-state">
+            <i class="fas fa-store empty-state__icon"></i>
+            <div class="empty-state__title">Нет магазинов</div>
+            <div class="empty-state__text">Добавьте магазин через форму выше.</div>
+        </div>
+    }
+    else
+    {
+        <div class="links-table-wrap">
+            <table class="links-table" id="shopsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Домен</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var shop in Model.Shops)
+                {
+                    <tr class="link-row"
+                        data-name="@shop.Name.ToLower()"
+                        data-domain="@shop.Domain.ToLower()"
+                        data-active="@(shop.IsActive ? "active" : "inactive")">
+                        <td><span class="id-badge">@shop.Id.ToString().Substring(0, 8)…</span></td>
+                        <td><span class="shop-badge"><i class="fas fa-store"></i> @shop.Name</span></td>
+                        <td class="url-cell">
+                            <a href="https://@shop.Domain" target="_blank" rel="noopener noreferrer" class="url-link">
+                                @shop.Domain <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </td>
+                        <td>
+                            @if (shop.IsActive)
+                            {
+                                <span class="status-pill status-pill--active"><i class="fas fa-circle"></i> Активен</span>
+                            }
+                            else
+                            {
+                                <span class="status-pill status-pill--inactive"><i class="fas fa-circle"></i> Неактивен</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="row-actions">
+                                @if (shop.IsActive)
+                                {
+                                    <form asp-action="DeactivateShop" asp-route-id="@shop.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="action-btn action-btn--pause" title="Деактивировать">
+                                            <i class="fas fa-pause"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="ActivateShop" asp-route-id="@shop.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="action-btn action-btn--play" title="Активировать">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                    </form>
+                                }
+                                <form asp-action="DeleteShop" asp-route-id="@shop.Id" method="post" style="display:inline;"
+                                      onsubmit="return confirm('Удалить магазин?')">
+                                    <button type="submit" class="action-btn action-btn--delete" title="Удалить">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            <div class="no-results-row" id="shopNoResults" style="display:none;">
+                <i class="fas fa-filter"></i> Нет магазинов по выбранным фильтрам
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    let shopStatus = 'all';
+    function applyShopFilters() {
+        const q = document.getElementById('shopSearch').value.toLowerCase();
+        const rows = document.querySelectorAll('#shopsTable .link-row');
+        let visible = 0;
+        rows.forEach(row => {
+            const matchQ = !q || row.dataset.name?.includes(q) || row.dataset.domain?.includes(q);
+            const matchS = shopStatus === 'all' || row.dataset.active === shopStatus;
+            row.style.display = (matchQ && matchS) ? '' : 'none';
+            if (matchQ && matchS) visible++;
+        });
+        document.getElementById('shopsVisibleCount').textContent = visible;
+        document.getElementById('shopNoResults').style.display = visible === 0 ? 'flex' : 'none';
+    }
+    function setShopStatus(s, btn) {
+        shopStatus = s;
+        document.querySelectorAll('#tab-shops .filter-status-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyShopFilters();
+    }
+    function resetShopFilters() {
+        document.getElementById('shopSearch').value = '';
+        shopStatus = 'all';
+        document.querySelectorAll('#tab-shops .filter-status-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('#tab-shops .filter-status-btn[data-status="all"]').classList.add('active');
+        applyShopFilters();
+    }
+    function toggleShopForm() {
+        const f = document.getElementById('addShopForm');
+        const c = document.getElementById('shopFormChevron');
+        const open = f.style.display === 'none';
+        f.style.display = open ? 'block' : 'none';
+        c.style.transform = open ? 'rotate(180deg)' : '';
+    }
+</script>

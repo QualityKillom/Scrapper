@@ -1,0 +1,168 @@
+@model Web.Models.Pages.AdminPanelViewModel
+
+<!-- ==================== ВКЛАДКА: ТИПЫ ССЫЛОК ==================== -->
+
+<div class="links-top-bar">
+    <div class="links-top-bar__left">
+        <span class="links-count-badge">
+            <i class="fas fa-project-diagram"></i>
+            <span id="ltVisibleCount">@Model.LinkTypes.Count</span> / @Model.LinkTypes.Count типов
+        </span>
+    </div>
+</div>
+
+<!-- ФИЛЬТР -->
+<div class="links-filters">
+    <div class="filter-search">
+        <i class="fas fa-search filter-search__icon"></i>
+        <input type="text" id="ltSearch" class="filter-search__input"
+               placeholder="Поиск по названию типа..." oninput="applyLtFilters()">
+    </div>
+    <div class="filter-status-group">
+        <button class="filter-status-btn active" data-status="all" onclick="setLtStatus('all', this)">Все</button>
+        <button class="filter-status-btn" data-status="active" onclick="setLtStatus('active', this)">
+            <i class="fas fa-circle" style="color:#00e676;font-size:.6rem"></i> Активные
+        </button>
+        <button class="filter-status-btn" data-status="inactive" onclick="setLtStatus('inactive', this)">
+            <i class="fas fa-circle" style="color:#ff5252;font-size:.6rem"></i> Неактивные
+        </button>
+    </div>
+    <button class="filter-reset-btn" onclick="resetLtFilters()">
+        <i class="fas fa-times"></i> Сбросить
+    </button>
+</div>
+
+<!-- ФОРМА ДОБАВЛЕНИЯ -->
+<div class="admin-section admin-section--form">
+    <div class="admin-section__header" onclick="toggleLtForm()">
+        <span><i class="fas fa-plus-circle"></i> Добавить новый тип ссылки</span>
+        <i class="fas fa-chevron-down" id="ltFormChevron"></i>
+    </div>
+    <div class="admin-section__body" id="addLtForm" style="display:none;">
+        <form asp-action="CreateLinkType" method="post" class="add-form">
+            <div class="add-form__row">
+                <div class="add-form__group">
+                    <label>Название типа</label>
+                    <input type="text" name="Type" class="form-input" placeholder="Например: Каталог, Поиск, API" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-admin btn-admin--primary">
+                <i class="fas fa-plus"></i> Добавить тип
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ТАБЛИЦА -->
+<div class="admin-section">
+    @if (!Model.LinkTypes.Any())
+    {
+        <div class="empty-state">
+            <i class="fas fa-project-diagram empty-state__icon"></i>
+            <div class="empty-state__title">Нет типов ссылок</div>
+            <div class="empty-state__text">Добавьте тип ссылки через форму выше.</div>
+        </div>
+    }
+    else
+    {
+        <div class="links-table-wrap">
+            <table class="links-table" id="ltTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Тип</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var lt in Model.LinkTypes)
+                {
+                    <tr class="link-row"
+                        data-type="@lt.Type.ToLower()"
+                        data-active="@(lt.IsActive ? "active" : "inactive")">
+                        <td><span class="id-badge">@lt.Id.ToString().Substring(0, 8)…</span></td>
+                        <td><span class="type-badge">@lt.Type</span></td>
+                        <td>
+                            @if (lt.IsActive)
+                            {
+                                <span class="status-pill status-pill--active"><i class="fas fa-circle"></i> Активен</span>
+                            }
+                            else
+                            {
+                                <span class="status-pill status-pill--inactive"><i class="fas fa-circle"></i> Неактивен</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="row-actions">
+                                @if (lt.IsActive)
+                                {
+                                    <form asp-action="DeactivateLinkType" asp-route-id="@lt.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="action-btn action-btn--pause" title="Деактивировать">
+                                            <i class="fas fa-pause"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="ActivateLinkType" asp-route-id="@lt.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="action-btn action-btn--play" title="Активировать">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                    </form>
+                                }
+                                <form asp-action="DeleteLinkType" asp-route-id="@lt.Id" method="post" style="display:inline;"
+                                      onsubmit="return confirm('Удалить тип ссылки?')">
+                                    <button type="submit" class="action-btn action-btn--delete" title="Удалить">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            <div class="no-results-row" id="ltNoResults" style="display:none;">
+                <i class="fas fa-filter"></i> Нет типов по выбранным фильтрам
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    let ltStatus = 'all';
+    function applyLtFilters() {
+        const q = document.getElementById('ltSearch').value.toLowerCase();
+        const rows = document.querySelectorAll('#ltTable .link-row');
+        let visible = 0;
+        rows.forEach(row => {
+            const matchQ = !q || row.dataset.type?.includes(q);
+            const matchS = ltStatus === 'all' || row.dataset.active === ltStatus;
+            row.style.display = (matchQ && matchS) ? '' : 'none';
+            if (matchQ && matchS) visible++;
+        });
+        document.getElementById('ltVisibleCount').textContent = visible;
+        document.getElementById('ltNoResults').style.display = visible === 0 ? 'flex' : 'none';
+    }
+    function setLtStatus(s, btn) {
+        ltStatus = s;
+        document.querySelectorAll('#tab-linktypes .filter-status-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyLtFilters();
+    }
+    function resetLtFilters() {
+        document.getElementById('ltSearch').value = '';
+        ltStatus = 'all';
+        document.querySelectorAll('#tab-linktypes .filter-status-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('#tab-linktypes .filter-status-btn[data-status="all"]').classList.add('active');
+        applyLtFilters();
+    }
+    function toggleLtForm() {
+        const f = document.getElementById('addLtForm');
+        const c = document.getElementById('ltFormChevron');
+        const open = f.style.display === 'none';
+        f.style.display = open ? 'block' : 'none';
+        c.style.transform = open ? 'rotate(180deg)' : '';
+    }
+</script>

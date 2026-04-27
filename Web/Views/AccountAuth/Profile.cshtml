@@ -1,0 +1,316 @@
+@model Web.Models.Pages.ProfileViewModel
+@{
+    ViewData["Title"] = "Профиль";
+    var initials = string.IsNullOrEmpty(Model.Nick)
+        ? (Model.Email?[..1].ToUpper() ?? "?")
+        : Model.Nick[..1].ToUpper();
+}
+
+<div class="profile-page">
+
+    <!-- ALERTS -->
+    @if (TempData["ProfileSuccess"] != null)
+    {
+        <div class="profile-alert profile-alert--success">
+            <i class="fas fa-check-circle"></i> @TempData["ProfileSuccess"]
+        </div>
+    }
+    @if (TempData["ProfileError"] != null)
+    {
+        <div class="profile-alert profile-alert--error">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ProfileError"]
+        </div>
+    }
+
+    <div class="profile-layout">
+
+        <!-- LEFT — CARD -->
+        <aside class="profile-card">
+            <!-- Avatar upload zone -->
+            <form asp-action="UploadAvatar" method="post" enctype="multipart/form-data" id="avatarForm">
+                @Html.AntiForgeryToken()
+                <div class="profile-avatar-wrap" id="avatarZone" title="Нажмите чтобы загрузить аватар">
+                    <img id="avatarPreview"
+                         src="@(string.IsNullOrEmpty(Model.Avatar) ? "" : Model.Avatar)"
+                         alt="avatar"
+                         class="profile-avatar-img @(string.IsNullOrEmpty(Model.Avatar) ? "hidden" : "")">
+                    <div class="profile-avatar-placeholder @(!string.IsNullOrEmpty(Model.Avatar) ? "hidden" : "")"
+                         id="avatarInitials">@initials</div>
+                    <div class="avatar-upload-overlay">
+                        <i class="fas fa-camera"></i>
+                        <span>Загрузить</span>
+                    </div>
+                    <div class="profile-avatar-glow"></div>
+                </div>
+                <input type="file" id="avatarFileInput" name="avatarFile"
+                       accept=".jpg,.jpeg,.png,.gif,.webp" style="display:none">
+                <div id="avatarUploadBar" style="display:none; margin-top:.6rem; text-align:center;">
+                    <button type="submit" class="btn-avatar-upload">
+                        <i class="fas fa-check"></i> Сохранить аватар
+                    </button>
+                    <button type="button" onclick="cancelAvatarUpload()" class="btn-avatar-cancel">
+                        <i class="fas fa-times"></i> Отмена
+                    </button>
+                </div>
+            </form>
+
+            <div class="profile-card__nick">@(Model.Nick ?? "Без ника")</div>
+            <div class="profile-card__email">@Model.Email</div>
+
+            <div class="profile-card__meta">
+                <div class="profile-meta-item">
+                    <i class="fas fa-fingerprint"></i>
+                    <span class="profile-meta-label">ID</span>
+                    <span class="profile-meta-val" id="userIdVal">@Model.Id</span>
+                    <button class="copy-btn" onclick="copyId()" title="Скопировать ID">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                <div class="profile-meta-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="profile-meta-label">Дата регистрации</span>
+                    <span class="profile-meta-val">@Model.CreatedAt.ToString("dd MMM yyyy")</span>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.PhoneNumber))
+                {
+                    <div class="profile-meta-item">
+                        <i class="fas fa-phone"></i>
+                        <span class="profile-meta-label">Телефон</span>
+                        <span class="profile-meta-val">@Model.PhoneNumber</span>
+                    </div>
+                }
+            </div>
+
+            <!-- GOOGLE -->
+            <div class="profile-google-section">
+                @if (Model.HasGoogleLogin)
+                {
+                    <div class="google-linked">
+                        <i class="fab fa-google google-icon--linked"></i>
+                        <span>Google привязан</span>
+                    </div>
+                    <form asp-action="UnlinkGoogle" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-google btn-google--unlink"
+                                onclick="return confirm('Отвязать Google аккаунт?')">
+                            <i class="fas fa-unlink"></i> Отвязать Google
+                        </button>
+                    </form>
+                }
+                else if (Model.GoogleConfigured)
+                {
+                    <a href="@Url.Action("LinkGoogle", "AccountAuth")" class="btn-google btn-google--link">
+                        <i class="fab fa-google"></i> Привязать Google аккаунт
+                    </a>
+                }
+                else
+                {
+                    <div class="google-not-configured">
+                        <i class="fab fa-google"></i>
+                        <span>Google OAuth не настроен</span>
+                    </div>
+                }
+            </div>
+
+            <!-- LOGOUT -->
+            <form asp-action="Logout" method="post" class="profile-logout-form">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </button>
+            </form>
+        </aside>
+
+        <!-- RIGHT — DETAILS -->
+        <main class="profile-main">
+
+            <!-- EDIT FORM -->
+            <div class="profile-section">
+                <div class="profile-section__title">
+                    <i class="fas fa-user-edit"></i> Редактировать профиль
+                </div>
+                <form asp-action="UpdateProfile" method="post" class="profile-form">
+                    @Html.AntiForgeryToken()
+                    <div class="profile-form__grid">
+                        <div class="pf-group">
+                            <label class="pf-label">Никнейм</label>
+                            <input type="text" name="Nick" class="pf-input"
+                                   value="@Model.Nick" placeholder="Ваш ник" maxlength="50">
+                        </div>
+                        <div class="pf-group">
+                            <label class="pf-label">Телефон</label>
+                            <input type="tel" name="PhoneNumber" class="pf-input"
+                                   value="@Model.PhoneNumber" placeholder="+373 xxx xxx xxx">
+                        </div>
+                        <div class="pf-group pf-group--full">
+                            <label class="pf-label">Аватар</label>
+                            <div class="pf-avatar-hint">
+                                <i class="fas fa-info-circle"></i>
+                                Нажмите на аватар слева чтобы загрузить фото с компьютера (jpg, png, gif, webp — до 5 МБ)
+                            </div>
+                        </div>
+                        <div class="pf-group pf-group--full">
+                            <label class="pf-label">О себе</label>
+                            <textarea name="Description" class="pf-textarea" rows="3"
+                                      placeholder="Расскажите о себе..." maxlength="500">@Model.Description</textarea>
+                            <span class="pf-hint">До 500 символов</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-check"></i> Сохранить изменения
+                    </button>
+                </form>
+            </div>
+
+            <!-- JWT TOKEN -->
+            <div class="profile-section">
+                <div class="profile-section__title">
+                    <i class="fas fa-key"></i> JWT Token
+                </div>
+                <p class="profile-section__desc">
+                    Используй этот токен для запросов к API. Срок действия — 24 часа.
+                </p>
+                <div class="token-box">
+                    <code id="jwtToken" class="token-text">@Model.JwtToken</code>
+                    <button class="token-copy-btn" onclick="copyToken()" title="Копировать">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                <div class="token-actions">
+                    <button class="btn-token-toggle" onclick="toggleToken()">
+                        <i class="fas fa-eye" id="tokenEyeIcon"></i> Показать/скрыть
+                    </button>
+                    <a href="@Url.Action("GetToken", "AccountAuth")" target="_blank" class="btn-token-refresh">
+                        <i class="fas fa-sync-alt"></i> Обновить
+                    </a>
+                </div>
+            </div>
+
+            <!-- GAMES SECTION -->
+            <div class="profile-section">
+                <div class="profile-section__title">
+                    <i class="fas fa-gamepad"></i> Игры
+                </div>
+                <p class="profile-section__desc">Загружайте HTML5-игры и делитесь ими с сообществом. Другие игроки могут играть прямо в браузере.</p>
+                <div class="profile-games-actions">
+                    <a asp-controller="Games" asp-action="Index" class="btn-outline">
+                        <i class="fas fa-th-large"></i> Смотреть все игры
+                    </a>
+                    <a asp-controller="Games" asp-action="Upload" class="btn-accent">
+                        <i class="fas fa-upload"></i> Загрузить игру
+                    </a>
+                </div>
+            </div>
+
+            <!-- API USAGE -->
+            <div class="profile-section profile-section--dark">
+                <div class="profile-section__title">
+                    <i class="fas fa-code"></i> Пример запроса
+                </div>
+                <div class="code-block">
+                    <div class="code-block__header">
+                        <span class="code-lang">bash</span>
+                        <button class="code-copy-btn" onclick="copyCode(this)">
+                            <i class="fas fa-copy"></i> Копировать
+                        </button>
+                    </div>
+                    <pre class="code-block__body"><code>curl -H "Authorization: Bearer &lt;ВАШ_ТОКЕН&gt;" \
+     https://localhost:5276/api/links</code></pre>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // ── Avatar upload ──────────────────────────────────────────
+    const avatarZone      = document.getElementById('avatarZone');
+    const avatarInput     = document.getElementById('avatarFileInput');
+    const avatarPreview   = document.getElementById('avatarPreview');
+    const avatarInitials  = document.getElementById('avatarInitials');
+    const avatarUploadBar = document.getElementById('avatarUploadBar');
+    let originalSrc       = avatarPreview ? avatarPreview.src : '';
+
+    if (avatarZone) {
+        avatarZone.addEventListener('click', () => avatarInput.click());
+    }
+
+    if (avatarInput) {
+        avatarInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            // Size check client-side
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Файл слишком большой. Максимум 5 МБ.');
+                this.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                avatarPreview.src = e.target.result;
+                avatarPreview.classList.remove('hidden');
+                if (avatarInitials) avatarInitials.classList.add('hidden');
+                avatarUploadBar.style.display = 'flex';
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function cancelAvatarUpload() {
+        avatarInput.value = '';
+        avatarPreview.src = originalSrc;
+        if (!originalSrc) avatarPreview.classList.add('hidden');
+        if (avatarInitials && !originalSrc) avatarInitials.classList.remove('hidden');
+        avatarUploadBar.style.display = 'none';
+    }
+
+    // ── Hide token by default
+    const tokenEl = document.getElementById('jwtToken');
+    let tokenVisible = false;
+    const fullToken = tokenEl.textContent.trim();
+    tokenEl.textContent = fullToken.substring(0, 20) + '••••••••••••••••••••••••••••••';
+
+    function toggleToken() {
+        tokenVisible = !tokenVisible;
+        tokenEl.textContent = tokenVisible ? fullToken :
+            fullToken.substring(0, 20) + '••••••••••••••••••••••••••••••';
+        document.getElementById('tokenEyeIcon').className =
+            tokenVisible ? 'fas fa-eye-slash' : 'fas fa-eye';
+    }
+
+    function copyToken() {
+        navigator.clipboard.writeText(fullToken).then(() => showCopied('token'));
+    }
+
+    function copyId() {
+        const id = document.getElementById('userIdVal').textContent;
+        navigator.clipboard.writeText(id).then(() => showCopied('id'));
+    }
+
+    function copyCode(btn) {
+        const code = btn.closest('.code-block').querySelector('code').textContent;
+        navigator.clipboard.writeText(code).then(() => {
+            btn.innerHTML = '<i class="fas fa-check"></i> Скопировано';
+            setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i> Копировать', 2000);
+        });
+    }
+
+    function showCopied(type) {
+        const msg = document.createElement('div');
+        msg.className = 'copy-toast';
+        msg.textContent = type === 'token' ? 'Токен скопирован!' : 'ID скопирован!';
+        document.body.appendChild(msg);
+        setTimeout(() => msg.remove(), 2000);
+    }
+
+    // Auto-hide alerts
+    document.querySelectorAll('.profile-alert').forEach(el => {
+        setTimeout(() => el.style.opacity = '0', 3500);
+        setTimeout(() => el.remove(), 4000);
+    });
+</script>
+}

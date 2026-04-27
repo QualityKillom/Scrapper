@@ -1,0 +1,105 @@
+@model Web.Models.ViewModels.Marketplace.CreateListingViewModel
+@{ ViewData["Title"] = "Новое объявление"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="market-page">
+    <div class="market-breadcrumb">
+        <a href="@Url.Action("Index","Marketplace")"><i class="fas fa-store"></i> Маркет</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Новое объявление</span>
+    </div>
+
+    <div class="market-create-card glass-card">
+        <h2 class="market-create-title"><i class="fas fa-plus-circle"></i> Продать ПК</h2>
+
+        <form asp-action="Create" method="post" id="createForm">
+            @Html.AntiForgeryToken()
+
+            <div class="create-grid">
+                <div class="create-col">
+                    <div class="form-group">
+                        <label class="form-label">Заголовок объявления *</label>
+                        <input type="text" name="title" class="form-input" placeholder="Игровой ПК RTX 4070..." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Цена (MDL) *</label>
+                        <input type="number" name="price" class="form-input" placeholder="15000" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Состояние</label>
+                        <select name="condition" class="form-input">
+                            <option value="Used">Б/У</option>
+                            <option value="New">Новое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Город</label>
+                        <input type="text" name="city" class="form-input" placeholder="Кишинёв">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Телефон</label>
+                        <input type="text" name="phone" class="form-input" placeholder="+373 ...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">URL фото (необязательно)</label>
+                        <input type="url" name="imageUrl" class="form-input" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="create-col">
+                    <div class="form-group">
+                        <label class="form-label">Описание</label>
+                        <textarea name="description" class="forum-textarea" rows="5" placeholder="Расскажите о ПК: год сборки, причина продажи..."></textarea>
+                    </div>
+
+                    <!-- Components builder -->
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-microchip"></i> Комплектующие</label>
+                        <div id="componentsList"></div>
+                        <button type="button" class="btn-market" onclick="addComponent()" style="margin-top:.5rem">
+                            <i class="fas fa-plus"></i> Добавить компонент
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:1.5rem;display:flex;gap:1rem">
+                <button type="submit" class="btn-market btn-market--primary">
+                    <i class="fas fa-paper-plane"></i> Разместить
+                </button>
+                <a href="@Url.Action("Index","Marketplace")" class="btn-market">
+                    <i class="fas fa-times"></i> Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+const categories = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AllCategories.Select(c => c.Name)));
+let compCount = 0;
+
+function addComponent() {
+    const id = compCount++;
+    const div = document.createElement('div');
+    div.className = 'component-row';
+    div.id = 'comp_' + id;
+    div.innerHTML = `
+        <select name="categoryNames" class="form-input comp-cat">
+            ${categories.map(c => `<option value="${c}">${c}</option>`).join('')}
+        </select>
+        <input type="text" name="componentNames" class="form-input comp-name" placeholder="Название компонента" required>
+        <input type="url"  name="componentUrls"  class="form-input comp-url"  placeholder="URL (необязательно)">
+        <button type="button" class="btn-market btn-market--danger" onclick="document.getElementById('comp_${id}').remove()">
+            <i class="fas fa-times"></i>
+        </button>`;
+    document.getElementById('componentsList').appendChild(div);
+}
+
+// Pre-add common slots
+['CPU','GPU','Motherboard','RAM','StorageSSD','PSU','Case','Cooling'].forEach((cat,i) => {
+    addComponent();
+    document.querySelectorAll('.comp-cat')[i].value = cat;
+});
+</script>
+}

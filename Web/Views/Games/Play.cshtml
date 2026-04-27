@@ -1,0 +1,116 @@
+@using Web.Controllers
+@model GamesController.GamePlayVm
+@{
+    ViewData["Title"] = Model.Title + " — играть";
+}
+
+<div class="game-play-page">
+    <div class="gp-header">
+        <a class="gp-back" asp-controller="Games" asp-action="Index">
+            <i class="fas fa-arrow-left"></i> К играм
+        </a>
+        <div class="gp-meta">
+            <h1 class="gp-title">@Model.Title</h1>
+            <div class="gp-info">
+                <span><i class="fas fa-user-circle"></i> @Model.AuthorName</span>
+                <span><i class="fas fa-play"></i> @Model.PlayCount</span>
+                <span class="gp-genre">@Model.Genre</span>
+            </div>
+        </div>
+        <button class="gp-like-btn @(Model.IsLiked ? "liked" : "")" id="gp-like"
+                data-id="@Model.Id">
+            <i class="fas fa-heart"></i> <span id="gp-like-count">@Model.LikeCount</span>
+        </button>
+    </div>
+
+    <!-- Game iframe -->
+    <div class="gp-game-wrap">
+        <iframe id="game-frame"
+                class="gp-iframe"
+                sandbox="allow-scripts allow-same-origin"
+                srcdoc=""
+                title="@Model.Title"
+                allowfullscreen></iframe>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <div class="gp-desc-block">
+            <h2 class="gp-section-title"><i class="fas fa-info-circle"></i> Описание</h2>
+            <p class="gp-desc">@Model.Description</p>
+        </div>
+    }
+
+    <!-- Comments -->
+    <div class="gp-comments">
+        <h2 class="gp-section-title"><i class="fas fa-comments"></i> Комментарии (@Model.Comments.Count)</h2>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="gp-comment-form">
+                <textarea id="gp-comment-input" placeholder="Комментарий…" maxlength="1000" rows="2"></textarea>
+                <button class="gp-comment-submit" id="gp-comment-submit">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        }
+
+        <div class="gp-comment-list" id="gp-comment-list">
+            @foreach (var c in Model.Comments)
+            {
+                <div class="gp-comment">
+                    <span class="gp-comment__author"><i class="fas fa-user-circle"></i> @c.AuthorName</span>
+                    <span class="gp-comment__date">@c.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                    <p class="gp-comment__text">@c.Content</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function(){
+    // Inject game HTML safely via srcdoc
+    const html = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.GameHtml));
+    const frame = document.getElementById('game-frame');
+    if (frame) frame.srcdoc = html;
+
+    const gameId = '@Model.Id';
+
+    // Like
+    document.getElementById('gp-like')?.addEventListener('click', async function(){
+        const resp = await fetch('/Games/Like/' + gameId, { method:'POST',
+            headers:{'RequestVerificationToken':document.querySelector('input[name="__RequestVerificationToken"]')?.value||''}});
+        if (resp.status === 401) { location.href='/AccountAuth/Login'; return; }
+        if (!resp.ok) return;
+        const d = await resp.json();
+        this.classList.toggle('liked', d.liked);
+        document.getElementById('gp-like-count').textContent = d.count;
+    });
+
+    // Comment
+    document.getElementById('gp-comment-submit')?.addEventListener('click', async function(){
+        const input = document.getElementById('gp-comment-input');
+        const content = input?.value.trim();
+        if (!content) return;
+        this.disabled = true;
+        const resp = await fetch('/Games/Comment', {
+            method:'POST', headers:{'Content-Type':'application/json',
+            'RequestVerificationToken':document.querySelector('input[name="__RequestVerificationToken"]')?.value||''},
+            body: JSON.stringify({ gameId, content })
+        });
+        if (resp.status === 401) { location.href='/AccountAuth/Login'; return; }
+        if (!resp.ok) { this.disabled = false; return; }
+        const c = await resp.json();
+        const list = document.getElementById('gp-comment-list');
+        const div = document.createElement('div');
+        div.className = 'gp-comment new-comment';
+        div.innerHTML = `<span class="gp-comment__author"><i class="fas fa-user-circle"></i> ${c.authorName}</span><span class="gp-comment__date">${c.createdAt}</span><p class="gp-comment__text">${c.content}</p>`;
+        list.appendChild(div);
+        input.value = '';
+        this.disabled = false;
+    });
+})();
+</script>
+}

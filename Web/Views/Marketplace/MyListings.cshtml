@@ -1,0 +1,67 @@
+@model Web.Models.ViewModels.Marketplace.MyListingsViewModel
+@{ ViewData["Title"] = "Мои объявления"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="market-page">
+    <div class="market-topbar">
+        <h2><i class="fas fa-list-ul"></i> Мои объявления</h2>
+        <a class="btn-market btn-market--primary" href="@Url.Action("Create","Marketplace")">
+            <i class="fas fa-plus"></i> Новое объявление
+        </a>
+    </div>
+
+    @if (!Model.Listings.Any())
+    {
+        <div class="market-empty">
+            <i class="fas fa-box-open"></i>
+            <p>У вас пока нет объявлений. Продайте свой ПК!</p>
+            <a class="btn-market btn-market--primary" href="@Url.Action("Create","Marketplace")">
+                <i class="fas fa-plus"></i> Разместить объявление
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="my-listings-list">
+            @foreach (var l in Model.Listings)
+            {
+                <div class="my-listing-row glass-card">
+                    <div class="my-listing-row__img">
+                        @if (!string.IsNullOrEmpty(l.ImageUrl))
+                        { <img src="@l.ImageUrl" alt="@l.Title"> }
+                        else
+                        { <div class="my-listing-row__img-placeholder"><i class="fas fa-desktop"></i></div> }
+                    </div>
+                    <div class="my-listing-row__body">
+                        <div class="my-listing-row__title">@l.Title</div>
+                        <div class="my-listing-row__price">@l.Price.ToString("N0") MDL</div>
+                        <div class="my-listing-row__meta">
+                            <span class="market-status-badge @(l.Status == Domain.Entities.Marketplace.ListingStatus.Active ? "market-status-badge--active" : l.Status == Domain.Entities.Marketplace.ListingStatus.Sold ? "market-status-badge--sold" : "")">
+                                @(l.Status == Domain.Entities.Marketplace.ListingStatus.Active ? "Активно" : l.Status == Domain.Entities.Marketplace.ListingStatus.Sold ? "Продано" : "Архив")
+                            </span>
+                            <span><i class="fas fa-eye"></i> @l.ViewCount</span>
+                            <span><i class="fas fa-clock"></i> @l.CreatedAt.ToString("dd.MM.yy")</span>
+                        </div>
+                    </div>
+                    <div class="my-listing-row__actions">
+                        <a class="btn-market" href="@Url.Action("Detail","Marketplace", new{id=l.Id})">
+                            <i class="fas fa-eye"></i> Открыть
+                        </a>
+                        @if (l.Status == Domain.Entities.Marketplace.ListingStatus.Active)
+                        {
+                            <form asp-action="MarkSold" method="post" style="display:inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@l.Id">
+                                <button type="submit" class="btn-market"><i class="fas fa-check"></i> Продано</button>
+                            </form>
+                        }
+                        <form asp-action="Delete" method="post" style="display:inline" onsubmit="return confirm('Удалить?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@l.Id">
+                            <button type="submit" class="btn-market btn-market--danger"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

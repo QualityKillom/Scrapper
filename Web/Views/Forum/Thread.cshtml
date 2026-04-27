@@ -1,0 +1,120 @@
+@model Web.Models.ViewModels.Forum.ThreadDetailViewModel
+@{ ViewData["Title"] = Model.Thread.Title; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="forum-page forum-thread-page">
+    <div class="forum-breadcrumb">
+        <a href="@Url.Action("Index","Forum")"><i class="fas fa-comments"></i> Форум</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="@Url.Action("Category","Forum", new{id=Model.Thread.CategoryId})">@Model.Thread.Category?.Name</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>@Model.Thread.Title</span>
+    </div>
+
+    <!-- Thread header -->
+    <div class="forum-thread-header">
+        <h1 class="forum-thread-header__title">
+            @if (Model.Thread.IsPinned) { <i class="fas fa-thumbtack" title="Закреплено"></i> }
+            @if (Model.Thread.IsLocked) { <i class="fas fa-lock" title="Закрыто"></i> }
+            @Model.Thread.Title
+        </h1>
+        <div class="forum-thread-header__tags">
+            @foreach (var tt in Model.Thread.Tags)
+            {
+                <span class="forum-tag" style="--tag-color: @tt.Tag?.Color">@tt.Tag?.Name</span>
+            }
+        </div>
+        <div class="forum-thread-header__meta">
+            <span><i class="fas fa-eye"></i> @Model.Thread.ViewCount просмотров</span>
+            <span><i class="fas fa-reply"></i> @Model.Posts.Count ответов</span>
+            <span><i class="fas fa-clock"></i> @Model.Thread.CreatedAt.ToString("dd.MM.yy HH:mm")</span>
+        </div>
+    </div>
+
+    <!-- OP post -->
+    <div class="forum-post forum-post--op">
+        <div class="forum-post__sidebar">
+            <div class="forum-post__avatar-wrap">
+                @{ var opPost = Model.Posts.FirstOrDefault(); }
+                <div class="forum-post__avatar forum-post__avatar--op" style="background: linear-gradient(135deg, var(--accent), #e040fb)">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="forum-post__author">OP</div>
+        </div>
+        <div class="forum-post__body">
+            <div class="forum-post__content">@Html.Raw(Model.Thread.Content.Replace("\n","<br/>"))</div>
+            <div class="forum-post__date">@Model.Thread.CreatedAt.ToString("dd.MM.yyyy HH:mm")</div>
+        </div>
+    </div>
+
+    <!-- Replies -->
+    @foreach (var pvm in Model.Posts)
+    {
+        <div class="forum-post @(pvm.IsAuthor ? "forum-post--own" : "")">
+            <div class="forum-post__sidebar">
+                <div class="forum-post__avatar-wrap">
+                    @if (!string.IsNullOrEmpty(pvm.AuthorAvatar))
+                    {
+                        <img class="forum-post__avatar" src="@pvm.AuthorAvatar" alt="@pvm.AuthorNick">
+                    }
+                    else
+                    {
+                        <div class="forum-post__avatar" style="background: linear-gradient(135deg,#7c4dff,#2979ff)">
+                            <span>@(pvm.AuthorNick.Length > 0 ? pvm.AuthorNick[0].ToString().ToUpper() : "?")</span>
+                        </div>
+                    }
+                </div>
+                <div class="forum-post__author">@pvm.AuthorNick</div>
+            </div>
+            <div class="forum-post__body">
+                <div class="forum-post__content">@Html.Raw(pvm.Post.Content.Replace("\n","<br/>"))</div>
+                <div class="forum-post__footer">
+                    <span class="forum-post__date">@pvm.Post.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                    @if (Model.IsAuthenticated)
+                    {
+                        <form asp-action="Like" asp-controller="Forum" method="post" style="display:inline">
+                            <input type="hidden" name="postId" value="@pvm.Post.Id">
+                            <input type="hidden" name="threadId" value="@Model.Thread.Id">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="forum-like-btn @(pvm.UserLiked ? "forum-like-btn--liked" : "")">
+                                <i class="fas fa-heart"></i> @pvm.LikeCount
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="forum-like-count"><i class="fas fa-heart"></i> @pvm.LikeCount</span>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Reply form -->
+    @if (Model.IsAuthenticated && !Model.Thread.IsLocked)
+    {
+        <div class="forum-reply-form">
+            <h3><i class="fas fa-reply"></i> Ответить</h3>
+            <form asp-action="Reply" asp-controller="Forum" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="threadId" value="@Model.Thread.Id">
+                <textarea name="content" class="forum-textarea" rows="5" placeholder="Ваш ответ..." required></textarea>
+                <button type="submit" class="btn-forum btn-forum--primary">
+                    <i class="fas fa-paper-plane"></i> Отправить
+                </button>
+            </form>
+        </div>
+    }
+    else if (!Model.IsAuthenticated)
+    {
+        <div class="forum-login-prompt">
+            <i class="fas fa-lock"></i>
+            <p>Войдите чтобы оставить ответ</p>
+            <a class="btn-forum btn-forum--primary" href="@Url.Action("Login","AccountAuth")">Войти</a>
+        </div>
+    }
+    else if (Model.Thread.IsLocked)
+    {
+        <div class="forum-locked-notice"><i class="fas fa-lock"></i> Тема закрыта для ответов</div>
+    }
+</div>

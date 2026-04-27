@@ -1,0 +1,222 @@
+@using Domain.Entities.ForSupport
+@model Web.Models.ViewModels.Support.TicketChatVm
+@{ ViewData["Title"] = $"Тикет — {Model.Subject}"; }
+
+<link rel="stylesheet" href="~/css/Support.css" asp-append-version="true"/>
+
+<div class="support-page">
+    <a asp-action="@(Model.IsStaffView ? "Admin" : "Index")" class="support-back">
+        <i class="fas fa-arrow-left"></i> К списку тикетов
+    </a>
+
+    @if (TempData["SuccessMessage"] is string ok)
+    {
+        <div class="support-alert support-alert--ok"><i class="fas fa-check-circle"></i> @ok</div>
+    }
+    @if (TempData["ErrorMessage"] is string err)
+    {
+        <div class="support-alert support-alert--err"><i class="fas fa-exclamation-circle"></i> @err</div>
+    }
+
+    <!-- Шапка тикета -->
+    <div class="chat-head @GetStatusClass(Model.Status)">
+        <div class="chat-head__status">
+            <span class="status-dot status-dot--@GetStatusSlug(Model.Status)"></span>
+            @GetStatusLabel(Model.Status)
+        </div>
+        <h1 class="chat-head__subject">@Model.Subject</h1>
+        <div class="chat-head__meta">
+            <div class="chat-head__user">
+                @if (!string.IsNullOrEmpty(Model.UserAvatar))
+                { <img src="@Model.UserAvatar" alt="" class="chat-head__ava"/> }
+                else
+                { <span class="chat-head__ava chat-head__ava--ph">@((Model.UserNick ?? "?")[..1].ToUpper())</span> }
+                <div>
+                    <div class="chat-head__label">Автор</div>
+                    <div class="chat-head__name">@(Model.UserNick ?? "user")</div>
+                </div>
+            </div>
+            <div class="chat-head__user">
+                @if (Model.StaffId.HasValue)
+                {
+                    if (!string.IsNullOrEmpty(Model.StaffAvatar))
+                    { <img src="@Model.StaffAvatar" alt="" class="chat-head__ava"/> }
+                    else
+                    { <span class="chat-head__ava chat-head__ava--ph">@((Model.StaffNick ?? "?")[..1].ToUpper())</span> }
+                    <div>
+                        <div class="chat-head__label">Ответственный</div>
+                        <div class="chat-head__name">@Model.StaffNick</div>
+                    </div>
+                }
+                else
+                {
+                    <div class="chat-head__unassigned"><i class="fas fa-user-slash"></i> Нет ответственного</div>
+                }
+            </div>
+            <div class="chat-head__user">
+                <i class="fas fa-calendar chat-head__icon"></i>
+                <div>
+                    <div class="chat-head__label">Открыт</div>
+                    <div class="chat-head__name">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</div>
+                </div>
+            </div>
+        </div>
+
+        @* Действия модератора *@
+        @if (Model.IsStaffView && Model.Status is SupportTicketStatus.Pending or SupportTicketStatus.InProgress)
+        {
+            <div class="chat-head__actions">
+                @if (Model.StaffId is null)
+                {
+                    <form asp-action="Take" asp-route-id="@Model.Id" method="post" style="display:inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-support btn-support--primary">
+                            <i class="fas fa-hand-paper"></i> Взять в работу
+                        </button>
+                    </form>
+                }
+                <form asp-action="Resolve" asp-route-id="@Model.Id" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-support btn-support--ok"
+                            onclick="return confirm('Пометить как выполненный?')">
+                        <i class="fas fa-check"></i> Выполнено
+                    </button>
+                </form>
+                <form asp-action="Reject" asp-route-id="@Model.Id" method="post" style="display:inline;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn-support btn-support--err"
+                            onclick="return confirm('Отклонить обращение?')">
+                        <i class="fas fa-times"></i> Отклонить
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
+
+    <!-- Сообщения -->
+    <div class="chat-messages" id="chatScroll">
+        @foreach (var m in Model.Messages)
+        {
+            <div class="chat-msg @(m.IsFromStaff ? "chat-msg--staff" : "chat-msg--user")">
+                <div class="chat-msg__ava">
+                    @if (!string.IsNullOrEmpty(m.SenderAvatar))
+                    { <img src="@m.SenderAvatar" alt=""/> }
+                    else
+                    { <span>@((m.SenderNick ?? "?")[..1].ToUpper())</span> }
+                </div>
+                <div class="chat-msg__bubble">
+                    <div class="chat-msg__head">
+                        <span class="chat-msg__name">
+                            @(m.SenderNick ?? "?")
+                            @if (m.IsFromStaff) { <i class="fas fa-shield-alt chat-msg__badge" title="Модератор"></i> }
+                        </span>
+                        <span class="chat-msg__time">@m.CreatedAt.ToLocalTime().ToString("dd.MM HH:mm")</span>
+                    </div>
+                    <div class="chat-msg__text">@m.Text</div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Форма ответа -->
+    @if (Model.Status is SupportTicketStatus.Pending or SupportTicketStatus.InProgress)
+    {
+        <form asp-action="Reply" asp-route-id="@Model.Id" method="post" class="chat-reply">
+            @Html.AntiForgeryToken()
+            <textarea name="text" class="chat-reply__input" rows="3" maxlength="5000"
+                      placeholder="@(Model.IsStaffView ? "Ответ пользователю..." : "Напишите сообщение...")" required></textarea>
+            <button type="submit" class="btn-support btn-support--primary">
+                <i class="fas fa-paper-plane"></i> Отправить
+            </button>
+        </form>
+    }
+    else
+    {
+        <div class="chat-closed">
+            <i class="fas fa-lock"></i> Тикет закрыт — новые сообщения недоступны.
+        </div>
+
+        @* Оценка — только автор, только после закрытия, только если ещё не оценил *@
+        @if (!Model.IsStaffView && Model.Rating is null)
+        {
+            <form asp-action="Rate" asp-route-id="@Model.Id" method="post" class="chat-rate">
+                @Html.AntiForgeryToken()
+                <div class="chat-rate__label">Оцените работу сотрудника:</div>
+                <div class="chat-rate__stars" id="rateStars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <button type="button" class="chat-rate__star" data-val="@i" onclick="selectStar(@i)">
+                            <i class="fas fa-star"></i>
+                        </button>
+                    }
+                </div>
+                <input type="hidden" name="rating" id="ratingInput" value="0" required>
+                <button type="submit" class="btn-support btn-support--primary" id="rateSubmit" disabled>
+                    <i class="fas fa-check"></i> Оценить
+                </button>
+            </form>
+        }
+        else if (Model.Rating.HasValue)
+        {
+            <div class="chat-rated">
+                <div class="chat-rated__label">Оценка автора:</div>
+                <div class="chat-rated__stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <i class="fas fa-star @(i <= Model.Rating ? "is-on" : "")"></i>
+                    }
+                    <span>@Model.Rating/5</span>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+<script>
+    // Автопрокрутка вниз при открытии
+    (function () {
+        const el = document.getElementById('chatScroll');
+        if (el) el.scrollTop = el.scrollHeight;
+    })();
+
+    // Выбор оценки
+    function selectStar(n) {
+        document.querySelectorAll('.chat-rate__star').forEach(s => {
+            s.classList.toggle('is-on', Number(s.dataset.val) <= n);
+        });
+        document.getElementById('ratingInput').value = n;
+        document.getElementById('rateSubmit').disabled = false;
+    }
+
+    // Отправка ответа по Ctrl+Enter
+    document.querySelector('.chat-reply__input')?.addEventListener('keydown', e => {
+        if (e.ctrlKey && e.key === 'Enter') e.target.form.submit();
+    });
+</script>
+
+@functions {
+    string GetStatusClass(SupportTicketStatus s) => s switch
+    {
+        SupportTicketStatus.Pending    => "chat-head--pending",
+        SupportTicketStatus.InProgress => "chat-head--progress",
+        SupportTicketStatus.Resolved   => "chat-head--resolved",
+        SupportTicketStatus.Rejected   => "chat-head--rejected",
+        _ => ""
+    };
+    string GetStatusSlug(SupportTicketStatus s) => s switch
+    {
+        SupportTicketStatus.Pending    => "pending",
+        SupportTicketStatus.InProgress => "progress",
+        SupportTicketStatus.Resolved   => "resolved",
+        SupportTicketStatus.Rejected   => "rejected",
+        _ => ""
+    };
+    string GetStatusLabel(SupportTicketStatus s) => s switch
+    {
+        SupportTicketStatus.Pending    => "Ожидает ответа",
+        SupportTicketStatus.InProgress => "В работе",
+        SupportTicketStatus.Resolved   => "Выполнено",
+        SupportTicketStatus.Rejected   => "Отклонено",
+        _ => s.ToString()
+    };
+}

@@ -1,0 +1,57 @@
+@model List<Web.Models.ViewModels.Support.StaffRatingVm>
+@{ ViewData["Title"] = "Рейтинг сотрудников"; }
+
+<link rel="stylesheet" href="~/css/Support.css" asp-append-version="true"/>
+
+<div class="support-page">
+    <a asp-action="Admin" class="support-back"><i class="fas fa-arrow-left"></i> К тикетам</a>
+
+    <div class="support-header">
+        <div>
+            <h1 class="support-title"><i class="fas fa-star"></i> Рейтинг сотрудников</h1>
+            <p class="support-subtitle">Средняя оценка по закрытым тикетам</p>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="support-empty">
+            <i class="fas fa-star-half-alt"></i>
+            <div class="support-empty__title">Нет оценок</div>
+            <div class="support-empty__text">Оценки появятся когда пользователи начнут оценивать закрытые тикеты.</div>
+        </div>
+    }
+    else
+    {
+        <div class="rating-grid">
+            @{ int rank = 0; }
+            @foreach (var r in Model)
+            {
+                rank++;
+                <div class="rating-card @(rank == 1 ? "rating-card--gold" : rank == 2 ? "rating-card--silver" : rank == 3 ? "rating-card--bronze" : "")">
+                    <div class="rating-card__rank">#@rank</div>
+                    <div class="rating-card__ava">
+                        @if (!string.IsNullOrEmpty(r.Avatar))
+                        { <img src="@r.Avatar" alt=""/> }
+                        else
+                        { <span>@((r.Nick ?? "?")[..1].ToUpper())</span> }
+                    </div>
+                    <div class="rating-card__nick">@(r.Nick ?? "—")</div>
+                    <div class="rating-card__stars">
+                        @{ var full = (int)Math.Round(r.AvgRating); }
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="fas fa-star @(i <= full ? "is-on" : "")"></i>
+                        }
+                    </div>
+                    <div class="rating-card__avg">@r.AvgRating.ToString("0.00")</div>
+                    <div class="rating-card__stats">
+                        <div><span>@r.Resolved</span><small>выполнено</small></div>
+                        <div><span>@r.Rejected</span><small>отклонено</small></div>
+                        <div><span>@r.TotalRatings</span><small>оценок</small></div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

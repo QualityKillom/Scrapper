@@ -1,269 +1,381 @@
-﻿/* Контейнер руководства */
-.guide-container {
-    padding: 2rem;
-    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-    min-height: 100vh;
-    z-index: 1; /* Низкий z-index */
+/* ============================================================
+   Guids.css — Buying & Assembly Guides Page
+   PC Builder Web App
+   ============================================================ */
+
+/* === PAGE LAYOUT === */
+
+.guids-page {
+  padding: 2rem 5% 4rem;
+  max-width: 960px;
+  margin: 0 auto;
+  min-height: calc(100vh - var(--header-h));
+  font-family: var(--font-main);
 }
+
+/* === READING PROGRESS BAR === */
+
+.guide-progress {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--bg-glass);
+  z-index: 1500;
+}
+
+.guide-progress__fill {
+  height: 100%;
+  background: var(--accent-gradient);
+  width: 0;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.5);
+}
+
+/* === GUIDE HEADER === */
 
 .guide-header {
-    text-align: center;
-    margin-bottom: 3rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-top: 1rem;
 }
 
-.header-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 2.8rem;
-    color: var(--text-primary);
-    text-shadow: 0 0 15px var(--shadow);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
+.guide-header__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
-.header-subtitle {
-    color: var(--text-secondary);
-    font-size: 1.1rem;
-    margin-top: 0.5rem;
+.guide-header__subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.6;
 }
 
-/* Управление */
-.guide-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-    gap: 1rem;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1rem;
-    z-index: 900;
+/* Progress indicator (step count) */
+.guide-header__progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  backdrop-filter: blur(8px);
 }
 
-.search-bar {
-    position: relative;
-    width: 300px;
+.guide-header__progress-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
 }
 
-.search-bar input {
-    width: 100%;
-    padding: 8px 30px 8px 10px;
-    background: var(--bg-primary);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--text-primary);
-    font-family: 'Unbounded', sans-serif;
+/* === GUIDE LAYOUT (content + toc) === */
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 2.5rem;
+  align-items: start;
 }
 
-.search-bar input:focus {
-    border-color: var(--accent);
+@media (max-width: 860px) {
+  .guide-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-toc {
+    display: none;
+  }
 }
 
-.search-bar i {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--accent);
+/* === TABLE OF CONTENTS === */
+
+.guide-toc {
+  position: sticky;
+  top: calc(var(--header-h) + 1rem);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
 }
 
-.guide-nav {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+.guide-toc__title {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.75rem;
 }
 
-.guide-nav-link {
-    color: var(--text-secondary);
-    font-family: 'Unbounded', sans-serif;
-    font-size: 0.9rem;
-    text-decoration: none;
-    padding: 8px 16px;
-    border-radius: 6px;
-    transition: all 0.3s ease;
+.guide-toc__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
 }
 
-.guide-nav-link:hover, .guide-nav-link.active {
-    color: var(--accent);
-    background: rgba(0, 255, 136, 0.1);
+.guide-toc__item a {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+  border-left: 2px solid transparent;
 }
 
-/* Секции */
+.guide-toc__item a:hover {
+  color: var(--text-primary);
+  background: var(--bg-glass);
+}
+
+.guide-toc__item a.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.06);
+}
+
+/* === GUIDE CONTENT AREA === */
+
+.guide-content {
+  min-width: 0;
+}
+
+/* === GUIDE SECTION === */
+
 .guide-section {
-    margin-bottom: 4rem;
+  margin-bottom: 3rem;
 }
 
-.section-title {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 1.8rem;
-    color: var(--text-primary);
-    text-shadow: 0 0 10px var(--shadow);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+.guide-section__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
-/* Аккордеон */
+.guide-section-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #000;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(var(--accent-rgb), 0.3);
+}
+
+.guide-section__title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* === ACCORDION === */
+
 .accordion-item {
-    background: var(--bg-primary);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 1rem;
-    overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.accordion-item:hover {
+  border-color: var(--border);
 }
 
 .accordion-header {
-    width: 100%;
-    background: none;
-    border: none;
-    padding: 1rem;
-    color: var(--text-primary);
-    font-family: 'Unbounded', sans-serif;
-    font-size: 1.1rem;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1.25rem 1.5rem;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
-.accordion-header::after {
-    content: '\f107';
-    font-family: 'Font Awesome 5 Free';
-    font-weight: 900;
-    color: var(--accent);
-    transition: transform 0.3s ease;
+.accordion-header:hover {
+  background: var(--bg-glass);
 }
 
-.accordion-header.active::after {
-    transform: rotate(180deg);
+.accordion-header.active {
+  color: var(--accent);
 }
 
-.accordion-content {
-    max-height: 0;
-    overflow: hidden;
-    padding: 0 1rem;
-    transition: max-height 0.3s ease, padding 0.3s ease;
+/* Chevron icon */
+.accordion-header__chevron {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: transform var(--transition-normal), color var(--transition-fast);
+  flex-shrink: 0;
 }
 
-.accordion-content.active {
-    max-height: 500px;
-    padding: 1rem;
+.accordion-header.active .accordion-header__chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
 }
 
-.accordion-content p, .accordion-content ol {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 1rem;
+/* Accordion body */
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 8px 16px;
-    border-radius: 4px;
-    text-decoration: none;
-    font-family: 'Unbounded', sans-serif;
-    font-size: var(--fsize-normal);
+.accordion-body.open {
+  max-height: 500px;
 }
 
-.btn-primary {
-    background: var(--accent);
-    color: var(--bg-primary);
-    border: 1px solid var(--border);
+.accordion-body-inner {
+  padding: 1rem 1.5rem 1.5rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 0.9rem;
 }
 
-.btn-primary:hover {
-    background: var(--accent-hover);
+/* Inline code */
+.accordion-body-inner code {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.1rem 0.45rem;
+  font-family: 'Courier New', 'Consolas', monospace;
+  font-size: 0.85em;
+  color: var(--accent);
 }
 
-.btn-secondary {
-    background: var(--bg-secondary);
-    color: var(--accent);
-    border: 1px solid var(--border);
+/* Bullet lists with accent dot */
+.accordion-body-inner ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
 }
 
-.btn-secondary:hover {
-    background: var(--card-bg);
-    color: var(--accent-hover);
+.accordion-body-inner ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
 }
 
-.btn-small {
-    padding: 8px 16px;
-    font-size: 0.9rem;
+.accordion-body-inner ul li::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  flex-shrink: 0;
+  margin-top: 0.5rem;
 }
 
-.btn-large {
-    padding: 12px 32px;
-    font-size: 1.1rem;
+.accordion-body-inner p {
+  margin-bottom: 0.75rem;
 }
 
-.link {
-    color: var(--accent);
-    text-decoration: none;
+.accordion-body-inner p:last-child {
+  margin-bottom: 0;
 }
 
-.link:hover {
-    color: var(--accent-hover);
+/* === TIP BOX === */
+
+.tip-box {
+  border-left: 4px solid var(--accent);
+  background: rgba(var(--accent-rgb), 0.05);
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 1rem 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
 }
 
-/* CTA */
-.cta-section {
-    text-align: center;
-    padding: 3rem 0;
+.tip-box__label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
 }
 
-.cta-section h2 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 2rem;
-    color: var(--text-primary);
-    text-shadow: 0 0 15px var(--shadow);
-    margin-bottom: 1rem;
+.tip-box.warning {
+  border-left-color: #f97316;
+  background: rgba(249, 115, 22, 0.05);
 }
 
-.cta-section p {
-    color: var(--text-secondary);
-    margin-bottom: 1.5rem;
+.tip-box.warning .tip-box__label {
+  color: #f97316;
 }
 
-/* Анимации */
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+.tip-box.danger {
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
 }
 
-.guide-section {
-    animation: fadeInUp 0.5s ease-out;
+.tip-box.danger .tip-box__label {
+  color: #ef4444;
 }
 
-/* Адаптивность */
-@media (max-width: 992px) {
-    .guide-controls {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .search-bar {
-        width: 100%;
-    }
-    .guide-nav {
-        justify-content: center;
-    }
-}
+/* === RESPONSIVE === */
 
-@media (max-width: 576px) {
-    .header-title {
-        font-size: 2rem;
-    }
-    .section-title {
-        font-size: 1.5rem;
-    }
-    .btn-large {
-        width: 100%;
-    }
+@media (max-width: 640px) {
+  .guids-page {
+    padding: 1.25rem 4% 3rem;
+  }
+
+  .guide-section-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .accordion-header {
+    padding: 1rem 1.1rem;
+    font-size: 0.88rem;
+  }
+
+  .accordion-body-inner {
+    padding: 0.75rem 1.1rem 1.1rem;
+  }
 }

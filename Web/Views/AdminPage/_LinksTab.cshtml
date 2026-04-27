@@ -1,0 +1,481 @@
+@model Web.Models.Pages.AdminPanelViewModel
+@inject Infrastructure_Scrapper.Services.ScraperCancellation ScraperCancellation
+
+<!-- ==================== ВКЛАДКА: ССЫЛКИ ==================== -->
+
+@if (ScraperCancellation.IsScraping)
+{
+    <meta http-equiv="refresh" content="5">
+}
+
+@if (!string.IsNullOrEmpty(ScraperCancellation.LastResult))
+{
+    <div class="alert alert-success">
+        <i class="fas fa-check-circle"></i> @ScraperCancellation.LastResult
+    </div>
+}
+
+<!-- TOP BAR -->
+<div class="links-top-bar">
+    <div class="links-top-bar__left">
+        <span class="links-count-badge">
+            <i class="fas fa-link"></i>
+            Страница @Model.Page / @Model.TotalPages — всего @Model.TotalLinks ссылок
+        </span>
+        @if (ScraperCancellation.IsScraping)
+        {
+            <span class="scraper-status scraper-status--running">
+                <i class="fas fa-circle-notch fa-spin"></i> Парсинг идёт...
+            </span>
+        }
+    </div>
+    <div class="links-top-bar__right">
+        <a href="@Url.Action("Index","RoleManagement")" class="btn-admin btn-admin--roles">
+            <i class="fas fa-users-cog"></i> Пользователи и роли
+        </a>
+        <form asp-action="SeedData" method="post" style="display:inline;">
+            <button type="submit" class="btn-admin btn-admin--seed">
+                <i class="fas fa-database"></i> Загрузить данные
+            </button>
+        </form>
+        <form asp-action="ScrapeAll" method="post" style="display:inline;">
+            <button type="submit" class="btn-admin btn-admin--scrape-all"
+                    onclick="return confirm('Запустить скрапинг всех активных ссылок?')"
+                    @(ScraperCancellation.IsScraping ? "disabled" : "")>
+                <i class="fas fa-spider"></i> Scrape All
+            </button>
+        </form>
+        <form asp-action="ScrapeSpecs" method="post" style="display:inline;">
+            <button type="submit" class="btn-admin btn-admin--specs"
+                    onclick="return confirm('Скрапить характеристики со всех ProductPage ссылок?')"
+                    @(ScraperCancellation.IsScraping ? "disabled" : "")>
+                <i class="fas fa-list-ul"></i> Scrape Specs
+            </button>
+        </form>
+        @if (ScraperCancellation.IsScraping)
+        {
+            <form asp-action="StopScraping" method="post" style="display:inline;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-admin btn-admin--stop">
+                    <i class="fas fa-stop-circle"></i> Остановить
+                </button>
+            </form>
+        }
+        <button type="button" class="btn-admin btn-admin--danger" onclick="toggleCleanup()">
+            <i class="fas fa-trash-alt"></i> Очистить
+        </button>
+        <form asp-action="ClearCache" method="post" style="display:inline;">
+            <button type="submit" class="btn-admin btn-admin--cache">
+                <i class="fas fa-broom"></i> Кэш
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ПАНЕЛЬ ОЧИСТКИ -->
+<div class="cleanup-panel" id="cleanupPanel" style="display:none;">
+    <form asp-action="CleanupLinks" method="post" class="cleanup-form" id="cleanupForm">
+        <span class="cleanup-label"><i class="fas fa-trash"></i> Что удалить:</span>
+
+        <select name="mode" id="cleanupMode" class="filter-select" onchange="updateCleanupSelects()">
+            <option value="">— выберите —</option>
+            <option value="invalid">Сломанные ссылки (невалидные URL)</option>
+            <option value="products">Все ProductPage (отпаршенные)</option>
+            <option value="shop">По магазину</option>
+            <option value="category">По категории</option>
+            <option value="linktype">По типу ссылки</option>
+            <option value="all">ВСЕ ссылки</option>
+        </select>
+
+        <select name="shopId" id="cleanupShop" class="filter-select" style="display:none;">
+            <option value="">Выберите магазин</option>
+            @foreach (var shop in Model.Shops.OrderBy(s => s.Name))
+            {
+                <option value="@shop.Id">@shop.Name</option>
+            }
+        </select>
+
+        <select name="categoryId" id="cleanupCategory" class="filter-select" style="display:none;">
+            <option value="">Выберите категорию</option>
+            @foreach (var cat in Model.Categories.OrderBy(c => c.Name))
+            {
+                <option value="@cat.Id">@cat.Name</option>
+            }
+        </select>
+
+        <select name="linkTypeId" id="cleanupLinkType" class="filter-select" style="display:none;">
+            <option value="">Выберите тип</option>
+            @foreach (var lt in Model.LinkTypes.OrderBy(t => t.Type))
+            {
+                <option value="@lt.Id">@lt.Type</option>
+            }
+        </select>
+
+        <button type="button" class="btn-admin btn-admin--danger" onclick="submitCleanup()">
+            <i class="fas fa-check"></i> Удалить
+        </button>
+        <button type="button" class="btn-admin btn-admin--cache" onclick="toggleCleanup()">
+            <i class="fas fa-times"></i> Отмена
+        </button>
+    </form>
+</div>
+
+<!-- ФИЛЬТРЫ -->
+<form method="get" asp-action="AdminPanel" class="links-filters" id="filterForm">
+    <input type="hidden" name="page" value="1" />
+    <input type="hidden" name="pageSize" value="@Model.PageSize" />
+    <input type="hidden" name="filterIsActive" id="hiddenIsActive" value="@(Model.FilterIsActive.HasValue ? Model.FilterIsActive.Value.ToString().ToLower() : "")" />
+
+    <div class="filter-search">
+        <i class="fas fa-search filter-search__icon"></i>
+        <input type="text" name="filterSearch" class="filter-search__input"
+               placeholder="Поиск по URL..."
+               value="@Model.FilterSearch" />
+    </div>
+
+    <select name="filterShopId" class="filter-select">
+        <option value="">Все магазины</option>
+        @foreach (var shop in Model.Shops.OrderBy(s => s.Name))
+        {
+            <option value="@shop.Id" selected="@(Model.FilterShopId == shop.Id)">@shop.Name</option>
+        }
+    </select>
+
+    <select name="filterCategoryId" class="filter-select">
+        <option value="">Все категории</option>
+        @foreach (var cat in Model.Categories.OrderBy(c => c.Name))
+        {
+            <option value="@cat.Id" selected="@(Model.FilterCategoryId == cat.Id)">@cat.Name</option>
+        }
+    </select>
+
+    <select name="filterLinkTypeId" class="filter-select">
+        <option value="">Все типы</option>
+        @foreach (var lt in Model.LinkTypes.OrderBy(t => t.Type))
+        {
+            <option value="@lt.Id" selected="@(Model.FilterLinkTypeId == lt.Id)">@lt.Type</option>
+        }
+    </select>
+
+    <div class="filter-status-group">
+        <button type="button" class="filter-status-btn @(Model.FilterIsActive == null ? "active" : "")"
+                onclick="setIsActive('')">Все</button>
+        <button type="button" class="filter-status-btn @(Model.FilterIsActive == true ? "active" : "")"
+                onclick="setIsActive('true')">
+            <i class="fas fa-circle" style="color:#00e676;font-size:.6rem"></i> Активные
+        </button>
+        <button type="button" class="filter-status-btn @(Model.FilterIsActive == false ? "active" : "")"
+                onclick="setIsActive('false')">
+            <i class="fas fa-circle" style="color:#ff5252;font-size:.6rem"></i> Неактивные
+        </button>
+    </div>
+
+    <button type="submit" class="btn-admin btn-admin--primary" style="padding:.45rem 1rem;">
+        <i class="fas fa-filter"></i> Применить
+    </button>
+
+    <a href="@Url.Action("AdminPanel")" class="filter-reset-btn">
+        <i class="fas fa-times"></i> Сбросить
+    </a>
+</form>
+
+<!-- ФОРМА ДОБАВЛЕНИЯ -->
+<div class="admin-section admin-section--form">
+    <div class="admin-section__header" onclick="toggleAddForm()">
+        <span><i class="fas fa-plus-circle"></i> Добавить новую ссылку</span>
+        <i class="fas fa-chevron-down" id="addFormChevron"></i>
+    </div>
+    <div class="admin-section__body" id="addLinkForm" style="display:none;">
+        <form asp-action="CreateLink" method="post" class="add-form">
+            <div class="add-form__row">
+                <div class="add-form__group">
+                    <label>Магазин</label>
+                    <select name="ShopId" class="form-select" required>
+                        <option value="">Выберите магазин</option>
+                        @foreach (var shop in Model.Shops.OrderBy(s => s.Name))
+                        {
+                            <option value="@shop.Id">@shop.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="add-form__group">
+                    <label>Категория</label>
+                    <select name="CategoryId" class="form-select" required>
+                        <option value="">Выберите категорию</option>
+                        @foreach (var cat in Model.Categories.OrderBy(c => c.Name))
+                        {
+                            <option value="@cat.Id">@cat.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="add-form__group">
+                    <label>Тип ссылки</label>
+                    <select name="LinkTypeId" class="form-select" required>
+                        <option value="">Выберите тип</option>
+                        @foreach (var lt in Model.LinkTypes.OrderBy(t => t.Type))
+                        {
+                            <option value="@lt.Id">@lt.Type</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="add-form__group add-form__group--full">
+                <label>URL</label>
+                <input type="url" name="Url" class="form-input" placeholder="https://example.com/products" required>
+            </div>
+            <button type="submit" class="btn-admin btn-admin--primary">
+                <i class="fas fa-plus"></i> Добавить ссылку
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ТАБЛИЦА ССЫЛОК -->
+<div class="admin-section">
+    @if (!Model.Links.Any())
+    {
+        <div class="empty-state">
+            <i class="fas fa-link empty-state__icon"></i>
+            <div class="empty-state__title">Нет ссылок</div>
+            <div class="empty-state__text">Добавьте ссылки или измените фильтры.</div>
+        </div>
+    }
+    else
+    {
+        <form asp-action="BulkAction" method="post" id="bulkForm">
+        <!-- BULK ACTION BAR (показывается при выборе) -->
+        <div class="bulk-bar" id="bulkBar" style="display:none;">
+            <span class="bulk-bar__count"><span id="selectedCount">0</span> выбрано</span>
+            <button type="button" class="btn-admin btn-admin--primary" onclick="bulkAction('activate')">
+                <i class="fas fa-play"></i> Включить
+            </button>
+            <button type="button" class="btn-admin btn-admin--stop" onclick="bulkAction('deactivate')">
+                <i class="fas fa-pause"></i> Выключить
+            </button>
+            <button type="button" class="btn-admin btn-admin--danger" onclick="bulkAction('delete')">
+                <i class="fas fa-trash"></i> Удалить
+            </button>
+            <button type="button" class="filter-reset-btn" onclick="clearSelection()">
+                <i class="fas fa-times"></i> Снять выбор
+            </button>
+            <input type="hidden" name="action" id="bulkActionInput" value="" />
+        </div>
+
+        <div class="links-table-wrap">
+            <table class="links-table">
+                <thead>
+                    <tr>
+                        <th style="width:2rem;">
+                            <input type="checkbox" id="selectAll" class="row-checkbox" onchange="toggleAll(this)" title="Выбрать все">
+                        </th>
+                        <th>Магазин</th>
+                        <th>Категория</th>
+                        <th>Тип</th>
+                        <th>URL</th>
+                        <th>Статус</th>
+                        <th>Создано</th>
+                        <th>Обновлено</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var link in Model.Links)
+                {
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="ids" value="@link.Id" class="row-checkbox link-checkbox" onchange="updateBulkBar()">
+                        </td>
+                        <td><span class="shop-badge"><i class="fas fa-store"></i> @link.Shop?.Name</span></td>
+                        <td><span class="category-badge">@link.Category?.Name</span></td>
+                        <td><span class="type-badge">@link.LinkType?.Type</span></td>
+                        <td class="url-cell">
+                            <a href="@link.Url" class="url-link" target="_blank" rel="noopener noreferrer" title="@link.Url">
+                                @(link.Url?.Length > 55 ? link.Url[..55] + "…" : link.Url)
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </td>
+                        <td>
+                            @if (link.IsActive)
+                            {
+                                <span class="status-pill status-pill--active"><i class="fas fa-circle"></i> Активна</span>
+                            }
+                            else
+                            {
+                                <span class="status-pill status-pill--inactive"><i class="fas fa-circle"></i> Неактивна</span>
+                            }
+                        </td>
+                        <td class="date-cell">@link.CreatedAt.ToString("dd.MM.yy HH:mm")</td>
+                        <td class="date-cell">@link.UpdatedAt.ToString("dd.MM.yy HH:mm")</td>
+                        <td>
+                            <div class="row-actions">
+                                <form asp-action="ScrapeLink" asp-route-linkId="@link.Id" method="post" style="display:inline;"
+                                      onsubmit="return confirm('Запустить скрапинг этой ссылки?')">
+                                    <button type="submit" class="action-btn action-btn--scrape" title="Скрапинг" @(ScraperCancellation.IsScraping ? "disabled" : "")>
+                                        <i class="fas fa-spider"></i>
+                                    </button>
+                                </form>
+                                @if (link.IsActive)
+                                {
+                                    <form asp-action="DeactivateLink" asp-route-id="@link.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="action-btn action-btn--pause" title="Деактивировать">
+                                            <i class="fas fa-pause"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="ActivateLink" asp-route-id="@link.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="action-btn action-btn--play" title="Активировать">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                    </form>
+                                }
+                                <form asp-action="DeleteLink" asp-route-id="@link.Id" method="post" style="display:inline;"
+                                      onsubmit="return confirm('Удалить ссылку?')">
+                                    <button type="submit" class="action-btn action-btn--delete" title="Удалить">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        </form>
+
+        <!-- ПАГИНАЦИЯ -->
+        @if (Model.TotalPages > 1)
+        {
+            <div class="pagination">
+                @if (Model.Page > 1)
+                {
+                    <a class="page-btn" href="@Url.Action("AdminPanel", new { page=Model.Page-1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                }
+
+                @{
+                    int start = Math.Max(1, Model.Page - 2);
+                    int end   = Math.Min(Model.TotalPages, Model.Page + 2);
+                }
+                @if (start > 1)
+                {
+                    <a class="page-btn" href="@Url.Action("AdminPanel", new { page=1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">1</a>
+                    @if (start > 2) { <span class="page-dots">…</span> }
+                }
+                @for (int p = start; p <= end; p++)
+                {
+                    <a class="page-btn @(p == Model.Page ? "page-btn--active" : "")"
+                       href="@Url.Action("AdminPanel", new { page=p, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">
+                        @p
+                    </a>
+                }
+                @if (end < Model.TotalPages)
+                {
+                    @if (end < Model.TotalPages - 1) { <span class="page-dots">…</span> }
+                    <a class="page-btn" href="@Url.Action("AdminPanel", new { page=Model.TotalPages, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">@Model.TotalPages</a>
+                }
+
+                @if (Model.Page < Model.TotalPages)
+                {
+                    <a class="page-btn" href="@Url.Action("AdminPanel", new { page=Model.Page+1, pageSize=Model.PageSize, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                }
+
+                <span class="page-size-label">Строк на стр.:</span>
+                @foreach (var size in new[] { 10, 25, 50, 100 })
+                {
+                    <a class="page-btn @(Model.PageSize == size ? "page-btn--active" : "")"
+                       href="@Url.Action("AdminPanel", new { page=1, pageSize=size, filterShopId=Model.FilterShopId, filterCategoryId=Model.FilterCategoryId, filterLinkTypeId=Model.FilterLinkTypeId, filterIsActive=Model.FilterIsActive, filterSearch=Model.FilterSearch })">
+                        @size
+                    </a>
+                }
+            </div>
+        }
+    }
+</div>
+
+<script>
+    // ── Add form toggle ──────────────────────────────
+    function toggleAddForm() {
+        const form    = document.getElementById('addLinkForm');
+        const chevron = document.getElementById('addFormChevron');
+        const open    = form.style.display === 'none';
+        form.style.display      = open ? 'block' : 'none';
+        chevron.style.transform = open ? 'rotate(180deg)' : '';
+    }
+
+    // ── Filter: isActive hidden field ────────────────
+    function setIsActive(val) {
+        document.getElementById('hiddenIsActive').value = val;
+        document.querySelectorAll('.filter-status-btn').forEach(b => b.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+    }
+
+    // ── Cleanup panel ────────────────────────────────
+    function toggleCleanup() {
+        const panel = document.getElementById('cleanupPanel');
+        panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        if (panel.style.display === 'block') {
+            document.getElementById('cleanupMode').value = '';
+            updateCleanupSelects();
+        }
+    }
+
+    function updateCleanupSelects() {
+        const mode = document.getElementById('cleanupMode').value;
+        document.getElementById('cleanupShop').style.display     = mode === 'shop'     ? '' : 'none';
+        document.getElementById('cleanupCategory').style.display = mode === 'category' ? '' : 'none';
+        document.getElementById('cleanupLinkType').style.display = mode === 'linktype' ? '' : 'none';
+    }
+
+    function submitCleanup() {
+        const mode = document.getElementById('cleanupMode').value;
+        if (!mode) { alert('Выберите что удалить.'); return; }
+
+        const labels = {
+            invalid:  'сломанные ссылки (невалидные URL)',
+            products: 'все ProductPage ссылки',
+            shop:     'все ссылки выбранного магазина',
+            category: 'все ссылки выбранной категории',
+            linktype: 'все ссылки выбранного типа',
+            all:      'ВСЕ ссылки из базы',
+        };
+        if (!confirm(`Удалить ${labels[mode]}?`)) return;
+        document.getElementById('cleanupForm').submit();
+    }
+
+    // ── Bulk checkboxes ──────────────────────────────
+    function updateBulkBar() {
+        const checked = document.querySelectorAll('.link-checkbox:checked');
+        const bar = document.getElementById('bulkBar');
+        document.getElementById('selectedCount').textContent = checked.length;
+        bar.style.display = checked.length > 0 ? 'flex' : 'none';
+
+        const all = document.querySelectorAll('.link-checkbox');
+        document.getElementById('selectAll').indeterminate = checked.length > 0 && checked.length < all.length;
+        document.getElementById('selectAll').checked = checked.length === all.length && all.length > 0;
+    }
+
+    function toggleAll(cb) {
+        document.querySelectorAll('.link-checkbox').forEach(c => c.checked = cb.checked);
+        updateBulkBar();
+    }
+
+    function clearSelection() {
+        document.querySelectorAll('.link-checkbox, #selectAll').forEach(c => c.checked = false);
+        document.getElementById('selectAll').indeterminate = false;
+        updateBulkBar();
+    }
+
+    function bulkAction(action) {
+        const labels = { activate: 'включить', deactivate: 'выключить', delete: 'удалить' };
+        const count  = document.querySelectorAll('.link-checkbox:checked').length;
+        if (!confirm(`${labels[action].charAt(0).toUpperCase() + labels[action].slice(1)} ${count} выбранных ссылок?`)) return;
+        document.getElementById('bulkActionInput').value = action;
+        document.getElementById('bulkForm').submit();
+    }
+</script>

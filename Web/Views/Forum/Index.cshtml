@@ -1,0 +1,51 @@
+@model Web.Models.ViewModels.Forum.ForumIndexViewModel
+@{ ViewData["Title"] = "Форум"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="forum-page">
+    <div class="forum-hero">
+        <div class="forum-hero__inner">
+            <h1 class="forum-hero__title"><i class="fas fa-comments"></i> Форум</h1>
+            <p class="forum-hero__sub">Обсуждения, вопросы и советы по ПК-железу</p>
+            <div class="forum-hero__stats">
+                <span><i class="fas fa-layer-group"></i> @Model.TotalThreads тем</span>
+                <span><i class="fas fa-comment-dots"></i> @Model.TotalPosts сообщений</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="forum-container">
+        @foreach (var cat in Model.Categories)
+        {
+            <a class="forum-cat-card" href="@Url.Action("Category","Forum", new{id=cat.Id})">
+                <div class="forum-cat-card__icon">
+                    <i class="fas @cat.Icon"></i>
+                </div>
+                <div class="forum-cat-card__body">
+                    <div class="forum-cat-card__name">@cat.Name</div>
+                    <div class="forum-cat-card__desc">@cat.Description</div>
+                    @if (cat.LastThreadTitle != null)
+                    {
+                        <div class="forum-cat-card__last">
+                            <i class="fas fa-clock"></i>
+                            <span class="forum-cat-card__last-title">@cat.LastThreadTitle</span>
+                            @if (cat.LastActivity.HasValue)
+                            { <span class="forum-cat-card__last-time">@cat.LastActivity.Value.ToString("dd.MM.yy")</span> }
+                        </div>
+                    }
+                </div>
+                <div class="forum-cat-card__meta">
+                    <div class="forum-cat-card__stat"><span>@cat.ThreadCount</span><small>тем</small></div>
+                    <div class="forum-cat-card__stat"><span>@cat.PostCount</span><small>постов</small></div>
+                </div>
+            </a>
+        }
+
+        @if (!Model.Categories.Any())
+        {
+            <div class="forum-empty">
+                <i class="fas fa-comments"></i>
+                <p>Категорий пока нет. Обратитесь к администратору.</p>
+            </div>
+        }
+    </div>
+</div>

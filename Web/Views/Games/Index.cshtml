@@ -1,0 +1,61 @@
+@using Web.Controllers
+@model List<GamesController.GameCardVm>
+@{
+    ViewData["Title"] = "Игры сообщества";
+    int page = ViewBag.Page, totalPages = ViewBag.TotalPages;
+}
+
+<div class="games-page">
+    <div class="games-hero">
+        <h1 class="games-hero__title"><i class="fas fa-gamepad"></i> Игры сообщества</h1>
+        <p class="games-hero__sub">Мини-игры от пользователей — играй прямо в браузере</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="games-hero__btn btn-accent" asp-controller="Games" asp-action="Upload">
+                <i class="fas fa-upload"></i> Загрузить свою игру
+            </a>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="games-empty">
+            <i class="fas fa-gamepad games-empty__icon"></i>
+            <p>Игр пока нет. Загрузите первую!</p>
+        </div>
+    }
+    else
+    {
+        <div class="games-grid">
+            @foreach (var g in Model)
+            {
+                <a class="game-card" href="@Url.Action("Play","Games",new{id=g.Id})">
+                    <div class="game-card__cover">
+                        <i class="fas fa-gamepad game-card__icon"></i>
+                        <span class="game-card__genre">@g.Genre</span>
+                    </div>
+                    <div class="game-card__body">
+                        <span class="game-card__title">@g.Title</span>
+                        <span class="game-card__author"><i class="fas fa-user-circle"></i> @g.AuthorName</span>
+                        <p class="game-card__desc">@(g.Description.Length > 90 ? g.Description[..87] + "…" : g.Description)</p>
+                        <div class="game-card__stats">
+                            <span><i class="fas fa-play"></i> @g.PlayCount</span>
+                            <span><i class="fas fa-heart"></i> @g.LikeCount</span>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+
+    @if (totalPages > 1)
+    {
+        <div class="builds-pagination">
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <a href="@Url.Action("Index","Games",new{page=i})"
+                   class="pg-btn @(i == page ? "active" : "")">@i</a>
+            }
+        </div>
+    }
+</div>

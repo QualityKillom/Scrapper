@@ -1,0 +1,328 @@
+@model Web.Models.Pages.AdminPanelViewModel
+@using System.Text.Json
+
+<!-- ==================== ВКЛАДКА: КОМПОНЕНТЫ ==================== -->
+
+<!-- TOP BAR -->
+<div class="links-top-bar">
+    <div class="links-top-bar__left">
+        <span class="links-count-badge">
+            <i class="fas fa-microchip"></i>
+            Страница @Model.CompPage / @Model.CompTotalPages — всего @Model.TotalComponents компонентов
+        </span>
+        @if (ScraperCancellation.IsScraping)
+        {
+            <span class="scraper-status scraper-status--running">
+                <i class="fas fa-circle-notch fa-spin"></i> Парсинг идёт...
+            </span>
+        }
+    </div>
+    <div class="links-top-bar__right">
+        @inject Infrastructure_Scrapper.Services.ScraperCancellation ScraperCancellation
+        @if (ScraperCancellation.IsScraping)
+        {
+            <form asp-action="StopScraping" method="post" style="display:inline;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-admin btn-admin--stop">
+                    <i class="fas fa-stop-circle"></i> Остановить
+                </button>
+            </form>
+        }
+    </div>
+</div>
+
+<!-- ФИЛЬТРЫ -->
+<form method="get" asp-action="AdminPanel" class="links-filters" style="margin-bottom:.75rem;">
+    <!-- preserve links tab state -->
+    <input type="hidden" name="page"             value="@Model.Page" />
+    <input type="hidden" name="pageSize"          value="@Model.PageSize" />
+    <input type="hidden" name="filterShopId"      value="@Model.FilterShopId" />
+    <input type="hidden" name="filterCategoryId"  value="@Model.FilterCategoryId" />
+    <input type="hidden" name="filterLinkTypeId"  value="@Model.FilterLinkTypeId" />
+    <input type="hidden" name="filterSearch"      value="@Model.FilterSearch" />
+
+    <div class="filter-search">
+        <i class="fas fa-search filter-search__icon"></i>
+        <input type="text" name="filterCompSearch" class="filter-search__input"
+               placeholder="Поиск по названию..."
+               value="@Model.FilterCompSearch" />
+    </div>
+
+    <select name="filterCompCategoryId" class="filter-select">
+        <option value="">Все категории</option>
+        @foreach (var cat in Model.Categories.OrderBy(c => c.Name))
+        {
+            <option value="@cat.Id" selected="@(Model.FilterCompCategoryId == cat.Id)">@cat.Name</option>
+        }
+    </select>
+
+    <button type="submit" class="btn-admin btn-admin--primary" style="padding:.45rem 1rem;">
+        <i class="fas fa-filter"></i> Применить
+    </button>
+    <a href="@Url.Action("AdminPanel")" class="filter-reset-btn">
+        <i class="fas fa-times"></i> Сбросить
+    </a>
+</form>
+
+@if (!Model.Components.Any())
+{
+    <div class="empty-state">
+        <i class="fas fa-microchip empty-state__icon"></i>
+        <div class="empty-state__title">Компонентов нет</div>
+        <div class="empty-state__text">Запустите «Scrape Specs» во вкладке Ссылки для заполнения базы.</div>
+    </div>
+}
+else
+{
+    <!-- BULK ACTION FORM -->
+    <form id="compBulkForm" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="action" id="compBulkAction" value="" />
+
+        <!-- BULK BAR -->
+        <div class="bulk-bar" id="compBulkBar" style="display:none;">
+            <span class="bulk-bar__count"><span id="compSelectedCount">0</span> выбрано</span>
+            <button type="button" class="btn-admin btn-admin--specs"
+                    onclick="submitCompBulk('scrape')"
+                    @(ScraperCancellation.IsScraping ? "disabled" : "")>
+                <i class="fas fa-spider"></i> Скрапить выбранные
+            </button>
+            <button type="button" class="btn-admin btn-admin--danger"
+                    onclick="submitCompBulk('delete')">
+                <i class="fas fa-trash"></i> Удалить выбранные
+            </button>
+            <button type="button" class="filter-reset-btn" onclick="clearCompSelection()">
+                <i class="fas fa-times"></i> Снять выбор
+            </button>
+        </div>
+
+        <!-- TABLE -->
+        <div class="links-table-wrap">
+            <table class="links-table">
+                <thead>
+                    <tr>
+                        <th style="width:2rem;">
+                            <input type="checkbox" id="compSelectAll" class="row-checkbox"
+                                   onchange="toggleAllComp(this)" title="Выбрать все">
+                        </th>
+                        <th style="width:48px;"></th>
+                        <th>Название</th>
+                        <th>Категория</th>
+                        <th>Магазин</th>
+                        <th>Цена</th>
+                        <th>Характеристики</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var comp in Model.Components)
+                {
+                    var specs = comp.GetSpecs();
+                    <tr id="comp-row-@comp.Id">
+                        <td>
+                            <input type="checkbox" name="componentIds" value="@comp.Id"
+                                   class="row-checkbox comp-checkbox" onchange="updateCompBulkBar()">
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(comp.ImageUrl))
+                            {
+                                <img src="@comp.ImageUrl" alt="" class="comp-thumb"
+                                     onerror="this.style.display='none'">
+                            }
+                            else
+                            {
+                                <div class="comp-thumb-ph"><i class="fas fa-microchip"></i></div>
+                            }
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Detail","Products",new{id=comp.Id})"
+                               class="url-link" target="_blank" title="@comp.Name">
+                                @(comp.Name.Length > 60 ? comp.Name[..60] + "…" : comp.Name)
+                            </a>
+                        </td>
+                        <td><span class="category-badge">@comp.Category?.Name</span></td>
+                        <td><span class="shop-badge"><i class="fas fa-store"></i> @comp.Shop?.Name</span></td>
+                        <td>
+                            @if (comp.Price.HasValue && comp.Price > 0)
+                            {
+                                <span class="comp-price">@comp.Price.Value.ToString("N0") MDL</span>
+                            }
+                            else
+                            {
+                                <span style="color:var(--text-muted);font-size:.75rem;">—</span>
+                            }
+                        </td>
+                        <td>
+                            @if (specs.Count > 0)
+                            {
+                                <span class="type-badge" title="@specs.Count характеристик">
+                                    <i class="fas fa-list-ul"></i> @specs.Count
+                                </span>
+                            }
+                            else
+                            {
+                                <span style="color:var(--text-muted);font-size:.75rem;">нет</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="row-actions">
+                                <button type="button" class="action-btn action-btn--play"
+                                        title="Редактировать"
+                                        onclick="openEditModal('@comp.Id','@Html.Raw(comp.Name.Replace("'","\\'"  ))',@(comp.Price?.ToString("F2",System.Globalization.CultureInfo.InvariantCulture) ?? "null"),'@Html.Raw(comp.ImageUrl?.Replace("'","\\'") ?? "")')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <form asp-action="DeleteComponent" method="post" style="display:inline;"
+                                      onsubmit="return confirm('Удалить «@comp.Name»?')">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@comp.Id">
+                                    <button type="submit" class="action-btn action-btn--delete" title="Удалить">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </form>
+
+    <!-- PAGINATION -->
+    @if (Model.CompTotalPages > 1)
+    {
+        <div class="pagination">
+            @if (Model.CompPage > 1)
+            {
+                <a class="page-btn" href="@Url.Action("AdminPanel", new { compPage=Model.CompPage-1, filterCompCategoryId=Model.FilterCompCategoryId, filterCompSearch=Model.FilterCompSearch })">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+            }
+            @for (int p = Math.Max(1, Model.CompPage-2); p <= Math.Min(Model.CompTotalPages, Model.CompPage+2); p++)
+            {
+                <a class="page-btn @(p == Model.CompPage ? "page-btn--active" : "")"
+                   href="@Url.Action("AdminPanel", new { compPage=p, filterCompCategoryId=Model.FilterCompCategoryId, filterCompSearch=Model.FilterCompSearch })">
+                    @p
+                </a>
+            }
+            @if (Model.CompPage < Model.CompTotalPages)
+            {
+                <a class="page-btn" href="@Url.Action("AdminPanel", new { compPage=Model.CompPage+1, filterCompCategoryId=Model.FilterCompCategoryId, filterCompSearch=Model.FilterCompSearch })">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            }
+        </div>
+    }
+}
+
+<!-- EDIT MODAL -->
+<div id="editCompModal" style="display:none; position:fixed; inset:0; z-index:9000; background:rgba(0,0,0,.65); align-items:center; justify-content:center;">
+    <div class="scrape-modal-box">
+        <div class="scrape-modal-header">
+            <span class="scrape-modal-title"><i class="fas fa-edit" style="margin-right:.4rem;color:var(--accent)"></i> Редактировать компонент</span>
+            <button type="button" class="scrape-modal-close" onclick="closeEditModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="editCompForm" asp-action="EditComponent" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" id="editCompId">
+            <div class="scrape-modal-body">
+                <div style="display:flex;flex-direction:column;gap:.6rem;">
+                    <label class="scrape-modal-label">Название</label>
+                    <input type="text" name="name" id="editCompName" class="scrape-modal-select" maxlength="500" required>
+
+                    <label class="scrape-modal-label">Цена (MDL)</label>
+                    <input type="number" name="price" id="editCompPrice" class="scrape-modal-select"
+                           min="0" max="999999" step="0.01" placeholder="Оставьте пустым чтобы не менять">
+
+                    <label class="scrape-modal-label">URL картинки</label>
+                    <input type="url" name="imageUrl" id="editCompImage" class="scrape-modal-select"
+                           placeholder="https://...">
+                    <img id="editCompImagePreview" src="" alt="" style="max-height:80px;object-fit:contain;display:none;border-radius:6px;">
+                </div>
+            </div>
+            <div class="scrape-modal-footer">
+                <button type="submit" class="btn-admin btn-admin--primary">
+                    <i class="fas fa-save"></i> Сохранить
+                </button>
+                <button type="button" class="btn-admin btn-admin--stop" onclick="closeEditModal()">
+                    <i class="fas fa-times"></i> Отмена
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.comp-thumb    { width:40px; height:40px; object-fit:contain; border-radius:6px; background:var(--bg-secondary); }
+.comp-thumb-ph { width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:var(--bg-secondary); border-radius:6px; color:var(--accent); opacity:.4; }
+.comp-price    { font-weight:700; color:var(--accent); font-size:.82rem; }
+</style>
+
+<script>
+// ── Checkbox logic ──────────────────────────────────────────────
+function updateCompBulkBar() {
+    const checked = document.querySelectorAll('.comp-checkbox:checked');
+    const bar = document.getElementById('compBulkBar');
+    document.getElementById('compSelectedCount').textContent = checked.length;
+    bar.style.display = checked.length > 0 ? 'flex' : 'none';
+
+    const all = document.querySelectorAll('.comp-checkbox');
+    const selAll = document.getElementById('compSelectAll');
+    selAll.indeterminate = checked.length > 0 && checked.length < all.length;
+    selAll.checked = checked.length === all.length && all.length > 0;
+}
+
+function toggleAllComp(cb) {
+    document.querySelectorAll('.comp-checkbox').forEach(c => c.checked = cb.checked);
+    updateCompBulkBar();
+}
+
+function clearCompSelection() {
+    document.querySelectorAll('.comp-checkbox, #compSelectAll').forEach(c => c.checked = false);
+    document.getElementById('compSelectAll').indeterminate = false;
+    updateCompBulkBar();
+}
+
+function submitCompBulk(action) {
+    const count = document.querySelectorAll('.comp-checkbox:checked').length;
+    const labels = { scrape: 'скрапить', delete: 'удалить' };
+    if (!confirm(`${labels[action].charAt(0).toUpperCase()+labels[action].slice(1)} ${count} компонентов?`)) return;
+
+    const form = document.getElementById('compBulkForm');
+    if (action === 'scrape') {
+        form.action = '@Url.Action("ScrapeSelectedSpecs","AdminPage")';
+    } else {
+        form.action = '@Url.Action("BulkDeleteComponents","AdminPage")';
+    }
+    form.submit();
+}
+
+// ── Edit modal ──────────────────────────────────────────────────
+function openEditModal(id, name, price, imageUrl) {
+    document.getElementById('editCompId').value    = id;
+    document.getElementById('editCompName').value  = name;
+    document.getElementById('editCompPrice').value = (price !== null && price !== 'null') ? price : '';
+    document.getElementById('editCompImage').value = imageUrl || '';
+
+    const preview = document.getElementById('editCompImagePreview');
+    if (imageUrl) { preview.src = imageUrl; preview.style.display = ''; }
+    else          { preview.src = '';       preview.style.display = 'none'; }
+
+    document.getElementById('editCompModal').style.display = 'flex';
+}
+
+function closeEditModal() {
+    document.getElementById('editCompModal').style.display = 'none';
+}
+
+document.getElementById('editCompImage')?.addEventListener('input', function() {
+    const preview = document.getElementById('editCompImagePreview');
+    if (this.value) { preview.src = this.value; preview.style.display = ''; }
+    else            { preview.style.display = 'none'; }
+});
+
+// Close on backdrop click
+document.getElementById('editCompModal')?.addEventListener('click', function(e) {
+    if (e.target === this) closeEditModal();
+});
+</script>

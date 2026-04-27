@@ -1,0 +1,90 @@
+@using Web.Controllers
+@model List<MessengerController.ConvoCardVm>
+@{
+    ViewData["Title"] = "Сообщения";
+}
+
+<div class="msg-page">
+    <div class="msg-sidebar">
+        <div class="msg-sidebar__head">
+            <h1 class="msg-sidebar__title"><i class="fas fa-comment-dots"></i> Сообщения</h1>
+            <div class="msg-search-wrap">
+                <i class="fas fa-search msg-search-icon"></i>
+                <input type="text" id="user-search" placeholder="Найти пользователя…" autocomplete="off">
+                <div class="msg-search-results" id="search-results" style="display:none"></div>
+            </div>
+        </div>
+
+        <div class="msg-convo-list" id="convo-list">
+            @if (!Model.Any())
+            {
+                <div class="msg-empty">
+                    <i class="fas fa-comment-slash"></i>
+                    <p>Диалогов пока нет.<br>Найдите пользователя выше.</p>
+                </div>
+            }
+            @foreach (var c in Model)
+            {
+                <a class="msg-convo-item @(c.UnreadCount > 0 ? "unread" : "")"
+                   href="@Url.Action("Conversation","Messenger",new{id=c.Id})">
+                    <div class="msg-convo-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="msg-convo-info">
+                        <span class="msg-convo-name">@c.OtherName</span>
+                        <span class="msg-convo-last">@(c.LastMessage.Length > 60 ? c.LastMessage[..57]+"…" : c.LastMessage)</span>
+                    </div>
+                    <div class="msg-convo-meta">
+                        <span class="msg-convo-time">@c.LastAt.ToString("HH:mm")</span>
+                        @if (c.UnreadCount > 0)
+                        {
+                            <span class="msg-unread-badge">@c.UnreadCount</span>
+                        }
+                    </div>
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="msg-placeholder">
+        <i class="fas fa-comments msg-placeholder__icon"></i>
+        <p>Выберите диалог или начните новый</p>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function(){
+    const searchInput = document.getElementById('user-search');
+    const resultsBox  = document.getElementById('search-results');
+    let timer;
+
+    searchInput?.addEventListener('input', function(){
+        clearTimeout(timer);
+        const q = this.value.trim();
+        if (q.length < 2) { resultsBox.style.display='none'; return; }
+        timer = setTimeout(async () => {
+            const resp = await fetch('/Messenger/SearchUsers?q=' + encodeURIComponent(q));
+            if (!resp.ok) return;
+            const users = await resp.json();
+            if (!users.length) { resultsBox.style.display='none'; return; }
+            resultsBox.innerHTML = users.map(u =>
+                `<div class="msg-search-item" data-id="${u.id}" data-name="${u.name}">
+                    <i class="fas fa-user-circle"></i> ${u.name}
+                </div>`
+            ).join('');
+            resultsBox.style.display = '';
+        }, 300);
+    });
+
+    resultsBox?.addEventListener('click', async function(e){
+        const item = e.target.closest('.msg-search-item');
+        if (!item) return;
+        const userId = item.dataset.id;
+        window.location.href = '/Messenger/Open/' + userId;
+    });
+
+    document.addEventListener('click', e => {
+        if (!searchInput?.contains(e.target)) resultsBox.style.display='none';
+    });
+})();
+</script>
+}

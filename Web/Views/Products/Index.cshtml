@@ -1,0 +1,90 @@
+@model Web.Models.ViewModels.Products.ProductsIndexViewModel
+@{ ViewData["Title"] = "Комплектующие"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="products-page">
+    <div class="products-hero">
+        <h1 class="products-hero__title"><i class="fas fa-microchip"></i> Комплектующие</h1>
+        <p class="products-hero__sub">База компонентов от молдавских магазинов — @Model.TotalComponents товаров</p>
+    </div>
+
+    <!-- Filters -->
+    <form class="products-filters" method="get" action="@Url.Action("Index","Products")">
+        <input type="text" name="search" value="@Model.FilterSearch" class="market-search-input" placeholder="Поиск по названию...">
+        <select name="categoryId" class="form-input" style="max-width:200px">
+            <option value="">Все категории</option>
+            @foreach (var cat in Model.AllCategories)
+            {
+                if (Model.FilterCategoryId == cat.Id)
+                {
+                    <option value="@cat.Id" selected>@cat.Name</option>
+                }
+                else
+                {
+                    <option value="@cat.Id">@cat.Name</option>
+                }
+            }
+        </select>
+        <select name="shopId" class="form-input" style="max-width:180px">
+            <option value="">Все магазины</option>
+            @foreach (var shop in Model.AllShops)
+            {
+                if (Model.FilterShopId == shop.Id)
+                {
+                    <option value="@shop.Id" selected>@shop.Name</option>
+                }
+                else
+                {
+                    <option value="@shop.Id">@shop.Name</option>
+                }
+            }
+        </select>
+        <button type="submit" class="btn-market btn-market--primary"><i class="fas fa-search"></i> Найти</button>
+        <a href="@Url.Action("Index","Products")" class="btn-market"><i class="fas fa-times"></i> Сбросить</a>
+    </form>
+
+    <!-- Grid -->
+    @if (Model.Components.Any())
+    {
+        <div class="products-grid">
+            @foreach (var comp in Model.Components)
+            {
+                <a class="product-card" href="@Url.Action("Detail","Products", new{id=comp.Id})">
+                    <div class="product-card__img">
+                        @if (!string.IsNullOrEmpty(comp.ImageUrl))
+                        { <img src="@comp.ImageUrl" alt="@comp.Name"> }
+                        else
+                        { <div class="product-card__img-ph"><i class="fas fa-microchip"></i></div> }
+                    </div>
+                    <div class="product-card__body">
+                        <div class="product-card__cat">@comp.Category?.Name</div>
+                        <div class="product-card__name">@comp.Name</div>
+                        <div class="product-card__bottom">
+                            @if (comp.Price.HasValue)
+                            { <span class="product-card__price">@comp.Price.Value.ToString("N0") MDL</span> }
+                            <span class="product-card__shop">@comp.Shop?.Name</span>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+
+        <!-- Pagination -->
+        @if (Model.TotalPages > 1)
+        {
+            <div class="pagination">
+                @for (int p = Math.Max(1,Model.Page-2); p <= Math.Min(Model.TotalPages,Model.Page+2); p++)
+                {
+                    <a class="page-btn @(p==Model.Page ? "page-btn--active" : "")"
+                       href="@Url.Action("Index","Products", new{page=p, categoryId=Model.FilterCategoryId, shopId=Model.FilterShopId, search=Model.FilterSearch})">@p</a>
+                }
+            </div>
+        }
+    }
+    else
+    {
+        <div class="market-empty">
+            <i class="fas fa-box-open"></i>
+            <p>Товаров не найдено. Попробуйте изменить фильтры или запустите скрапинг в Админке.</p>
+        </div>
+    }
+</div>

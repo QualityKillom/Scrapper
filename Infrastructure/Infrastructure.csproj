@@ -5,10 +5,15 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <UserSecretsId>507abddc-2b19-460f-98cc-96c0fbcdb9e7</UserSecretsId>
+        <RootNamespace>Infrastructure_Scrapper</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.18" />
+      <PackageReference Include="AngleSharp" Version="1.2.0" />
+      <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.0" />
+<PackageReference Include="Mapster" Version="9.0.0-pre01" />
+      <PackageReference Include="Mapster.Core" Version="9.0.0-pre01" />
+      <PackageReference Include="Mapster.DependencyInjection" Version="9.0.0-pre01" />
       <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.7" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Abstractions" Version="9.0.7" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.7">
@@ -24,6 +29,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\Contracts\Contracts.csproj" />
       <ProjectReference Include="..\Domain\Domain.csproj" />
     </ItemGroup>
 

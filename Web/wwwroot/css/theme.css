@@ -1,0 +1,217 @@
+/* ============================================================
+   theme.css — CSS Variables & Utility Classes
+   PC Builder Web App · Dark/Light Theme System
+   ============================================================ */
+
+/* === GOOGLE FONTS === */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Unbounded:wght@400;700;800;900&family=Oswald:wght@400;500;600;700&display=swap');
+
+/* === DARK THEME (default) === */
+:root {
+  /* Backgrounds */
+  --bg-primary:    #080c14;
+  --bg-secondary:  #0d1117;
+  --bg-tertiary:   #111827;
+  --bg-card:       rgba(17, 24, 39, 0.8);
+  --bg-glass:      rgba(255, 255, 255, 0.05);
+
+  /* Borders */
+  --border:        rgba(0, 245, 160, 0.15);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Text */
+  --text-primary:   #f0f6ff;
+  --text-secondary: #94a3b8;
+  --text-muted:     #4b5563;
+
+  /* Accent */
+  --accent:          #00f5a0;
+  --accent-2:        #00d9e8;
+  --accent-gradient: linear-gradient(135deg, #00f5a0, #00d9e8);
+  --accent-hover:    #00c480;
+  --accent-rgb:      0, 245, 160;
+
+  /* Shadows */
+  --shadow-card:  0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 8px 40px rgba(0, 245, 160, 0.15);
+  --shadow-glow:  0 0 30px rgba(0, 245, 160, 0.25);
+
+  /* Border Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Typography */
+  --font-main:    'Inter', 'Unbounded', sans-serif;
+  --font-heading: 'Unbounded', 'Oswald', sans-serif;
+
+  /* Transitions */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow:   0.5s ease;
+
+  /* Layout */
+  --header-h: 68px;
+}
+
+/* === LIGHT THEME === */
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg-primary:    #f0f4ff;
+  --bg-secondary:  #e8edf7;
+  --bg-tertiary:   #dde4f0;
+  --bg-card:       rgba(255, 255, 255, 0.9);
+  --bg-glass:      rgba(255, 255, 255, 0.7);
+
+  /* Borders */
+  --border:        rgba(0, 168, 120, 0.25);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+
+  /* Text */
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+
+  /* Accent */
+  --accent:          #00a878;
+  --accent-2:        #0099bb;
+  --accent-gradient: linear-gradient(135deg, #00a878, #0099bb);
+  --accent-hover:    #008860;
+  --accent-rgb:      0, 168, 120;
+
+  /* Shadows */
+  --shadow-card:  0 4px 24px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 8px 40px rgba(0, 168, 120, 0.2);
+  --shadow-glow:  0 0 30px rgba(0, 168, 120, 0.2);
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+/* --- Glassmorphism Card --- */
+.glass-card {
+  background:      var(--bg-card);
+  border:          1px solid var(--border-subtle);
+  border-radius:   var(--radius-lg);
+  backdrop-filter: blur(12px);
+  box-shadow:      var(--shadow-card);
+  transition:      var(--transition-normal);
+}
+
+.glass-card:hover {
+  box-shadow:   var(--shadow-hover);
+  border-color: var(--border);
+  transform:    translateY(-2px);
+}
+
+/* --- Accent Gradient Text --- */
+.accent-text {
+  background:              var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip:         text;
+}
+
+/* --- Primary Accent Button --- */
+.btn-accent {
+  background:    var(--accent-gradient);
+  color:         #000;
+  border:        none;
+  border-radius: var(--radius-md);
+  padding:       0.75rem 1.75rem;
+  font-weight:   700;
+  cursor:        pointer;
+  transition:    var(--transition-normal);
+  font-family:   var(--font-heading);
+  letter-spacing: 0.05em;
+  display:       inline-flex;
+  align-items:   center;
+  gap:           0.5rem;
+  text-decoration: none;
+}
+
+.btn-accent:hover {
+  box-shadow: var(--shadow-glow);
+  transform:  translateY(-2px);
+  filter:     brightness(1.1);
+}
+
+/* --- Outline Button --- */
+.btn-outline {
+  background:    transparent;
+  color:         var(--accent);
+  border:        1.5px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding:       0.75rem 1.75rem;
+  font-weight:   600;
+  cursor:        pointer;
+  transition:    var(--transition-normal);
+  display:       inline-flex;
+  align-items:   center;
+  gap:           0.5rem;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  background:  var(--accent);
+  color:       #000;
+  box-shadow:  var(--shadow-glow);
+}
+
+/* --- Section Typography --- */
+.section-title {
+  font-family:   var(--font-heading);
+  font-size:     clamp(1.5rem, 3vw, 2.2rem);
+  font-weight:   700;
+  color:         var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color:         var(--text-secondary);
+  font-size:     1rem;
+  margin-bottom: 3rem;
+}
+
+/* --- Global theme transition --- */
+*, *::before, *::after {
+  transition: background-color var(--transition-normal),
+              border-color var(--transition-normal),
+              color var(--transition-fast);
+}
+
+/* --- Scroll Reveal Animations --- */
+.reveal {
+  opacity:    0;
+  transform:  translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity:   1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity:    0;
+  transform:  translateX(-30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-left.visible {
+  opacity:   1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity:    0;
+  transform:  translateX(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-right.visible {
+  opacity:   1;
+  transform: translateX(0);
+}

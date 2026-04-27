@@ -1,0 +1,117 @@
+@using Web.Controllers
+@model MessengerController.ConversationVm
+@{
+    ViewData["Title"] = "Чат с " + Model.OtherName;
+}
+
+<div class="msg-page">
+    <!-- Sidebar back -->
+    <div class="msg-sidebar msg-sidebar--narrow">
+        <div class="msg-sidebar__head">
+            <a class="msg-back" href="@Url.Action("Index","Messenger")">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h2 class="msg-sidebar__title-sm"><i class="fas fa-comment-dots"></i> Сообщения</h2>
+        </div>
+        <div class="msg-convo-active-info">
+            <div class="msg-convo-avatar msg-convo-avatar--lg"><i class="fas fa-user-circle"></i></div>
+            <span class="msg-convo-active-name">@Model.OtherName</span>
+        </div>
+    </div>
+
+    <!-- Chat area -->
+    <div class="msg-chat">
+        <div class="msg-chat__head">
+            <a class="msg-back msg-back--mobile" href="@Url.Action("Index","Messenger")">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="msg-chat__avatar"><i class="fas fa-user-circle"></i></div>
+            <span class="msg-chat__name">@Model.OtherName</span>
+        </div>
+
+        <div class="msg-chat__body" id="msg-body">
+            @foreach (var m in Model.Messages)
+            {
+                <div class="msg-bubble @(m.IsMine ? "mine" : "theirs")">
+                    <span class="msg-bubble__text">@m.Content</span>
+                    <span class="msg-bubble__time">@m.CreatedAt.ToString("HH:mm")</span>
+                </div>
+            }
+            <div id="msg-anchor"></div>
+        </div>
+
+        <div class="msg-chat__input">
+            <textarea id="msg-input" placeholder="Сообщение…" rows="1" maxlength="4000"></textarea>
+            <button class="msg-send-btn" id="msg-send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function(){
+    const convoId = '@Model.ConvoId';
+    const myId    = '@Model.MyId';
+    const body    = document.getElementById('msg-body');
+    const input   = document.getElementById('msg-input');
+    const anchor  = document.getElementById('msg-anchor');
+    let lastTs    = new Date().toISOString();
+
+    function scrollBottom() {
+        anchor?.scrollIntoView({ behavior: 'smooth' });
+    }
+    scrollBottom();
+
+    function appendBubble(m) {
+        const div = document.createElement('div');
+        div.className = 'msg-bubble ' + (m.isMine ? 'mine' : 'theirs');
+        div.innerHTML = `<span class="msg-bubble__text">${m.content}</span><span class="msg-bubble__time">${m.createdAt}</span>`;
+        body.insertBefore(div, anchor);
+        scrollBottom();
+    }
+
+    // Send
+    async function sendMsg() {
+        const content = input.value.trim();
+        if (!content) return;
+        input.value = '';
+        input.style.height = '';
+
+        const resp = await fetch('/Messenger/Send', {
+            method: 'POST',
+            headers: { 'Content-Type':'application/json',
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value||'' },
+            body: JSON.stringify({ convoId, content })
+        });
+        if (!resp.ok) return;
+        const msg = await resp.json();
+        appendBubble({ ...msg, isMine: true });
+        lastTs = new Date().toISOString();
+    }
+
+    document.getElementById('msg-send')?.addEventListener('click', sendMsg);
+    input?.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+    });
+    input?.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 140) + 'px';
+    });
+
+    // Poll for new messages
+    setInterval(async () => {
+        try {
+            const resp = await fetch(`/Messenger/Poll/${convoId}?after=${encodeURIComponent(lastTs)}`);
+            if (!resp.ok) return;
+            const msgs = await resp.json();
+            msgs.forEach(m => {
+                if (!m.isMine) appendBubble({ ...m, createdAt: new Date(m.createdAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) });
+                lastTs = m.createdAt;
+            });
+        } catch {}
+    }, 3000);
+})();
+</script>
+}

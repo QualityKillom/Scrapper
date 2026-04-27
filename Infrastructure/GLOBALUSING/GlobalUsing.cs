@@ -1,5 +1,5 @@
-﻿global using Domain.LinkEntities;
-global using Infrastructure.DAL;
+﻿global using Infrastructure_Scrapper.DAL;
 global using Microsoft.EntityFrameworkCore;
 global using Microsoft.EntityFrameworkCore.Metadata.Builders;
-global using Infrastructure.DAL.LinkConfiguration;
+global using Domain.Entities.ForLink;
+global using Mapster;

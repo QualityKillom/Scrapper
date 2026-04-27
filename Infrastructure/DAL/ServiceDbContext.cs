@@ -1,35 +1,35 @@
-﻿// Infrastructure/DAL/ServiceDbContext.cs
+using Domain.Entities.Forum;
+using Domain.Entities.Marketplace;
 
-namespace Infrastructure.DAL
+namespace Infrastructure_Scrapper.DAL
 {
     public class ServiceDbContext : DbContext
     {
-        public DbSet<DefaultLink> DefaultReferenceLinks { get; set; }
-        public DbSet<CaseLink> CaseReferenceLinks { get; set; }
-        public DbSet<CPULink> CpuReferenceLinks { get; set; }
-        public DbSet<GPULink> GpuReferenceLinks { get; set; }
-        public DbSet<MotherboardLink> MotherboardReferenceLinks { get; set; }
-        public DbSet<PcCoolingLink> PcCoolingSystemReferenceLinks { get; set; }
-        public DbSet<PSULink> PsuReferenceLinks { get; set; }
-        public DbSet<RAMLink> RamReferenceLinks { get; set; }
-        public DbSet<StorageDeviceLink> StorageDeviceReferenceLinks { get; set; }
+        // Scraper
+        public DbSet<Link> Links { get; set; }
+        public DbSet<Setting> Settings { get; set; }
+        public DbSet<Shop> Shops { get; set; }
+        public DbSet<Category> Categories { get; set; }
+        public DbSet<Component> Components { get; set; }
+        public DbSet<LinkType> LinkTypes { get; set; }
 
-        public ServiceDbContext(DbContextOptions<ServiceDbContext> options)
-            : base(options)
-        {
-        }
+        // Forum
+        public DbSet<ForumCategory> ForumCategories { get; set; }
+        public DbSet<Domain.Entities.Forum.Thread> Threads { get; set; }
+        public DbSet<Post> Posts { get; set; }
+        public DbSet<PostLike> PostLikes { get; set; }
+        public DbSet<Tag> Tags { get; set; }
+        public DbSet<ThreadTag> ThreadTags { get; set; }
+
+        // Marketplace
+        public DbSet<PcListing> PcListings { get; set; }
+        public DbSet<ListingComponent> ListingComponents { get; set; }
+
+        public ServiceDbContext(DbContextOptions<ServiceDbContext> options) : base(options) { }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfiguration(new DefaultReferenceLinkConfiguration());
-            modelBuilder.ApplyConfiguration(new ReferenceLinksForCaseConfiguration());
-            modelBuilder.ApplyConfiguration(new ReferenceLinksForCpuConfiguration());
-            modelBuilder.ApplyConfiguration(new ReferenceLinksForGpuConfiguration());
-            modelBuilder.ApplyConfiguration(new ReferenceLinksForMotherboardConfiguration());
-            modelBuilder.ApplyConfiguration(new ReferenceLinksForPcCoolingSystemConfiguration());
-            modelBuilder.ApplyConfiguration(new ReferenceLinksForPsuConfiguration());
-            modelBuilder.ApplyConfiguration(new ReferenceLinksForRamConfiguration());
-            modelBuilder.ApplyConfiguration(new ReferenceLinksForStorageDeviceConfiguration());
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(ServiceDbContext).Assembly);
         }
     }
 }

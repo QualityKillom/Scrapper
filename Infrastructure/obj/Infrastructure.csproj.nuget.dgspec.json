@@ -1,25 +1,105 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {}
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\Infrastructure.csproj": {}
   },
   "projects": {
-    "D:\\Scrapper\\Domain\\Domain.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\Contracts.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Domain\\Domain.csproj",
-        "projectName": "Domain",
-        "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\Contracts.csproj",
+        "projectName": "Contracts",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\Contracts.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Domain\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "FluentAssertions": {
+              "target": "Package",
+              "version": "[8.8.0, )"
+            },
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[12.1.1, )"
+            },
+            "Mapster": {
+              "target": "Package",
+              "version": "[9.0.0-pre01, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.404/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj",
+        "projectName": "Domain",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj",
+        "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -52,6 +132,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[9.0.7, )"
+            },
+            "Microsoft.Extensions.Identity.Stores": {
+              "target": "Package",
+              "version": "[8.0.18, )"
             }
           },
           "imports": [
@@ -74,30 +158,35 @@
         }
       }
     },
-    "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\Infrastructure.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Scrapper\\Domain\\Domain.csproj": {
-                "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj"
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\Contracts.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Contracts\\Contracts.csproj"
+              },
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\Domain\\Domain.csproj"
               }
             }
           }
@@ -117,9 +206,21 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
-            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+            "AngleSharp": {
               "target": "Package",
-              "version": "[8.0.18, )"
+              "version": "[1.2.0, )"
+            },
+            "Mapster": {
+              "target": "Package",
+              "version": "[9.0.0-pre01, )"
+            },
+            "Mapster.Core": {
+              "target": "Package",
+              "version": "[9.0.0-pre01, )"
+            },
+            "Mapster.DependencyInjection": {
+              "target": "Package",
+              "version": "[9.0.0-pre01, )"
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
@@ -144,6 +245,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[9.0.0, )"
+            },
+            "Microsoft.Extensions.Http": {
+              "target": "Package",
+              "version": "[8.0.0, )"
             },
             "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",

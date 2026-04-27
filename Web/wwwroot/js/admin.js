@@ -1,4 +1,5 @@
-﻿// Базовый URL API
+﻿/*
+// Базовый URL API
 const apiBase = '/api/admin';
 
 // Загрузка ссылок
@@ -185,9 +186,18 @@ document.getElementById('linkForm').addEventListener('submit', async (e) => {
     }
 });
 
-document.getElementById('clos   eModal').addEventListener('click', hideModal);
+// Добавление ссылки
+document.getElementById('addLinkBtn').addEventListener('click', () => {
+    document.getElementById('modalTitle').textContent = 'Добавить Ссылку';
+    document.getElementById('linkId').value = '';
+    document.getElementById('urlInput').value = '';
+    document.getElementById('activeSelect').value = 'true';
+    showModal();
+});
+
+document.getElementById('closeModal').addEventListener('click', hideModal);
 document.getElementById('overlay').addEventListener('click', hideModal);
 
 // Инициализация
 loadLinks();
-loadComponents();
+loadComponents();*/

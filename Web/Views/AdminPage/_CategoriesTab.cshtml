@@ -1,0 +1,183 @@
+@model Web.Models.Pages.AdminPanelViewModel
+
+<!-- ==================== ВКЛАДКА: КАТЕГОРИИ ==================== -->
+
+<div class="links-top-bar">
+    <div class="links-top-bar__left">
+        <span class="links-count-badge">
+            <i class="fas fa-tags"></i>
+            <span id="catsVisibleCount">@Model.Categories.Count</span> / @Model.Categories.Count категорий
+        </span>
+    </div>
+</div>
+
+<!-- ФИЛЬТР -->
+<div class="links-filters">
+    <div class="filter-search">
+        <i class="fas fa-search filter-search__icon"></i>
+        <input type="text" id="catSearch" class="filter-search__input"
+               placeholder="Поиск по названию / паттерну..." oninput="applyCatFilters()">
+    </div>
+    <div class="filter-status-group">
+        <button class="filter-status-btn active" data-status="all" onclick="setCatStatus('all', this)">Все</button>
+        <button class="filter-status-btn" data-status="active" onclick="setCatStatus('active', this)">
+            <i class="fas fa-circle" style="color:#00e676;font-size:.6rem"></i> Активные
+        </button>
+        <button class="filter-status-btn" data-status="inactive" onclick="setCatStatus('inactive', this)">
+            <i class="fas fa-circle" style="color:#ff5252;font-size:.6rem"></i> Неактивные
+        </button>
+    </div>
+    <button class="filter-reset-btn" onclick="resetCatFilters()">
+        <i class="fas fa-times"></i> Сбросить
+    </button>
+</div>
+
+<!-- ФОРМА ДОБАВЛЕНИЯ -->
+<div class="admin-section admin-section--form">
+    <div class="admin-section__header" onclick="toggleCatForm()">
+        <span><i class="fas fa-plus-circle"></i> Добавить новую категорию</span>
+        <i class="fas fa-chevron-down" id="catFormChevron"></i>
+    </div>
+    <div class="admin-section__body" id="addCatForm" style="display:none;">
+        <form asp-action="CreateCategory" method="post" class="add-form">
+            <div class="add-form__row">
+                <div class="add-form__group">
+                    <label>Название категории</label>
+                    <input type="text" name="Name" class="form-input" placeholder="Например: Процессоры, Видеокарты" required>
+                </div>
+                <div class="add-form__group">
+                    <label>Паттерн</label>
+                    <select name="SettingId" class="form-select" required>
+                        <option value="">Выберите паттерн</option>
+                        @foreach (var setting in Model.Settings)
+                        {
+                            <option value="@setting.Id">@setting.Pattern</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn-admin btn-admin--primary">
+                <i class="fas fa-plus"></i> Добавить категорию
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ТАБЛИЦА -->
+<div class="admin-section">
+    @if (!Model.Categories.Any())
+    {
+        <div class="empty-state">
+            <i class="fas fa-tags empty-state__icon"></i>
+            <div class="empty-state__title">Нет категорий</div>
+            <div class="empty-state__text">Добавьте категорию через форму выше.</div>
+        </div>
+    }
+    else
+    {
+        <div class="links-table-wrap">
+            <table class="links-table" id="catsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Паттерн</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var cat in Model.Categories)
+                {
+                    <tr class="link-row"
+                        data-name="@cat.Name.ToLower()"
+                        data-pattern="@cat.Pattern?.ToLower()"
+                        data-active="@(cat.IsActive ? "active" : "inactive")">
+                        <td><span class="id-badge">@cat.Id.ToString().Substring(0, 8)…</span></td>
+                        <td><span class="category-badge">@cat.Name</span></td>
+                        <td>
+                            <code class="pattern-code">@cat.Pattern</code>
+                        </td>
+                        <td>
+                            @if (cat.IsActive)
+                            {
+                                <span class="status-pill status-pill--active"><i class="fas fa-circle"></i> Активна</span>
+                            }
+                            else
+                            {
+                                <span class="status-pill status-pill--inactive"><i class="fas fa-circle"></i> Неактивна</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="row-actions">
+                                @if (cat.IsActive)
+                                {
+                                    <form asp-action="DeactivateCategory" asp-route-id="@cat.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="action-btn action-btn--pause" title="Деактивировать">
+                                            <i class="fas fa-pause"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="ActivateCategory" asp-route-id="@cat.Id" method="post" style="display:inline;">
+                                        <button type="submit" class="action-btn action-btn--play" title="Активировать">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                    </form>
+                                }
+                                <form asp-action="DeleteCategory" asp-route-id="@cat.Id" method="post" style="display:inline;"
+                                      onsubmit="return confirm('Удалить категорию?')">
+                                    <button type="submit" class="action-btn action-btn--delete" title="Удалить">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            <div class="no-results-row" id="catNoResults" style="display:none;">
+                <i class="fas fa-filter"></i> Нет категорий по выбранным фильтрам
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    let catStatus = 'all';
+    function applyCatFilters() {
+        const q = document.getElementById('catSearch').value.toLowerCase();
+        const rows = document.querySelectorAll('#catsTable .link-row');
+        let visible = 0;
+        rows.forEach(row => {
+            const matchQ = !q || row.dataset.name?.includes(q) || row.dataset.pattern?.includes(q);
+            const matchS = catStatus === 'all' || row.dataset.active === catStatus;
+            row.style.display = (matchQ && matchS) ? '' : 'none';
+            if (matchQ && matchS) visible++;
+        });
+        document.getElementById('catsVisibleCount').textContent = visible;
+        document.getElementById('catNoResults').style.display = visible === 0 ? 'flex' : 'none';
+    }
+    function setCatStatus(s, btn) {
+        catStatus = s;
+        document.querySelectorAll('#tab-categories .filter-status-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyCatFilters();
+    }
+    function resetCatFilters() {
+        document.getElementById('catSearch').value = '';
+        catStatus = 'all';
+        document.querySelectorAll('#tab-categories .filter-status-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('#tab-categories .filter-status-btn[data-status="all"]').classList.add('active');
+        applyCatFilters();
+    }
+    function toggleCatForm() {
+        const f = document.getElementById('addCatForm');
+        const c = document.getElementById('catFormChevron');
+        const open = f.style.display === 'none';
+        f.style.display = open ? 'block' : 'none';
+        c.style.transform = open ? 'rotate(180deg)' : '';
+    }
+</script>

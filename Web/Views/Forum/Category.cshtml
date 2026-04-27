@@ -1,0 +1,78 @@
+@model Web.Models.ViewModels.Forum.ThreadListViewModel
+@{ ViewData["Title"] = Model.Category.Name; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="forum-page">
+    <div class="forum-topbar">
+        <div class="forum-breadcrumb">
+            <a href="@Url.Action("Index","Forum")"><i class="fas fa-comments"></i> Форум</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>@Model.Category.Name</span>
+        </div>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn-forum btn-forum--primary" href="@Url.Action("Create","Forum", new{categoryId=Model.Category.Id})">
+                <i class="fas fa-plus"></i> Новая тема
+            </a>
+        }
+    </div>
+
+    <!-- Tag filter -->
+    @if (Model.AllTags.Any())
+    {
+        <div class="forum-tags-bar">
+            @foreach (var tag in Model.AllTags)
+            {
+                <span class="forum-tag" style="--tag-color: @tag.Color">@tag.Name</span>
+            }
+        </div>
+    }
+
+    <div class="forum-thread-list">
+        @foreach (var item in Model.Threads)
+        {
+            <a class="forum-thread-row @(item.Thread.IsPinned ? "forum-thread-row--pinned" : "") @(item.Thread.IsLocked ? "forum-thread-row--locked" : "")"
+               href="@Url.Action("Thread","Forum", new{id=item.Thread.Id})">
+                <div class="forum-thread-row__icon">
+                    @if (item.Thread.IsPinned) { <i class="fas fa-thumbtack" title="Закреплено"></i> }
+                    else if (item.Thread.IsLocked) { <i class="fas fa-lock" title="Закрыто"></i> }
+                    else { <i class="fas fa-comment-alt"></i> }
+                </div>
+                <div class="forum-thread-row__body">
+                    <div class="forum-thread-row__title">@item.Thread.Title</div>
+                    <div class="forum-thread-row__meta">
+                        <span><i class="fas fa-user"></i> @item.AuthorNick</span>
+                        <span><i class="fas fa-clock"></i> @item.Thread.CreatedAt.ToString("dd.MM.yy HH:mm")</span>
+                        @foreach (var tt in item.Thread.Tags)
+                        {
+                            <span class="forum-tag forum-tag--sm" style="--tag-color: @tt.Tag?.Color">@tt.Tag?.Name</span>
+                        }
+                    </div>
+                </div>
+                <div class="forum-thread-row__stats">
+                    <div><i class="fas fa-eye"></i> @item.Thread.ViewCount</div>
+                    <div><i class="fas fa-reply"></i> @item.PostCount</div>
+                </div>
+            </a>
+        }
+
+        @if (!Model.Threads.Any())
+        {
+            <div class="forum-empty">
+                <i class="fas fa-comment-slash"></i>
+                <p>Тем пока нет. Создайте первую!</p>
+            </div>
+        }
+    </div>
+
+    <!-- Pagination -->
+    @if (Model.TotalPages > 1)
+    {
+        <div class="pagination">
+            @for (int p = 1; p <= Model.TotalPages; p++)
+            {
+                <a class="page-btn @(p == Model.Page ? "page-btn--active" : "")"
+                   href="@Url.Action("Category","Forum", new{id=Model.Category.Id, page=p})">@p</a>
+            }
+        </div>
+    }
+</div>
