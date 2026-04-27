@@ -1,0 +1,133 @@
+@using Domain.Entities.ForSupport
+@model Web.Models.ViewModels.Support.TicketIndexVm
+@{ ViewData["Title"] = "Поддержка"; }
+
+<link rel="stylesheet" href="~/css/Support.css" asp-append-version="true"/>
+
+<div class="support-page">
+
+    <div class="support-header">
+        <div>
+            <h1 class="support-title"><i class="fas fa-life-ring"></i> Поддержка</h1>
+            <p class="support-subtitle">Ваши обращения к администрации и модераторам</p>
+        </div>
+        <button type="button" class="btn-support btn-support--primary" onclick="openNewTicket()">
+            <i class="fas fa-plus"></i> Новое обращение
+        </button>
+    </div>
+
+    @if (TempData["SuccessMessage"] is string ok)
+    {
+        <div class="support-alert support-alert--ok"><i class="fas fa-check-circle"></i> @ok</div>
+    }
+    @if (TempData["ErrorMessage"] is string err)
+    {
+        <div class="support-alert support-alert--err"><i class="fas fa-exclamation-circle"></i> @err</div>
+    }
+
+    <!-- Фильтры по статусу -->
+    <div class="support-filters">
+        <a asp-action="Index" class="support-chip @(Model.StatusFilter is null ? "is-active" : "")">Все</a>
+        <a asp-action="Index" asp-route-status="Pending"    class="support-chip support-chip--pending @(Model.StatusFilter == "Pending" ? "is-active" : "")">
+            <span class="status-dot status-dot--pending"></span> Ожидают
+        </a>
+        <a asp-action="Index" asp-route-status="InProgress" class="support-chip support-chip--progress @(Model.StatusFilter == "InProgress" ? "is-active" : "")">
+            <span class="status-dot status-dot--progress"></span> В работе
+        </a>
+        <a asp-action="Index" asp-route-status="Resolved"   class="support-chip support-chip--resolved @(Model.StatusFilter == "Resolved" ? "is-active" : "")">
+            <span class="status-dot status-dot--resolved"></span> Выполнено
+        </a>
+        <a asp-action="Index" asp-route-status="Rejected"   class="support-chip support-chip--rejected @(Model.StatusFilter == "Rejected" ? "is-active" : "")">
+            <span class="status-dot status-dot--rejected"></span> Отклонено
+        </a>
+    </div>
+
+    @if (!Model.Tickets.Any())
+    {
+        <div class="support-empty">
+            <i class="fas fa-inbox"></i>
+            <div class="support-empty__title">Обращений пока нет</div>
+            <div class="support-empty__text">Нажмите «Новое обращение» чтобы написать в поддержку.</div>
+        </div>
+    }
+    else
+    {
+        <div class="support-ticket-list">
+            @foreach (var t in Model.Tickets)
+            {
+                <a asp-action="Chat" asp-route-id="@t.Id" class="support-ticket @GetStatusClass(t.Status)">
+                    <div class="support-ticket__dot"></div>
+
+                    <div class="support-ticket__body">
+                        <div class="support-ticket__top">
+                            <span class="support-ticket__subject">@t.Subject</span>
+                            <span class="support-ticket__status">@GetStatusLabel(t.Status)</span>
+                        </div>
+                        <div class="support-ticket__meta">
+                            <span><i class="fas fa-clock"></i> @t.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+                            <span><i class="fas fa-comment"></i> @t.MessageCount сообщ.</span>
+                            @if (t.Rating.HasValue)
+                            {
+                                <span class="support-ticket__rating">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <i class="fas fa-star @(i <= t.Rating ? "is-on" : "")"></i>
+                                    }
+                                </span>
+                            }
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right support-ticket__arrow"></i>
+                </a>
+            }
+        </div>
+    }
+</div>
+
+<!-- МОДАЛКА: Новое обращение -->
+<div id="newTicketModal" class="st-modal" role="dialog" aria-modal="true">
+    <div class="st-modal__backdrop" onclick="closeNewTicket()"></div>
+    <div class="st-modal__box">
+        <div class="st-modal__head">
+            <h3><i class="fas fa-pen-to-square"></i> Новое обращение</h3>
+            <button type="button" class="st-modal__close" onclick="closeNewTicket()"><i class="fas fa-times"></i></button>
+        </div>
+        <form asp-action="Create" method="post" class="st-modal__form">
+            @Html.AntiForgeryToken()
+            <label class="st-modal__label">Тема</label>
+            <input type="text" name="subject" required maxlength="300" placeholder="Кратко опишите проблему..." class="st-modal__input"/>
+
+            <label class="st-modal__label">Сообщение</label>
+            <textarea name="text" required maxlength="5000" rows="5" placeholder="Подробности, что произошло, что ожидали..." class="st-modal__textarea"></textarea>
+
+            <div class="st-modal__foot">
+                <button type="submit" class="btn-support btn-support--primary"><i class="fas fa-paper-plane"></i> Отправить</button>
+                <button type="button" class="btn-support btn-support--ghost" onclick="closeNewTicket()">Отмена</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openNewTicket()  { document.getElementById('newTicketModal').classList.add('is-open'); }
+    function closeNewTicket() { document.getElementById('newTicketModal').classList.remove('is-open'); }
+</script>
+
+@functions {
+    string GetStatusClass(SupportTicketStatus s) => s switch
+    {
+        SupportTicketStatus.Pending    => "support-ticket--pending",
+        SupportTicketStatus.InProgress => "support-ticket--progress",
+        SupportTicketStatus.Resolved   => "support-ticket--resolved",
+        SupportTicketStatus.Rejected   => "support-ticket--rejected",
+        _ => ""
+    };
+    string GetStatusLabel(SupportTicketStatus s) => s switch
+    {
+        SupportTicketStatus.Pending    => "Ожидает ответа",
+        SupportTicketStatus.InProgress => "В работе",
+        SupportTicketStatus.Resolved   => "Выполнено",
+        SupportTicketStatus.Rejected   => "Отклонено",
+        _ => s.ToString()
+    };
+}

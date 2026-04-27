@@ -19,6 +19,33 @@
     <!-- Bootstrap -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
 
+    <!-- Apply saved theme + accent BEFORE CSS renders (prevents flash) -->
+    <script>(function(){
+        var t=localStorage.getItem('qg-theme')||'dark';
+        document.documentElement.setAttribute('data-theme',t);
+        var c=localStorage.getItem('qg-accent');
+        if(c){
+            var m=c.match(/^#([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+            if(m){
+                var r=parseInt(m[1],16),g=parseInt(m[2],16),b=parseInt(m[3],16);
+                var s=document.documentElement.style;
+                s.setProperty('--accent',c);
+                s.setProperty('--accent-rgb',r+','+g+','+b);
+                s.setProperty('--accent-gradient','linear-gradient(135deg,'+c+','+shade(c,-10)+')');
+                s.setProperty('--accent-hover',shade(c,-12));
+                s.setProperty('--border','rgba('+r+','+g+','+b+',0.15)');
+                s.setProperty('--shadow-hover','0 8px 40px rgba('+r+','+g+','+b+',0.15)');
+                s.setProperty('--shadow-glow','0 0 30px rgba('+r+','+g+','+b+',0.25)');
+            }
+        }
+        function shade(hex,p){
+            var n=parseInt(hex.slice(1),16),t=p<0?0:255,P=p<0?p*-1:p;
+            var R=n>>16,G=(n>>8)&0xff,B=n&0xff;
+            R=Math.round((t-R)*P/100)+R;G=Math.round((t-G)*P/100)+G;B=Math.round((t-B)*P/100)+B;
+            return '#'+(0x1000000+R*0x10000+G*0x100+B).toString(16).slice(1);
+        }
+    })()</script>
+
     <!-- Theme variables FIRST -->
     <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true"/>
 
@@ -36,16 +63,22 @@
     <link rel="stylesheet" href="~/css/Marketplace.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/css/Guids.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/css/Profile.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Support.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Messenger.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/Games.css" asp-append-version="true"/>
 </head>
 <body>
 @await Html.PartialAsync("Header")
 <main role="main">
     @RenderBody()
 </main>
-<form id="logout-form" style="display: none;">
+<form id="logout-form" asp-controller="AccountAuth" asp-action="Logout" method="post" style="display: none;">
     @Html.AntiForgeryToken()
 </form>
 @await Html.PartialAsync("Footer")
+@await Html.PartialAsync("_SupportButton")
+@await Html.PartialAsync("_LogoutConfirm")
+@await Html.PartialAsync("_ThemeCustomizer")
 
 <!-- JS -->
 <script src="~/lib/jquery/dist/jquery.min.js"></script>

@@ -1,12 +1,11 @@
 @{
-    ViewData["Title"] = "Сборщик ПК — PC Builder";
+    ViewData["Title"] = "Сборщик ПК";
 }
 
-<!-- Mobile toggle button (hidden on desktop) -->
 <button class="builder-panel-toggle" id="builder-toggle" aria-expanded="true">
     <span><i class="fas fa-microchip" style="margin-right:0.5rem;"></i>Твоя сборка</span>
     <span>
-        <span class="toggle-price" id="toggle-price-display">0 ₽</span>
+        <span class="toggle-price" id="toggle-price-display">0 MDL</span>
         <i class="fas fa-chevron-down toggle-chevron" style="margin-left:0.5rem;"></i>
     </span>
 </button>
@@ -15,18 +14,14 @@
 
     <!-- ===== LEFT: BUILDER PANEL ===== -->
     <aside class="builder-panel" id="builder-panel">
-
-        <!-- Title -->
         <div class="builder-title">
             <i class="fas fa-microchip builder-title-icon"></i>
             Конструктор ПК
         </div>
 
-        <!-- Component Slots -->
         <div class="component-slots">
             <div class="slots-section-label">Компоненты</div>
 
-            <!-- CPU -->
             <div class="slot" id="slot-cpu" data-type="cpu">
                 <div class="slot-icon"><i class="fas fa-microchip"></i></div>
                 <div class="slot-info">
@@ -36,8 +31,6 @@
                 <span class="slot-price"></span>
                 <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-
-            <!-- GPU -->
             <div class="slot" id="slot-gpu" data-type="gpu">
                 <div class="slot-icon"><i class="fas fa-tv"></i></div>
                 <div class="slot-info">
@@ -47,8 +40,6 @@
                 <span class="slot-price"></span>
                 <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-
-            <!-- RAM -->
             <div class="slot" id="slot-ram" data-type="ram">
                 <div class="slot-icon"><i class="fas fa-memory"></i></div>
                 <div class="slot-info">
@@ -58,8 +49,6 @@
                 <span class="slot-price"></span>
                 <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-
-            <!-- Motherboard -->
             <div class="slot" id="slot-motherboard" data-type="motherboard">
                 <div class="slot-icon"><i class="fas fa-project-diagram"></i></div>
                 <div class="slot-info">
@@ -69,8 +58,6 @@
                 <span class="slot-price"></span>
                 <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-
-            <!-- Storage -->
             <div class="slot" id="slot-storage" data-type="storage">
                 <div class="slot-icon"><i class="fas fa-hdd"></i></div>
                 <div class="slot-info">
@@ -80,8 +67,6 @@
                 <span class="slot-price"></span>
                 <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-
-            <!-- PSU -->
             <div class="slot" id="slot-psu" data-type="psu">
                 <div class="slot-icon"><i class="fas fa-plug"></i></div>
                 <div class="slot-info">
@@ -91,8 +76,6 @@
                 <span class="slot-price"></span>
                 <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-
-            <!-- Cooling -->
             <div class="slot" id="slot-cooling" data-type="cooling">
                 <div class="slot-icon"><i class="fas fa-fan"></i></div>
                 <div class="slot-info">
@@ -102,8 +85,6 @@
                 <span class="slot-price"></span>
                 <button class="slot-remove" title="Убрать"><i class="fas fa-times"></i></button>
             </div>
-
-            <!-- Case -->
             <div class="slot" id="slot-case" data-type="case">
                 <div class="slot-icon"><i class="fas fa-server"></i></div>
                 <div class="slot-info">
@@ -115,38 +96,34 @@
             </div>
         </div>
 
-        <!-- Summary -->
         <div class="builder-summary">
-            <div class="summary-row">
-                <span class="summary-label">Компонентов</span>
-                <span class="summary-val" id="summary-count">0 / 8</span>
-            </div>
-            <div class="summary-row">
-                <span class="summary-label">Потребление</span>
-                <span class="summary-val" id="summary-tdp">— Вт</span>
-            </div>
-            <div class="total-price">
-                <span class="total-price-label">Итого</span>
-                <span class="total-price-value" id="total-price">0 ₽</span>
+            <!-- Progress bar -->
+            <div class="builder-progress">
+                <div class="builder-progress__track">
+                    <div class="builder-progress__fill" id="progress-fill"></div>
+                </div>
+                <span class="builder-progress__label" id="progress-label">0 / 8</span>
             </div>
 
-            <!-- Compatibility status -->
+            <div class="total-price">
+                <span class="total-price-label">Итого</span>
+                <span class="total-price-value" id="total-price">0 MDL</span>
+            </div>
             <div class="compatibility-status" id="compatibility-status">
                 <span class="compat-dot"></span>
                 <span id="compat-text">Выберите компоненты</span>
             </div>
         </div>
 
-        <!-- Actions -->
         <div class="builder-actions">
-            <button class="builder-btn-primary" id="save-build" disabled>
-                <i class="fas fa-save"></i> Сохранить сборку
-            </button>
-            <button class="builder-btn-outline" id="share-build">
+            <button class="builder-btn-primary" id="share-build">
                 <i class="fas fa-share-alt"></i> Поделиться
             </button>
             <button class="builder-btn-outline" id="export-pdf">
-                <i class="fas fa-file-pdf"></i> Экспорт PDF
+                <i class="fas fa-file-pdf"></i> Распечатать
+            </button>
+            <button class="builder-btn-outline builder-btn-clear" id="clear-build" style="display:none">
+                <i class="fas fa-trash-alt"></i> Очистить сборку
             </button>
         </div>
     </aside>
@@ -154,433 +131,456 @@
     <!-- ===== RIGHT: CATALOG PANEL ===== -->
     <section class="catalog-panel">
 
-        <!-- Search -->
+        <!-- Selected count badge -->
+        <div class="catalog-header-bar">
+            <div class="catalog-selected-info" id="catalog-selected-info">
+                <i class="fas fa-layer-group"></i>
+                <span>Выбрано компонентов: <strong id="selected-count-right">0</strong> / 8</span>
+            </div>
+            <button class="builder-btn-publish" id="publish-build-btn" style="display:none">
+                <i class="fas fa-upload"></i> Опубликовать сборку
+            </button>
+        </div>
+
         <div class="catalog-search-bar">
             <i class="fas fa-search search-icon"></i>
             <input type="text" id="component-search" placeholder="Поиск компонентов..." autocomplete="off">
         </div>
 
-        <!-- Category Tabs -->
+        <!-- Category tabs — AJAX-driven -->
         <div class="catalog-tabs" id="catalog-tabs">
             <button class="catalog-tab active" data-tab="cpu">
-                <i class="fas fa-microchip tab-icon"></i>
-                CPU
-                <span class="tab-count">12</span>
+                <i class="fas fa-microchip tab-icon"></i> CPU
+                <span class="tab-count" id="count-cpu">…</span>
             </button>
             <button class="catalog-tab" data-tab="gpu">
-                <i class="fas fa-tv tab-icon"></i>
-                GPU
-                <span class="tab-count">18</span>
+                <i class="fas fa-tv tab-icon"></i> GPU
+                <span class="tab-count" id="count-gpu">…</span>
             </button>
             <button class="catalog-tab" data-tab="ram">
-                <i class="fas fa-memory tab-icon"></i>
-                RAM
-                <span class="tab-count">10</span>
+                <i class="fas fa-memory tab-icon"></i> RAM
+                <span class="tab-count" id="count-ram">…</span>
             </button>
             <button class="catalog-tab" data-tab="motherboard">
-                <i class="fas fa-project-diagram tab-icon"></i>
-                Материнки
-                <span class="tab-count">15</span>
+                <i class="fas fa-project-diagram tab-icon"></i> Материнки
+                <span class="tab-count" id="count-motherboard">…</span>
             </button>
             <button class="catalog-tab" data-tab="storage">
-                <i class="fas fa-hdd tab-icon"></i>
-                SSD / HDD
-                <span class="tab-count">20</span>
+                <i class="fas fa-hdd tab-icon"></i> SSD/HDD
+                <span class="tab-count" id="count-storage">…</span>
             </button>
             <button class="catalog-tab" data-tab="psu">
-                <i class="fas fa-plug tab-icon"></i>
-                БП
-                <span class="tab-count">8</span>
+                <i class="fas fa-plug tab-icon"></i> БП
+                <span class="tab-count" id="count-psu">…</span>
             </button>
             <button class="catalog-tab" data-tab="cooling">
-                <i class="fas fa-fan tab-icon"></i>
-                Охлаждение
-                <span class="tab-count">9</span>
+                <i class="fas fa-fan tab-icon"></i> Охлаждение
+                <span class="tab-count" id="count-cooling">…</span>
             </button>
             <button class="catalog-tab" data-tab="case">
-                <i class="fas fa-server tab-icon"></i>
-                Корпуса
-                <span class="tab-count">11</span>
+                <i class="fas fa-server tab-icon"></i> Корпуса
+                <span class="tab-count" id="count-case">…</span>
             </button>
         </div>
 
-        <!-- Catalog Grid -->
-        <div class="catalog-grid" id="catalog-grid">
-
-            <!-- CPU items (shown by default) -->
-            <div class="catalog-item visible" data-type="cpu" data-id="1" data-price="25990" data-name="Intel Core i5-13400F" data-socket="LGA1700" data-tdp="65">
-                <div class="item-header">
-                    <div class="item-icon-wrap"><i class="fas fa-microchip"></i></div>
-                    <span class="item-name">Intel Core i5-13400F</span>
-                </div>
-                <div class="item-specs">
-                    <div class="item-spec">
-                        <span class="item-spec-label">Ядра</span>
-                        <span class="item-spec-value">10C / 16T</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">Частота</span>
-                        <span class="item-spec-value">2.5 / 4.6 GHz</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">Сокет</span>
-                        <span class="item-spec-value">LGA1700</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">TDP</span>
-                        <span class="item-spec-value">65 Вт</span>
-                    </div>
-                </div>
-                <div class="item-footer">
-                    <span class="item-price">25 990 ₽</span>
-                    <button class="item-add-btn" title="Добавить"><i class="fas fa-plus"></i></button>
-                </div>
+        <!-- Dynamic grid -->
+        <div class="catalog-grid" id="catalog-grid" style="margin-top:0.5rem">
+            <div class="catalog-loading" id="catalog-loading">
+                <i class="fas fa-spinner fa-spin"></i> Загрузка компонентов…
             </div>
-
-            <div class="catalog-item visible" data-type="cpu" data-id="2" data-price="45990" data-name="AMD Ryzen 7 7700X" data-socket="AM5" data-tdp="105">
-                <div class="item-header">
-                    <div class="item-icon-wrap"><i class="fas fa-microchip"></i></div>
-                    <span class="item-name">AMD Ryzen 7 7700X</span>
-                </div>
-                <div class="item-specs">
-                    <div class="item-spec">
-                        <span class="item-spec-label">Ядра</span>
-                        <span class="item-spec-value">8C / 16T</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">Частота</span>
-                        <span class="item-spec-value">4.5 / 5.4 GHz</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">Сокет</span>
-                        <span class="item-spec-value">AM5</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">TDP</span>
-                        <span class="item-spec-value">105 Вт</span>
-                    </div>
-                </div>
-                <div class="item-footer">
-                    <span class="item-price">45 990 ₽</span>
-                    <button class="item-add-btn" title="Добавить"><i class="fas fa-plus"></i></button>
-                </div>
-            </div>
-
-            <div class="catalog-item visible" data-type="cpu" data-id="3" data-price="37490" data-name="Intel Core i7-13700F" data-socket="LGA1700" data-tdp="65">
-                <div class="item-header">
-                    <div class="item-icon-wrap"><i class="fas fa-microchip"></i></div>
-                    <span class="item-name">Intel Core i7-13700F</span>
-                </div>
-                <div class="item-specs">
-                    <div class="item-spec">
-                        <span class="item-spec-label">Ядра</span>
-                        <span class="item-spec-value">16C / 24T</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">Частота</span>
-                        <span class="item-spec-value">2.1 / 5.2 GHz</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">Сокет</span>
-                        <span class="item-spec-value">LGA1700</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">TDP</span>
-                        <span class="item-spec-value">65 Вт</span>
-                    </div>
-                </div>
-                <div class="item-footer">
-                    <span class="item-price">37 490 ₽</span>
-                    <button class="item-add-btn" title="Добавить"><i class="fas fa-plus"></i></button>
-                </div>
-            </div>
-
-            <div class="catalog-item visible" data-type="cpu" data-id="4" data-price="62990" data-name="AMD Ryzen 9 7900X" data-socket="AM5" data-tdp="170">
-                <div class="item-header">
-                    <div class="item-icon-wrap"><i class="fas fa-microchip"></i></div>
-                    <span class="item-name">AMD Ryzen 9 7900X</span>
-                </div>
-                <div class="item-specs">
-                    <div class="item-spec">
-                        <span class="item-spec-label">Ядра</span>
-                        <span class="item-spec-value">12C / 24T</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">Частота</span>
-                        <span class="item-spec-value">4.7 / 5.6 GHz</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">Сокет</span>
-                        <span class="item-spec-value">AM5</span>
-                    </div>
-                    <div class="item-spec">
-                        <span class="item-spec-label">TDP</span>
-                        <span class="item-spec-value">170 Вт</span>
-                    </div>
-                </div>
-                <div class="item-footer">
-                    <span class="item-price">62 990 ₽</span>
-                    <button class="item-add-btn" title="Добавить"><i class="fas fa-plus"></i></button>
-                </div>
-            </div>
-
-            <!-- Empty state (shown when no results) -->
             <div class="catalog-empty" id="catalog-empty" style="display:none;">
-                <i class="fas fa-search catalog-empty-icon"></i>
-                <span class="catalog-empty-text">Ничего не найдено. Попробуйте изменить запрос.</span>
+                <i class="fas fa-database catalog-empty-icon"></i>
+                <span class="catalog-empty-text">Компонентов в этой категории нет.<br>
+                Запустите «Scrape Specs» в админ-панели для заполнения базы.</span>
             </div>
-
         </div>
     </section>
-
 </div>
 
-<!-- ===== SAVE BUILD MODAL ===== -->
-<div class="save-modal-overlay" id="save-modal-overlay">
-    <div class="save-modal">
-        <div class="save-modal-header">
-            <span class="save-modal-title"><i class="fas fa-save" style="margin-right:0.5rem;"></i>Сохранить сборку</span>
-            <button class="save-modal-close" id="save-modal-close" title="Закрыть"><i class="fas fa-times"></i></button>
+<!-- ===== PUBLISH BUILD MODAL ===== -->
+<div class="pb-modal-backdrop" id="pb-backdrop" style="display:none"></div>
+<div class="pb-modal" id="pb-modal" style="display:none">
+    <div class="pb-modal__head">
+        <span><i class="fas fa-upload"></i> Опубликовать сборку</span>
+        <button class="pb-modal__x" id="pb-close"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="pb-modal__body">
+        <div class="pb-field">
+            <label>Название сборки</label>
+            <input type="text" id="pb-name" placeholder="Например: Gaming Beast 2025" maxlength="100">
         </div>
-        <div class="save-modal-body">
-            <div class="save-modal-field">
-                <label class="save-modal-label">Название сборки</label>
-                <input class="save-modal-input" type="text" id="build-name-input" placeholder="Например: Игровой ПК для 1440p" maxlength="60">
-            </div>
-            <div class="save-modal-field">
-                <label class="save-modal-label">Описание (необязательно)</label>
-                <input class="save-modal-input" type="text" id="build-desc-input" placeholder="Краткое описание сборки...">
-            </div>
+        <div class="pb-field">
+            <label>Описание</label>
+            <textarea id="pb-desc" placeholder="Для чего эта сборка? Особенности, цели..." maxlength="1000" rows="4"></textarea>
         </div>
-        <div class="save-modal-footer">
-            <button class="builder-btn-outline" id="save-modal-cancel">Отмена</button>
-            <button class="builder-btn-primary" id="save-modal-confirm">
-                <i class="fas fa-check"></i> Сохранить
-            </button>
-        </div>
+        <div class="pb-preview" id="pb-preview"></div>
+    </div>
+    <div class="pb-modal__foot">
+        <button class="pb-cancel-btn" id="pb-cancel">Отмена</button>
+        <button class="pb-submit-btn" id="pb-submit"><i class="fas fa-check"></i> Опубликовать</button>
     </div>
 </div>
 
 @section Scripts {
 <script>
 (function () {
-    // ---- State ----
-    const build = {
-        cpu: null, gpu: null, ram: null,
-        motherboard: null, storage: null, psu: null,
-        cooling: null, case: null
+    // ── State ──────────────────────────────────────────────────────
+    const STORAGE_KEY = 'qg-pc-build';
+    const build = { cpu:null, gpu:null, ram:null, motherboard:null, storage:null, psu:null, cooling:null, case:null };
+    let currentTab = 'cpu';
+    let currentItems = [];
+    const tabCache = {};
+
+    const slotLabels = {
+        cpu:'Не выбран', gpu:'Не выбрана', ram:'Не выбрана',
+        motherboard:'Не выбрана', storage:'Не выбран',
+        psu:'Не выбран', cooling:'Не выбрано', case:'Не выбран'
     };
 
-    // ---- Helpers ----
+    // ── Toast notification ─────────────────────────────────────────
+    function toast(msg, type = 'ok') {
+        const t = document.createElement('div');
+        t.className = 'builder-toast builder-toast--' + type;
+        t.innerHTML = `<i class="fas ${type === 'ok' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${msg}`;
+        document.body.appendChild(t);
+        requestAnimationFrame(() => t.classList.add('is-visible'));
+        setTimeout(() => {
+            t.classList.remove('is-visible');
+            setTimeout(() => t.remove(), 350);
+        }, 2800);
+    }
+
+    // ── Formatting ──────────────────────────────────────────────────
     function fmt(n) {
-        return n.toLocaleString('ru-RU') + ' ₽';
+        if (n == null || n === 0) return '—';
+        return Number(n).toLocaleString('ru-RU') + ' MDL';
+    }
+    function esc(s) {
+        return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    function getSlotEl(type) {
-        return document.getElementById('slot-' + type);
+    // ── localStorage persistence ───────────────────────────────────
+    function saveBuild() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(build)); } catch(_){}
+    }
+    function restoreBuild() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (!saved) return;
+            Object.keys(build).forEach(k => {
+                if (saved[k]) {
+                    build[k] = saved[k];
+                    const slotEl = document.getElementById('slot-' + k);
+                    if (!slotEl) return;
+                    slotEl.querySelector('.slot-status').textContent = saved[k].name;
+                    slotEl.querySelector('.slot-price').textContent  = saved[k].price ? fmt(saved[k].price) : '';
+                    slotEl.classList.add('filled');
+                }
+            });
+        } catch(_){}
     }
 
-    function getTotal() {
-        return Object.values(build).reduce((s, c) => s + (c ? c.price : 0), 0);
-    }
+    // ── Load tab via AJAX ──────────────────────────────────────────
+    async function loadTab(tab) {
+        currentTab = tab;
+        const grid    = document.getElementById('catalog-grid');
+        const loading = document.getElementById('catalog-loading');
+        const empty   = document.getElementById('catalog-empty');
 
-    function getFilledCount() {
-        return Object.values(build).filter(Boolean).length;
-    }
+        grid.querySelectorAll('.catalog-item').forEach(el => el.remove());
+        loading.style.display = '';
+        empty.style.display = 'none';
+        document.getElementById('component-search').value = '';
 
-    // ---- Update UI ----
-    function updateSummary() {
-        const total = getTotal();
-        const count = getFilledCount();
+        if (tabCache[tab]) { renderItems(tabCache[tab], tab); return; }
 
-        document.getElementById('total-price').textContent = fmt(total);
-        document.getElementById('toggle-price-display').textContent = fmt(total);
-        document.getElementById('summary-count').textContent = count + ' / 8';
-
-        const tdp = Object.values(build).reduce((s, c) => s + (c && c.tdp ? parseInt(c.tdp) : 0), 0);
-        document.getElementById('summary-tdp').textContent = tdp > 0 ? tdp + ' Вт' : '— Вт';
-
-        const compat = document.getElementById('compatibility-status');
-        const compatText = document.getElementById('compat-text');
-
-        if (count === 0) {
-            compat.classList.remove('compatible');
-            compatText.textContent = 'Выберите компоненты';
-        } else if (count < 4) {
-            compat.classList.remove('compatible');
-            compatText.textContent = 'Сборка не завершена';
-        } else {
-            compat.classList.add('compatible');
-            compatText.textContent = 'Сборка совместима';
+        try {
+            const resp = await fetch('/Products/ByCategory?tab=' + encodeURIComponent(tab));
+            const data = await resp.json();
+            tabCache[tab] = data;
+            renderItems(data, tab);
+        } catch (err) {
+            loading.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Ошибка загрузки';
         }
-
-        const saveBtn = document.getElementById('save-build');
-        saveBtn.disabled = (count === 0);
     }
 
-    function fillSlot(type, item) {
-        build[type] = item;
-        const slotEl = getSlotEl(type);
-        if (!slotEl) return;
+    function renderItems(data, tab) {
+        const grid    = document.getElementById('catalog-grid');
+        const loading = document.getElementById('catalog-loading');
+        const empty   = document.getElementById('catalog-empty');
 
-        slotEl.querySelector('.slot-status').textContent = item.name;
-        slotEl.querySelector('.slot-price').textContent = fmt(item.price);
+        loading.style.display = 'none';
+        currentItems = data;
+
+        const countEl = document.getElementById('count-' + tab);
+        if (countEl) countEl.textContent = data.length;
+
+        if (data.length === 0) { empty.style.display = ''; return; }
+
+        data.forEach(c => {
+            const el = createItemEl(c, tab);
+            if (build[tab] && build[tab].id === c.id) el.classList.add('selected');
+            grid.appendChild(el);
+        });
+    }
+
+    function createItemEl(c, type) {
+        const div = document.createElement('div');
+        div.className = 'catalog-item';
+        div.dataset.type = type;
+        div.dataset.id   = c.id;
+        div.dataset.name = c.name || '';
+
+        const thumb = c.imageUrl
+            ? `<img src="${esc(c.imageUrl)}" alt="" class="item-thumb" loading="lazy" onerror="this.style.display='none'">`
+            : `<div class="item-icon-wrap"><i class="fas fa-microchip"></i></div>`;
+
+        const shopBadge = c.shop ? `<div class="item-shop"><i class="fas fa-store"></i> ${esc(c.shop)}</div>` : '';
+
+        div.innerHTML = `
+            <div class="item-header">
+                ${thumb}
+                <span class="item-name">${esc(c.name)}</span>
+            </div>
+            ${shopBadge}
+            <div class="item-footer">
+                <span class="item-price">${fmt(c.price)}</span>
+                <div class="item-actions">
+                    <a class="item-detail-btn" href="/Products/Detail/${esc(c.id)}" target="_blank" title="Подробнее" onclick="event.stopPropagation()">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                    <button class="item-add-btn" title="Добавить в сборку"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>`;
+
+        requestAnimationFrame(() => div.classList.add('visible'));
+        return div;
+    }
+
+    // ── Summary + progress ─────────────────────────────────────────
+    function updateSummary() {
+        const total = Object.values(build).reduce((s, c) => s + (c?.price ?? 0), 0);
+        const count = Object.values(build).filter(Boolean).length;
+
+        document.getElementById('total-price').textContent          = total > 0 ? fmt(total) : '0 MDL';
+        document.getElementById('toggle-price-display').textContent  = total > 0 ? fmt(total) : '0 MDL';
+
+        // Progress bar
+        const fill  = document.getElementById('progress-fill');
+        const label = document.getElementById('progress-label');
+        if (fill)  fill.style.width = (count / 8 * 100) + '%';
+        if (label) label.textContent = count + ' / 8';
+
+        // Right panel count
+        const countRight = document.getElementById('selected-count-right');
+        if (countRight) countRight.textContent = count;
+        const infoBar = document.getElementById('catalog-selected-info');
+        if (infoBar) infoBar.classList.toggle('has-items', count > 0);
+
+        // Publish button — show when at least 1 component selected
+        const pubBtn = document.getElementById('publish-build-btn');
+        if (pubBtn) pubBtn.style.display = count > 0 ? '' : 'none';
+
+        // Clear button visibility
+        const clearBtn = document.getElementById('clear-build');
+        if (clearBtn) clearBtn.style.display = count > 0 ? '' : 'none';
+
+        // Compatibility
+        const compat     = document.getElementById('compatibility-status');
+        const compatText = document.getElementById('compat-text');
+        if (count === 0)      { compat.classList.remove('compatible'); compatText.textContent = 'Выберите компоненты'; }
+        else if (count < 4)   { compat.classList.remove('compatible'); compatText.textContent = `Выбрано ${count} из 8`; }
+        else if (count < 8)   { compat.classList.add('compatible');    compatText.textContent = `Почти готово — ${count}/8`; }
+        else                  { compat.classList.add('compatible');    compatText.textContent = 'Полная сборка ✓'; }
+
+        saveBuild();
+    }
+
+    // ── Slot fill / clear ──────────────────────────────────────────
+    function fillSlot(type, c) {
+        build[type] = c;
+        const slotEl = document.getElementById('slot-' + type);
+        if (!slotEl) return;
+        slotEl.querySelector('.slot-status').textContent = c.name;
+        slotEl.querySelector('.slot-price').textContent  = c.price ? fmt(c.price) : '';
         slotEl.classList.add('filled', 'just-filled');
         setTimeout(() => slotEl.classList.remove('just-filled'), 600);
-
+        toast(`${c.name} добавлен в сборку`);
         updateSummary();
     }
 
     function clearSlot(type) {
         build[type] = null;
-        const slotEl = getSlotEl(type);
+        const slotEl = document.getElementById('slot-' + type);
         if (!slotEl) return;
-
-        const labels = {
-            cpu: 'Не выбран', gpu: 'Не выбрана', ram: 'Не выбрана',
-            motherboard: 'Не выбрана', storage: 'Не выбран',
-            psu: 'Не выбран', cooling: 'Не выбрано', case: 'Не выбран'
-        };
-        slotEl.querySelector('.slot-status').textContent = labels[type] || 'Не выбран';
-        slotEl.querySelector('.slot-price').textContent = '';
+        slotEl.querySelector('.slot-status').textContent = slotLabels[type] || 'Не выбран';
+        slotEl.querySelector('.slot-price').textContent  = '';
         slotEl.classList.remove('filled');
-
-        // deselect card
         document.querySelectorAll('.catalog-item[data-type="' + type + '"]')
             .forEach(el => el.classList.remove('selected'));
-
         updateSummary();
     }
 
-    // ---- Catalog tab switching ----
+    // ── Tab switching ──────────────────────────────────────────────
     document.querySelectorAll('.catalog-tab').forEach(tab => {
         tab.addEventListener('click', () => {
             document.querySelectorAll('.catalog-tab').forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
-
-            const active = tab.dataset.tab;
-            document.querySelectorAll('.catalog-item').forEach(item => {
-                if (item.dataset.type === active) {
-                    item.style.display = '';
-                    // re-trigger visible
-                    requestAnimationFrame(() => item.classList.add('visible'));
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-
-            document.getElementById('component-search').value = '';
+            loadTab(tab.dataset.tab);
         });
     });
 
-    // ---- Search ----
-    document.getElementById('component-search').addEventListener('input', function () {
-        const q = this.value.toLowerCase().trim();
-        const activeTab = document.querySelector('.catalog-tab.active')?.dataset.tab;
-        let anyVisible = false;
-
-        document.querySelectorAll('.catalog-item').forEach(item => {
-            if (item.dataset.type !== activeTab) { item.style.display = 'none'; return; }
-            const match = !q || item.dataset.name?.toLowerCase().includes(q);
-            item.style.display = match ? '' : 'none';
-            if (match) anyVisible = true;
-        });
-
-        document.getElementById('catalog-empty').style.display = anyVisible ? 'none' : '';
-    });
-
-    // ---- Add button ----
+    // ── Grid click ────────────────────────────────────────────────
     document.getElementById('catalog-grid').addEventListener('click', function (e) {
         const addBtn = e.target.closest('.item-add-btn');
-        const card = e.target.closest('.catalog-item');
+        const card   = e.target.closest('.catalog-item');
         if (!addBtn || !card) return;
 
         const type = card.dataset.type;
-        const item = {
-            id: card.dataset.id,
-            name: card.dataset.name,
-            price: parseInt(card.dataset.price),
-            tdp: card.dataset.tdp || 0
-        };
+        const item = currentItems.find(c => c.id === card.dataset.id);
+        if (!item) return;
 
-        // Deselect previous card of same type
         document.querySelectorAll('.catalog-item[data-type="' + type + '"]')
             .forEach(el => el.classList.remove('selected'));
 
-        // Toggle: if already selected, deselect
-        if (build[type] && build[type].id === item.id) {
-            clearSlot(type);
-            return;
-        }
+        if (build[type] && build[type].id === item.id) { clearSlot(type); return; }
 
         card.classList.add('selected');
         fillSlot(type, item);
     });
 
-    // ---- Slot remove buttons ----
+    // ── Slot remove buttons ───────────────────────────────────────
     document.querySelectorAll('.slot-remove').forEach(btn => {
         btn.addEventListener('click', function (e) {
             e.stopPropagation();
-            const slot = btn.closest('.slot');
-            clearSlot(slot.dataset.type);
+            clearSlot(btn.closest('.slot').dataset.type);
         });
     });
 
-    // ---- Slot click (switch to that tab) ----
+    // ── Slot click → switch to that tab ──────────────────────────
     document.querySelectorAll('.slot').forEach(slot => {
         slot.addEventListener('click', function (e) {
             if (e.target.closest('.slot-remove')) return;
             const type = slot.dataset.type;
-            const tab = document.querySelector('.catalog-tab[data-tab="' + type + '"]');
+            const tab  = document.querySelector('.catalog-tab[data-tab="' + type + '"]');
             if (tab) tab.click();
-            document.getElementById('component-search').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            document.getElementById('component-search').scrollIntoView({ behavior:'smooth', block:'nearest' });
         });
     });
 
-    // ---- Mobile toggle ----
-    const toggleBtn = document.getElementById('builder-toggle');
-    const panelEl = document.getElementById('builder-panel');
-    toggleBtn?.addEventListener('click', () => {
-        const isCollapsed = panelEl.classList.toggle('collapsed');
-        toggleBtn.classList.toggle('open', !isCollapsed);
-        toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+    // ── Search filter ─────────────────────────────────────────────
+    document.getElementById('component-search').addEventListener('input', function () {
+        const q = this.value.toLowerCase().trim();
+        let visible = 0;
+        document.querySelectorAll('.catalog-item').forEach(item => {
+            const match = !q || (item.dataset.name || '').toLowerCase().includes(q);
+            item.style.display = match ? '' : 'none';
+            if (match) visible++;
+        });
+        document.getElementById('catalog-empty').style.display =
+            (visible === 0 && document.getElementById('catalog-loading').style.display === 'none') ? '' : 'none';
     });
 
-    // ---- Save modal ----
-    document.getElementById('save-build')?.addEventListener('click', () => {
-        document.getElementById('save-modal-overlay').classList.add('open');
-    });
-    document.getElementById('save-modal-close')?.addEventListener('click', closeSaveModal);
-    document.getElementById('save-modal-cancel')?.addEventListener('click', closeSaveModal);
-    document.getElementById('save-modal-overlay')?.addEventListener('click', function (e) {
-        if (e.target === this) closeSaveModal();
-    });
-    function closeSaveModal() {
-        document.getElementById('save-modal-overlay').classList.remove('open');
-    }
-    document.getElementById('save-modal-confirm')?.addEventListener('click', function () {
-        const name = document.getElementById('build-name-input').value.trim();
-        if (!name) { document.getElementById('build-name-input').focus(); return; }
-        // TODO: POST to server
-        alert('Сборка "' + name + '" сохранена!');
-        closeSaveModal();
+    // ── Mobile toggle ─────────────────────────────────────────────
+    document.getElementById('builder-toggle')?.addEventListener('click', () => {
+        const panel = document.getElementById('builder-panel');
+        const isCollapsed = panel.classList.toggle('collapsed');
+        document.getElementById('builder-toggle').setAttribute('aria-expanded', String(!isCollapsed));
     });
 
-    // ---- Share ----
+    // ── Share — копирует текстовый список сборки ──────────────────
     document.getElementById('share-build')?.addEventListener('click', () => {
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText(window.location.href);
-            alert('Ссылка скопирована!');
+        const lines = Object.entries(build)
+            .filter(([,v]) => v)
+            .map(([k, v]) => `• ${v.name} — ${v.price ? fmt(v.price) : '—'}`);
+        const total = Object.values(build).reduce((s, c) => s + (c?.price ?? 0), 0);
+        const text = lines.length
+            ? `🖥 Моя сборка ПК:\n${lines.join('\n')}\n\nИтого: ${fmt(total)}\n${window.location.href}`
+            : window.location.href;
+        navigator.clipboard?.writeText(text).then(() => toast('Сборка скопирована в буфер обмена'));
+    });
+
+    // ── Clear all ─────────────────────────────────────────────────
+    document.getElementById('clear-build')?.addEventListener('click', () => {
+        Object.keys(build).forEach(type => clearSlot(type));
+        try { localStorage.removeItem(STORAGE_KEY); } catch(_){}
+        toast('Сборка очищена', 'info');
+    });
+
+    // ── Print/PDF ─────────────────────────────────────────────────
+    document.getElementById('export-pdf')?.addEventListener('click', () => window.print());
+
+    // ── Publish Build Modal ───────────────────────────────────────
+    const pbModal    = document.getElementById('pb-modal');
+    const pbBackdrop = document.getElementById('pb-backdrop');
+
+    function openPublish() {
+        if (!pbModal) return;
+        // Build preview list
+        const lines = Object.entries(build)
+            .filter(([,v]) => v)
+            .map(([,v]) => `<li><i class="fas fa-check-circle"></i> <span>${esc(v.name)}</span> <em>${v.price ? fmt(v.price) : '—'}</em></li>`)
+            .join('');
+        document.getElementById('pb-preview').innerHTML = lines
+            ? `<ul class="pb-preview-list">${lines}</ul>`
+            : '';
+        pbModal.style.display = '';
+        pbBackdrop.style.display = '';
+        requestAnimationFrame(() => { pbModal.classList.add('is-open'); pbBackdrop.classList.add('is-open'); });
+    }
+    function closePublish() {
+        pbModal?.classList.remove('is-open');
+        pbBackdrop?.classList.remove('is-open');
+        setTimeout(() => { if (pbModal) pbModal.style.display = 'none'; if (pbBackdrop) pbBackdrop.style.display = 'none'; }, 300);
+    }
+
+    document.getElementById('publish-build-btn')?.addEventListener('click', openPublish);
+    document.getElementById('pb-close')?.addEventListener('click', closePublish);
+    document.getElementById('pb-cancel')?.addEventListener('click', closePublish);
+    pbBackdrop?.addEventListener('click', closePublish);
+
+    document.getElementById('pb-submit')?.addEventListener('click', async () => {
+        const name = document.getElementById('pb-name')?.value.trim();
+        const desc = document.getElementById('pb-desc')?.value.trim();
+        if (!name) { toast('Введите название сборки', 'info'); return; }
+
+        const count = Object.values(build).filter(Boolean).length;
+        if (count === 0) { toast('Добавьте хотя бы один компонент', 'info'); return; }
+
+        const total = Object.values(build).reduce((s, c) => s + (c?.price ?? 0), 0);
+        const submitBtn = document.getElementById('pb-submit');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Публикую…';
+
+        try {
+            const resp = await fetch('/Builds/Publish', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value || '' },
+                body: JSON.stringify({ name, description: desc, buildJson: JSON.stringify(build), totalPrice: total, componentCount: count })
+            });
+            if (resp.ok) {
+                const data = await resp.json();
+                closePublish();
+                toast('Сборка опубликована! 🎉');
+                setTimeout(() => window.location.href = '/Builds/Detail/' + data.id, 1500);
+            } else if (resp.status === 401) {
+                closePublish();
+                toast('Нужно войти в аккаунт', 'info');
+                setTimeout(() => window.location.href = '/AccountAuth/Login', 1200);
+            } else {
+                toast('Ошибка публикации', 'info');
+            }
+        } catch { toast('Ошибка соединения', 'info'); }
+        finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-check"></i> Опубликовать';
         }
     });
 
-    // ---- Export PDF placeholder ----
-    document.getElementById('export-pdf')?.addEventListener('click', () => {
-        window.print();
-    });
-
-    // Initial render
+    // ── Initial load ──────────────────────────────────────────────
+    restoreBuild();
     updateSummary();
+    loadTab('cpu');
 })();
 </script>
 }

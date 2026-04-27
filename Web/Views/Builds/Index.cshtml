@@ -1,0 +1,59 @@
+@using Web.Controllers
+@model List<BuildsController.BuildCardVm>
+@{
+    ViewData["Title"] = "Сборки сообщества";
+    int page = ViewBag.Page, totalPages = ViewBag.TotalPages;
+}
+
+<div class="builds-page">
+    <div class="builds-hero">
+        <h1 class="builds-hero__title"><i class="fas fa-desktop"></i> Сборки сообщества</h1>
+        <p class="builds-hero__sub">Лучшие ПК-сборки от участников — с ценами, лайками и комментариями</p>
+        <a class="builds-hero__btn" asp-controller="Pages" asp-action="BuilderPc">
+            <i class="fas fa-plus"></i> Создать свою сборку
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="builds-empty">
+            <i class="fas fa-desktop builds-empty__icon"></i>
+            <p>Пока нет опубликованных сборок.</p>
+            <a asp-controller="Pages" asp-action="BuilderPc" class="btn-accent">Собрать первую!</a>
+        </div>
+    }
+    else
+    {
+        <div class="builds-grid">
+            @foreach (var b in Model)
+            {
+                <a class="build-card" href="@Url.Action("Detail","Builds",new{id=b.Id})">
+                    <div class="build-card__header">
+                        <span class="build-card__name">@b.Name</span>
+                        <span class="build-card__price">@b.TotalPrice.ToString("N0") MDL</span>
+                    </div>
+                    <p class="build-card__desc">@(b.Description.Length > 120 ? b.Description[..117] + "…" : b.Description)</p>
+                    <div class="build-card__footer">
+                        <span class="build-card__author"><i class="fas fa-user-circle"></i> @b.AuthorName</span>
+                        <span class="build-card__meta">
+                            <span><i class="fas fa-microchip"></i> @b.ComponentCount</span>
+                            <span><i class="fas fa-heart"></i> @b.LikeCount</span>
+                            <span><i class="fas fa-comment"></i> @b.CommentCount</span>
+                        </span>
+                    </div>
+                </a>
+            }
+        </div>
+
+        @if (totalPages > 1)
+        {
+            <div class="builds-pagination">
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <a href="@Url.Action("Index","Builds",new{page=i})"
+                       class="pg-btn @(i == page ? "active" : "")">@i</a>
+                }
+            </div>
+        }
+    }
+</div>

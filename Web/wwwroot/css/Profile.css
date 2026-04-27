@@ -532,3 +532,5 @@
     .profile-card { position: static; }
     .profile-form__grid { grid-template-columns: 1fr; }
 }
+
+.profile-games-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .75rem; }

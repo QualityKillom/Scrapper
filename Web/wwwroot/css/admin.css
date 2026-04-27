@@ -1498,7 +1498,7 @@ tbody tr:hover {
 [data-theme="light"] .empty-state__text { color: #cbd5e1; }
 
 [data-theme="light"] .add-form__group label { color: #00a878; }
-}
+
 /* ===================== PAGINATION ===================== */
 .pagination {
     display: flex;
@@ -1602,3 +1602,229 @@ tbody tr:hover {
     cursor: pointer;
 }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ===================== ADMIN PAGE TITLE ===================== */
+.admin-page-title {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+    margin-bottom: 2rem;
+}
+[data-theme="light"] .admin-page-title {
+    text-shadow: 0 0 15px rgba(0, 168, 120, 0.25);
+}
+
+/* ===================== EXTRA LIGHT THEME OVERRIDES ===================== */
+
+/* Status pills */
+[data-theme="light"] .status-pill--active  { background: rgba(0,168,120,.1);  color: #00875a; border-color: rgba(0,168,120,.3); }
+[data-theme="light"] .status-pill--inactive{ background: rgba(220,38,38,.08); color: #dc2626; border-color: rgba(220,38,38,.25); }
+
+/* Action buttons */
+[data-theme="light"] .action-btn--play   { background: rgba(0,149,110,.1);  color: #00875a; border-color: rgba(0,149,110,.3); }
+[data-theme="light"] .action-btn--scrape { background: rgba(109,40,217,.1); color: #6d28d9; border-color: rgba(109,40,217,.3); }
+[data-theme="light"] .action-btn--pause  { background: rgba(180,83,9,.1);   color: #b45309; border-color: rgba(180,83,9,.3);   }
+[data-theme="light"] .action-btn--delete { background: rgba(220,38,38,.08); color: #dc2626; border-color: rgba(220,38,38,.25); }
+[data-theme="light"] .action-btn--specs  { background: rgba(109,40,217,.1); color: #6d28d9; border-color: rgba(109,40,217,.3); }
+
+/* Bulk bar */
+[data-theme="light"] .bulk-bar { background: rgba(109,40,217,.06); border-color: rgba(109,40,217,.2); }
+
+/* Cleanup panel */
+[data-theme="light"] .cleanup-panel { background: rgba(220,38,38,.04); border-color: rgba(220,38,38,.15); }
+[data-theme="light"] .cleanup-label { color: #dc2626; }
+
+/* Buttons */
+[data-theme="light"] .btn-admin--danger  { background: rgba(220,38,38,.08); color: #dc2626; border-color: rgba(220,38,38,.25); }
+[data-theme="light"] .btn-admin--stop    { background: rgba(220,38,38,.08); color: #dc2626; border-color: rgba(220,38,38,.25); }
+[data-theme="light"] .btn-admin--specs   { background: rgba(109,40,217,.08); color: #6d28d9; border-color: rgba(109,40,217,.25); }
+[data-theme="light"] .btn-admin--primary { background: linear-gradient(135deg,#00a878,#0099bb); color: #fff; border-color: #00a878; }
+[data-theme="light"] .btn-admin--roles   { background: rgba(0,168,120,.08); color: #00875a; border-color: rgba(0,168,120,.3); }
+[data-theme="light"] .filter-reset-btn  { color: #64748b; }
+[data-theme="light"] .filter-reset-btn:hover { color: #dc2626; }
+
+/* Scraper status */
+[data-theme="light"] .scraper-status--running { color: #00875a; }
+
+/* Modal */
+[data-theme="light"] .scrape-modal-box  { background: #fff; border-color: #e2e8f0; box-shadow: 0 8px 32px rgba(0,0,0,.15); }
+[data-theme="light"] .scrape-modal-header { border-bottom-color: #e2e8f0; }
+[data-theme="light"] .scrape-modal-footer { border-top-color: #e2e8f0; }
+[data-theme="light"] .scrape-modal-close { color: #64748b; }
+[data-theme="light"] .scrape-modal-select { background: #f8fafc; border-color: #cbd5e1; color: #1e293b; }
+[data-theme="light"] .scrape-modal-hint  { color: #64748b; }
+[data-theme="light"] .scrape-modal-label { color: #475569; }
+
+/* Links top bar */
+[data-theme="light"] .links-top-bar { border-bottom-color: #e2e8f0; }
+
+/* ================================================================
+   LIGHT THEME — CORE BACKGROUND / TEXT OVERRIDES
+   (fixes old hardcoded #2e2e2e / #1a1a1a / #e0e0e0 colors)
+   ================================================================ */
+
+/* Container & page background */
+[data-theme="light"] body { background: #f0f4ff !important; color: #1e293b !important; }
+
+/* Section cards */
+[data-theme="light"] .section {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 16px rgba(0,0,0,.06) !important;
+}
+[data-theme="light"] .section:hover {
+    box-shadow: 0 6px 24px rgba(0,168,120,.1) !important;
+}
+[data-theme="light"] .section h2 {
+    color: #0f172a !important;
+    text-shadow: none !important;
+}
+
+/* Tables */
+[data-theme="light"] th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-bottom-color: #e2e8f0 !important;
+}
+[data-theme="light"] td {
+    color: #334155 !important;
+    border-bottom-color: #f1f5f9 !important;
+}
+[data-theme="light"] th, [data-theme="light"] td {
+    border-bottom-color: #e2e8f0 !important;
+}
+
+/* Form controls */
+[data-theme="light"] .form-control {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    border-color: #cbd5e1 !important;
+}
+[data-theme="light"] .form-control:focus {
+    border-color: #00a878 !important;
+    box-shadow: 0 0 0 3px rgba(0,168,120,.1) !important;
+}
+
+/* Alerts */
+[data-theme="light"] .alert-success {
+    background: rgba(0,168,120,.08) !important;
+    border-color: rgba(0,168,120,.4) !important;
+    color: #00875a !important;
+}
+[data-theme="light"] .alert-danger {
+    background: rgba(220,38,38,.06) !important;
+    border-color: rgba(220,38,38,.3) !important;
+    color: #dc2626 !important;
+}
+[data-theme="light"] .alert-info {
+    background: rgba(14,165,233,.06) !important;
+    border-color: rgba(14,165,233,.3) !important;
+    color: #0284c7 !important;
+}
+
+/* Filters bar */
+[data-theme="light"] .links-filters {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+
+/* ================================================================
+   LIGHT THEME — MISSING OVERRIDES (добавлено)
+   ================================================================ */
+
+/* Старые hardcoded элементы (строки 1–775) */
+[data-theme="light"] .checkbox-label             { color: #1e293b; }
+[data-theme="light"] .form-group label            { color: #00a878; }
+[data-theme="light"] .status-active               { color: #00875a; }
+[data-theme="light"] .status-inactive             { color: #dc2626; }
+
+[data-theme="light"] .component-details {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+[data-theme="light"] .modal {
+    background: #ffffff;
+    box-shadow: 0 8px 32px rgba(0,0,0,.12);
+    border: 1px solid #e2e8f0;
+}
+[data-theme="light"] .modal h2 { color: #0f172a; text-shadow: none; }
+
+[data-theme="light"] .link-form {
+    background: rgba(0,0,0,.03);
+    border-color: #e2e8f0;
+}
+[data-theme="light"] .admin-form {
+    background: rgba(0,0,0,.02);
+    border-color: #e2e8f0;
+}
+
+[data-theme="light"] .btn-secondary {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+[data-theme="light"] .btn-secondary:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+/* Glow → заменяем на soft tint */
+[data-theme="light"] .section {
+    box-shadow: 0 2px 16px rgba(0,0,0,.06) !important;
+}
+[data-theme="light"] .admin-stat-card::before {
+    background: linear-gradient(90deg, transparent, #00a878, transparent);
+}
+[data-theme="light"] .admin-page-title {
+    text-shadow: none;
+}
+
+/* Кнопка "Кэш" */
+[data-theme="light"] .btn-admin--cache {
+    background: #f1f5f9;
+    color: #64748b;
+    border-color: #cbd5e1;
+}
+[data-theme="light"] .btn-admin--cache:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+/* scrape-all/specs buttons */
+[data-theme="light"] .btn-admin--scrape-all { box-shadow: 0 0 10px rgba(124,58,237,.2); }
+[data-theme="light"] .btn-admin--seed { color: #fff; }
+
+/* form-select option */
+[data-theme="light"] .form-select option { background: #ffffff; color: #1e293b; }
+
+/* Links table cell colours */
+[data-theme="light"] .links-table td { color: #334155; border-bottom-color: #f1f5f9; }
+[data-theme="light"] .links-table tbody tr:hover { background: rgba(0,168,120,.04); }
+
+/* Category/type/status badges — already mostly covered, fix bright ones */
+[data-theme="light"] .category-badge { background: rgba(14,165,233,.08); color: #0284c7; border-color: rgba(14,165,233,.2); }
+[data-theme="light"] .type-badge     { background: rgba(124,58,237,.08);  color: #7c3aed; border-color: rgba(124,58,237,.2); }
+[data-theme="light"] .status-pill--active   { background: rgba(0,168,120,.1); color: #00875a; border-color: rgba(0,168,120,.3); }
+[data-theme="light"] .status-pill--inactive { background: rgba(220,38,38,.08); color: #dc2626; border-color: rgba(220,38,38,.2); }
+[data-theme="light"] .url-link      { color: #2563eb; }
+[data-theme="light"] .url-link:hover { color: #1d4ed8; }
+[data-theme="light"] .date-cell     { color: #94a3b8; }
+[data-theme="light"] .shop-badge    { color: #334155; }
+
+/* Пустые состояния */
+[data-theme="light"] .no-results-row { color: #94a3b8; }
+
+/* Alert neon → читаемые */
+[data-theme="light"] .alert-success { color: #00875a; border-color: #00a878; background: rgba(0,168,120,.07); }
+[data-theme="light"] .alert-info    { color: #0284c7; border-color: #0ea5e9; background: rgba(14,165,233,.07); }
+
+/* id-badge */
+[data-theme="light"] .id-badge { background: rgba(0,168,120,.08); color: #00875a; }
+[data-theme="light"] .links-count-badge { background: rgba(0,168,120,.06); border-color: rgba(0,168,120,.2); color: #00875a; }
+
+/* filter search icon */
+[data-theme="light"] .filter-search__icon { color: #94a3b8; }

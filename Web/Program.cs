@@ -1,4 +1,5 @@
 using Contracts.CategoryDtos;
+using Web.Services;
 using Contracts.CategoryDtos.Validations;
 using Contracts.LinkDtos;
 using Contracts.LinkDtos.Validations;
@@ -119,10 +120,11 @@ using (var scope = app.Services.CreateScope())
     """);
     await db.Database.ExecuteSqlRawAsync("""
         ALTER TABLE "Component"
-            ADD COLUMN IF NOT EXISTS "Url"       varchar(2000),
-            ADD COLUMN IF NOT EXISTS "Price"     numeric(12,2),
-            ADD COLUMN IF NOT EXISTS "ImageUrl"  varchar(2000),
-            ADD COLUMN IF NOT EXISTS "SpecsJson" text NOT NULL DEFAULT '{{}}';
+            ADD COLUMN IF NOT EXISTS "Url"         varchar(2000),
+            ADD COLUMN IF NOT EXISTS "Price"       numeric(12,2),
+            ADD COLUMN IF NOT EXISTS "ImageUrl"    varchar(2000),
+            ADD COLUMN IF NOT EXISTS "SpecsJson"   text NOT NULL DEFAULT '{{}}',
+            ADD COLUMN IF NOT EXISTS "IsAvailable" boolean;
     """);
     await db.Database.ExecuteSqlRawAsync("""
         CREATE UNIQUE INDEX IF NOT EXISTS "IX_Component_Url"
@@ -210,6 +212,140 @@ using (var scope = app.Services.CreateScope())
         );
     """);
 
+    // ── Support tickets ───────────────────────────────────────────────
+    await db.Database.ExecuteSqlRawAsync("""
+        CREATE TABLE IF NOT EXISTS "SupportTicket" (
+            "Id"              uuid NOT NULL,
+            "UserId"          uuid NOT NULL,
+            "Subject"         varchar(300) NOT NULL,
+            "AssignedStaffId" uuid,
+            "Status"          integer NOT NULL DEFAULT 0,
+            "Rating"          integer,
+            "RatedAt"         timestamp with time zone,
+            "CreatedAt"       timestamp with time zone NOT NULL DEFAULT now(),
+            "UpdatedAt"       timestamp with time zone NOT NULL DEFAULT now(),
+            "ClosedAt"        timestamp with time zone,
+            CONSTRAINT "PK_SupportTicket" PRIMARY KEY ("Id")
+        );
+        CREATE INDEX IF NOT EXISTS "IX_SupportTicket_UserId"          ON "SupportTicket" ("UserId");
+        CREATE INDEX IF NOT EXISTS "IX_SupportTicket_AssignedStaffId" ON "SupportTicket" ("AssignedStaffId");
+        CREATE INDEX IF NOT EXISTS "IX_SupportTicket_Status"          ON "SupportTicket" ("Status");
+        CREATE INDEX IF NOT EXISTS "IX_SupportTicket_CreatedAt"       ON "SupportTicket" ("CreatedAt");
+
+        CREATE TABLE IF NOT EXISTS "SupportMessage" (
+            "Id"          uuid NOT NULL,
+            "TicketId"    uuid NOT NULL,
+            "SenderId"    uuid NOT NULL,
+            "IsFromStaff" boolean NOT NULL DEFAULT false,
+            "Text"        varchar(5000) NOT NULL,
+            "CreatedAt"   timestamp with time zone NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_SupportMessage" PRIMARY KEY ("Id"),
+            CONSTRAINT "FK_SupportMessage_Ticket" FOREIGN KEY ("TicketId")
+                REFERENCES "SupportTicket"("Id") ON DELETE CASCADE
+        );
+        CREATE INDEX IF NOT EXISTS "IX_SupportMessage_TicketId"  ON "SupportMessage" ("TicketId");
+        CREATE INDEX IF NOT EXISTS "IX_SupportMessage_SenderId" ON "SupportMessage" ("SenderId");
+        CREATE INDEX IF NOT EXISTS "IX_SupportMessage_CreatedAt" ON "SupportMessage" ("CreatedAt");
+    """);
+
+    var webDb = scope.ServiceProvider.GetRequiredService<WebDbContext>();
+
+    // ── Builds / Messenger / Games tables ───────────────────────────
+    await webDb.Database.ExecuteSqlRawAsync("""
+        CREATE TABLE IF NOT EXISTS "PublishedBuilds" (
+            "Id"             uuid         NOT NULL,
+            "AuthorId"       uuid         NOT NULL,
+            "AuthorName"     text         NOT NULL DEFAULT '',
+            "Name"           varchar(100) NOT NULL,
+            "Description"    varchar(2000) NOT NULL DEFAULT '',
+            "BuildJson"      text         NOT NULL DEFAULT '{}',
+            "TotalPrice"     decimal(12,2) NOT NULL DEFAULT 0,
+            "ComponentCount" integer      NOT NULL DEFAULT 0,
+            "ViewCount"      integer      NOT NULL DEFAULT 0,
+            "CreatedAt"      timestamptz  NOT NULL DEFAULT now(),
+            "UpdatedAt"      timestamptz  NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_PublishedBuilds" PRIMARY KEY ("Id")
+        );
+        CREATE TABLE IF NOT EXISTS "BuildLikes" (
+            "Id"        uuid NOT NULL,
+            "BuildId"   uuid NOT NULL,
+            "UserId"    uuid NOT NULL,
+            "CreatedAt" timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_BuildLikes" PRIMARY KEY ("Id"),
+            CONSTRAINT "FK_BuildLikes_PublishedBuilds" FOREIGN KEY ("BuildId") REFERENCES "PublishedBuilds"("Id") ON DELETE CASCADE
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS "IX_BuildLikes_BuildId_UserId" ON "BuildLikes"("BuildId","UserId");
+        CREATE TABLE IF NOT EXISTS "BuildComments" (
+            "Id"         uuid NOT NULL,
+            "BuildId"    uuid NOT NULL,
+            "AuthorId"   uuid NOT NULL,
+            "AuthorName" text NOT NULL DEFAULT '',
+            "Content"    varchar(1000) NOT NULL,
+            "CreatedAt"  timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_BuildComments" PRIMARY KEY ("Id"),
+            CONSTRAINT "FK_BuildComments_PublishedBuilds" FOREIGN KEY ("BuildId") REFERENCES "PublishedBuilds"("Id") ON DELETE CASCADE
+        );
+        CREATE TABLE IF NOT EXISTS "Conversations" (
+            "Id"            uuid NOT NULL,
+            "User1Id"       uuid NOT NULL,
+            "User2Id"       uuid NOT NULL,
+            "User1Name"     text NOT NULL DEFAULT '',
+            "User2Name"     text NOT NULL DEFAULT '',
+            "CreatedAt"     timestamptz NOT NULL DEFAULT now(),
+            "LastMessageAt" timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_Conversations" PRIMARY KEY ("Id")
+        );
+        CREATE TABLE IF NOT EXISTS "DirectMessages" (
+            "Id"             uuid NOT NULL,
+            "ConversationId" uuid NOT NULL,
+            "SenderId"       uuid NOT NULL,
+            "SenderName"     text NOT NULL DEFAULT '',
+            "Content"        varchar(4000) NOT NULL,
+            "IsRead"         boolean NOT NULL DEFAULT false,
+            "CreatedAt"      timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_DirectMessages" PRIMARY KEY ("Id"),
+            CONSTRAINT "FK_DirectMessages_Conversations" FOREIGN KEY ("ConversationId") REFERENCES "Conversations"("Id") ON DELETE CASCADE
+        );
+        CREATE INDEX IF NOT EXISTS "IX_DirectMessages_ConversationId" ON "DirectMessages"("ConversationId");
+        CREATE TABLE IF NOT EXISTS "Games" (
+            "Id"            uuid NOT NULL,
+            "AuthorId"      uuid NOT NULL,
+            "AuthorName"    text NOT NULL DEFAULT '',
+            "Title"         varchar(120) NOT NULL,
+            "Description"   varchar(2000) NOT NULL DEFAULT '',
+            "GameHtml"      text NOT NULL DEFAULT '',
+            "CoverImageUrl" text,
+            "Genre"         text NOT NULL DEFAULT 'Other',
+            "PlayCount"     integer NOT NULL DEFAULT 0,
+            "IsPublished"   boolean NOT NULL DEFAULT true,
+            "CreatedAt"     timestamptz NOT NULL DEFAULT now(),
+            "UpdatedAt"     timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_Games" PRIMARY KEY ("Id")
+        );
+        CREATE TABLE IF NOT EXISTS "GameLikes" (
+            "Id"        uuid NOT NULL,
+            "GameId"    uuid NOT NULL,
+            "UserId"    uuid NOT NULL,
+            "CreatedAt" timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_GameLikes" PRIMARY KEY ("Id"),
+            CONSTRAINT "FK_GameLikes_Games" FOREIGN KEY ("GameId") REFERENCES "Games"("Id") ON DELETE CASCADE
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS "IX_GameLikes_GameId_UserId" ON "GameLikes"("GameId","UserId");
+        CREATE TABLE IF NOT EXISTS "GameComments" (
+            "Id"         uuid NOT NULL,
+            "GameId"     uuid NOT NULL,
+            "AuthorId"   uuid NOT NULL,
+            "AuthorName" text NOT NULL DEFAULT '',
+            "Content"    varchar(1000) NOT NULL,
+            "CreatedAt"  timestamptz NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_GameComments" PRIMARY KEY ("Id"),
+            CONSTRAINT "FK_GameComments_Games" FOREIGN KEY ("GameId") REFERENCES "Games"("Id") ON DELETE CASCADE
+        );
+    """);
+
+    // ── Seed Tetris demo game ────────────────────────────────────────
+    await WebGameSeeder.SeedTetrisAsync(webDb);
+
     // ── Seed roles ──────────────────────────────────────────────────
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
     foreach (var roleName in new[] { "Admin", "Moderator", "User" })
@@ -219,7 +355,6 @@ using (var scope = app.Services.CreateScope())
     }
 
     // Add new WebUser columns safely
-    var webDb = scope.ServiceProvider.GetRequiredService<WebDbContext>();
     await webDb.Database.ExecuteSqlRawAsync("""
         ALTER TABLE "AspNetUsers"
             ADD COLUMN IF NOT EXISTS "Nick"        varchar(256),

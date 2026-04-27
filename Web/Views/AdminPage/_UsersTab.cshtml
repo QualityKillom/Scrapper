@@ -1,0 +1,200 @@
+@model Web.Models.Pages.AdminPanelViewModel
+
+<!-- ==================== ВКЛАДКА: ПОЛЬЗОВАТЕЛИ ==================== -->
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success"><i class="fas fa-check-circle"></i> @TempData["Success"]</div>
+}
+
+<div class="users-tab-header">
+    <div>
+        <span class="users-tab-title"><i class="fas fa-users-cog"></i> Управление пользователями</span>
+        <span class="users-tab-count">@Model.Users.Count пользователей</span>
+    </div>
+    <a href="@Url.Action("Index","RoleManagement")" class="btn-admin btn-admin--roles" style="font-size:.78rem;">
+        <i class="fas fa-external-link-alt"></i> Открыть отдельно
+    </a>
+</div>
+
+<!-- Role legend -->
+<div class="users-legend">
+    <span class="role-chip role-chip--admin"><i class="fas fa-crown"></i> Admin</span>
+    <span class="role-chip role-chip--moderator"><i class="fas fa-shield-alt"></i> Moderator</span>
+    <span class="role-chip role-chip--user"><i class="fas fa-user"></i> User</span>
+</div>
+
+<div class="roles-table-wrap" style="margin-top:1rem;">
+    <table class="roles-table">
+        <thead>
+            <tr>
+                <th>Пользователь</th>
+                <th>Текущие роли</th>
+                <th>Назначить роль</th>
+                <th>Снять роль</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr class="@(!user.IsActive ? "roles-row--blocked" : "")">
+                <td>
+                    <div class="roles-user-cell">
+                        @if (!string.IsNullOrEmpty(user.Avatar))
+                        {
+                            <img src="@user.Avatar" class="roles-avatar" alt="">
+                        }
+                        else
+                        {
+                            <div class="roles-avatar roles-avatar--initials">
+                                @(user.Nick.Length > 0 ? user.Nick[0].ToString().ToUpper() : "?")
+                            </div>
+                        }
+                        <div>
+                            <div class="roles-user-nick">@user.Nick</div>
+                            <div class="roles-user-email">@user.Email</div>
+                            @if (!user.IsActive)
+                            {
+                                <span class="roles-blocked-label"><i class="fas fa-ban"></i> Заблокирован</span>
+                            }
+                        </div>
+                    </div>
+                </td>
+
+                <td>
+                    <div class="roles-chips">
+                        @if (user.Roles.Any())
+                        {
+                            @foreach (var r in user.Roles)
+                            {
+                                <span class="role-chip role-chip--@r.ToLower()">@r</span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="role-chip role-chip--none">Нет ролей</span>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <div class="roles-action-group">
+                        @foreach (var role in Model.AllRoles)
+                        {
+                            if (!user.Roles.Contains(role))
+                            {
+                                <form method="post" asp-action="AdminSetRole" asp-controller="AdminPage" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="userId" value="@user.Id">
+                                    <input type="hidden" name="role"   value="@role">
+                                    <input type="hidden" name="assign" value="true">
+                                    <button type="submit" class="btn-roles btn-roles--assign" title="Назначить @role">
+                                        <i class="fas fa-plus"></i> @role
+                                    </button>
+                                </form>
+                            }
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <div class="roles-action-group">
+                        @foreach (var role in user.Roles)
+                        {
+                            <form method="post" asp-action="AdminSetRole" asp-controller="AdminPage" style="display:inline;"
+                                  onsubmit="return confirm('Снять роль @role у @user.Email?')">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="userId" value="@user.Id">
+                                <input type="hidden" name="role"   value="@role">
+                                <input type="hidden" name="assign" value="false">
+                                <button type="submit" class="btn-roles btn-roles--remove" title="Снять @role">
+                                    <i class="fas fa-minus"></i> @role
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <div class="roles-action-group">
+                        <form method="post" asp-action="AdminToggleActive" asp-controller="AdminPage" style="display:inline;"
+                              onsubmit="return confirm('@(user.IsActive ? "Заблокировать" : "Разблокировать") пользователя @user.Email?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="userId" value="@user.Id">
+                            <button type="submit" class="btn-roles @(user.IsActive ? "btn-roles--block" : "btn-roles--unblock")">
+                                <i class="fas @(user.IsActive ? "fa-ban" : "fa-unlock")"></i>
+                                @(user.IsActive ? "Блок" : "Разблок")
+                            </button>
+                        </form>
+                        <form method="post" asp-action="AdminDeleteUser" asp-controller="AdminPage" style="display:inline;"
+                              onsubmit="return confirm('УДАЛИТЬ пользователя @user.Email навсегда?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="userId" value="@user.Id">
+                            <button type="submit" class="btn-roles btn-roles--delete" title="Удалить">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        @if (!Model.Users.Any())
+        {
+            <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-secondary)">Пользователей не найдено</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<style>
+.users-tab-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; flex-wrap:wrap; gap:.5rem; }
+.users-tab-title  { font-family:var(--font-heading); font-size:1rem; font-weight:700; color:var(--text-primary); margin-right:.75rem; }
+.users-tab-title i { color:var(--accent); margin-right:.4rem; }
+.users-tab-count  { font-size:.78rem; color:var(--text-secondary); background:var(--bg-secondary); padding:.2rem .6rem; border-radius:20px; border:1px solid var(--border); }
+.users-legend     { display:flex; gap:.5rem; flex-wrap:wrap; }
+
+/* reuse roles-* styles from RoleManagement/Index if already loaded; else define them */
+.roles-table-wrap { overflow-x:auto; border-radius:14px; border:1px solid var(--border); }
+.roles-table { width:100%; border-collapse:collapse; }
+.roles-table th { background:var(--bg-secondary); color:var(--text-secondary); font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:.65rem 1rem; text-align:left; border-bottom:1px solid var(--border); }
+.roles-table td { padding:.75rem 1rem; border-bottom:1px solid rgba(255,255,255,.04); vertical-align:middle; background:var(--bg-card); }
+.roles-table tr:last-child td { border-bottom:none; }
+.roles-row--blocked td { opacity:.55; }
+
+.roles-user-cell { display:flex; align-items:center; gap:.65rem; }
+.roles-avatar { width:34px; height:34px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+.roles-avatar--initials { background:linear-gradient(135deg,#7c4dff,#29b6f6); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:.9rem; }
+.roles-user-nick { font-weight:700; font-size:.85rem; color:var(--text-primary); }
+.roles-user-email { font-size:.74rem; color:var(--text-secondary); }
+.roles-blocked-label { font-size:.7rem; color:#ff5252; font-weight:600; }
+
+.roles-chips { display:flex; flex-wrap:wrap; gap:.25rem; }
+.role-chip { font-size:.7rem; font-weight:700; padding:.16rem .55rem; border-radius:20px; display:inline-flex; align-items:center; gap:.2rem; }
+.role-chip--admin    { background:rgba(255,193,7,.15);  color:#ffc107; border:1px solid rgba(255,193,7,.3); }
+.role-chip--moderator { background:rgba(41,182,246,.15); color:#29b6f6; border:1px solid rgba(41,182,246,.3); }
+.role-chip--user     { background:rgba(124,77,255,.1);  color:var(--accent); border:1px solid rgba(124,77,255,.2); }
+.role-chip--none     { background:var(--bg-secondary);  color:var(--text-secondary); border:1px solid var(--border); }
+
+.roles-action-group { display:flex; flex-wrap:wrap; gap:.25rem; }
+.btn-roles { display:inline-flex; align-items:center; gap:.25rem; padding:.28rem .65rem; border-radius:7px; font-size:.75rem; font-weight:600; border:1px solid var(--border); background:var(--bg-secondary); color:var(--text-primary); cursor:pointer; text-decoration:none; transition:all .15s; }
+.btn-roles:hover { border-color:var(--accent); color:var(--accent); }
+.btn-roles--assign  { background:rgba(105,240,174,.1); color:#69f0ae; border-color:rgba(105,240,174,.3); }
+.btn-roles--assign:hover  { background:rgba(105,240,174,.2); }
+.btn-roles--remove  { background:rgba(255,193,7,.1);   color:#ffc107; border-color:rgba(255,193,7,.3); }
+.btn-roles--remove:hover  { background:rgba(255,193,7,.2); }
+.btn-roles--block   { background:rgba(255,82,82,.1);   color:#ff5252; border-color:rgba(255,82,82,.3); }
+.btn-roles--block:hover   { background:rgba(255,82,82,.2); }
+.btn-roles--unblock { background:rgba(105,240,174,.1); color:#69f0ae; border-color:rgba(105,240,174,.3); }
+.btn-roles--delete  { background:rgba(255,82,82,.1);   color:#ff5252; border-color:rgba(255,82,82,.3); padding:.28rem .5rem; }
+.btn-roles--delete:hover  { background:rgba(255,82,82,.25); }
+
+[data-theme="light"] .roles-table td { border-bottom-color:#f1f5f9; }
+[data-theme="light"] .role-chip--admin    { background:rgba(180,83,9,.08);   color:#b45309; border-color:rgba(180,83,9,.25); }
+[data-theme="light"] .role-chip--moderator{ background:rgba(2,132,199,.08);  color:#0284c7; border-color:rgba(2,132,199,.25); }
+[data-theme="light"] .btn-roles--assign,
+[data-theme="light"] .btn-roles--unblock  { background:rgba(0,168,120,.08);  color:#00875a; border-color:rgba(0,168,120,.3); }
+[data-theme="light"] .btn-roles--remove   { background:rgba(180,83,9,.08);   color:#b45309; border-color:rgba(180,83,9,.25); }
+[data-theme="light"] .btn-roles--block,
+[data-theme="light"] .btn-roles--delete   { background:rgba(220,38,38,.08);  color:#dc2626; border-color:rgba(220,38,38,.25); }
+</style>

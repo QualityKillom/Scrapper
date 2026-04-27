@@ -1,0 +1,77 @@
+@using Web.Controllers
+@model GamesController.UploadRequest
+@{
+    ViewData["Title"] = "Загрузить игру";
+}
+
+<div class="game-upload-page">
+    <div class="gu-header">
+        <h1 class="gu-title"><i class="fas fa-upload"></i> Загрузить игру</h1>
+        <p class="gu-sub">Добавьте HTML5-игру. Вставьте полный HTML + JS код.</p>
+    </div>
+
+    <form asp-action="Upload" method="post" class="gu-form">
+        @Html.AntiForgeryToken()
+
+        <div class="gu-field">
+            <label asp-for="Title">Название <span class="req">*</span></label>
+            <input asp-for="Title" placeholder="Например: Тетрис 2077" maxlength="120">
+            <span asp-validation-for="Title" class="gu-error"></span>
+        </div>
+
+        <div class="gu-field">
+            <label asp-for="Description">Описание</label>
+            <textarea asp-for="Description" placeholder="Об игре, управление…" rows="3" maxlength="2000"></textarea>
+        </div>
+
+        <div class="gu-field">
+            <label asp-for="Genre">Жанр</label>
+            <select asp-for="Genre" class="gu-select">
+                <option value="Arcade">Аркада</option>
+                <option value="Puzzle">Головоломка</option>
+                <option value="Action">Экшн</option>
+                <option value="Strategy">Стратегия</option>
+                <option value="Other" selected>Другое</option>
+            </select>
+        </div>
+
+        <div class="gu-field">
+            <label asp-for="GameHtml">HTML код игры <span class="req">*</span></label>
+            <textarea asp-for="GameHtml" id="game-html-input" placeholder="&lt;!DOCTYPE html&gt;&#10;&lt;html&gt;...полный код игры...&lt;/html&gt;" rows="16" style="font-family:monospace;font-size:0.82rem;" maxlength="500000"></textarea>
+            <span asp-validation-for="GameHtml" class="gu-error"></span>
+            <small class="gu-hint">Код запускается в изолированном iframe</small>
+        </div>
+
+        <div class="gu-field">
+            <label>Предпросмотр</label>
+            <button type="button" class="gu-preview-btn" id="preview-btn">
+                <i class="fas fa-eye"></i> Запустить предпросмотр
+            </button>
+            <div class="gu-preview-wrap" id="preview-wrap" style="display:none">
+                <iframe id="preview-frame" class="gu-preview-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+            </div>
+        </div>
+
+        <div class="gu-actions">
+            <a asp-controller="Games" asp-action="Index" class="gu-cancel-btn">Отмена</a>
+            <button type="submit" class="gu-submit-btn">
+                <i class="fas fa-upload"></i> Опубликовать
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('preview-btn')?.addEventListener('click', function(){
+    const html  = document.getElementById('game-html-input').value;
+    const wrap  = document.getElementById('preview-wrap');
+    const frame = document.getElementById('preview-frame');
+    if (!html.trim()) return;
+    frame.srcdoc = html;
+    wrap.style.display = '';
+    this.textContent = 'Обновить предпросмотр';
+    this.prepend(Object.assign(document.createElement('i'),{className:'fas fa-sync-alt'}));
+});
+</script>
+}
