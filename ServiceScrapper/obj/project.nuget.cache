@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "TLzqku+T8rc=",
+  "dgSpecHash": "p2odsvLsb8o=",
   "success": true,
-  "projectFilePath": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
+  "projectFilePath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\QualityKillom\\.nuget\\packages\\entityframework\\6.5.1\\entityframework.6.5.1.nupkg.sha512",
     "C:\\Users\\QualityKillom\\.nuget\\packages\\htmlagilitypack\\1.12.2\\htmlagilitypack.1.12.2.nupkg.sha512",

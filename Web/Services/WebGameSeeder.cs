@@ -173,6 +173,10 @@ function showOver(){
   ctx.fillStyle='#94a3b8';ctx.font='13px Courier New';
   ctx.fillText('Очки: '+score,C.width/2,C.height/2+12);
   ctx.fillText('Нажми ENTER',C.width/2,C.height/2+34);
+  // Send score to parent page (leaderboard integration)
+  if(score>0&&window.parent!==window){
+    window.parent.postMessage({type:'gameScore',score:score},'*');
+  }
 }
 
 document.addEventListener('keydown',e=>{

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "MZL1/efab/M=",
+  "dgSpecHash": "WMvBGT7Ab44=",
   "success": true,
-  "projectFilePath": "D:\\Scrapper\\Api\\Api.csproj",
+  "projectFilePath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Api\\Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\QualityKillom\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\QualityKillom\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\8.0.18\\microsoft.aspnetcore.cryptography.internal.8.0.18.nupkg.sha512",

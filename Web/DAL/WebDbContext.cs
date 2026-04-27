@@ -28,6 +28,7 @@ public class WebDbContext : IdentityDbContext<WebUser, IdentityRole<Guid>, Guid>
     public DbSet<Game>        Games        => Set<Game>();
     public DbSet<GameLike>    GameLikes    => Set<GameLike>();
     public DbSet<GameComment> GameComments => Set<GameComment>();
+    public DbSet<GameScore>   GameScores   => Set<GameScore>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -101,6 +102,14 @@ public class WebDbContext : IdentityDbContext<WebUser, IdentityRole<Guid>, Guid>
         {
             e.HasKey(x => x.Id);
             e.Property(x => x.Content).HasMaxLength(1000).IsRequired();
+        });
+
+        // GameScore — one personal-best record per (game, user)
+        builder.Entity<GameScore>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => new { x.GameId, x.UserId }).IsUnique();
+            e.Property(x => x.UserName).HasMaxLength(100);
         });
     }
 }

@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using Domain.Entities.Games;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -66,6 +67,14 @@ public class GamesController : Controller
         var userId = _users.GetUserId(User);
         bool liked = userId != null && game.Likes.Any(l => l.UserId.ToString() == userId);
 
+        // Top 5 scores
+        var topScores = await _db.GameScores
+            .Where(s => s.GameId == id)
+            .OrderByDescending(s => s.Score)
+            .Take(5)
+            .Select(s => new GameScoreVm { UserName = s.UserName, Score = s.Score })
+            .ToListAsync();
+
         return View(new GamePlayVm
         {
             Id         = game.Id,
@@ -78,6 +87,7 @@ public class GamesController : Controller
             PlayCount  = game.PlayCount,
             LikeCount  = game.Likes.Count,
             IsLiked    = liked,
+            TopScores  = topScores,
             Comments   = game.Comments.OrderBy(c => c.CreatedAt).Select(c => new GameCommentVm
             {
                 Id         = c.Id,
@@ -90,20 +100,77 @@ public class GamesController : Controller
 
     // GET /Games/Upload
     [Authorize]
-    public IActionResult Upload() => View();
+    public IActionResult Upload() => View(new UploadRequest());
 
     // POST /Games/Upload
     [Authorize, HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Upload(UploadRequest req)
     {
-        if (!ModelState.IsValid) return View(req);
-
         var user = await _users.GetUserAsync(User);
         if (user == null) return Challenge();
 
+        // ── Resolve game HTML from file or textarea ──────────────────
+        string gameHtml = "";
+
+        if (req.GameFile != null && req.GameFile.Length > 0)
+        {
+            var ext = Path.GetExtension(req.GameFile.FileName).ToLowerInvariant();
+            if (ext is ".zip")
+            {
+                // Extract HTML from ZIP
+                using var stream = req.GameFile.OpenReadStream();
+                using var zip    = new ZipArchive(stream, ZipArchiveMode.Read);
+
+                var entry = zip.GetEntry("index.html")
+                    ?? zip.Entries.FirstOrDefault(e =>
+                        e.FullName.EndsWith(".html", StringComparison.OrdinalIgnoreCase) ||
+                        e.FullName.EndsWith(".htm",  StringComparison.OrdinalIgnoreCase));
+
+                if (entry == null)
+                {
+                    ModelState.AddModelError("GameFile", "ZIP не содержит HTML-файла (нужен index.html или любой .html)");
+                    return View(req);
+                }
+
+                using var reader = new StreamReader(entry.Open());
+                gameHtml = await reader.ReadToEndAsync();
+            }
+            else if (ext is ".html" or ".htm")
+            {
+                using var reader = new StreamReader(req.GameFile.OpenReadStream());
+                gameHtml = await reader.ReadToEndAsync();
+            }
+            else
+            {
+                ModelState.AddModelError("GameFile", "Поддерживаются только .zip и .html файлы");
+                return View(req);
+            }
+        }
+        else if (!string.IsNullOrWhiteSpace(req.GameHtml))
+        {
+            gameHtml = req.GameHtml.Trim();
+        }
+        else
+        {
+            ModelState.AddModelError("GameFile", "Загрузите файл (.html или .zip) или вставьте HTML код");
+            return View(req);
+        }
+
+        if (string.IsNullOrWhiteSpace(req.Title))
+        {
+            ModelState.AddModelError("Title", "Укажите название игры");
+            return View(req);
+        }
+
+        if (gameHtml.Length > 3_000_000) // 3 MB hard cap
+        {
+            ModelState.AddModelError("GameFile", "Игра слишком большая (максимум 3 МБ)");
+            return View(req);
+        }
+
         var game = new Game(user.Id, user.Nick ?? user.UserName ?? "Anonymous",
             req.Title.Trim(), req.Description?.Trim() ?? "",
-            req.GameHtml.Trim(), req.Genre ?? "Other", req.CoverImageUrl);
+            gameHtml, req.Genre ?? "Other", req.CoverImageUrl);
 
         _db.Games.Add(game);
         await _db.SaveChangesAsync();
@@ -153,6 +220,39 @@ public class GamesController : Controller
         });
     }
 
+    // POST /Games/SubmitScore  — called by Play page via postMessage relay
+    [Authorize, HttpPost]
+    public async Task<IActionResult> SubmitScore([FromBody] ScoreRequest req)
+    {
+        if (req.Score <= 0) return BadRequest();
+        var user = await _users.GetUserAsync(User);
+        if (user == null) return Unauthorized();
+
+        var existing = await _db.GameScores
+            .FirstOrDefaultAsync(s => s.GameId == req.GameId && s.UserId == user.Id);
+
+        if (existing != null)
+        {
+            existing.TryUpdate(req.Score);
+        }
+        else
+        {
+            _db.GameScores.Add(new GameScore(req.GameId, user.Id,
+                user.Nick ?? user.UserName ?? "Anonymous", req.Score));
+        }
+        await _db.SaveChangesAsync();
+
+        // Return refreshed top-5
+        var top = await _db.GameScores
+            .Where(s => s.GameId == req.GameId)
+            .OrderByDescending(s => s.Score)
+            .Take(5)
+            .Select(s => new { userName = s.UserName, score = s.Score })
+            .ToListAsync();
+
+        return Ok(new { success = true, top });
+    }
+
     // ── View Models ─────────────────────────────────────────────────
     public record GameCardVm
     {
@@ -179,6 +279,7 @@ public class GamesController : Controller
         public int LikeCount { get; init; }
         public bool IsLiked { get; init; }
         public List<GameCommentVm> Comments { get; init; } = new();
+        public List<GameScoreVm> TopScores { get; init; } = new();
     }
 
     public record GameCommentVm
@@ -189,17 +290,23 @@ public class GamesController : Controller
         public DateTime CreatedAt { get; init; }
     }
 
+    public record GameScoreVm
+    {
+        public string UserName { get; init; } = "";
+        public int Score { get; init; }
+    }
+
     public class UploadRequest
     {
-        [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MaxLength(120)]
         public string Title { get; set; } = "";
         public string? Description { get; set; }
-        [System.ComponentModel.DataAnnotations.Required]
-        public string GameHtml { get; set; } = "";
+        public string? GameHtml { get; set; }      // optional — use file OR html
         public string? Genre { get; set; }
         public string? CoverImageUrl { get; set; }
+        public IFormFile? GameFile { get; set; }   // .html or .zip
     }
 
     public record GameCommentRequest(Guid GameId, string Content);
+    public record ScoreRequest(Guid GameId, int Score);
 }

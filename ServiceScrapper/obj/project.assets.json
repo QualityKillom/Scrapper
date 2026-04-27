@@ -6507,27 +6507,29 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
+      "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
       "projectName": "ServiceScrapper",
-      "projectPath": "D:\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
+      "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\ServiceScrapper.csproj",
       "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-      "outputPath": "D:\\Scrapper\\ServiceScrapper\\obj\\",
+      "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\ServiceScrapper\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
       ],
       "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
-              "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj"
+            "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
+              "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj"
             }
           }
         }

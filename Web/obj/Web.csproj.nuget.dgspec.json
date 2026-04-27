@@ -1,25 +1,27 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Scrapper\\Web\\Web.csproj": {}
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj": {}
   },
   "projects": {
-    "D:\\Scrapper\\Domain\\Domain.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Domain\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -74,30 +76,32 @@
         }
       }
     },
-    "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Scrapper\\Domain\\Domain.csproj": {
-                "projectPath": "D:\\Scrapper\\Domain\\Domain.csproj"
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Domain\\Domain.csproj"
               }
             }
           }
@@ -170,30 +174,32 @@
         }
       }
     },
-    "D:\\Scrapper\\Web\\Web.csproj": {
+    "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Scrapper\\Web\\Web.csproj",
+        "projectUniqueName": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj",
         "projectName": "Web",
-        "projectPath": "D:\\Scrapper\\Web\\Web.csproj",
+        "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\Web.csproj",
         "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-        "outputPath": "D:\\Scrapper\\Web\\obj\\",
+        "outputPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Web\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
-                "projectPath": "D:\\Scrapper\\Infrastructure\\Infrastructure.csproj"
+              "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }

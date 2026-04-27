@@ -1,0 +1,56 @@
+[33m7eea279[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Удаляю все
+[33m07c4572[m DellMergeWeb
+[33m7fd40b2[m Merge branch 'refs/heads/Frontend'
+[33m7d3b9be[m DellWeb
+[33m75dde72[m Web
+[33m661dd80[m[33m ([m[1;31morigin/Frontend[m[33m, [m[1;32mMerge[m[33m, [m[1;32mFrontend[m[33m)[m Commit For Merge 3
+[33m1e27dca[m Merge branch 'refs/heads/Frontend'
+[33m2105fa0[m CommitForMerge
+[33mbc45116[m Merge branch 'refs/heads/Frontend'
+[33m5cecdb1[m CommitForMerge
+[33mfbfb9cb[m Merge remote-tracking branch 'origin/Frontend'
+[33m193a5f0[m Merge branch 'refs/heads/Backend'
+[33m1f8b69d[m Commit
+[33m70b624b[m Create schema for users and posts tables
+[33m3611b52[m CommitForMerge
+[33mbb39ec0[m chore: remove obj/ and bin/ from git tracking
+[33m7242dc5[m[33m ([m[1;31morigin/Backend[m[33m, [m[1;32mBackend[m[33m)[m Dtos, Repository did
+[33m6ca5633[m Create Dtos
+[33m8eca96f[m 3.For Laptop
+[33m72816e5[m Im lost classes
+[33mc5ff5dd[m 1.Start create classes and configuration
+[33mcb81c59[m Create schema for users and posts tables
+[33m6aa70a2[m Change classes and doing configuration
+[33m070dace[m На пк
+[33m3d188d4[m Меняю базу данных
+[33m3f4396e[m h
+[33mf28a452[m добавление маппера и дто
+[33m507a625[m Мусор
+[33m62b60f6[m Изменил структуру
+[33mc0b3736[m Доделал базовый интерфейс так что нужно изменить его еще
+[33m383f785[m сделал с выводом ссылок через regex, надо изменить href у setting, hi-tech и что-то еще работает, изменить конвертор
+[33m3f1efe0[m НА ноут
+[33mf46d6da[m На пк
+[33me23fd1e[m Бля, я хз чо тут
+[33m078c8b9[m Хз чо тут Прост возвращаюсь в бек
+[33me0e4397[m Случайно начал в другой ветке
+[33m636c438[m Merge pull request #3 from QualityKillom/Front
+[33mb32dc29[m Header edited
+[33m05aa2c1[m Merge remote-tracking branch 'refs/remotes/origin/Backend'
+[33m7d2de98[m Merge remote-tracking branch 'origin/Backend' into Backend
+[33m8e0fc8b[m Merge pull request #2 from QualityKillom/Front
+[33m008ca10[m авторизация user
+[33md025205[m Second try to push
+[33md1ce50d[m Login And Register Pages Added: - styles - html pages - controllers
+[33mc5e0660[m Делаю скраппер
+[33mc3fe864[m Commit for PC2
+[33m2bd0a2a[m добавил 2 бд подсоединил UsersDbContext перехожу к скрапперу
+[33mb22bb33[m Commit for PC
+[33m5c7911a[m Recommit
+[33m46d79cb[m Main merge
+[33m2579feb[m dsa
+[33m4c86656[m Pre merge
+[33mf9e8378[m Миграция получилась
+[33me400e01[m Хочу сделать новую миграцию для ServiceScrapper ошибка "C:\Program Files\dotnet\dotnet.exe" ef migrations add --project Infrastructure\Infrastructure.csproj --startup-project ServiceScrapper\ServiceScrapper.csproj --context Infrastructure.DAL.ScrapperDbContext --configuration Debug Initial --output-dir Migrations Build started... Build succeeded. An error occurred while accessing the Microsoft.Extensions.Hosting services. Continuing without the application service provider. Error: Some services are not able to be constructed (Error while validating the service descriptor 'ServiceType: Microsoft.Extensions.Hosting.IHostedService Lifetime: Singleton ImplementationType: ServiceScrapper.Controll er.CaseController': Unable to resolve service for type 'Infrastructure.DAL.ServiceDbContext' while attempting to activate 'ServiceScrapper.Controller.CaseController'.) Unable to create a 'DbContext' of type 'Infrastructure.DAL.ScrapperDbContext'. The exception 'Unable to resolve service for type 'Microsoft.EntityFrameworkCore.DbContextOptions`1[Infrastructure.DAL.ScrapperDbContext]' while attempting to activate 'Infrastructure.DAL.ScrapperDbContext'.' was thrown while attempting to create an instance. For the diff erent patterns supported at design time, see https://go.microsoft.com/fwlink/?linkid=851728
+[33m6c82f2f[m Initial commit
+[33m18a00ca[m 1.Заполняю Entities 2.Делаю конфигурацию для миграции 3.Настраиваю Api swagger(ошибка есть)

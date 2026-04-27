@@ -17,79 +17,79 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = WebApplication1
 build_property.RootNamespace = WebApplication1
-build_property.ProjectDir = D:\Scrapper\Web\
+build_property.ProjectDir = C:\Users\QualityKillom\RiderProjects\Scrapper\Web\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = D:\Scrapper\Web
+build_property.MSBuildProjectDirectory = C:\Users\QualityKillom\RiderProjects\Scrapper\Web
 build_property._RazorSourceGeneratorDebug = 
 
-[D:/Scrapper/Web/Views/AccountAuth/Login.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/AccountAuth/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudEF1dGhcTG9naW4uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/AccountAuth/Register.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/AccountAuth/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudEF1dGhcUmVnaXN0ZXIuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Pages/AdminPanel.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Pages/AdminPanel.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFnZXNcQWRtaW5QYW5lbC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Pages/AlreadyBuilds.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Pages/AlreadyBuilds.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFnZXNcQWxyZWFkeUJ1aWxkcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Pages/Benchmarks.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Pages/Benchmarks.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFnZXNcQmVuY2htYXJrcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Pages/BuilderPc.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Pages/BuilderPc.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFnZXNcQnVpbGRlclBjLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Pages/Forum.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Pages/Forum.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFnZXNcRm9ydW0uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Pages/Guids.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Pages/Guids.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFnZXNcR3VpZHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Pages/Main.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Pages/Main.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFnZXNcTWFpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Pages/Products.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Pages/Products.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFnZXNcUHJvZHVjdHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Pages/Trends.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Pages/Trends.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFnZXNcVHJlbmRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Shared/Footer.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Shared/Footer.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEZvb3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Shared/Header.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Shared/Header.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEhlYWRlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Shared/_ValidationScriptsPartial.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/_ViewImports.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/_ViewStart.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Scrapper/Web/Views/Shared/_Layout.cshtml]
+[C:/Users/QualityKillom/RiderProjects/Scrapper/Web/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-lzldzk1rll
