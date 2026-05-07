@@ -20,11 +20,15 @@ public class BuildsController : Controller
         _users = users;
     }
 
-    // GET /Builds
+    // GET /Builds  — shows only the current user's own builds
+    [Authorize]
     public async Task<IActionResult> Index(int page = 1)
     {
+        var userId = Guid.Parse(_users.GetUserId(User)!);
         const int pageSize = 12;
-        var query = _db.PublishedBuilds.OrderByDescending(b => b.CreatedAt);
+        var query = _db.PublishedBuilds
+            .Where(b => b.AuthorId == userId)
+            .OrderByDescending(b => b.CreatedAt);
         var total = await query.CountAsync();
         var builds = await query
             .Skip((page - 1) * pageSize).Take(pageSize)
