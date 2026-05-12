@@ -32,10 +32,17 @@
             </div>
         </div>
         <div class="admin-stat-card">
-            <div class="admin-stat-icon"><i class="fas fa-project-diagram"></i></div>
+            <div class="admin-stat-icon"><i class="fas fa-microchip"></i></div>
             <div class="admin-stat-body">
-                <div class="admin-stat-value">@Model.LinkTypes.Count</div>
-                <div class="admin-stat-label">Типов ссылок</div>
+                <div class="admin-stat-value">@Model.TotalComponents</div>
+                <div class="admin-stat-label">Компонентов</div>
+            </div>
+        </div>
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon"><i class="fas fa-users"></i></div>
+            <div class="admin-stat-body">
+                <div class="admin-stat-value">@Model.Users.Count</div>
+                <div class="admin-stat-label">Пользователей</div>
             </div>
         </div>
         <div class="admin-stat-card admin-stat-card--accent">
@@ -64,9 +71,12 @@
         <button class="tab-btn" onclick="switchTab('pattern')">
             <i class="fas fa-project-diagram"></i> Паттерны
         </button>
-        @* <button class="tab-btn" onclick="switchTab('settings')"> *@
-        @*     <i class="fas fa-cog"></i> Настройки *@
-        @* </button> *@
+        <button class="tab-btn" onclick="switchTab('components')">
+            <i class="fas fa-microchip"></i> Компоненты
+        </button>
+        <button class="tab-btn" onclick="switchTab('users')">
+            <i class="fas fa-users-cog"></i> Пользователи
+        </button>
     </div>
 
     @if (TempData["SuccessMessage"] != null)
@@ -100,6 +110,12 @@
     </div>
     <div id="tab-settings" class="tab-content">
         <partial name="_SettingsTab" model="Model" />
+    </div>
+    <div id="tab-components" class="tab-content">
+        <partial name="_ComponentsTab" model="Model" />
+    </div>
+    <div id="tab-users" class="tab-content">
+        <partial name="_UsersTab" model="Model" />
     </div>
 </div>
 

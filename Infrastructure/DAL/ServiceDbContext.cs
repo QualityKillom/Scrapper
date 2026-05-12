@@ -1,4 +1,5 @@
 using Domain.Entities.Forum;
+using Domain.Entities.ForSupport;
 using Domain.Entities.Marketplace;
 
 namespace Infrastructure_Scrapper.DAL
@@ -24,6 +25,10 @@ namespace Infrastructure_Scrapper.DAL
         // Marketplace
         public DbSet<PcListing> PcListings { get; set; }
         public DbSet<ListingComponent> ListingComponents { get; set; }
+
+        // Support
+        public DbSet<SupportTicket> SupportTickets { get; set; }
+        public DbSet<SupportMessage> SupportMessages { get; set; }
 
         public ServiceDbContext(DbContextOptions<ServiceDbContext> options) : base(options) { }
 

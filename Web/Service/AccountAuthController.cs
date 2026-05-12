@@ -331,6 +331,28 @@ public class AccountAuthController : Controller
     }
 
     // ─────────────────────────────────────────────────────────────
+    // ACCENT COLOR — Save to account
+    // ─────────────────────────────────────────────────────────────
+    [HttpPost]
+    [Authorize]
+    public async Task<IActionResult> SaveAccentColor([FromBody] SaveAccentRequest req)
+    {
+        if (string.IsNullOrWhiteSpace(req?.Color) ||
+            !System.Text.RegularExpressions.Regex.IsMatch(req.Color, @"^#[0-9a-fA-F]{6}$"))
+            return BadRequest("Invalid color");
+
+        var user = await _userManager.GetUserAsync(User);
+        if (user == null) return Unauthorized();
+
+        user.AccentColor = req.Color;
+        user.UpdatedAt   = DateTime.UtcNow;
+        await _userManager.UpdateAsync(user);
+        return Ok();
+    }
+
+    public record SaveAccentRequest(string? Color);
+
+    // ─────────────────────────────────────────────────────────────
     // HELPER
     // ─────────────────────────────────────────────────────────────
     private string GenerateJwt(WebUser user)

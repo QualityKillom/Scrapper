@@ -815,9 +815,6 @@ C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Web.deps.json
 C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Web.runtimeconfig.json
 C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Web.dll
 C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Web.pdb
-C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\AutoMapper.dll
-C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\AutoMapper.Collection.dll
-C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Humanizer.dll
 C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Mapster.dll
 C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Mapster.Core.dll
@@ -1379,3 +1376,9 @@ C:\Users\QualityKillom\RiderProjects\Scrapper\.claude\worktrees\hungry-liskov\We
 C:\Users\QualityKillom\RiderProjects\Scrapper\.claude\worktrees\hungry-liskov\Web\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 C:\Users\QualityKillom\RiderProjects\Scrapper\.claude\worktrees\hungry-liskov\Web\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
 C:\Users\QualityKillom\RiderProjects\Scrapper\.claude\worktrees\hungry-liskov\Web\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\AngleSharp.dll
+C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.Google.dll
+C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\User\RiderProjects\Scrapper\Web\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll

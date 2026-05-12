@@ -1,101 +1,261 @@
-(function() {
+(function () {
   'use strict';
 
-  // === THEME ===
-  const THEME_KEY = 'qg-theme';
-  const themeToggle = document.querySelector('.theme-toggle');
-  const themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
-
-  function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    if (themeIcon) {
-      themeIcon.className = theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
-    }
-    localStorage.setItem(THEME_KEY, theme);
+  // ═══════════════════════════════════════════════════════════
+  //  HELPERS
+  // ═══════════════════════════════════════════════════════════
+  function hexToRgb(hex) {
+    var m = hex.match(/^#([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+    return m
+      ? parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16)
+      : '0,245,160';
+  }
+  function shade(hex, p) {
+    var n = parseInt(hex.slice(1), 16), t = p < 0 ? 0 : 255, P = p < 0 ? -p : p;
+    var R = n >> 16, G = (n >> 8) & 0xff, B = n & 0xff;
+    R = Math.round((t - R) * P / 100) + R;
+    G = Math.round((t - G) * P / 100) + G;
+    B = Math.round((t - B) * P / 100) + B;
+    return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+  }
+  function getToken() {
+    var el = document.querySelector('input[name="__RequestVerificationToken"]');
+    return el ? el.value : '';
   }
 
-  const saved = localStorage.getItem(THEME_KEY);
-  applyTheme(saved || 'dark');
+  var DEFAULT_ACCENT = '#00f5a0';
+  var THEME_KEY  = 'qg-theme';
+  var ACCENT_KEY = 'qg-accent';
 
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.dataset.theme;
-      applyTheme(current === 'dark' ? 'light' : 'dark');
+  // ═══════════════════════════════════════════════════════════
+  //  APPLY THEME
+  // ═══════════════════════════════════════════════════════════
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(THEME_KEY, theme);
+    document.querySelectorAll('.tc-theme-opt').forEach(function (b) {
+      b.classList.toggle('is-active', b.dataset.theme === theme);
     });
   }
 
-  // === SCROLL EFFECT ===
-  const header = document.querySelector('.header');
+  // ═══════════════════════════════════════════════════════════
+  //  APPLY ACCENT COLOR
+  // ═══════════════════════════════════════════════════════════
+  function applyAccent(hex) {
+    if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) return;
+    var rgb = hexToRgb(hex);
+    var s   = document.documentElement.style;
+    s.setProperty('--accent',          hex);
+    s.setProperty('--accent-2',        shade(hex, 10));
+    s.setProperty('--accent-hover',    shade(hex, -12));
+    s.setProperty('--accent-rgb',      rgb);
+    s.setProperty('--accent-gradient', 'linear-gradient(135deg,' + hex + ',' + shade(hex, 10) + ')');
+    s.setProperty('--border',          'rgba(' + rgb + ',0.15)');
+    s.setProperty('--shadow-hover',    '0 8px 40px rgba(' + rgb + ',0.15)');
+    s.setProperty('--shadow-glow',     '0 0 30px rgba(' + rgb + ',0.25)');
+    localStorage.setItem(ACCENT_KEY, hex);
+
+    // dot in dropdown
+    var dot = document.getElementById('currentAccentPreview');
+    if (dot) { dot.style.background = hex; dot.style.boxShadow = '0 0 0 2px rgba(' + rgb + ',0.35)'; }
+
+    // hex label in customizer
+    var hexEl = document.getElementById('tcColorHex');
+    if (hexEl) hexEl.textContent = hex;
+
+    // color picker value
+    var picker = document.getElementById('tcColorPicker');
+    if (picker) picker.value = hex;
+
+    // active preset swatch
+    document.querySelectorAll('.tc-preset').forEach(function (sw) {
+      sw.classList.toggle('is-active', sw.dataset.color === hex);
+    });
+  }
+
+  // ── Restore saved preferences ────────────────────────────────
+  applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+  applyAccent(localStorage.getItem(ACCENT_KEY) || DEFAULT_ACCENT);
+
+  // ═══════════════════════════════════════════════════════════
+  //  SCROLL EFFECT
+  // ═══════════════════════════════════════════════════════════
+  var header = document.querySelector('.header');
   if (header) {
-    window.addEventListener('scroll', () => {
+    window.addEventListener('scroll', function () {
       header.classList.toggle('scrolled', window.scrollY > 10);
     }, { passive: true });
   }
 
-  // === ACCOUNT DROPDOWN ===
-  const accountToggle = document.querySelector('.account-toggle');
-  const accountDropdown = document.querySelector('.account-dropdown');
+  // ═══════════════════════════════════════════════════════════
+  //  ACCOUNT DROPDOWN
+  // ═══════════════════════════════════════════════════════════
+  var accountToggle   = document.querySelector('.account-toggle');
+  var accountDropdown = document.querySelector('.account-dropdown');
   if (accountToggle && accountDropdown) {
-    accountToggle.addEventListener('click', (e) => {
+    accountToggle.addEventListener('click', function (e) {
       e.stopPropagation();
       accountDropdown.classList.toggle('open');
     });
-    document.addEventListener('click', () => accountDropdown.classList.remove('open'));
-    accountDropdown.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', function () {
+      accountDropdown.classList.remove('open');
+    });
+    accountDropdown.addEventListener('click', function (e) { e.stopPropagation(); });
   }
 
-  // === SEARCH ===
-  const searchInput = document.getElementById('search-input');
-  const suggestions = document.getElementById('search-suggestions');
+  // ═══════════════════════════════════════════════════════════
+  //  LOGOUT MODAL
+  // ═══════════════════════════════════════════════════════════
+  var logoutModal      = document.getElementById('logoutModal');
+  var logoutForm       = document.getElementById('logout-form');
+  var logoutOpenBtn    = document.getElementById('openLogoutConfirm');
+  var logoutConfirmBtn = document.getElementById('logoutConfirm');
+  var logoutCancelBtn  = document.getElementById('logoutCancel');
+  var lgX = logoutModal ? logoutModal.querySelector('.lg-modal__x') : null;
+  var lgBackdrop = logoutModal ? logoutModal.querySelector('.lg-modal__backdrop') : null;
 
-  const mockSuggestions = [
-    { icon: 'fa-microchip', text: 'Intel Core i9-14900K' },
-    { icon: 'fa-cubes', text: 'NVIDIA RTX 4090' },
-    { icon: 'fa-memory', text: 'DDR5 32GB Kingston' },
-    { icon: 'fa-desktop', text: 'Gaming сборка 2025' },
+  function openLogoutModal() {
+    if (logoutModal) logoutModal.classList.add('is-open');
+    if (accountDropdown) accountDropdown.classList.remove('open');
+  }
+  function closeLogoutModal() {
+    if (logoutModal) logoutModal.classList.remove('is-open');
+  }
+
+  if (logoutOpenBtn)   logoutOpenBtn.addEventListener('click', openLogoutModal);
+  if (logoutCancelBtn) logoutCancelBtn.addEventListener('click', closeLogoutModal);
+  if (lgX)             lgX.addEventListener('click', closeLogoutModal);
+  if (lgBackdrop)      lgBackdrop.addEventListener('click', closeLogoutModal);
+
+  if (logoutConfirmBtn) {
+    logoutConfirmBtn.addEventListener('click', function () {
+      logoutConfirmBtn.classList.add('is-leaving');
+      // Сбрасываем цвет на дефолт при выходе
+      localStorage.setItem(ACCENT_KEY, DEFAULT_ACCENT);
+      localStorage.setItem(THEME_KEY, 'dark');
+      setTimeout(function () {
+        if (logoutForm) logoutForm.submit();
+      }, 600);
+    });
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  //  THEME CUSTOMIZER MODAL
+  // ═══════════════════════════════════════════════════════════
+  var tcModal    = document.getElementById('themeCustomizer');
+  var tcOpenBtn  = document.getElementById('openThemeCustomizer');
+  var tcX        = tcModal ? tcModal.querySelector('.tc-modal__x') : null;
+  var tcBackdrop = tcModal ? tcModal.querySelector('.tc-modal__backdrop') : null;
+  var tcSaveBtn  = document.getElementById('tcSave');
+  var tcResetBtn = document.getElementById('tcReset');
+  var tcPicker   = document.getElementById('tcColorPicker');
+
+  function openCustomizer() {
+    if (tcModal) tcModal.classList.add('is-open');
+    if (accountDropdown) accountDropdown.classList.remove('open');
+  }
+  function closeCustomizer() {
+    if (tcModal) tcModal.classList.remove('is-open');
+  }
+
+  if (tcOpenBtn)  tcOpenBtn.addEventListener('click', openCustomizer);
+  if (tcX)        tcX.addEventListener('click', closeCustomizer);
+  if (tcBackdrop) tcBackdrop.addEventListener('click', closeCustomizer);
+
+  // Переключение тёмная/светлая
+  document.querySelectorAll('.tc-theme-opt').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyTheme(btn.dataset.theme); });
+  });
+
+  // Пресеты цветов
+  document.querySelectorAll('.tc-preset').forEach(function (sw) {
+    sw.addEventListener('click', function () { applyAccent(sw.dataset.color); });
+  });
+
+  // Кастомный color picker — применяем сразу при выборе
+  if (tcPicker) {
+    tcPicker.addEventListener('input', function () { applyAccent(tcPicker.value); });
+  }
+
+  // Кнопка «Готово» — сохраняем на сервер (если авторизован) и закрываем
+  if (tcSaveBtn) {
+    tcSaveBtn.addEventListener('click', function () {
+      var hex = localStorage.getItem(ACCENT_KEY) || DEFAULT_ACCENT;
+      fetch('/AccountAuth/SaveAccentColor', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'RequestVerificationToken': getToken()
+        },
+        body: JSON.stringify({ color: hex })
+      }).catch(function () { /* не авторизован — молча игнорируем */ });
+      closeCustomizer();
+    });
+  }
+
+  // Кнопка «Сбросить»
+  if (tcResetBtn) {
+    tcResetBtn.addEventListener('click', function () {
+      applyAccent(DEFAULT_ACCENT);
+      applyTheme('dark');
+    });
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  //  SEARCH
+  // ═══════════════════════════════════════════════════════════
+  var searchInput = document.getElementById('search-input');
+  var suggestions = document.getElementById('search-suggestions');
+  var mockSuggestions = [
+    { icon: 'fa-microchip',   text: 'Intel Core i9-14900K' },
+    { icon: 'fa-cubes',       text: 'NVIDIA RTX 4090' },
+    { icon: 'fa-memory',      text: 'DDR5 32GB Kingston' },
+    { icon: 'fa-desktop',     text: 'Gaming сборка 2025' },
     { icon: 'fa-layer-group', text: 'Сборщик ПК' },
   ];
 
   if (searchInput && suggestions) {
-    searchInput.addEventListener('focus', () => {
-      if (searchInput.value.length >= 0) showSuggestions(mockSuggestions);
+    searchInput.addEventListener('focus', function () { showSuggestions(mockSuggestions); });
+    searchInput.addEventListener('input', function (e) {
+      var q = e.target.value.toLowerCase();
+      showSuggestions(!q ? mockSuggestions : mockSuggestions.filter(function (s) {
+        return s.text.toLowerCase().includes(q);
+      }));
     });
-    searchInput.addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase();
-      if (!q) { showSuggestions(mockSuggestions); return; }
-      const filtered = mockSuggestions.filter(s => s.text.toLowerCase().includes(q));
-      showSuggestions(filtered);
-    });
-    searchInput.addEventListener('blur', () => {
-      setTimeout(() => suggestions.classList.remove('open'), 150);
+    searchInput.addEventListener('blur', function () {
+      setTimeout(function () { suggestions.classList.remove('open'); }, 150);
     });
   }
 
   function showSuggestions(items) {
     if (!suggestions) return;
-    suggestions.innerHTML = items.map(s =>
-      `<div class="search-suggestion-item"><i class="fas ${s.icon}"></i><span>${s.text}</span></div>`
-    ).join('');
+    suggestions.innerHTML = items.map(function (s) {
+      return '<div class="search-suggestion-item"><i class="fas ' + s.icon + '"></i><span>' + s.text + '</span></div>';
+    }).join('');
     suggestions.classList.toggle('open', items.length > 0);
-    suggestions.querySelectorAll('.search-suggestion-item').forEach(item => {
-      item.addEventListener('click', () => {
+    suggestions.querySelectorAll('.search-suggestion-item').forEach(function (item) {
+      item.addEventListener('click', function () {
         if (searchInput) searchInput.value = item.querySelector('span').textContent;
         suggestions.classList.remove('open');
       });
     });
   }
 
-  // === BURGER MENU ===
-  const burger = document.querySelector('.burger-menu');
-  const navLinks = document.querySelector('.nav-links');
+  // ═══════════════════════════════════════════════════════════
+  //  BURGER MENU
+  // ═══════════════════════════════════════════════════════════
+  var burger   = document.querySelector('.burger-menu');
+  var navLinks = document.querySelector('.nav-links');
   if (burger && navLinks) {
-    burger.addEventListener('click', () => navLinks.classList.toggle('mobile-open'));
+    burger.addEventListener('click', function () { navLinks.classList.toggle('mobile-open'); });
   }
 
-  // === ACTIVE NAV LINK ===
-  const path = window.location.pathname.toLowerCase();
-  document.querySelectorAll('.nav-link').forEach(link => {
-    const href = link.getAttribute('href');
+  // ═══════════════════════════════════════════════════════════
+  //  ACTIVE NAV LINK
+  // ═══════════════════════════════════════════════════════════
+  var path = window.location.pathname.toLowerCase();
+  document.querySelectorAll('.nav-link').forEach(function (link) {
+    var href = link.getAttribute('href');
     if (href && path.includes(href.split('/').pop().toLowerCase())) {
       link.classList.add('active');
     }

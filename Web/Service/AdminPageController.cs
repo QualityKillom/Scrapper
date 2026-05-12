@@ -10,11 +10,15 @@ using Infrastructure_Scrapper.DAL;
 using Infrastructure_Scrapper.Repositories.LinkEntities;
 using Infrastructure_Scrapper.Services;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.Extensions.Caching.Hybrid;
+using Web.DAL;
+using Web.Identity.Entities;
+using Web.Models;
 using Web.Models.Pages;
 using WebApplication1.Models;
 
@@ -27,6 +31,8 @@ public class AdminPageController : Controller
     private readonly HybridCache _cache;
     private readonly ILogger<AdminPageController> _logger;
     private readonly ServiceDbContext _context;
+    private readonly WebDbContext _webDb;
+    private readonly UserManager<WebUser> _userManager;
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ScraperCancellation _scraperCancellation;
     private readonly IValidator<CreateShopRequest> _shopValidator;
@@ -40,6 +46,8 @@ public class AdminPageController : Controller
         ILogger<AdminPageController> logger,
         HybridCache cache,
         ServiceDbContext context,
+        WebDbContext webDb,
+        UserManager<WebUser> userManager,
         IServiceScopeFactory scopeFactory,
         ScraperCancellation scraperCancellation,
         IValidator<CreateShopRequest> shopValidator,
@@ -52,6 +60,8 @@ public class AdminPageController : Controller
         _linkRepo = linkRepo;
         _cache = cache;
         _context = context;
+        _webDb = webDb;
+        _userManager = userManager;
         _scopeFactory = scopeFactory;
         _scraperCancellation = scraperCancellation;
         _shopValidator = shopValidator;
@@ -69,10 +79,15 @@ public class AdminPageController : Controller
         Guid?  filterCategoryId = null,
         Guid?  filterLinkTypeId = null,
         bool?  filterIsActive   = null,
-        string? filterSearch    = null)
+        string? filterSearch    = null,
+        // Components tab params
+        int    compPage            = 1,
+        string? filterCompSearch   = null,
+        Guid?  filterCompCategoryId = null)
     {
         var model = await LoadAdminData(page, pageSize,
-            filterShopId, filterCategoryId, filterLinkTypeId, filterIsActive, filterSearch);
+            filterShopId, filterCategoryId, filterLinkTypeId, filterIsActive, filterSearch,
+            compPage, filterCompSearch, filterCompCategoryId);
         return View(model);
     }
 
@@ -83,11 +98,49 @@ public class AdminPageController : Controller
         Guid?   filterCategoryId = null,
         Guid?   filterLinkTypeId = null,
         bool?   filterIsActive   = null,
-        string? filterSearch     = null)
+        string? filterSearch     = null,
+        int     compPage            = 1,
+        string? filterCompSearch    = null,
+        Guid?   filterCompCategoryId = null)
     {
         var (links, total) = await _linkRepo.GetLinksWebPagedAsync(
             page, pageSize,
             filterShopId, filterCategoryId, filterLinkTypeId, filterIsActive, filterSearch);
+
+        // ── Components (paginated, filterable) ────────────────────────
+        const int compPageSize = 30;
+        var compQuery = _context.Set<Component>()
+            .Include(c => c.Category)
+            .Include(c => c.Shop)
+            .AsQueryable();
+        if (!string.IsNullOrWhiteSpace(filterCompSearch))
+            compQuery = compQuery.Where(c => c.Name.Contains(filterCompSearch));
+        if (filterCompCategoryId.HasValue)
+            compQuery = compQuery.Where(c => c.CategoryId == filterCompCategoryId);
+        var totalComponents = await compQuery.CountAsync();
+        var components = await compQuery
+            .OrderByDescending(c => c.CreatedAt)
+            .Skip((compPage - 1) * compPageSize)
+            .Take(compPageSize)
+            .ToListAsync();
+
+        // ── Users + Roles ─────────────────────────────────────────────
+        var users    = await _webDb.Users.OrderBy(u => u.Email).ToListAsync();
+        var userRows = new List<UserRoleRow>(users.Count);
+        foreach (var u in users)
+        {
+            var roles = await _userManager.GetRolesAsync(u);
+            userRows.Add(new UserRoleRow
+            {
+                Id     = u.Id,
+                Email  = u.Email  ?? "",
+                Nick   = u.Nick   ?? "",
+                Avatar = u.Avatar,
+                Roles  = roles.ToList(),
+                IsActive = u.IsActive
+            });
+        }
+        var allRoles = await _webDb.Roles.Select(r => r.Name!).OrderBy(r => r).ToListAsync();
 
         return new AdminPanelViewModel
         {
@@ -116,7 +169,19 @@ public class AdminPageController : Controller
 
             Settings = await _context.Set<Setting>()
                 .Select(s => new SettingResponseWeb(s.Id, s.Pattern, s.IsActive))
-                .ToListAsync()
+                .ToListAsync(),
+
+            // Components
+            Components      = components,
+            TotalComponents = totalComponents,
+            CompPage        = compPage,
+            CompPageSize    = compPageSize,
+            FilterCompSearch     = filterCompSearch,
+            FilterCompCategoryId = filterCompCategoryId,
+
+            // Users
+            Users    = userRows,
+            AllRoles = allRoles
         };
     }
 
@@ -763,6 +828,142 @@ public class AdminPageController : Controller
         await query.ExecuteDeleteAsync();
         await _cache.RemoveAsync("all_links");
         TempData["SuccessMessage"] = $"Удалено {count} ссылок ({label}).";
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    // ==================== КОМПОНЕНТЫ ====================
+
+    [HttpPost]
+    public async Task<IActionResult> EditComponent(Guid id, string name, decimal? price, string? imageUrl)
+    {
+        try
+        {
+            var comp = await _context.Set<Component>()
+                .Include(c => c.Category).Include(c => c.Shop)
+                .FirstOrDefaultAsync(c => c.Id == id);
+            if (comp == null) { TempData["ErrorMessage"] = "Компонент не найден."; return RedirectToAction(nameof(AdminPanel)); }
+            comp.SetName(name);
+            // Preserve existing specs, only update price + image
+            var existingSpecs = comp.GetSpecs();
+            var newPrice    = price ?? comp.Price;
+            var newImageUrl = imageUrl != null ? (string.IsNullOrWhiteSpace(imageUrl) ? null : imageUrl) : comp.ImageUrl;
+            comp.SetProductData(newPrice, newImageUrl, existingSpecs);
+            await _context.SaveChangesAsync();
+            TempData["SuccessMessage"] = "Компонент обновлён!";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "EditComponent failed");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> DeleteComponent(Guid id)
+    {
+        try
+        {
+            var comp = await _context.Set<Component>().FindAsync(id);
+            if (comp != null) { _context.Set<Component>().Remove(comp); await _context.SaveChangesAsync(); }
+            TempData["SuccessMessage"] = "Компонент удалён!";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "DeleteComponent failed");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> BulkDeleteComponents(List<Guid> componentIds)
+    {
+        if (componentIds == null || componentIds.Count == 0)
+        {
+            TempData["ErrorMessage"] = "Не выбрано ни одного компонента.";
+            return RedirectToAction(nameof(AdminPanel));
+        }
+        var count = await _context.Set<Component>()
+            .Where(c => componentIds.Contains(c.Id))
+            .ExecuteDeleteAsync();
+        TempData["SuccessMessage"] = $"Удалено {count} компонентов.";
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public IActionResult ScrapeSelectedSpecs(List<Guid> componentIds)
+    {
+        // Runs a full spec scrape (ScrapeSpecsAsync handles deduplication)
+        if (_scraperCancellation.IsScraping)
+        {
+            TempData["ErrorMessage"] = "Парсинг уже запущен. Дождитесь завершения или остановите.";
+            return RedirectToAction(nameof(AdminPanel));
+        }
+        _scraperCancellation.Start();
+        _ = RunInBackground(async (scraper, ct) => await scraper.ScrapeSpecsAsync(ct));
+        TempData["SuccessMessage"] = "Скрапинг характеристик запущен в фоне.";
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    // ==================== ПОЛЬЗОВАТЕЛИ ====================
+
+    [HttpPost]
+    public async Task<IActionResult> AdminSetRole(Guid userId, string role, bool assign)
+    {
+        try
+        {
+            var user = await _userManager.FindByIdAsync(userId.ToString());
+            if (user == null) { TempData["ErrorMessage"] = "Пользователь не найден."; return RedirectToAction(nameof(AdminPanel)); }
+            if (assign)
+                await _userManager.AddToRoleAsync(user, role);
+            else
+                await _userManager.RemoveFromRoleAsync(user, role);
+            TempData["SuccessMessage"] = assign ? $"Роль {role} назначена." : $"Роль {role} снята.";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "AdminSetRole failed");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> AdminToggleActive(Guid userId)
+    {
+        try
+        {
+            var user = await _userManager.FindByIdAsync(userId.ToString());
+            if (user == null) { TempData["ErrorMessage"] = "Пользователь не найден."; return RedirectToAction(nameof(AdminPanel)); }
+            user.IsActive = !user.IsActive;
+            user.UpdatedAt = DateTime.UtcNow;
+            await _userManager.UpdateAsync(user);
+            TempData["SuccessMessage"] = user.IsActive ? "Пользователь разблокирован." : "Пользователь заблокирован.";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "AdminToggleActive failed");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> AdminDeleteUser(Guid userId)
+    {
+        try
+        {
+            var user = await _userManager.FindByIdAsync(userId.ToString());
+            if (user == null) { TempData["ErrorMessage"] = "Пользователь не найден."; return RedirectToAction(nameof(AdminPanel)); }
+            await _userManager.DeleteAsync(user);
+            TempData["SuccessMessage"] = "Пользователь удалён.";
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "AdminDeleteUser failed");
+            TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
+        }
         return RedirectToAction(nameof(AdminPanel));
     }
 

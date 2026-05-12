@@ -250,6 +250,11 @@ using (var scope = app.Services.CreateScope())
 
     var webDb = scope.ServiceProvider.GetRequiredService<WebDbContext>();
 
+    // ── AccentColor column for users ─────────────────────────────────
+    await webDb.Database.ExecuteSqlRawAsync("""
+        ALTER TABLE "AspNetUsers" ADD COLUMN IF NOT EXISTS "AccentColor" text NULL;
+    """);
+
     // ── Builds / Messenger / Games tables ───────────────────────────
     await webDb.Database.ExecuteSqlRawAsync("""
         CREATE TABLE IF NOT EXISTS "PublishedBuilds" (

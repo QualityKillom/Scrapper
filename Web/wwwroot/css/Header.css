@@ -164,6 +164,91 @@
 .account-dropdown li a i { width: 1rem; color: var(--accent); }
 .account-dropdown hr { border: none; border-top: 1px solid var(--border-subtle); margin: 0.3rem 0; }
 
+/* Separator line between sections */
+.account-dropdown__sep { border-top: 1px solid var(--border-subtle); margin: 0.3rem 0; padding: 0 !important; }
+
+/* Buttons inside dropdown (same look as <a> links) */
+.account-dropdown__btn {
+  display: flex; align-items: center; gap: 0.75rem;
+  width: 100%; padding: 0.7rem 1.25rem;
+  background: none; border: none; cursor: pointer;
+  color: var(--text-secondary); font-size: 0.9rem;
+  text-align: left; transition: var(--transition-fast);
+}
+.account-dropdown__btn:hover { background: var(--bg-glass); color: var(--text-primary); }
+.account-dropdown__btn i { width: 1rem; color: var(--accent); flex-shrink: 0; }
+
+/* Danger variant (Выйти) */
+.account-dropdown__btn--danger { color: #e05555; }
+.account-dropdown__btn--danger i { color: #e05555; }
+.account-dropdown__btn--danger:hover { background: rgba(224,85,85,0.1); color: #ff6b6b; }
+
+/* Accent colour preview dot next to "Тема и цвет" */
+.account-dropdown__color-indicator {
+  display: inline-block; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--accent);
+  margin-left: auto; flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.3);
+}
+
+/* ── THEME CUSTOMIZER PANEL ─────────────────────────────── */
+.theme-customizer {
+  position: fixed; top: calc(var(--header-h) + 8px); right: 1.5rem;
+  width: 240px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 0;
+  z-index: 1100;
+  opacity: 0; transform: translateY(-8px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.theme-customizer.open {
+  opacity: 1; transform: translateY(0) scale(1); pointer-events: all;
+}
+.theme-customizer__header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.85rem; font-weight: 600; color: var(--text-primary);
+}
+.theme-customizer__close {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-secondary); font-size: 0.85rem;
+  padding: 0.2rem 0.4rem; border-radius: 4px;
+  transition: var(--transition-fast);
+}
+.theme-customizer__close:hover { color: var(--text-primary); background: var(--bg-glass); }
+.theme-customizer__section { padding: 0.85rem 1rem; }
+.theme-customizer__section + .theme-customizer__section { border-top: 1px solid var(--border-subtle); }
+.theme-customizer__label {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--text-muted); margin-bottom: 0.6rem;
+}
+.theme-customizer__modes { display: flex; gap: 0.5rem; }
+.theme-mode-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+  padding: 0.5rem 0; font-size: 0.82rem;
+  background: var(--bg-glass); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); color: var(--text-secondary);
+  cursor: pointer; transition: var(--transition-fast);
+}
+.theme-mode-btn:hover,
+.theme-mode-btn.active {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+.theme-customizer__colors { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+.accent-swatch {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid transparent; cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.accent-swatch:hover { transform: scale(1.15); }
+.accent-swatch.active { border-color: #fff; transform: scale(1.15); }
+
 /* THEME TOGGLE */
 .theme-toggle {
   width: 38px; height: 38px;

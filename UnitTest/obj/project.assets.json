@@ -5508,26 +5508,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\QualityKillom\\.nuget\\packages\\": {}
+    "C:\\Users\\User\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\UnitTest\\UnitTest.csproj",
+      "projectUniqueName": "C:\\Users\\User\\RiderProjects\\Scrapper\\UnitTest\\UnitTest.csproj",
       "projectName": "UnitTest",
-      "projectPath": "c:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\UnitTest\\UnitTest.csproj",
-      "packagesPath": "C:\\Users\\QualityKillom\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\QualityKillom\\RiderProjects\\Scrapper\\.claude\\worktrees\\hungry-liskov\\UnitTest\\obj\\",
+      "projectPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\UnitTest\\UnitTest.csproj",
+      "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\User\\RiderProjects\\Scrapper\\UnitTest\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\QualityKillom\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -5584,7 +5582,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.404/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.419/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

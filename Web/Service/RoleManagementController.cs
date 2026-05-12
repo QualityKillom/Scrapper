@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Web.Identity.Entities;
+using Web.Models;
 
 namespace Web.Service;
 
@@ -129,12 +130,3 @@ public class RoleManagementController : Controller
     }
 }
 
-public class UserRoleRow
-{
-    public Guid Id { get; set; }
-    public string Email { get; set; } = "";
-    public string Nick  { get; set; } = "";
-    public string? Avatar { get; set; }
-    public List<string> Roles { get; set; } = new();
-    public bool IsActive { get; set; }
-}
