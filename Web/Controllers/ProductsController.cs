@@ -61,6 +61,57 @@ public class ProductsController : Controller
         });
     }
 
+    // GET /Products/ByCategory?tab=cpu  (AJAX — builder)
+    public async Task<IActionResult> ByCategory(string tab)
+    {
+        if (string.IsNullOrWhiteSpace(tab)) return Json(Array.Empty<object>());
+
+        // Map builder tab key → possible category name keywords (case-insensitive contains)
+        var keywords = tab.ToLowerInvariant() switch
+        {
+            "cpu"         => new[] { "cpu", "процессор", "processor" },
+            "gpu"         => new[] { "gpu", "видеокарт", "video", "graphics" },
+            "ram"         => new[] { "ram", "оператив", "память", "memory" },
+            "motherboard" => new[] { "motherboard", "материнск", "mainboard" },
+            "storage"     => new[] { "ssd", "hdd", "накопитель", "storage", "диск" },
+            "psu"         => new[] { "psu", "блок питания", "power supply", "блок" },
+            "cooling"     => new[] { "cooling", "охлаждение", "кулер", "cooler" },
+            "case"        => new[] { "case", "корпус", "chassis" },
+            _             => new[] { tab }
+        };
+
+        // Find matching categories
+        var allCategories = await _db.Set<Domain.Entities.ForLink.Category>()
+            .Where(c => c.IsActive).ToListAsync();
+
+        var matchedIds = allCategories
+            .Where(c => keywords.Any(kw =>
+                c.Name.Contains(kw, StringComparison.OrdinalIgnoreCase)))
+            .Select(c => c.Id)
+            .ToList();
+
+        if (matchedIds.Count == 0) return Json(Array.Empty<object>());
+
+        var components = await _db.Components
+            .Include(c => c.Shop)
+            .Include(c => c.Category)
+            .Where(c => c.IsActive && matchedIds.Contains(c.CategoryId))
+            .OrderByDescending(c => c.CreatedAt)
+            .Select(c => new
+            {
+                id       = c.Id,
+                name     = c.Name,
+                price    = c.Price,
+                imageUrl = c.ImageUrl,
+                shop     = c.Shop != null ? c.Shop.Name : null,
+                category = c.Category != null ? c.Category.Name : null,
+                url      = c.Url,
+            })
+            .ToListAsync();
+
+        return Json(components);
+    }
+
     // GET /Products/Search?q=...  (AJAX)
     public async Task<IActionResult> Search(string q)
     {
