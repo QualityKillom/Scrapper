@@ -238,6 +238,122 @@ public class ScraperService : IScraperService
     }
 
     // ──────────────────────────────────────────────────────────────
+    //  Filtered scraping (by shop / category / limit)
+    // ──────────────────────────────────────────────────────────────
+
+    public async Task<ScraperResult> ScrapeFilteredAsync(List<Guid> shopIds, List<Guid> categoryIds, CancellationToken ct = default)
+    {
+        var query = _context.Links
+            .Include(l => l.Category).ThenInclude(c => c.Setting)
+            .Include(l => l.Shop)
+            .Include(l => l.LinkType)
+            .Where(l => l.IsActive);
+
+        var categoryPageType = await _context.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "CategoryPage", ct);
+        if (categoryPageType is not null)
+            query = query.Where(l => l.LinkTypeId == categoryPageType.Id);
+
+        if (shopIds.Count > 0)
+            query = query.Where(l => shopIds.Contains(l.ShopId));
+
+        if (categoryIds.Count > 0)
+            query = query.Where(l => categoryIds.Contains(l.CategoryId));
+
+        var links = await query.ToListAsync(ct);
+
+        int totalUrls = 0, totalSaved = 0, totalSkipped = 0;
+        var allErrors = new List<string>();
+
+        foreach (var link in links)
+        {
+            if (ct.IsCancellationRequested) break;
+            var result = await ScrapeLink(link, ct);
+            totalUrls    += result.ProductUrlsFound;
+            totalSaved   += result.ProductsScraped;
+            totalSkipped += result.Skipped;
+            allErrors.AddRange(result.Errors);
+        }
+
+        return new ScraperResult(totalUrls, totalSaved, totalSkipped, allErrors);
+    }
+
+    public async Task<ScraperResult> ScrapeSpecsFilteredAsync(List<Guid> shopIds, List<Guid> categoryIds, CancellationToken ct = default)
+    {
+        var productLinkType = await _context.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "ProductPage", ct);
+
+        if (productLinkType is null)
+            return new ScraperResult(0, 0, 0, ["ProductPage LinkType not found. Run category scrape first."]);
+
+        var query = _context.Set<Link>()
+            .Include(l => l.Category).ThenInclude(c => c!.Setting)
+            .Include(l => l.Shop)
+            .Where(l => l.LinkTypeId == productLinkType.Id && l.IsActive);
+
+        if (shopIds.Count > 0)
+            query = query.Where(l => shopIds.Contains(l.ShopId));
+
+        if (categoryIds.Count > 0)
+            query = query.Where(l => categoryIds.Contains(l.CategoryId));
+
+        var productLinks = await query.ToListAsync(ct);
+
+        _logger.LogInformation("ScrapeSpecsFiltered: {Count} links (shops={Shops}, cats={Cats})",
+            productLinks.Count, string.Join(",", shopIds), string.Join(",", categoryIds));
+
+        int saved = 0, skipped = 0;
+        var errors = new List<string>();
+
+        foreach (var link in productLinks)
+        {
+            if (ct.IsCancellationRequested) break;
+            if (string.IsNullOrWhiteSpace(link.Url)) { skipped++; continue; }
+
+            try
+            {
+                var existing = await _context.Set<Component>()
+                    .FirstOrDefaultAsync(c => c.Url == link.Url, ct);
+
+                var html     = await FetchHtml(link.Url, ct);
+                var document = await ParseHtml(html);
+
+                var name     = ExtractProductName(document);
+                var price    = ExtractPrice(document);
+                var imageUrl = ExtractImageUrl(document, new Uri(link.Url));
+                var specs    = ExtractSpecs(document);
+
+                if (string.IsNullOrWhiteSpace(name)) { skipped++; continue; }
+
+                if (existing is not null)
+                {
+                    existing.SetName(name);
+                    existing.SetProductData(price, imageUrl, specs);
+                }
+                else
+                {
+                    var component = new Component(link.ShopId, link.CategoryId, productLinkType.Id, name, link.Url);
+                    component.SetProductData(price, imageUrl, specs);
+                    component.Activate();
+                    _context.Set<Component>().Add(component);
+                    saved++;
+                }
+
+                await _context.SaveChangesAsync(ct);
+            }
+            catch (Exception ex)
+            {
+                errors.Add($"[{link.Url}]: {ex.Message}");
+                _logger.LogWarning(ex, "Failed to scrape specs from {Url}", link.Url);
+            }
+
+            await Task.Delay(300, ct);
+        }
+
+        return new ScraperResult(productLinks.Count, saved, skipped, errors);
+    }
+
+    // ──────────────────────────────────────────────────────────────
     //  Spec extraction helpers
     // ──────────────────────────────────────────────────────────────
 

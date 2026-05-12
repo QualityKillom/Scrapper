@@ -38,20 +38,11 @@
                 <i class="fas fa-database"></i> Загрузить данные
             </button>
         </form>
-        <form asp-action="ScrapeAll" method="post" style="display:inline;">
-            <button type="submit" class="btn-admin btn-admin--scrape-all"
-                    onclick="return confirm('Запустить скрапинг всех активных ссылок?')"
-                    @(ScraperCancellation.IsScraping ? "disabled" : "")>
-                <i class="fas fa-spider"></i> Scrape All
-            </button>
-        </form>
-        <form asp-action="ScrapeSpecs" method="post" style="display:inline;">
-            <button type="submit" class="btn-admin btn-admin--specs"
-                    onclick="return confirm('Скрапить характеристики со всех ProductPage ссылок?')"
-                    @(ScraperCancellation.IsScraping ? "disabled" : "")>
-                <i class="fas fa-list-ul"></i> Scrape Specs
-            </button>
-        </form>
+        <button type="button" class="btn-admin btn-admin--scrape-all"
+                onclick="document.getElementById('scrapeModal').style.display='flex'"
+                @(ScraperCancellation.IsScraping ? "disabled" : "")>
+            <i class="fas fa-spider"></i> Скрапинг
+        </button>
         @if (ScraperCancellation.IsScraping)
         {
             <form asp-action="StopScraping" method="post" style="display:inline;">
@@ -398,6 +389,99 @@
     }
 </div>
 
+<!-- ═══════════ МОДАЛКА СКРАПИНГА ═══════════ -->
+<div id="scrapeModal" style="display:none; position:fixed; inset:0; z-index:9300;
+     background:rgba(0,0,0,.72); backdrop-filter:blur(8px);
+     align-items:center; justify-content:center; padding:1rem;">
+
+    <div style="background:var(--bg-card); border:1px solid var(--border);
+                border-radius:var(--radius-xl); padding:2rem; width:100%; max-width:620px;
+                max-height:90vh; overflow-y:auto; box-shadow:0 30px 80px rgba(0,0,0,.5);">
+
+        <!-- Заголовок -->
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem;">
+            <h3 style="margin:0; font-family:'Unbounded',sans-serif; font-size:1.1rem; color:var(--text-primary);">
+                <i class="fas fa-spider" style="color:var(--accent);"></i> Настройка скрапинга
+            </h3>
+            <button type="button" id="scrapeModalClose"
+                    style="background:none; border:none; color:var(--text-secondary); font-size:1.2rem; cursor:pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form asp-action="ScrapeFiltered" method="post" id="scrapeForm">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="mode" id="scrapeModeInput" value="links" />
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:1.5rem;">
+
+                <!-- Магазины -->
+                <div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:.5rem;">
+                        <span style="font-size:.8rem; font-weight:700; color:var(--text-secondary);
+                                     text-transform:uppercase; letter-spacing:.06em;">
+                            <i class="fas fa-store" style="color:var(--accent);"></i> Магазины
+                        </span>
+                        <button type="button" class="scrape-sel-all" data-group="shop"
+                                style="font-size:.7rem; color:var(--accent); background:none; border:none;
+                                       cursor:pointer; padding:0; text-decoration:underline;">все</button>
+                    </div>
+                    <div class="scrape-check-list" id="scrapeShopList">
+                        @foreach (var shop in Model.Shops.OrderBy(s => s.Name))
+                        {
+                            <label class="scrape-check-row">
+                                <input type="checkbox" name="shopIds" value="@shop.Id" class="scrape-cb shop-cb" />
+                                <span>@shop.Name</span>
+                            </label>
+                        }
+                    </div>
+                </div>
+
+                <!-- Категории -->
+                <div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:.5rem;">
+                        <span style="font-size:.8rem; font-weight:700; color:var(--text-secondary);
+                                     text-transform:uppercase; letter-spacing:.06em;">
+                            <i class="fas fa-tag" style="color:var(--accent);"></i> Категории
+                        </span>
+                        <button type="button" class="scrape-sel-all" data-group="category"
+                                style="font-size:.7rem; color:var(--accent); background:none; border:none;
+                                       cursor:pointer; padding:0; text-decoration:underline;">все</button>
+                    </div>
+                    <div class="scrape-check-list" id="scrapeCatList">
+                        @foreach (var cat in Model.Categories.OrderBy(c => c.Name))
+                        {
+                            <label class="scrape-check-row">
+                                <input type="checkbox" name="categoryIds" value="@cat.Id" class="scrape-cb cat-cb" />
+                                <span>@cat.Name</span>
+                            </label>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Подсказка -->
+            <div style="font-size:.75rem; color:var(--text-muted); margin-bottom:1.25rem; padding:.6rem .9rem;
+                        background:var(--bg-glass); border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+                <i class="fas fa-info-circle" style="color:var(--accent);"></i>
+                Если ничего не выбрано — скрапится <strong>всё</strong>. Можно выбрать несколько магазинов и категорий одновременно.
+            </div>
+
+            <!-- Кнопки запуска -->
+            <div style="display:flex; gap:.6rem;">
+                <button type="button" class="btn-admin btn-admin--scrape-all" style="flex:1; justify-content:center;"
+                        onclick="document.getElementById('scrapeModeInput').value='links'; document.getElementById('scrapeForm').submit();">
+                    <i class="fas fa-spider"></i> Скрапинг ссылок
+                </button>
+                <button type="button" class="btn-admin btn-admin--specs" style="flex:1; justify-content:center;"
+                        onclick="document.getElementById('scrapeModeInput').value='specs'; document.getElementById('scrapeForm').submit();">
+                    <i class="fas fa-list-ul"></i> Скрапинг характеристик
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
     // ── Add form toggle ──────────────────────────────
     function toggleAddForm() {
@@ -478,4 +562,24 @@
         document.getElementById('bulkActionInput').value = action;
         document.getElementById('bulkForm').submit();
     }
+
+    // ── Scrape modal ─────────────────────────────────────────────
+    const scrapeModal = document.getElementById('scrapeModal');
+    document.getElementById('scrapeModalClose')?.addEventListener('click', () => {
+        scrapeModal.style.display = 'none';
+    });
+    scrapeModal?.addEventListener('click', function (e) {
+        if (e.target === scrapeModal) scrapeModal.style.display = 'none';
+    });
+
+    // "все" — переключатель выбрать/снять все чекбоксы группы
+    document.querySelectorAll('.scrape-sel-all').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const group = btn.dataset.group;
+            const cbs   = document.querySelectorAll(`.${group}-cb`);
+            const anyUnchecked = [...cbs].some(c => !c.checked);
+            cbs.forEach(c => c.checked = anyUnchecked);
+            btn.textContent = anyUnchecked ? 'снять' : 'все';
+        });
+    });
 </script>

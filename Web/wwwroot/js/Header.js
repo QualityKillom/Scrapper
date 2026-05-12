@@ -55,19 +55,15 @@
     s.setProperty('--shadow-glow',     '0 0 30px rgba(' + rgb + ',0.25)');
     localStorage.setItem(ACCENT_KEY, hex);
 
-    // dot in dropdown
     var dot = document.getElementById('currentAccentPreview');
     if (dot) { dot.style.background = hex; dot.style.boxShadow = '0 0 0 2px rgba(' + rgb + ',0.35)'; }
 
-    // hex label in customizer
     var hexEl = document.getElementById('tcColorHex');
     if (hexEl) hexEl.textContent = hex;
 
-    // color picker value
     var picker = document.getElementById('tcColorPicker');
     if (picker) picker.value = hex;
 
-    // active preset swatch
     document.querySelectorAll('.tc-preset').forEach(function (sw) {
       sw.classList.toggle('is-active', sw.dataset.color === hex);
     });
@@ -111,8 +107,8 @@
   var logoutOpenBtn    = document.getElementById('openLogoutConfirm');
   var logoutConfirmBtn = document.getElementById('logoutConfirm');
   var logoutCancelBtn  = document.getElementById('logoutCancel');
-  var lgX = logoutModal ? logoutModal.querySelector('.lg-modal__x') : null;
-  var lgBackdrop = logoutModal ? logoutModal.querySelector('.lg-modal__backdrop') : null;
+  var lgX              = logoutModal ? logoutModal.querySelector('.lg-modal__x') : null;
+  var lgBackdrop       = logoutModal ? logoutModal.querySelector('.lg-modal__backdrop') : null;
 
   function openLogoutModal() {
     if (logoutModal) logoutModal.classList.add('is-open');
@@ -130,7 +126,6 @@
   if (logoutConfirmBtn) {
     logoutConfirmBtn.addEventListener('click', function () {
       logoutConfirmBtn.classList.add('is-leaving');
-      // Сбрасываем цвет на дефолт при выходе
       localStorage.setItem(ACCENT_KEY, DEFAULT_ACCENT);
       localStorage.setItem(THEME_KEY, 'dark');
       setTimeout(function () {
@@ -162,22 +157,18 @@
   if (tcX)        tcX.addEventListener('click', closeCustomizer);
   if (tcBackdrop) tcBackdrop.addEventListener('click', closeCustomizer);
 
-  // Переключение тёмная/светлая
   document.querySelectorAll('.tc-theme-opt').forEach(function (btn) {
     btn.addEventListener('click', function () { applyTheme(btn.dataset.theme); });
   });
 
-  // Пресеты цветов
   document.querySelectorAll('.tc-preset').forEach(function (sw) {
     sw.addEventListener('click', function () { applyAccent(sw.dataset.color); });
   });
 
-  // Кастомный color picker — применяем сразу при выборе
   if (tcPicker) {
     tcPicker.addEventListener('input', function () { applyAccent(tcPicker.value); });
   }
 
-  // Кнопка «Готово» — сохраняем на сервер (если авторизован) и закрываем
   if (tcSaveBtn) {
     tcSaveBtn.addEventListener('click', function () {
       var hex = localStorage.getItem(ACCENT_KEY) || DEFAULT_ACCENT;
@@ -188,12 +179,11 @@
           'RequestVerificationToken': getToken()
         },
         body: JSON.stringify({ color: hex })
-      }).catch(function () { /* не авторизован — молча игнорируем */ });
+      }).catch(function () {});
       closeCustomizer();
     });
   }
 
-  // Кнопка «Сбросить»
   if (tcResetBtn) {
     tcResetBtn.addEventListener('click', function () {
       applyAccent(DEFAULT_ACCENT);
@@ -260,143 +250,5 @@
       link.classList.add('active');
     }
   });
-
-  // === LOGOUT MODAL ===
-  const logoutModal    = document.getElementById('logoutModal');
-  const openLogout     = document.getElementById('openLogoutConfirm');
-  const logoutCancel   = document.getElementById('logoutCancel');
-  const logoutConfirmBtn = document.getElementById('logoutConfirm');
-  const logoutForm     = document.getElementById('logout-form');
-  const lgModalX       = logoutModal ? logoutModal.querySelector('.lg-modal__x') : null;
-  const lgBackdrop     = logoutModal ? logoutModal.querySelector('.lg-modal__backdrop') : null;
-
-  function openLogoutModal() {
-    if (logoutModal) logoutModal.classList.add('is-open');
-  }
-  function closeLogoutModal() {
-    if (logoutModal) logoutModal.classList.remove('is-open');
-  }
-
-  if (openLogout)       openLogout.addEventListener('click', openLogoutModal);
-  if (logoutCancel)     logoutCancel.addEventListener('click', closeLogoutModal);
-  if (lgModalX)         lgModalX.addEventListener('click', closeLogoutModal);
-  if (lgBackdrop)       lgBackdrop.addEventListener('click', closeLogoutModal);
-  if (logoutConfirmBtn) {
-    logoutConfirmBtn.addEventListener('click', () => {
-      logoutConfirmBtn.classList.add('is-leaving');
-      setTimeout(() => {
-        if (logoutForm) logoutForm.submit();
-      }, 600);
-    });
-  }
-
-  // === THEME CUSTOMIZER ===
-  const ACCENT_KEY     = 'qg-accent';
-  const DEFAULT_ACCENT = '#00f5a0';
-
-  const tcModal        = document.getElementById('themeCustomizer');
-  const openTcBtn      = document.getElementById('openThemeCustomizer');
-  const tcX            = tcModal ? tcModal.querySelector('.tc-modal__x') : null;
-  const tcBackdrop     = tcModal ? tcModal.querySelector('.tc-modal__backdrop') : null;
-  const tcSave         = document.getElementById('tcSave');
-  const tcReset        = document.getElementById('tcReset');
-  const tcColorPicker  = document.getElementById('tcColorPicker');
-  const tcColorHex     = document.getElementById('tcColorHex');
-  const tcColorPreview = document.getElementById('tcColorPreview');
-  const accentPreview  = document.getElementById('currentAccentPreview');
-
-  function openTcModal() {
-    if (!tcModal) return;
-    // Sync current state into modal
-    const currentTheme = document.documentElement.dataset.theme || 'dark';
-    tcModal.querySelectorAll('.tc-theme-opt').forEach(btn => {
-      btn.classList.toggle('is-active', btn.dataset.theme === currentTheme);
-    });
-    const currentAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || DEFAULT_ACCENT;
-    if (tcColorPicker)  tcColorPicker.value  = currentAccent;
-    if (tcColorHex)     tcColorHex.textContent = currentAccent;
-    if (tcColorPreview) tcColorPreview.style.background = currentAccent;
-    tcModal.classList.add('is-open');
-  }
-
-  function closeTcModal() {
-    if (tcModal) tcModal.classList.remove('is-open');
-  }
-
-  function hexToRgb(hex) {
-    const r = parseInt(hex.slice(1,3),16);
-    const g = parseInt(hex.slice(3,5),16);
-    const b = parseInt(hex.slice(5,7),16);
-    return r+','+g+','+b;
-  }
-
-  function shade(hex, pct) {
-    const n = parseInt(hex.slice(1),16);
-    const amt = Math.round(2.55 * pct);
-    const r = Math.min(255, Math.max(0, (n>>16)+amt));
-    const g = Math.min(255, Math.max(0, ((n>>8)&0xff)+amt));
-    const b = Math.min(255, Math.max(0, (n&0xff)+amt));
-    return '#'+(r<16?'0':'')+r.toString(16)+(g<16?'0':'')+g.toString(16)+(b<16?'0':'')+b.toString(16);
-  }
-
-  function applyAccent(hex) {
-    const s = document.documentElement.style;
-    s.setProperty('--accent', hex);
-    s.setProperty('--accent-rgb', hexToRgb(hex));
-    s.setProperty('--accent-gradient', 'linear-gradient(135deg,'+hex+','+shade(hex,-10)+')');
-    s.setProperty('--accent-hover', shade(hex,-12));
-    if (accentPreview) accentPreview.style.background = hex;
-    if (tcColorPicker)  tcColorPicker.value = hex;
-    if (tcColorHex)     tcColorHex.textContent = hex;
-    if (tcColorPreview) tcColorPreview.style.background = hex;
-  }
-
-  // Init accent from localStorage
-  const savedAccent = localStorage.getItem(ACCENT_KEY);
-  if (savedAccent) applyAccent(savedAccent);
-  if (accentPreview) accentPreview.style.background = savedAccent || DEFAULT_ACCENT;
-
-  if (openTcBtn)  openTcBtn.addEventListener('click', openTcModal);
-  if (tcX)        tcX.addEventListener('click', closeTcModal);
-  if (tcBackdrop) tcBackdrop.addEventListener('click', closeTcModal);
-
-  // Theme buttons inside modal
-  if (tcModal) {
-    tcModal.querySelectorAll('.tc-theme-opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        tcModal.querySelectorAll('.tc-theme-opt').forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        applyTheme(btn.dataset.theme);
-      });
-    });
-
-    // Color presets
-    tcModal.querySelectorAll('.tc-preset').forEach(btn => {
-      btn.addEventListener('click', () => applyAccent(btn.dataset.color));
-    });
-  }
-
-  // Custom color picker
-  if (tcColorPicker) {
-    tcColorPicker.addEventListener('input', () => applyAccent(tcColorPicker.value));
-  }
-
-  // Save
-  if (tcSave) {
-    tcSave.addEventListener('click', () => {
-      const hex = tcColorPicker ? tcColorPicker.value : DEFAULT_ACCENT;
-      localStorage.setItem(ACCENT_KEY, hex);
-      closeTcModal();
-    });
-  }
-
-  // Reset
-  if (tcReset) {
-    tcReset.addEventListener('click', () => {
-      applyTheme('dark');
-      applyAccent(DEFAULT_ACCENT);
-      localStorage.removeItem(ACCENT_KEY);
-    });
-  }
 
 })();

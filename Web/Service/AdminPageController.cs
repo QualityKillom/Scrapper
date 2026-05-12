@@ -753,6 +753,33 @@ public class AdminPageController : Controller
     }
 
     [HttpPost]
+    public IActionResult ScrapeFiltered([FromForm] List<Guid> shopIds, [FromForm] List<Guid> categoryIds, string mode = "links")
+    {
+        if (_scraperCancellation.IsScraping)
+        {
+            TempData["ErrorMessage"] = "Парсинг уже запущен. Дождитесь завершения или остановите.";
+            return RedirectToAction(nameof(AdminPanel));
+        }
+
+        _scraperCancellation.Start();
+
+        if (mode == "specs")
+        {
+            _ = RunInBackground(async (scraper, ct) =>
+                await scraper.ScrapeSpecsFilteredAsync(shopIds, categoryIds, ct));
+            TempData["SuccessMessage"] = "Скрапинг характеристик запущен в фоне.";
+        }
+        else
+        {
+            _ = RunInBackground(async (scraper, ct) =>
+                await scraper.ScrapeFilteredAsync(shopIds, categoryIds, ct));
+            TempData["SuccessMessage"] = "Скрапинг ссылок запущен в фоне.";
+        }
+
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    [HttpPost]
     public IActionResult StopScraping()
     {
         _scraperCancellation.Stop();
