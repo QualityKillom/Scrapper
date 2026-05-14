@@ -11,13 +11,18 @@ namespace Infrastructure_Scrapper.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<string>(
-                name: "ImagesJson",
-                table: "Component",
-                type: "text",
-                nullable: false,
-                defaultValue: "");
+            // Add ImagesJson column only — other tables already exist in the DB
+            // but were not recorded in __EFMigrationsHistory (applied outside EF).
+            migrationBuilder.Sql(@"
+                ALTER TABLE ""Component""
+                ADD COLUMN IF NOT EXISTS ""ImagesJson"" text NOT NULL DEFAULT '[]';
+            ");
 
+            // The tables below already exist — skipped intentionally.
+            // Original EF-generated CreateTable calls removed to prevent 42P07 errors.
+            return;
+
+#pragma warning disable CS0162
             migrationBuilder.CreateTable(
                 name: "ForumCategories",
                 columns: table => new
@@ -325,41 +330,12 @@ namespace Infrastructure_Scrapper.Migrations
                 name: "IX_ThreadTags_TagId",
                 table: "ThreadTags",
                 column: "TagId");
+#pragma warning restore CS0162
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "ListingComponents");
-
-            migrationBuilder.DropTable(
-                name: "PostLikes");
-
-            migrationBuilder.DropTable(
-                name: "SupportMessage");
-
-            migrationBuilder.DropTable(
-                name: "ThreadTags");
-
-            migrationBuilder.DropTable(
-                name: "PcListings");
-
-            migrationBuilder.DropTable(
-                name: "Posts");
-
-            migrationBuilder.DropTable(
-                name: "SupportTicket");
-
-            migrationBuilder.DropTable(
-                name: "Tags");
-
-            migrationBuilder.DropTable(
-                name: "Threads");
-
-            migrationBuilder.DropTable(
-                name: "ForumCategories");
-
             migrationBuilder.DropColumn(
                 name: "ImagesJson",
                 table: "Component");
