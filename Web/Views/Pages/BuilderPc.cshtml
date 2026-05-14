@@ -432,18 +432,25 @@
 
     // ── Grid click ────────────────────────────────────────────────
     document.getElementById('catalog-grid').addEventListener('click', function (e) {
-        const addBtn = e.target.closest('.item-add-btn');
-        const card   = e.target.closest('.catalog-item');
-        if (!addBtn || !card) return;
+        // Не реагируем на клик по кнопке "подробнее"
+        if (e.target.closest('.item-detail-btn')) return;
+
+        const card = e.target.closest('.catalog-item');
+        if (!card) return;
 
         const type = card.dataset.type;
-        const item = currentItems.find(c => c.id === card.dataset.id);
-        if (!item) return;
+
+        // Ищем объект в currentItems; если не нашли — строим из data-атрибутов
+        let item = currentItems.find(c => String(c.id) === String(card.dataset.id));
+        if (!item) {
+            if (!card.dataset.id || !card.dataset.name) return;
+            item = { id: card.dataset.id, name: card.dataset.name, price: parseFloat(card.dataset.price) || 0 };
+        }
 
         document.querySelectorAll('.catalog-item[data-type="' + type + '"]')
             .forEach(el => el.classList.remove('selected'));
 
-        if (build[type] && build[type].id === item.id) { clearSlot(type); return; }
+        if (build[type] && String(build[type].id) === String(item.id)) { clearSlot(type); return; }
 
         card.classList.add('selected');
         fillSlot(type, item);

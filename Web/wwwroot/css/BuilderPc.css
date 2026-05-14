@@ -723,6 +723,14 @@
   font-weight: 600;
 }
 
+/* ===== ITEM ACTIONS ===== */
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
 /* ===== ITEM FOOTER ===== */
 .item-footer {
   display: flex;
