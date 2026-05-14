@@ -186,13 +186,15 @@ public class ScraperService : IScraperService
                 var existing = await _context.Set<Component>()
                     .FirstOrDefaultAsync(c => c.Url == link.Url, ct);
 
+                var pageUri  = new Uri(link.Url);
                 var html     = await FetchHtml(link.Url, ct);
                 var document = await ParseHtml(html);
 
                 var name     = ExtractProductName(document);
-                var price    = ExtractPrice(document);
-                var imageUrl = ExtractImageUrl(document, new Uri(link.Url));
-                var specs    = ExtractSpecs(document);
+                var price    = ExtractPrice(document, pageUri);
+                var images   = ExtractImages(document, pageUri);
+                var imageUrl = images.Count > 0 ? images[0] : ExtractImageUrl(document, pageUri);
+                var specs    = ExtractSpecs(document, pageUri);
 
                 if (string.IsNullOrWhiteSpace(name))
                 {
@@ -204,7 +206,7 @@ public class ScraperService : IScraperService
                 if (existing is not null)
                 {
                     existing.SetName(name);
-                    existing.SetProductData(price, imageUrl, specs);
+                    existing.SetProductData(price, imageUrl, specs, images);
                     _logger.LogInformation("Updated component: {Name}", name);
                 }
                 else
@@ -215,7 +217,7 @@ public class ScraperService : IScraperService
                         productLinkType.Id,
                         name,
                         link.Url);
-                    component.SetProductData(price, imageUrl, specs);
+                    component.SetProductData(price, imageUrl, specs, images);
                     component.Activate();
                     _context.Set<Component>().Add(component);
                     _logger.LogInformation("Created component: {Name}", name);
@@ -315,25 +317,27 @@ public class ScraperService : IScraperService
                 var existing = await _context.Set<Component>()
                     .FirstOrDefaultAsync(c => c.Url == link.Url, ct);
 
+                var pageUri  = new Uri(link.Url);
                 var html     = await FetchHtml(link.Url, ct);
                 var document = await ParseHtml(html);
 
                 var name     = ExtractProductName(document);
-                var price    = ExtractPrice(document);
-                var imageUrl = ExtractImageUrl(document, new Uri(link.Url));
-                var specs    = ExtractSpecs(document);
+                var price    = ExtractPrice(document, pageUri);
+                var images   = ExtractImages(document, pageUri);
+                var imageUrl = images.Count > 0 ? images[0] : ExtractImageUrl(document, pageUri);
+                var specs    = ExtractSpecs(document, pageUri);
 
                 if (string.IsNullOrWhiteSpace(name)) { skipped++; continue; }
 
                 if (existing is not null)
                 {
                     existing.SetName(name);
-                    existing.SetProductData(price, imageUrl, specs);
+                    existing.SetProductData(price, imageUrl, specs, images);
                 }
                 else
                 {
                     var component = new Component(link.ShopId, link.CategoryId, productLinkType.Id, name, link.Url);
-                    component.SetProductData(price, imageUrl, specs);
+                    component.SetProductData(price, imageUrl, specs, images);
                     component.Activate();
                     _context.Set<Component>().Add(component);
                     saved++;
@@ -354,7 +358,14 @@ public class ScraperService : IScraperService
     }
 
     // ──────────────────────────────────────────────────────────────
-    //  Spec extraction helpers
+    //  Site detection
+    // ──────────────────────────────────────────────────────────────
+
+    private static bool IsHiTech(Uri uri) =>
+        uri.Host.Contains("hi-tech", StringComparison.OrdinalIgnoreCase);
+
+    // ──────────────────────────────────────────────────────────────
+    //  Spec extraction helpers  (dispatch by site)
     // ──────────────────────────────────────────────────────────────
 
     private static string ExtractProductName(IDocument doc)
@@ -373,9 +384,12 @@ public class ScraperService : IScraperService
         return "";
     }
 
-    private static decimal? ExtractPrice(IDocument doc)
+    private static decimal? ExtractPrice(IDocument doc, Uri pageUri)
     {
-        // Try meta[itemprop="price"], then visible price elements
+        if (IsHiTech(pageUri))
+            return ExtractPriceHiTech(doc);
+
+        // Generic: try meta[itemprop="price"], then visible price elements
         var metaPrice = doc.QuerySelector("meta[itemprop='price']")?.GetAttribute("content")
                      ?? doc.QuerySelector("[itemprop='price']")?.GetAttribute("content");
         if (!string.IsNullOrEmpty(metaPrice) && decimal.TryParse(
@@ -402,7 +416,13 @@ public class ScraperService : IScraperService
 
     private static string? ExtractImageUrl(IDocument doc, Uri baseUri)
     {
-        // og:image meta tag
+        if (IsHiTech(baseUri))
+        {
+            var imgs = ExtractAllImagesHiTech(doc, baseUri);
+            return imgs.Count > 0 ? imgs[0] : null;
+        }
+
+        // Generic fallback
         var og = doc.QuerySelector("meta[property='og:image']")?.GetAttribute("content");
         if (!string.IsNullOrEmpty(og)) return og;
 
@@ -421,6 +441,167 @@ public class ScraperService : IScraperService
         return null;
     }
 
+    private static List<string> ExtractImages(IDocument doc, Uri baseUri)
+    {
+        if (IsHiTech(baseUri))
+            return ExtractAllImagesHiTech(doc, baseUri);
+
+        // Generic: just wrap the single image
+        var single = ExtractImageUrl(doc, baseUri);
+        return single is not null ? [single] : [];
+    }
+
+    private static Dictionary<string, string> ExtractSpecs(IDocument doc, Uri pageUri)
+    {
+        if (IsHiTech(pageUri))
+            return ExtractSpecsHiTech(doc);
+
+        return ExtractSpecsGeneric(doc);
+    }
+
+    // ──────────────────────────────────────────────────────────────
+    //  hi-tech.md specific extractors
+    // ──────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Parses price from:
+    ///   &lt;span id="sec_discounted_price_..." class="ty-price-num"&gt;1&amp;nbsp;199&lt;/span&gt;
+    /// Falls back to the first .ty-price-num element.
+    /// </summary>
+    private static decimal? ExtractPriceHiTech(IDocument doc)
+    {
+        var el = doc.QuerySelector("span.ty-price-num[id^='sec_discounted_price_']")
+                 ?? doc.QuerySelector("span.ty-price-num");
+        if (el is null) return null;
+
+        // Remove &nbsp; (U+00A0), regular spaces, then keep only digits + decimal sep
+        var raw = el.TextContent
+            .Replace(" ", "")
+            .Replace(" ", "")
+            .Trim();
+        raw = Regex.Replace(raw, @"[^\d,\.]", "").Replace(",", ".");
+
+        return decimal.TryParse(raw, System.Globalization.NumberStyles.Any,
+            System.Globalization.CultureInfo.InvariantCulture, out var p) && p > 0 ? p : null;
+    }
+
+    /// <summary>
+    /// Parses specs from:
+    ///   &lt;div id="content_features" class="ty-wysiwyg-content content-features"&gt;
+    ///     &lt;div class="ty-product-feature-group"&gt;
+    ///       &lt;h3 class="ty-subheader"&gt;Общие&lt;/h3&gt;
+    ///       &lt;div class="ty-product-feature"&gt;
+    ///         &lt;span class="ty-product-feature__label"&gt;Производитель:&lt;/span&gt;
+    ///         &lt;div class="ty-product-feature__value"&gt;ASUS&lt;/div&gt;
+    ///       &lt;/div&gt;
+    ///     &lt;/div&gt;
+    ///   &lt;/div&gt;
+    /// Multi-value items (ty-product-feature__multiple-item) are joined with ", ".
+    /// Keys are formatted as "Группа > Характеристика".
+    /// </summary>
+    private static Dictionary<string, string> ExtractSpecsHiTech(IDocument doc)
+    {
+        var specs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        var container = doc.QuerySelector("div#content_features");
+        if (container is null)
+            return ExtractSpecsGeneric(doc); // graceful fallback
+
+        foreach (var group in container.QuerySelectorAll(".ty-product-feature-group"))
+        {
+            var section = group.QuerySelector("h3.ty-subheader")?.TextContent.Trim() ?? "";
+
+            foreach (var feature in group.QuerySelectorAll(".ty-product-feature"))
+            {
+                var label = feature.QuerySelector(".ty-product-feature__label")
+                    ?.TextContent.Trim().TrimEnd(':') ?? "";
+                if (string.IsNullOrEmpty(label)) continue;
+
+                var valueEl = feature.QuerySelector(".ty-product-feature__value");
+                if (valueEl is null) continue;
+
+                // Multiple checkboxed values → join with ", "
+                var multiItems = valueEl.QuerySelectorAll(".ty-product-feature__multiple-item");
+                string value;
+                if (multiItems.Length > 0)
+                {
+                    // Each item may contain icon + text; get only the text node portion
+                    value = string.Join(", ", multiItems.Select(item =>
+                    {
+                        // Remove icon spans, keep text
+                        var clone = item.TextContent;
+                        return Regex.Replace(clone, @"\s+", " ").Trim();
+                    }));
+                }
+                else
+                {
+                    value = Regex.Replace(valueEl.TextContent, @"\s+", " ").Trim();
+                }
+
+                if (string.IsNullOrEmpty(value)) continue;
+
+                var key = string.IsNullOrEmpty(section) ? label : $"{section} > {label}";
+                specs.TryAdd(key, value);
+            }
+        }
+
+        return specs;
+    }
+
+    /// <summary>
+    /// Extracts all gallery images from a hi-tech.md product page.
+    /// Selects img.ty-pict.cm-image elements whose id does NOT end with "_mini"
+    /// (these are the full-size previews).
+    /// Falls back to converting mini-thumbnail URLs to larger size if no full-size found.
+    /// </summary>
+    private static List<string> ExtractAllImagesHiTech(IDocument doc, Uri baseUri)
+    {
+        var images = new List<string>();
+
+        // Full-size images (id does not end in _mini)
+        foreach (var img in doc.QuerySelectorAll("img.ty-pict.cm-image"))
+        {
+            var id  = img.GetAttribute("id") ?? "";
+            if (id.EndsWith("_mini", StringComparison.OrdinalIgnoreCase)) continue;
+
+            var src = img.GetAttribute("src") ?? img.GetAttribute("data-src");
+            if (string.IsNullOrEmpty(src)) continue;
+
+            var abs = ToAbsolute(baseUri, src);
+            if (!string.IsNullOrEmpty(abs) && !images.Contains(abs))
+                images.Add(abs);
+        }
+
+        // Fallback: convert mini thumbnails → large (replace /40/40/ → /624/460/)
+        if (images.Count == 0)
+        {
+            foreach (var img in doc.QuerySelectorAll("img.ty-pict.cm-image"))
+            {
+                var src = img.GetAttribute("src") ?? img.GetAttribute("data-src");
+                if (string.IsNullOrEmpty(src)) continue;
+
+                var largeSrc = Regex.Replace(src,
+                    @"/thumbnails/\d+/\d+/", "/thumbnails/624/460/");
+                var abs = ToAbsolute(baseUri, largeSrc);
+                if (!string.IsNullOrEmpty(abs) && !images.Contains(abs))
+                    images.Add(abs);
+            }
+        }
+
+        // og:image as last resort
+        if (images.Count == 0)
+        {
+            var og = doc.QuerySelector("meta[property='og:image']")?.GetAttribute("content");
+            if (!string.IsNullOrEmpty(og)) images.Add(og);
+        }
+
+        return images;
+    }
+
+    // ──────────────────────────────────────────────────────────────
+    //  Generic spec extractor (used as fallback)
+    // ──────────────────────────────────────────────────────────────
+
     /// <summary>
     /// Extracts specs from a product page.
     /// Tries three strategies in order:
@@ -429,7 +610,7 @@ public class ScraperService : IScraperService
     ///   3. Generic div-based key/value blocks
     /// Section headers (rows/cells spanning full width) are used as prefixes.
     /// </summary>
-    private static Dictionary<string, string> ExtractSpecs(IDocument doc)
+    private static Dictionary<string, string> ExtractSpecsGeneric(IDocument doc)
     {
         var specs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
@@ -454,12 +635,11 @@ public class ScraperService : IScraperService
 
                 if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(val)) continue;
 
-                // Build the final key: "Section > Key" if section is known
                 var fullKey = string.IsNullOrEmpty(section) ? key : $"{section} > {key}";
                 specs.TryAdd(fullKey, val);
             }
 
-            if (specs.Count > 3) return specs; // Found a real specs table
+            if (specs.Count > 3) return specs;
         }
 
         if (specs.Count > 0) return specs;
@@ -471,9 +651,7 @@ public class ScraperService : IScraperService
             foreach (var child in dl.Children)
             {
                 if (child.TagName == "DT")
-                {
                     lastDt = child;
-                }
                 else if (child.TagName == "DD" && lastDt is not null)
                 {
                     var key = lastDt.TextContent.Trim().TrimEnd(':');

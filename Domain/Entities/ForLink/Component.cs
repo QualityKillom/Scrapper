@@ -16,6 +16,7 @@ public class Component
     public decimal? Price { get; private set; }
     public string? ImageUrl { get; private set; }
     public string SpecsJson { get; private set; } = "{}";
+    public string ImagesJson { get; private set; } = "[]";
 
     public bool IsActive { get; private set; } = true;
 
@@ -28,6 +29,9 @@ public class Component
 
     public Dictionary<string, string> GetSpecs() =>
         JsonSerializer.Deserialize<Dictionary<string, string>>(SpecsJson) ?? new();
+
+    public List<string> GetImages() =>
+        JsonSerializer.Deserialize<List<string>>(ImagesJson) ?? new();
 
     public Component(Guid shopId, Guid categoryId, Guid linkTypeId, string name, string? url = null)
     {
@@ -47,11 +51,13 @@ public class Component
         Touch();
     }
 
-    public void SetProductData(decimal? price, string? imageUrl, Dictionary<string, string> specs)
+    public void SetProductData(decimal? price, string? imageUrl, Dictionary<string, string> specs,
+        List<string>? images = null)
     {
-        Price = price;
+        Price    = price;
         ImageUrl = imageUrl;
-        SpecsJson = JsonSerializer.Serialize(specs);
+        SpecsJson  = JsonSerializer.Serialize(specs);
+        ImagesJson = JsonSerializer.Serialize(images ?? new List<string>());
         Touch();
     }
 
