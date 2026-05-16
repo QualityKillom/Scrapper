@@ -139,6 +139,155 @@
 }
 .account-toggle:hover { border-color: var(--accent); color: var(--accent); background: rgba(var(--accent-rgb),0.1); }
 
+/* ═══════════════════════════════════════
+   CURRENCY WIDGET
+═══════════════════════════════════════ */
+.currency-widget {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.currency-btn {
+  display: flex; align-items: center; gap: 0.35rem;
+  height: 36px; padding: 0 0.75rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+.currency-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+.currency-widget.open .currency-btn {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.currency-flag  { font-size: 1rem; line-height: 1; }
+.currency-code  { font-weight: 600; letter-spacing: 0.04em; font-size: 0.78rem; }
+.currency-rate  {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.currency-chevron {
+  font-size: 0.6rem;
+  transition: transform var(--transition-fast);
+  color: var(--text-muted);
+}
+.currency-widget.open .currency-chevron { transform: rotate(180deg); }
+
+/* Dropdown */
+.currency-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 310px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  pointer-events: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  z-index: 2000;
+  overflow: hidden;
+}
+.currency-widget.open .currency-dropdown {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+.currency-dropdown__header {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.currency-dropdown__header i { color: var(--accent); }
+.currency-dropdown__date {
+  margin-left: auto;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+/* Rate rows */
+.currency-list { padding: 0.35rem 0; }
+
+.currency-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-radius: 0;
+}
+.currency-row:hover { background: var(--bg-glass); }
+.currency-row.active {
+  background: rgba(var(--accent-rgb), 0.08);
+}
+.currency-row.active .cr-code { color: var(--accent); }
+
+.cr-flag   { font-size: 1.2rem; text-align: center; }
+.cr-info   { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.cr-code   { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); }
+.cr-name   { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-buy    { font-size: 0.78rem; color: #4ade80; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.cr-sell   { font-size: 0.78rem; color: #f87171; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+
+.currency-row-labels {
+  display: grid;
+  grid-template-columns: 28px 1fr auto auto;
+  gap: 0.5rem;
+  padding: 0.3rem 1rem;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.cr-buy-lbl  { text-align: right; color: #4ade80; }
+.cr-sell-lbl { text-align: right; color: #f87171; }
+
+.currency-loading {
+  padding: 1.2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.currency-dropdown__source {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-top: 1px solid var(--border-subtle);
+  transition: color var(--transition-fast);
+}
+.currency-dropdown__source:hover { color: var(--accent); }
+
+[data-theme="light"] .currency-dropdown {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+
 .account-dropdown {
   position: absolute; top: calc(var(--header-h) - 4px); right: 2rem;
   background: var(--bg-secondary);

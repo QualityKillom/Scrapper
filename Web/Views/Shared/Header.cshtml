@@ -29,6 +29,29 @@
                 <div class="search-suggestions" id="search-suggestions"></div>
             </div>
 
+            <!-- Виджет курсов валют -->
+            <div class="currency-widget" id="currency-widget">
+                <button class="currency-btn" id="currency-toggle" title="Курсы валют">
+                    <span class="currency-flag" id="cw-flag">💵</span>
+                    <span class="currency-code" id="cw-code">USD</span>
+                    <span class="currency-rate" id="cw-rate">—</span>
+                    <i class="fas fa-chevron-down currency-chevron" id="cw-chevron"></i>
+                </button>
+                <div class="currency-dropdown" id="currency-dropdown">
+                    <div class="currency-dropdown__header">
+                        <i class="fas fa-chart-line"></i>
+                        Курсы валют · RUP
+                        <span class="currency-dropdown__date" id="cw-date"></span>
+                    </div>
+                    <div class="currency-list" id="currency-list">
+                        <div class="currency-loading"><i class="fas fa-circle-notch fa-spin"></i> Загрузка...</div>
+                    </div>
+                    <a class="currency-dropdown__source" href="https://www.agroprombank.com/eshche/poleznoe/kursy-valyut/" target="_blank" rel="noopener">
+                        <i class="fas fa-external-link-alt"></i> Agroprombank
+                    </a>
+                </div>
+            </div>
+
             <!-- Аккаунт и переключатель тем -->
             <div class="account-menu">
                 <button class="account-toggle">

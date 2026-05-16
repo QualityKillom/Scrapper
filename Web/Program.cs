@@ -90,6 +90,7 @@ builder.Services.AddHttpClient("Scraper", c => c.Timeout = TimeSpan.FromSeconds(
 
 builder.Logging.AddConsole();
 
+builder.Services.AddMemoryCache();
 builder.Services.AddHybridCache(options =>
 {
     options.MaximumPayloadBytes       = 1024 * 1024;
