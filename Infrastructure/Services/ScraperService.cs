@@ -487,7 +487,11 @@ public class ScraperService : IScraperService
     {
         var specs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-        var container = doc.QuerySelector("div#content_features");
+        // Try both the expected id and a class-based fallback
+        var container = doc.QuerySelector("div#content_features")
+                     ?? doc.QuerySelector(".content-features")
+                     ?? doc.QuerySelector(".ty-wysiwyg-content");
+
         if (container is null)
             return ExtractSpecsGeneric(doc); // graceful fallback
 
@@ -504,18 +508,40 @@ public class ScraperService : IScraperService
                 var valueEl = feature.QuerySelector(".ty-product-feature__value");
                 if (valueEl is null) continue;
 
-                // Multiple checkboxed values → join with ", "
+                // Multiple checkboxed values (e.g. list of supported CPUs)
+                // Each .ty-product-feature__multiple-item contains:
+                //   <span class="ty-compare-checkbox" title="Matisse">...</span>
+                //   <span class="ty-product-feature__prefix"></span>
+                //   Matisse
+                //   <span class="ty-product-feature__suffix"></span>
+                // We want only the title attribute (or the direct text node, not the icon text)
                 var multiItems = valueEl.QuerySelectorAll(".ty-product-feature__multiple-item");
                 string value;
                 if (multiItems.Length > 0)
                 {
-                    // Each item may contain icon + text; get only the text node portion
-                    value = string.Join(", ", multiItems.Select(item =>
+                    var parts = new List<string>();
+                    foreach (var item in multiItems)
                     {
-                        // Remove icon spans, keep text
-                        var clone = item.TextContent;
-                        return Regex.Replace(clone, @"\s+", " ").Trim();
-                    }));
+                        // Prefer title attribute on the checkbox span (most reliable)
+                        var title = item.QuerySelector(".ty-compare-checkbox")
+                                        ?.GetAttribute("title");
+
+                        if (!string.IsNullOrWhiteSpace(title))
+                        {
+                            parts.Add(title.Trim());
+                        }
+                        else
+                        {
+                            // Fallback: strip icon/prefix/suffix spans, keep remaining text
+                            foreach (var iconSpan in item.QuerySelectorAll(
+                                ".ty-compare-checkbox, .ty-product-feature__prefix, .ty-product-feature__suffix"))
+                                iconSpan.Remove();
+
+                            var text = Regex.Replace(item.TextContent, @"\s+", " ").Trim();
+                            if (!string.IsNullOrEmpty(text)) parts.Add(text);
+                        }
+                    }
+                    value = string.Join(", ", parts);
                 }
                 else
                 {
@@ -534,19 +560,37 @@ public class ScraperService : IScraperService
 
     /// <summary>
     /// Extracts all gallery images from a hi-tech.md product page.
-    /// Selects img.ty-pict.cm-image elements whose id does NOT end with "_mini"
-    /// (these are the full-size previews).
-    /// Falls back to converting mini-thumbnail URLs to larger size if no full-size found.
+    ///
+    /// Priority order:
+    ///   1. &lt;a id="det_img_link_..."  href="...795/586/..."&gt;  — largest available (795×586)
+    ///   2. &lt;img id="det_img_..." src="...624/460/..."&gt;        — medium preview (624×460)
+    ///   3. Convert any found thumbnail URL /40/40/ → /624/460/   — mini → medium fallback
+    ///   4. og:image meta tag                                      — last resort
     /// </summary>
     private static List<string> ExtractAllImagesHiTech(IDocument doc, Uri baseUri)
     {
         var images = new List<string>();
 
-        // Full-size images (id does not end in _mini)
-        foreach (var img in doc.QuerySelectorAll("img.ty-pict.cm-image"))
+        // ── Strategy 1: <a id="det_img_link_..."> href — highest quality ──
+        // <a id="det_img_link_XXXX_NNN" href="thumbnails/795/586/...">
+        foreach (var anchor in doc.QuerySelectorAll("a[id^='det_img_link_']"))
         {
-            var id  = img.GetAttribute("id") ?? "";
-            if (id.EndsWith("_mini", StringComparison.OrdinalIgnoreCase)) continue;
+            var href = anchor.GetAttribute("href");
+            if (string.IsNullOrEmpty(href)) continue;
+
+            var abs = ToAbsolute(baseUri, href);
+            if (!string.IsNullOrEmpty(abs) && !images.Contains(abs))
+                images.Add(abs);
+        }
+
+        if (images.Count > 0) return images;
+
+        // ── Strategy 2: <img id="det_img_..." src="thumbnails/624/460/..."> ──
+        // Id pattern: det_img_XXXX_NNN  (no "_mini" suffix)
+        foreach (var img in doc.QuerySelectorAll("img[id^='det_img_']"))
+        {
+            var id = img.GetAttribute("id") ?? "";
+            if (id.Contains("_mini", StringComparison.OrdinalIgnoreCase)) continue;
 
             var src = img.GetAttribute("src") ?? img.GetAttribute("data-src");
             if (string.IsNullOrEmpty(src)) continue;
@@ -556,28 +600,26 @@ public class ScraperService : IScraperService
                 images.Add(abs);
         }
 
-        // Fallback: convert mini thumbnails → large (replace /40/40/ → /624/460/)
-        if (images.Count == 0)
-        {
-            foreach (var img in doc.QuerySelectorAll("img.ty-pict.cm-image"))
-            {
-                var src = img.GetAttribute("src") ?? img.GetAttribute("data-src");
-                if (string.IsNullOrEmpty(src)) continue;
+        if (images.Count > 0) return images;
 
-                var largeSrc = Regex.Replace(src,
-                    @"/thumbnails/\d+/\d+/", "/thumbnails/624/460/");
-                var abs = ToAbsolute(baseUri, largeSrc);
-                if (!string.IsNullOrEmpty(abs) && !images.Contains(abs))
-                    images.Add(abs);
-            }
+        // ── Strategy 3: any ty-pict / cm-image, upgrade URL to 624×460 ──
+        foreach (var img in doc.QuerySelectorAll("img[id^='det_img_']"))
+        {
+            var src = img.GetAttribute("src") ?? img.GetAttribute("data-src");
+            if (string.IsNullOrEmpty(src)) continue;
+
+            // Upgrade any thumbnail size to 624/460
+            var largeSrc = Regex.Replace(src, @"/thumbnails/\d+/\d+/", "/thumbnails/624/460/");
+            var abs = ToAbsolute(baseUri, largeSrc);
+            if (!string.IsNullOrEmpty(abs) && !images.Contains(abs))
+                images.Add(abs);
         }
 
-        // og:image as last resort
-        if (images.Count == 0)
-        {
-            var og = doc.QuerySelector("meta[property='og:image']")?.GetAttribute("content");
-            if (!string.IsNullOrEmpty(og)) images.Add(og);
-        }
+        if (images.Count > 0) return images;
+
+        // ── Strategy 4: og:image meta tag ──
+        var og = doc.QuerySelector("meta[property='og:image']")?.GetAttribute("content");
+        if (!string.IsNullOrEmpty(og)) images.Add(og);
 
         return images;
     }
