@@ -2,6 +2,7 @@ using Infrastructure_Scrapper.DAL;
 using Infrastructure_Scrapper.Repositories.Components;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Hybrid;
 using Web.Models.ViewModels.Products;
 
 namespace Web.Controllers;
@@ -10,11 +11,13 @@ public class ProductsController : Controller
 {
     private readonly ComponentRepository _componentRepo;
     private readonly ServiceDbContext _db;
+    private readonly HybridCache _cache;
 
-    public ProductsController(ComponentRepository componentRepo, ServiceDbContext db)
+    public ProductsController(ComponentRepository componentRepo, ServiceDbContext db, HybridCache cache)
     {
         _componentRepo = componentRepo;
         _db = db;
+        _cache = cache;
     }
 
     // GET /Products
@@ -64,8 +67,18 @@ public class ProductsController : Controller
     // GET /Products/ByCategory?tab=cpu  (AJAX — builder)
     public async Task<IActionResult> ByCategory(string tab)
     {
-        if (string.IsNullOrWhiteSpace(tab)) return Json(Array.Empty<object>());
+        if (string.IsNullOrWhiteSpace(tab)) return Json(Array.Empty<ComponentTabDto>());
 
+        var result = await _cache.GetOrCreateAsync<ComponentTabDto[]>(
+            $"by_category:{tab}",
+            async ct => await FetchByCategory(tab, ct),
+            new HybridCacheEntryOptions { Expiration = TimeSpan.FromMinutes(10) });
+
+        return Json(result);
+    }
+
+    internal async Task<ComponentTabDto[]> FetchByCategory(string tab, CancellationToken ct = default)
+    {
         // Map builder tab key → possible category name keywords (case-insensitive contains)
         var keywords = tab.ToLowerInvariant() switch
         {
@@ -82,7 +95,7 @@ public class ProductsController : Controller
 
         // Find matching categories
         var allCategories = await _db.Set<Domain.Entities.ForLink.Category>()
-            .Where(c => c.IsActive).ToListAsync();
+            .Where(c => c.IsActive).ToListAsync(ct);
 
         var matchedIds = allCategories
             .Where(c => keywords.Any(kw =>
@@ -90,26 +103,21 @@ public class ProductsController : Controller
             .Select(c => c.Id)
             .ToList();
 
-        if (matchedIds.Count == 0) return Json(Array.Empty<object>());
+        if (matchedIds.Count == 0) return Array.Empty<ComponentTabDto>();
 
         var components = await _db.Components
             .Include(c => c.Shop)
             .Include(c => c.Category)
             .Where(c => c.IsActive && matchedIds.Contains(c.CategoryId))
             .OrderByDescending(c => c.CreatedAt)
-            .Select(c => new
-            {
-                id       = c.Id,
-                name     = c.Name,
-                price    = c.Price,
-                imageUrl = c.ImageUrl,
-                shop     = c.Shop != null ? c.Shop.Name : null,
-                category = c.Category != null ? c.Category.Name : null,
-                url      = c.Url,
-            })
-            .ToListAsync();
+            .Select(c => new ComponentTabDto(
+                c.Id, c.Name, c.Price, c.ImageUrl,
+                c.Shop != null ? c.Shop.Name : null,
+                c.Category != null ? c.Category.Name : null,
+                c.Url))
+            .ToListAsync(ct);
 
-        return Json(components);
+        return components.ToArray();
     }
 
     // GET /Products/Search?q=...  (AJAX)
@@ -126,3 +134,13 @@ public class ProductsController : Controller
         }));
     }
 }
+
+/// <summary>DTO for the builder's ByCategory AJAX endpoint. Must be named type for HybridCache serialization.</summary>
+public sealed record ComponentTabDto(
+    Guid     id,
+    string   name,
+    decimal? price,
+    string?  imageUrl,
+    string?  shop,
+    string?  category,
+    string?  url);

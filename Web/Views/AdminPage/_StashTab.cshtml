@@ -1,0 +1,89 @@
+@model Web.Models.Pages.AdminPanelViewModel
+
+<!-- ==================== ВКЛАДКА: СТЭШ ==================== -->
+
+<div class="links-top-bar">
+    <div class="links-top-bar__left">
+        <span class="links-count-badge">
+            <i class="fas fa-box-open"></i>
+            Всего в стэше: @Model.StashTotal записей
+        </span>
+    </div>
+    <div class="links-top-bar__right">
+        @if (Model.StashTotal > 0)
+        {
+            <form asp-action="ClearStash" asp-controller="AdminPage" method="post" style="display:inline;"
+                  onsubmit="return confirm('Очистить весь стэш?')">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-admin btn-admin--danger">
+                    <i class="fas fa-trash"></i> Очистить стэш
+                </button>
+            </form>
+        }
+    </div>
+</div>
+
+@if (!Model.StashEntries.Any())
+{
+    <div class="empty-state">
+        <i class="fas fa-check-circle empty-state__icon" style="color:var(--accent)"></i>
+        <div class="empty-state__title">Стэш пуст</div>
+        <div class="empty-state__text">Все товары при скрапинге прошли фильтр (есть картинка и характеристики).</div>
+    </div>
+}
+else
+{
+    <div class="links-table-wrap">
+        <table class="links-table">
+            <thead>
+                <tr>
+                    <th>Время</th>
+                    <th>Магазин</th>
+                    <th>URL</th>
+                    <th>Причина</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var entry in Model.StashEntries)
+            {
+                <tr>
+                    <td style="white-space:nowrap;font-size:.75rem;color:var(--text-muted);">
+                        @entry.ScrapedAt.ToLocalTime().ToString("dd.MM.yy HH:mm")
+                    </td>
+                    <td>
+                        <span class="shop-badge"><i class="fas fa-store"></i> @entry.ShopName</span>
+                    </td>
+                    <td>
+                        <a href="@entry.Url" target="_blank" class="url-link"
+                           title="@entry.Url" style="max-width:400px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;">
+                            @(entry.Url.Length > 70 ? entry.Url[..70] + "…" : entry.Url)
+                        </a>
+                    </td>
+                    <td>
+                        <span class="stash-reason-badge">@entry.Reason</span>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.StashTotal > 200)
+    {
+        <div style="text-align:center;color:var(--text-muted);font-size:.8rem;margin-top:.5rem;">
+            Показаны последние 200 из @Model.StashTotal записей
+        </div>
+    }
+}
+
+<style>
+.stash-reason-badge {
+    display: inline-block;
+    padding: .2rem .55rem;
+    background: rgba(239,68,68,.12);
+    color: #ef4444;
+    border: 1px solid rgba(239,68,68,.25);
+    border-radius: 6px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+</style>

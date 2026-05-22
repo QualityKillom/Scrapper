@@ -181,7 +181,14 @@ public class AdminPageController : Controller
 
             // Users
             Users    = userRows,
-            AllRoles = allRoles
+            AllRoles = allRoles,
+
+            // Stash
+            StashEntries = await _context.Set<Domain.Entities.ForLink.ScrapingStashEntry>()
+                .OrderByDescending(s => s.ScrapedAt)
+                .Take(200)
+                .ToListAsync(),
+            StashTotal = await _context.Set<Domain.Entities.ForLink.ScrapingStashEntry>().CountAsync()
         };
     }
 
@@ -991,6 +998,16 @@ public class AdminPageController : Controller
             _logger.LogError(ex, "AdminDeleteUser failed");
             TempData["ErrorMessage"] = $"Ошибка: {ex.Message}";
         }
+        return RedirectToAction(nameof(AdminPanel));
+    }
+
+    // ==================== СТЭШ ====================
+
+    [HttpPost]
+    public async Task<IActionResult> ClearStash()
+    {
+        await _context.Set<Domain.Entities.ForLink.ScrapingStashEntry>().ExecuteDeleteAsync();
+        TempData["SuccessMessage"] = "Стэш очищен.";
         return RedirectToAction(nameof(AdminPanel));
     }
 

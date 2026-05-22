@@ -72,6 +72,13 @@ public class AccountAuthController : Controller
     {
         if (!ModelState.IsValid) return View(model);
 
+        var user = await _userManager.FindByEmailAsync(model.Email);
+        if (user != null && !await _userManager.HasPasswordAsync(user))
+        {
+            ModelState.AddModelError("", "Вы зарегистрированы через Google. Используйте кнопку «Войти через Google».");
+            return View(model);
+        }
+
         var result = await _signInManager.PasswordSignInAsync(
             model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
 

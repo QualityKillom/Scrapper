@@ -213,7 +213,7 @@ public class ScraperService : IScraperService
     }
 
     public async Task<ScraperResult> ScrapeSpecsFilteredAsync(List<Guid> shopIds, List<Guid> categoryIds, CancellationToken ct = default)
-    {
+    {   
         var query = _context.Set<Link>()
             .Include(l => l.Category).ThenInclude(c => c!.Setting)
             .Include(l => l.Shop)
@@ -301,6 +301,26 @@ public class ScraperService : IScraperService
                     if (string.IsNullOrWhiteSpace(name))
                     {
                         _logger.LogWarning("No product name at {Url}", url);
+                        skipped++;
+                        continue;
+                    }
+
+                    // Filter: require both image and specs; otherwise stash
+                    var stashReason = (imageUrl == null, specs.Count == 0) switch
+                    {
+                        (true, true)  => "Нет картинки и характеристик",
+                        (true, false) => "Нет картинки",
+                        (false, true) => "Нет характеристик",
+                        _             => null
+                    };
+
+                    if (stashReason is not null)
+                    {
+                        var shopName = categoryLink.Shop?.Name ?? "Неизвестный магазин";
+                        _logger.LogInformation("Stash {Url}: {Reason}", url, stashReason);
+                        _context.Set<ScrapingStashEntry>().Add(
+                            new ScrapingStashEntry(url, shopName, stashReason));
+                        await _context.SaveChangesAsync(ct);
                         skipped++;
                         continue;
                     }
@@ -454,8 +474,16 @@ public class ScraperService : IScraperService
     /// </summary>
     private static decimal? ExtractPriceHiTech(IDocument doc)
     {
+        // Primary: CS-Cart standard span
         var el = doc.QuerySelector("span.ty-price-num[id^='sec_discounted_price_']")
                  ?? doc.QuerySelector("span.ty-price-num");
+
+        // Fallback: common price classes used by CS-Cart themes
+        el ??= doc.QuerySelector(".ty-price .ty-price-num")
+             ?? doc.QuerySelector(".cm-reload-price")
+             ?? doc.QuerySelector("[class*='price'][class*='num']")
+             ?? doc.QuerySelector(".price");
+
         if (el is null) return null;
 
         // Remove &nbsp; (U+00A0), regular spaces, then keep only digits + decimal sep
@@ -706,6 +734,39 @@ public class ScraperService : IScraperService
             if (specs.Count > 0) return specs;
         }
 
+        // Strategy 4: <strong>Key:</strong> followed by text node (common on CMS-generated pages)
+        // Pattern: <strong>Производитель:</strong> ASUS  (inside any block element)
+        foreach (var strong in doc.QuerySelectorAll("strong, b"))
+        {
+            var rawKey = strong.TextContent.Trim().TrimEnd(':');
+            if (string.IsNullOrEmpty(rawKey) || rawKey.Length > 60) continue;
+
+            // The value is the text that follows the <strong> inside the same parent
+            var parent = strong.ParentElement;
+            if (parent is null) continue;
+
+            // Build value from text nodes and inline elements that come after this strong
+            var sb = new System.Text.StringBuilder();
+            bool found = false;
+            foreach (var child in parent.ChildNodes)
+            {
+                if (!found)
+                {
+                    if (child == strong) found = true;
+                    continue;
+                }
+                // Stop at the next block element or another strong
+                if (child is IElement ce && (ce.TagName is "STRONG" or "B" or "BR" or "P" or "DIV" or "H1" or "H2" or "H3" or "H4"))
+                    break;
+                var text = child.TextContent.Trim();
+                if (!string.IsNullOrEmpty(text)) sb.Append(text).Append(' ');
+            }
+
+            var val = sb.ToString().Trim();
+            if (!string.IsNullOrEmpty(val) && val.Length < 300)
+                specs.TryAdd(rawKey, val);
+        }
+
         return specs;
     }
 
@@ -747,10 +808,27 @@ public class ScraperService : IScraperService
                     pattern, regexMatched.Count, filtered.Count);
 
                 if (regexMatched.Count > 0)
-                    return regexMatched;
+                {
+                    // ★ ВАЖНО: даже если regex matched, отбрасываем filter URLs (intel, lga1700, sam4 и т.п.)
+                    // иначе они попадают в product candidates и потом в stash (нет картинки/характеристик)
+                    var productOnly = regexMatched.Where(LooksLikeProductSlug).ToList();
+                    if (productOnly.Count > 0)
+                    {
+                        _logger.LogInformation(
+                            "Regex matched {RegexCount} URLs, slug-filter kept {ProductCount} as products",
+                            regexMatched.Count, productOnly.Count);
+                        return productOnly;
+                    }
 
-                _logger.LogInformation(
-                    "Regex found 0 results for {Url}, falling back to depth filter", link.Url);
+                    _logger.LogInformation(
+                        "Regex matched {Count} URLs but none look like products (all filters), falling back to recursive crawl",
+                        regexMatched.Count);
+                }
+                else
+                {
+                    _logger.LogInformation(
+                        "Regex found 0 results for {Url}, falling back to recursive crawl", link.Url);
+                }
             }
             catch (Exception ex)
             {
@@ -758,24 +836,117 @@ public class ScraperService : IScraperService
             }
         }
 
-        // ── Strategy 2: URL-depth filter (fallback) ──────────────
-        // Product path must start with the category path and be deeper
-        var categoryPath = baseUri.AbsolutePath.TrimEnd('/');
-        var depthFiltered = filtered
+        // ── Strategy 2: slug-based classification with recursive descent ──
+        // A "product" URL has a long descriptive slug like
+        //   materinskaya-plata-asus-prime-b760-plus  (5 hyphens, 39 chars)
+        // A "filter" URL has a short slug like
+        //   intel  /  lga1700  /  sam4  (0-1 hyphens, short)
+        // We collect products directly and recurse into filters to find more products.
+        return await CrawlUntilProducts(link.Url, maxDepth: 4, ct);
+    }
+
+    /// <summary>
+    /// Returns true if the last URL segment looks like a product slug:
+    /// at least 3 hyphens (e.g. "materinskaya-plata-asus-prime-b760-plus")
+    /// OR length > 25 chars (e.g. "asus-prime-b760-plus-motherboard").
+    /// Filter pages like "intel", "lga1700", "sam4", "processory-lga1851" return false.
+    /// </summary>
+    private static bool LooksLikeProductSlug(string url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) return false;
+        var segments = uri.AbsolutePath.TrimEnd('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
+        if (segments.Length == 0) return false;
+        var last = segments[^1];
+        return last.Count(c => c == '-') >= 3 || last.Length > 25;
+    }
+
+    /// <summary>
+    /// Recursively walks category/filter pages collecting product URLs.
+    ///
+    /// Algorithm:
+    ///   1. Fetch the page, get all links that are strict descendants of currentPath.
+    ///   2. Classify each link: PRODUCT (long hyphenated slug) vs FILTER (short slug).
+    ///   3. Add all PRODUCT links to the result.
+    ///   4. Recurse into each FILTER page to find more products underneath.
+    ///   5. NEVER fall back to returning filter URLs as products — that's how /intel ended up in stash.
+    /// </summary>
+    private async Task<List<string>> CrawlUntilProducts(
+        string pageUrl, int maxDepth, CancellationToken ct)
+    {
+        if (maxDepth <= 0)
+        {
+            _logger.LogInformation("[Crawl] Max depth reached at {Url}", pageUrl);
+            return [];
+        }
+
+        string html;
+        try
+        {
+            html = await FetchHtml(pageUrl, ct);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "[Crawl] FetchHtml failed for {Url}", pageUrl);
+            return [];
+        }
+
+        var doc         = await ParseHtml(html);
+        var baseUri     = new Uri(pageUrl);
+        var currentPath = baseUri.AbsolutePath.TrimEnd('/');
+
+        var allLinks = ExtractSameDomainLinks(doc, baseUri);
+
+        // Keep only strict descendants of currentPath (prevents wandering into sibling categories)
+        var descendants = allLinks
+            .Where(u => !SkipSegments.Any(s => u.Contains(s, StringComparison.OrdinalIgnoreCase)))
             .Where(u =>
             {
                 if (!Uri.TryCreate(u, UriKind.Absolute, out var uri)) return false;
                 var path = uri.AbsolutePath.TrimEnd('/');
-                return path.StartsWith(categoryPath, StringComparison.OrdinalIgnoreCase)
-                       && path.Length > categoryPath.Length;
+                // Must START WITH currentPath + "/" (strict sub-path, not sibling)
+                return path.Length > currentPath.Length
+                       && path.StartsWith(currentPath + "/", StringComparison.OrdinalIgnoreCase);
             })
+            .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
 
-        if (depthFiltered.Count > 0)
-            return depthFiltered;
+        if (descendants.Count == 0)
+        {
+            _logger.LogInformation("[Crawl] No descendants at {Url}", pageUrl);
+            return [];
+        }
 
-        _logger.LogWarning("No product URLs found for {Url}. Category path: {Path}", link.Url, categoryPath);
-        return [];
+        // Classify by slug shape
+        var productCandidates = descendants.Where(LooksLikeProductSlug).ToList();
+        var filterCandidates  = descendants.Where(u => !LooksLikeProductSlug(u)).ToList();
+
+        _logger.LogInformation(
+            "[Crawl] {Url}: {Products} product-like + {Filters} filter-like links (depth={D})",
+            pageUrl, productCandidates.Count, filterCandidates.Count, maxDepth);
+
+        var products = new HashSet<string>(productCandidates, StringComparer.OrdinalIgnoreCase);
+
+        // Recurse into filter pages to discover more products underneath
+        if (maxDepth > 1 && filterCandidates.Count > 0)
+        {
+            foreach (var filterUrl in filterCandidates)
+            {
+                if (ct.IsCancellationRequested) break;
+                try
+                {
+                    var subProducts = await CrawlUntilProducts(filterUrl, maxDepth - 1, ct);
+                    foreach (var p in subProducts) products.Add(p);
+                    await Task.Delay(200, ct);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "[Crawl] Failed at filter {Url}", filterUrl);
+                }
+            }
+        }
+
+        _logger.LogInformation("[Crawl] {Url} → {Count} products total", pageUrl, products.Count);
+        return [.. products];
     }
 
     private static List<string> ExtractSameDomainLinks(IDocument document, Uri baseUri)

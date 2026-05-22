@@ -250,13 +250,49 @@
         }, 2800);
     }
 
+    // ── Currency ───────────────────────────────────────────────────
+    let _currCode = localStorage.getItem('qg_currency_symbol') || 'MDL';
+    let _currRate = parseFloat(localStorage.getItem('qg_currency_rate') || '1') || 1;
+
+    window.addEventListener('qg:currency-change', function (e) {
+        _currCode = e.detail.code || 'MDL';
+        _currRate = e.detail.rate || 1;
+        refreshAllPrices();
+    });
+
+    function convertMdl(mdl) {
+        if (mdl == null || mdl === 0) return null;
+        return _currRate === 1 ? mdl : mdl * _currRate;
+    }
+
     // ── Formatting ──────────────────────────────────────────────────
     function fmt(n) {
         if (n == null || n === 0) return '—';
-        return Number(n).toLocaleString('ru-RU') + ' MDL';
+        const converted = convertMdl(n);
+        if (converted == null) return '—';
+        return converted.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ' + _currCode;
     }
     function esc(s) {
         return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // Refresh all visible prices when currency changes
+    function refreshAllPrices() {
+        // Slot prices
+        Object.keys(build).forEach(k => {
+            if (!build[k]) return;
+            const slotEl = document.getElementById('slot-' + k);
+            if (slotEl) slotEl.querySelector('.slot-price').textContent = build[k].price ? fmt(build[k].price) : '';
+        });
+        // Catalog items
+        document.querySelectorAll('.catalog-item').forEach(el => {
+            const raw = el.dataset.priceMdl;
+            if (raw != null) {
+                const priceEl = el.querySelector('.item-price');
+                if (priceEl) priceEl.textContent = fmt(parseFloat(raw));
+            }
+        });
+        updateSummary();
     }
 
     // ── localStorage persistence ───────────────────────────────────
@@ -327,9 +363,10 @@
     function createItemEl(c, type) {
         const div = document.createElement('div');
         div.className = 'catalog-item';
-        div.dataset.type = type;
-        div.dataset.id   = c.id;
-        div.dataset.name = c.name || '';
+        div.dataset.type     = type;
+        div.dataset.id       = c.id;
+        div.dataset.name     = c.name || '';
+        div.dataset.priceMdl = c.price != null ? c.price : '';
 
         const thumb = c.imageUrl
             ? `<img src="${esc(c.imageUrl)}" alt="" class="item-thumb" loading="lazy" onerror="this.style.display='none'">`

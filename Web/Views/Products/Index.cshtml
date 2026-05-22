@@ -60,7 +60,7 @@
                         <div class="product-card__name">@comp.Name</div>
                         <div class="product-card__bottom">
                             @if (comp.Price.HasValue)
-                            { <span class="product-card__price">@comp.Price.Value.ToString("N0") MDL</span> }
+                            { <span class="product-card__price price-mdl" data-price-mdl="@comp.Price.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)">@comp.Price.Value.ToString("N0") MDL</span> }
                             <span class="product-card__shop">@comp.Shop?.Name</span>
                         </div>
                     </div>
@@ -88,3 +88,22 @@
         </div>
     }
 </div>
+
+@section Scripts {
+<script>
+(function () {
+    function applyPrices() {
+        const code = localStorage.getItem('qg_currency_symbol') || 'MDL';
+        const rate = parseFloat(localStorage.getItem('qg_currency_rate') || '1') || 1;
+        document.querySelectorAll('.price-mdl[data-price-mdl]').forEach(function (el) {
+            const mdl = parseFloat(el.dataset.priceMdl);
+            if (isNaN(mdl)) return;
+            const val = rate === 1 ? mdl : mdl * rate;
+            el.textContent = val.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ' + code;
+        });
+    }
+    applyPrices();
+    window.addEventListener('qg:currency-change', applyPrices);
+})();
+</script>
+}

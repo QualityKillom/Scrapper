@@ -498,6 +498,22 @@ tbody tr:hover {
     box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.35);
 }
 
+.tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.2rem;
+    height: 1.2rem;
+    padding: 0 .3rem;
+    background: #ef4444;
+    color: #fff;
+    border-radius: 999px;
+    font-size: .65rem;
+    font-weight: 700;
+    margin-left: .3rem;
+    line-height: 1;
+}
+
 .tab-content {
     display: none;
 }

@@ -262,24 +262,29 @@ else
 // ── Checkbox logic ──────────────────────────────────────────────
 function updateCompBulkBar() {
     const checked = document.querySelectorAll('.comp-checkbox:checked');
-    const bar = document.getElementById('compBulkBar');
-    document.getElementById('compSelectedCount').textContent = checked.length;
+    const bar     = document.getElementById('compBulkBar');
+    const countEl = document.getElementById('compSelectedCount');
+    const selAll  = document.getElementById('compSelectAll');
+    if (!bar) return;
+    if (countEl) countEl.textContent = checked.length;
     bar.style.display = checked.length > 0 ? 'flex' : 'none';
 
     const all = document.querySelectorAll('.comp-checkbox');
-    const selAll = document.getElementById('compSelectAll');
-    selAll.indeterminate = checked.length > 0 && checked.length < all.length;
-    selAll.checked = checked.length === all.length && all.length > 0;
+    if (selAll) {
+        selAll.indeterminate = checked.length > 0 && checked.length < all.length;
+        selAll.checked = checked.length === all.length && all.length > 0;
+    }
 }
 
 function toggleAllComp(cb) {
-    document.querySelectorAll('.comp-checkbox').forEach(c => c.checked = cb.checked);
+    document.querySelectorAll('.comp-checkbox').forEach(c => { c.checked = cb.checked; });
     updateCompBulkBar();
 }
 
 function clearCompSelection() {
-    document.querySelectorAll('.comp-checkbox, #compSelectAll').forEach(c => c.checked = false);
-    document.getElementById('compSelectAll').indeterminate = false;
+    document.querySelectorAll('.comp-checkbox').forEach(c => { c.checked = false; });
+    const selAll = document.getElementById('compSelectAll');
+    if (selAll) { selAll.checked = false; selAll.indeterminate = false; }
     updateCompBulkBar();
 }
 

@@ -43,4 +43,8 @@ public class AdminPanelViewModel
     // Users tab
     public List<Web.Models.UserRoleRow> Users    { get; set; } = new();
     public List<string>                 AllRoles { get; set; } = new();
+
+    // Stash tab
+    public List<ScrapingStashEntry> StashEntries { get; set; } = new();
+    public int                      StashTotal   { get; set; }
 }

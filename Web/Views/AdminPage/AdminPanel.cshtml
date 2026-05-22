@@ -77,6 +77,13 @@
         <button class="tab-btn" onclick="switchTab('users')">
             <i class="fas fa-users-cog"></i> Пользователи
         </button>
+        <button class="tab-btn" onclick="switchTab('stash')">
+            <i class="fas fa-box-open"></i> Стэш
+            @if (Model.StashTotal > 0)
+            {
+                <span class="tab-badge">@Model.StashTotal</span>
+            }
+        </button>
     </div>
 
     @if (TempData["SuccessMessage"] != null)
@@ -116,6 +123,9 @@
     </div>
     <div id="tab-users" class="tab-content">
         <partial name="_UsersTab" model="Model" />
+    </div>
+    <div id="tab-stash" class="tab-content">
+        <partial name="_StashTab" model="Model" />
     </div>
 </div>
 

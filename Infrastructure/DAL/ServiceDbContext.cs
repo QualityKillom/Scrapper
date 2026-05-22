@@ -13,6 +13,7 @@ namespace Infrastructure_Scrapper.DAL
         public DbSet<Category> Categories { get; set; }
         public DbSet<Component> Components { get; set; }
         public DbSet<LinkType> LinkTypes { get; set; }
+        public DbSet<ScrapingStashEntry> ScrapingStash { get; set; }
 
         // Forum
         public DbSet<ForumCategory> ForumCategories { get; set; }

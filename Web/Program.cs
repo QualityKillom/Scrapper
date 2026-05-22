@@ -38,6 +38,10 @@ builder.Services
     .AddIdentity<WebUser, IdentityRole<Guid>>(options =>
     {
         options.Password.RequiredLength = 8;
+        options.Password.RequireNonAlphanumeric = false;
+        options.Password.RequireUppercase = false;
+        options.Password.RequireLowercase = false;
+        options.Password.RequireDigit = false;
         options.User.RequireUniqueEmail = true;
         options.SignIn.RequireConfirmedAccount = false;
     })
@@ -108,6 +112,12 @@ builder.Services.AddScoped<IValidator<CreateLinkTypeRequest>, CreateLinkTypeRequ
 builder.Services.AddScoped<IValidator<CreateSettingRequest>,  CreateSettingRequestValidation>();
 builder.Services.AddScoped<IValidator<CreateLinkRequest>,     CreateLinkRequestValidation>();
 
+// ProductsController registered for DI (so warmup service can use it directly)
+builder.Services.AddScoped<Web.Controllers.ProductsController>();
+
+// Startup cache warmup
+builder.Services.AddHostedService<Web.Services.StartupWarmupService>();
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -134,6 +144,20 @@ using (var scope = app.Services.CreateScope())
     """);
     await db.Database.ExecuteSqlRawAsync("""
         DROP INDEX IF EXISTS "IX_Component_ShopId_Name";
+    """);
+    await db.Database.ExecuteSqlRawAsync("""
+        ALTER TABLE "Component"
+            ADD COLUMN IF NOT EXISTS "ImagesJson" text NOT NULL DEFAULT '[]';
+    """);
+    await db.Database.ExecuteSqlRawAsync("""
+        CREATE TABLE IF NOT EXISTS "ScrapingStash" (
+            "Id"        uuid         NOT NULL,
+            "Url"       varchar(2000) NOT NULL,
+            "ShopName"  varchar(200)  NOT NULL,
+            "Reason"    varchar(500)  NOT NULL,
+            "ScrapedAt" timestamptz  NOT NULL DEFAULT now(),
+            CONSTRAINT "PK_ScrapingStash" PRIMARY KEY ("Id")
+        );
     """);
     await DataSeeder.SeedAsync(db);
 
