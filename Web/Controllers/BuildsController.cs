@@ -20,9 +20,59 @@ public class BuildsController : Controller
         _users = users;
     }
 
-    // GET /Builds  — shows only the current user's own builds
+    // GET /Builds  — public feed of ALL published builds (anyone can view)
+    // ?sort=new (default) | popular | expensive | cheap
+    // ?q=...           full-text search by name/description
+    public async Task<IActionResult> Index(int page = 1, string? sort = null, string? q = null)
+    {
+        const int pageSize = 12;
+
+        IQueryable<PublishedBuild> query = _db.PublishedBuilds;
+
+        if (!string.IsNullOrWhiteSpace(q))
+        {
+            var term = q.Trim().ToLower();
+            query = query.Where(b =>
+                b.Name.ToLower().Contains(term) ||
+                b.Description.ToLower().Contains(term) ||
+                b.AuthorName.ToLower().Contains(term));
+        }
+
+        query = sort switch
+        {
+            "popular"   => query.OrderByDescending(b => b.Likes.Count).ThenByDescending(b => b.CreatedAt),
+            "expensive" => query.OrderByDescending(b => b.TotalPrice),
+            "cheap"     => query.OrderBy(b => b.TotalPrice),
+            _           => query.OrderByDescending(b => b.CreatedAt) // "new"
+        };
+
+        var total = await query.CountAsync();
+        var builds = await query
+            .Skip((page - 1) * pageSize).Take(pageSize)
+            .Select(b => new BuildCardVm
+            {
+                Id             = b.Id,
+                Name           = b.Name,
+                AuthorName     = b.AuthorName,
+                Description    = b.Description,
+                TotalPrice     = b.TotalPrice,
+                ComponentCount = b.ComponentCount,
+                LikeCount      = b.Likes.Count,
+                CommentCount   = b.Comments.Count,
+                CreatedAt      = b.CreatedAt
+            }).ToListAsync();
+
+        ViewBag.Page       = page;
+        ViewBag.TotalPages = (int)Math.Ceiling(total / (double)pageSize);
+        ViewBag.Sort       = sort ?? "new";
+        ViewBag.Query      = q ?? "";
+        ViewBag.IsMine     = false;
+        return View(builds);
+    }
+
+    // GET /Builds/My  — only the current user's builds
     [Authorize]
-    public async Task<IActionResult> Index(int page = 1)
+    public async Task<IActionResult> My(int page = 1)
     {
         var userId = Guid.Parse(_users.GetUserId(User)!);
         const int pageSize = 12;
@@ -45,9 +95,12 @@ public class BuildsController : Controller
                 CreatedAt      = b.CreatedAt
             }).ToListAsync();
 
-        ViewBag.Page      = page;
+        ViewBag.Page       = page;
         ViewBag.TotalPages = (int)Math.Ceiling(total / (double)pageSize);
-        return View(builds);
+        ViewBag.Sort       = "new";
+        ViewBag.Query      = "";
+        ViewBag.IsMine     = true;
+        return View("Index", builds);
     }
 
     // GET /Builds/Detail/{id}

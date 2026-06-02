@@ -12,6 +12,12 @@
 
     <!-- Thread header -->
     <div class="forum-thread-header">
+        @if (!string.IsNullOrWhiteSpace(Model.Thread.ImageUrl))
+        {
+            <div class="forum-thread-cover">
+                <img src="@Model.Thread.ImageUrl" alt="@Model.Thread.Title" loading="lazy" />
+            </div>
+        }
         <h1 class="forum-thread-header__title">
             @if (Model.Thread.IsPinned) { <i class="fas fa-thumbtack" title="Закреплено"></i> }
             @if (Model.Thread.IsLocked) { <i class="fas fa-lock" title="Закрыто"></i> }
@@ -42,7 +48,7 @@
             <div class="forum-post__author">OP</div>
         </div>
         <div class="forum-post__body">
-            <div class="forum-post__content">@Html.Raw(Model.Thread.Content.Replace("\n","<br/>"))</div>
+            <div class="forum-post__content md-body" data-md-source="@Model.Thread.Content"></div>
             <div class="forum-post__date">@Model.Thread.CreatedAt.ToString("dd.MM.yyyy HH:mm")</div>
         </div>
     </div>
@@ -67,7 +73,7 @@
                 <div class="forum-post__author">@pvm.AuthorNick</div>
             </div>
             <div class="forum-post__body">
-                <div class="forum-post__content">@Html.Raw(pvm.Post.Content.Replace("\n","<br/>"))</div>
+                <div class="forum-post__content md-body" data-md-source="@pvm.Post.Content"></div>
                 <div class="forum-post__footer">
                     <span class="forum-post__date">@pvm.Post.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
                     @if (Model.IsAuthenticated)
@@ -118,3 +124,18 @@
         <div class="forum-locked-notice"><i class="fas fa-lock"></i> Тема закрыта для ответов</div>
     }
 </div>
+
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+<script>
+(function () {
+    // Рендер Markdown для всех .md-body элементов
+    document.querySelectorAll('.md-body').forEach(el => {
+        const src = el.dataset.mdSource || '';
+        const html = marked.parse(src, { breaks: true, gfm: true });
+        el.innerHTML = DOMPurify.sanitize(html);
+    });
+})();
+</script>
+}

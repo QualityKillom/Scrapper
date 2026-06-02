@@ -289,7 +289,7 @@
 }
 
 .account-dropdown {
-  position: absolute; top: calc(var(--header-h) - 4px); right: 2rem;
+  position: absolute; top: calc(var(--header-h) - 4px);
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg); min-width: 200px;

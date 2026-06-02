@@ -32,11 +32,20 @@
         {
             <a class="forum-thread-row @(item.Thread.IsPinned ? "forum-thread-row--pinned" : "") @(item.Thread.IsLocked ? "forum-thread-row--locked" : "")"
                href="@Url.Action("Thread","Forum", new{id=item.Thread.Id})">
-                <div class="forum-thread-row__icon">
-                    @if (item.Thread.IsPinned) { <i class="fas fa-thumbtack" title="Закреплено"></i> }
-                    else if (item.Thread.IsLocked) { <i class="fas fa-lock" title="Закрыто"></i> }
-                    else { <i class="fas fa-comment-alt"></i> }
-                </div>
+                @if (!string.IsNullOrWhiteSpace(item.Thread.ImageUrl))
+                {
+                    <div class="forum-thread-row__cover">
+                        <img src="@item.Thread.ImageUrl" alt="@item.Thread.Title" loading="lazy" />
+                    </div>
+                }
+                else
+                {
+                    <div class="forum-thread-row__icon">
+                        @if (item.Thread.IsPinned) { <i class="fas fa-thumbtack" title="Закреплено"></i> }
+                        else if (item.Thread.IsLocked) { <i class="fas fa-lock" title="Закрыто"></i> }
+                        else { <i class="fas fa-comment-alt"></i> }
+                    </div>
+                }
                 <div class="forum-thread-row__body">
                     <div class="forum-thread-row__title">@item.Thread.Title</div>
                     <div class="forum-thread-row__meta">

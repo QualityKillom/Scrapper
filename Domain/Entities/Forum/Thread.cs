@@ -11,6 +11,7 @@ public class Thread
     public bool IsLocked { get; private set; }
     public bool IsActive { get; private set; } = true;
     public int ViewCount { get; private set; }
+    public string? ImageUrl { get; private set; }
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; private set; } = DateTime.UtcNow;
 
@@ -24,6 +25,7 @@ public class Thread
         CategoryId = categoryId; AuthorId = authorId; Title = title; Content = content;
     }
     public void Update(string title, string content) { Title = title; Content = content; UpdatedAt = DateTime.UtcNow; }
+    public void SetImage(string? imageUrl) { ImageUrl = string.IsNullOrWhiteSpace(imageUrl) ? null : imageUrl.Trim(); }
     public void IncrementViews() => ViewCount++;
     public void Pin() => IsPinned = true;
     public void Unpin() => IsPinned = false;

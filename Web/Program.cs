@@ -190,6 +190,7 @@ using (var scope = app.Services.CreateScope())
         CREATE INDEX IF NOT EXISTS "IX_Threads_CategoryId" ON "Threads"("CategoryId");
         CREATE INDEX IF NOT EXISTS "IX_Threads_AuthorId"   ON "Threads"("AuthorId");
         CREATE INDEX IF NOT EXISTS "IX_Threads_CreatedAt"  ON "Threads"("CreatedAt");
+        ALTER TABLE "Threads" ADD COLUMN IF NOT EXISTS "ImageUrl" varchar(1000) NULL;
 
         CREATE TABLE IF NOT EXISTS "ThreadTags" (
             "ThreadId" uuid NOT NULL, "TagId" uuid NOT NULL,

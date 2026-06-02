@@ -51,9 +51,11 @@ public class ForumRepository
     }
 
     public async Task<Domain.Entities.Forum.Thread> CreateThreadAsync(
-        Guid categoryId, Guid authorId, string title, string content, List<Guid>? tagIds, CancellationToken ct = default)
+        Guid categoryId, Guid authorId, string title, string content, List<Guid>? tagIds,
+        string? imageUrl = null, CancellationToken ct = default)
     {
         var thread = new Domain.Entities.Forum.Thread(categoryId, authorId, title, content);
+        if (!string.IsNullOrWhiteSpace(imageUrl)) thread.SetImage(imageUrl);
         _db.Threads.Add(thread);
         await _db.SaveChangesAsync(ct);
         if (tagIds != null)

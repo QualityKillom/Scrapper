@@ -21,8 +21,42 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">Содержание *</label>
-                <textarea asp-for="Content" class="forum-textarea" rows="10" placeholder="Опишите вопрос или тему подробно..." required></textarea>
+                <label class="form-label">URL обложки (необязательно)</label>
+                <input asp-for="ImageUrl" class="form-input" placeholder="https://... — будет показано в карточке темы">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Содержание * <span class="md-hint">— поддерживается Markdown</span></label>
+
+                <!-- Markdown toolbar -->
+                <div class="md-toolbar" id="mdToolbar">
+                    <button type="button" data-md="**|**"     title="Жирный (Ctrl+B)"><b>B</b></button>
+                    <button type="button" data-md="*|*"       title="Курсив (Ctrl+I)"><i>I</i></button>
+                    <button type="button" data-md="~~|~~"     title="Зачёркнутый"><s>S</s></button>
+                    <span class="md-sep"></span>
+                    <button type="button" data-md="## "       title="Заголовок 2"><i class="fas fa-heading"></i></button>
+                    <button type="button" data-md="> "        title="Цитата"><i class="fas fa-quote-right"></i></button>
+                    <button type="button" data-md="- "        title="Маркированный список"><i class="fas fa-list-ul"></i></button>
+                    <button type="button" data-md="1. "       title="Нумерованный список"><i class="fas fa-list-ol"></i></button>
+                    <span class="md-sep"></span>
+                    <button type="button" data-md="`|`"       title="Код inline"><i class="fas fa-code"></i></button>
+                    <button type="button" data-md="```\n|\n```" title="Блок кода"><i class="fas fa-terminal"></i></button>
+                    <span class="md-sep"></span>
+                    <button type="button" id="mdLink"  title="Ссылка (Ctrl+K)"><i class="fas fa-link"></i></button>
+                    <button type="button" id="mdImage" title="Картинка"><i class="fas fa-image"></i></button>
+                    <span class="md-sep"></span>
+                    <button type="button" id="mdPreview" title="Предпросмотр">
+                        <i class="fas fa-eye"></i> Предпросмотр
+                    </button>
+                </div>
+
+                <textarea asp-for="Content" id="mdEditor" class="forum-textarea md-editor" rows="14"
+                          placeholder="Опишите тему. Markdown:&#10;**жирный**  *курсив*  [ссылка](url)  ![картинка](url)&#10;## Заголовок&#10;> Цитата&#10;`код`  ```блок кода```" required></textarea>
+
+                <div id="mdPreviewBox" class="md-preview" style="display:none">
+                    <div class="md-preview__head"><i class="fas fa-eye"></i> Предпросмотр</div>
+                    <div id="mdPreviewBody" class="md-preview__body"></div>
+                </div>
             </div>
 
             @if (Model.AllTags.Any())
@@ -52,3 +86,78 @@
         </form>
     </div>
 </div>
+
+@section Scripts {
+<!-- marked.js для предпросмотра Markdown -->
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+<script>
+(function () {
+    const editor = document.getElementById('mdEditor');
+    const previewBtn = document.getElementById('mdPreview');
+    const previewBox = document.getElementById('mdPreviewBox');
+    const previewBody = document.getElementById('mdPreviewBody');
+
+    // Вставка markdown-шаблона: data-md="**|**" — | означает позицию курсора
+    function wrap(tpl) {
+        const start = editor.selectionStart, end = editor.selectionEnd;
+        const sel = editor.value.slice(start, end);
+        // Заменим экранированные \n на реальные переводы строк
+        const tplReal = tpl.replace(/\\n/g, '\n');
+        const [before, after] = tplReal.split('|');
+        const insertion = before + sel + (after ?? '');
+        editor.value = editor.value.slice(0, start) + insertion + editor.value.slice(end);
+        editor.focus();
+        const cursorPos = sel ? start + insertion.length : start + before.length;
+        editor.setSelectionRange(cursorPos, cursorPos);
+        // обновим предпросмотр если открыт
+        if (previewBox.style.display !== 'none') renderPreview();
+    }
+
+    document.querySelectorAll('#mdToolbar button[data-md]').forEach(b => {
+        b.addEventListener('click', () => wrap(b.dataset.md));
+    });
+
+    document.getElementById('mdLink').addEventListener('click', () => {
+        const url = prompt('Адрес ссылки:', 'https://');
+        if (!url) return;
+        const text = editor.value.slice(editor.selectionStart, editor.selectionEnd) || 'текст ссылки';
+        const insertion = `[${text}](${url})`;
+        const s = editor.selectionStart;
+        editor.value = editor.value.slice(0, s) + insertion + editor.value.slice(editor.selectionEnd);
+        editor.focus();
+        editor.setSelectionRange(s + 1, s + 1 + text.length);
+    });
+
+    document.getElementById('mdImage').addEventListener('click', () => {
+        const url = prompt('URL изображения:', 'https://');
+        if (!url) return;
+        const insertion = `![картинка](${url})`;
+        const s = editor.selectionStart;
+        editor.value = editor.value.slice(0, s) + insertion + editor.value.slice(editor.selectionEnd);
+        editor.focus();
+    });
+
+    // Горячие клавиши: Ctrl+B / Ctrl+I / Ctrl+K
+    editor.addEventListener('keydown', e => {
+        if (!(e.ctrlKey || e.metaKey)) return;
+        const k = e.key.toLowerCase();
+        if (k === 'b') { e.preventDefault(); wrap('**|**'); }
+        else if (k === 'i') { e.preventDefault(); wrap('*|*'); }
+        else if (k === 'k') { e.preventDefault(); document.getElementById('mdLink').click(); }
+    });
+
+    function renderPreview() {
+        const html = marked.parse(editor.value || '*(пусто)*', { breaks: true, gfm: true });
+        previewBody.innerHTML = DOMPurify.sanitize(html);
+    }
+
+    previewBtn.addEventListener('click', () => {
+        const isOpen = previewBox.style.display !== 'none';
+        previewBox.style.display = isOpen ? 'none' : '';
+        previewBtn.classList.toggle('active', !isOpen);
+        if (!isOpen) renderPreview();
+    });
+})();
+</script>
+}

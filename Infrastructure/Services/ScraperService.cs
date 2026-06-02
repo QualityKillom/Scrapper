@@ -523,11 +523,31 @@ public class ScraperService : IScraperService
         if (container is null)
             return ExtractSpecsGeneric(doc); // graceful fallback
 
-        foreach (var group in container.QuerySelectorAll(".ty-product-feature-group"))
-        {
-            var section = group.QuerySelector("h3.ty-subheader")?.TextContent.Trim() ?? "";
+        // ── Собираем источники характеристик ──
+        // Вариант 1: характеристики разбиты на группы (.ty-product-feature-group)
+        //   — пример: материнские платы. Каждая группа имеет h3.ty-subheader.
+        // Вариант 2: характеристики лежат напрямую в #content_features без групп
+        //   — пример: блоки питания. Тогда секцию не задаём, ключи без префикса.
+        // Чтобы покрыть оба случая, формируем виртуальный список (group, features):
+        //   — если групп нет → одна «группа» = сам контейнер, секция пустая.
+        var groups = container.QuerySelectorAll(".ty-product-feature-group");
+        var sources = groups.Length > 0
+            ? groups.Select(g => new
+              {
+                  Section  = g.QuerySelector("h3.ty-subheader")?.TextContent.Trim() ?? "",
+                  Features = g.QuerySelectorAll(".ty-product-feature")
+              }).ToList()
+            : [ new
+              {
+                  Section  = "",
+                  Features = container.QuerySelectorAll(".ty-product-feature")
+              } ];
 
-            foreach (var feature in group.QuerySelectorAll(".ty-product-feature"))
+        foreach (var src in sources)
+        {
+            var section = src.Section;
+
+            foreach (var feature in src.Features)
             {
                 var label = feature.QuerySelector(".ty-product-feature__label")
                     ?.TextContent.Trim().TrimEnd(':') ?? "";

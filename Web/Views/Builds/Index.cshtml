@@ -1,24 +1,83 @@
 @using Web.Controllers
 @model List<BuildsController.BuildCardVm>
 @{
-    ViewData["Title"] = "Сборки сообщества";
+    ViewData["Title"] = (bool)ViewBag.IsMine ? "Мои сборки" : "Сборки сообщества";
     int page = ViewBag.Page, totalPages = ViewBag.TotalPages;
+    string sort = ViewBag.Sort ?? "new";
+    string query = ViewBag.Query ?? "";
+    bool isMine = ViewBag.IsMine;
 }
 
 <div class="builds-page">
     <div class="builds-hero">
-        <h1 class="builds-hero__title"><i class="fas fa-desktop"></i> Сборки сообщества</h1>
-        <p class="builds-hero__sub">Лучшие ПК-сборки от участников — с ценами, лайками и комментариями</p>
+        <h1 class="builds-hero__title">
+            <i class="fas fa-desktop"></i>
+            @(isMine ? "Мои сборки" : "Сборки сообщества")
+        </h1>
+        <p class="builds-hero__sub">
+            @(isMine
+                ? "Все ваши опубликованные конфигурации"
+                : "Лучшие ПК-сборки от участников — игровые, рабочие, бюджетные. Делитесь своими и смотрите чужие.")
+        </p>
         <a class="builds-hero__btn" asp-controller="Pages" asp-action="BuilderPc">
             <i class="fas fa-plus"></i> Создать свою сборку
         </a>
+    </div>
+
+    <div class="builds-toolbar">
+        <div class="builds-tabs">
+            <a class="builds-tab @(isMine ? "" : "active")" asp-action="Index">
+                <i class="fas fa-globe"></i> Все сборки
+            </a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="builds-tab @(isMine ? "active" : "")" asp-action="My">
+                    <i class="fas fa-user"></i> Мои сборки
+                </a>
+            }
+        </div>
+
+        @if (!isMine)
+        {
+            <form class="builds-search" method="get" asp-action="Index">
+                <input type="text" name="q" value="@query"
+                       placeholder="Поиск: «для игр», «бюджетный», «4K»…" />
+                <input type="hidden" name="sort" value="@sort" />
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+
+            <div class="builds-sort">
+                <a class="sort-pill @(sort == "new" ? "active" : "")"
+                   asp-action="Index" asp-route-sort="new" asp-route-q="@query">
+                    <i class="fas fa-clock"></i> Новые
+                </a>
+                <a class="sort-pill @(sort == "popular" ? "active" : "")"
+                   asp-action="Index" asp-route-sort="popular" asp-route-q="@query">
+                    <i class="fas fa-fire"></i> Популярные
+                </a>
+                <a class="sort-pill @(sort == "expensive" ? "active" : "")"
+                   asp-action="Index" asp-route-sort="expensive" asp-route-q="@query">
+                    <i class="fas fa-arrow-down-wide-short"></i> Сначала дорогие
+                </a>
+                <a class="sort-pill @(sort == "cheap" ? "active" : "")"
+                   asp-action="Index" asp-route-sort="cheap" asp-route-q="@query">
+                    <i class="fas fa-arrow-up-wide-short"></i> Сначала дешёвые
+                </a>
+            </div>
+        }
     </div>
 
     @if (!Model.Any())
     {
         <div class="builds-empty">
             <i class="fas fa-desktop builds-empty__icon"></i>
-            <p>Пока нет опубликованных сборок.</p>
+            <p>
+                @(isMine
+                    ? "У вас пока нет опубликованных сборок."
+                    : !string.IsNullOrWhiteSpace(query)
+                        ? $"По запросу «{query}» ничего не найдено."
+                        : "Пока нет опубликованных сборок.")
+            </p>
             <a asp-controller="Pages" asp-action="BuilderPc" class="btn-accent">Собрать первую!</a>
         </div>
     }
@@ -50,7 +109,7 @@
             <div class="builds-pagination">
                 @for (int i = 1; i <= totalPages; i++)
                 {
-                    <a href="@Url.Action("Index","Builds",new{page=i})"
+                    <a href="@Url.Action(isMine ? "My" : "Index","Builds", new { page = i, sort, q = query })"
                        class="pg-btn @(i == page ? "active" : "")">@i</a>
                 }
             </div>

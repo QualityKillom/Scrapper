@@ -63,6 +63,7 @@ public class CreateThreadViewModel
     public Guid CategoryId { get; set; }
     public string Title { get; set; } = "";
     public string Content { get; set; } = "";
+    public string? ImageUrl { get; set; }
     public List<Guid> SelectedTagIds { get; set; } = new();
     public List<Tag> AllTags { get; set; } = new();
 }

@@ -146,7 +146,7 @@ public class ForumController : Controller
 
         try
         {
-            var thread = await _forum.CreateThreadAsync(vm.CategoryId, user.Id, vm.Title, vm.Content, vm.SelectedTagIds);
+            var thread = await _forum.CreateThreadAsync(vm.CategoryId, user.Id, vm.Title, vm.Content, vm.SelectedTagIds, vm.ImageUrl);
             return RedirectToAction(nameof(Thread), new { id = thread.Id });
         }
         catch (Exception ex)
