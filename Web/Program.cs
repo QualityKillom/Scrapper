@@ -90,7 +90,14 @@ builder.Services.AddScoped<Infrastructure_Scrapper.Repositories.Marketplace.Mark
 builder.Services.AddScoped<Infrastructure_Scrapper.Repositories.Components.ComponentRepository>();
 builder.Services.AddScoped<IScraperService, ScraperService>();
 builder.Services.AddSingleton<ScraperCancellation>();
-builder.Services.AddHttpClient("Scraper", c => c.Timeout = TimeSpan.FromSeconds(30));
+builder.Services.AddHttpClient("Scraper", c => c.Timeout = TimeSpan.FromSeconds(30))
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+    {
+        AutomaticDecompression = System.Net.DecompressionMethods.GZip
+                               | System.Net.DecompressionMethods.Deflate
+                               | System.Net.DecompressionMethods.Brotli,
+        AllowAutoRedirect = true
+    });
 
 builder.Logging.AddConsole();
 

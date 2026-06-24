@@ -33,7 +33,7 @@
                     </div>
                     <div class="my-listing-row__body">
                         <div class="my-listing-row__title">@l.Title</div>
-                        <div class="my-listing-row__price">@l.Price.ToString("N0") MDL</div>
+                        <div class="my-listing-row__price">@l.Price.ToString("N0") RUP</div>
                         <div class="my-listing-row__meta">
                             <span class="market-status-badge @(l.Status == Domain.Entities.Marketplace.ListingStatus.Active ? "market-status-badge--active" : l.Status == Domain.Entities.Marketplace.ListingStatus.Sold ? "market-status-badge--sold" : "")">
                                 @(l.Status == Domain.Entities.Marketplace.ListingStatus.Active ? "Активно" : l.Status == Domain.Entities.Marketplace.ListingStatus.Sold ? "Продано" : "Архив")

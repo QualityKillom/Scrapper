@@ -59,12 +59,19 @@ public class ScraperService : IScraperService
 
     public async Task<ScraperResult> ScrapeAllActiveAsync(CancellationToken ct = default)
     {
+        // Фаза 1 обрабатывает только источники типа ProductPage (общие/категорийные страницы),
+        // чтобы не пытаться собирать товары с уже извлечённых товарных ссылок.
+        var sourceType = await _context.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "ProductPage", ct);
+
         var links = await _context.Links
             .Include(l => l.Category).ThenInclude(c => c.Setting)
             .Include(l => l.Shop)
             .Include(l => l.LinkType)
-            .Where(l => l.IsActive)
+            .Where(l => l.IsActive && (sourceType == null || l.LinkTypeId == sourceType.Id))
             .ToListAsync(ct);
+
+        _logger.LogInformation("ScrapeAllActive: {Count} ProductPage-источников к обработке", links.Count);
 
         int totalUrls = 0, totalSaved = 0, totalSkipped = 0;
         var allErrors = new List<string>();
@@ -91,15 +98,16 @@ public class ScraperService : IScraperService
         var errors = new List<string>();
         List<string> productUrls;
 
-        // Resolve "ProductPage" link type — create it if missing
-        var productLinkType = await _context.Set<LinkType>()
-            .FirstOrDefaultAsync(lt => lt.Type == "ProductPage", ct);
+        // Фаза 1: источник — ссылки типа ProductPage (общие/категорийные страницы),
+        // найденные товарные URL сохраняются как CategoryPage.
+        var resultLinkType = await _context.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "CategoryPage", ct);
 
-        if (productLinkType is null)
+        if (resultLinkType is null)
         {
-            productLinkType = new LinkType("ProductPage");
-            productLinkType.Activate();
-            _context.Set<LinkType>().Add(productLinkType);
+            resultLinkType = new LinkType("CategoryPage");
+            resultLinkType.Activate();
+            _context.Set<LinkType>().Add(resultLinkType);
             await _context.SaveChangesAsync(ct);
         }
 
@@ -112,6 +120,35 @@ public class ScraperService : IScraperService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to collect URLs from {Url}", sourceLink.Url);
+
+            // Пишем причину в стэш + 404/410 → деактивация категории
+            try
+            {
+                var msg = ex.Message ?? "";
+                var isNotFound = msg.Contains("404", StringComparison.OrdinalIgnoreCase)
+                              || msg.Contains("410", StringComparison.OrdinalIgnoreCase)
+                              || msg.Contains("Not Found", StringComparison.OrdinalIgnoreCase);
+
+                var shopName = sourceLink.Shop?.Name ?? "Неизвестный магазин";
+                var reason   = isNotFound
+                    ? "Категория не найдена (ссылка деактивирована)"
+                    : "Ошибка сбора URL: " + TruncateReason(msg);
+
+                _context.Set<ScrapingStashEntry>().Add(
+                    new ScrapingStashEntry(sourceLink.Url, shopName, reason));
+
+                if (isNotFound)
+                {
+                    sourceLink.Deactivate();
+                    _logger.LogInformation("Deactivated 404 category: {Url}", sourceLink.Url);
+                }
+                await _context.SaveChangesAsync(ct);
+            }
+            catch (Exception saveEx)
+            {
+                _logger.LogError(saveEx, "Failed to save stash entry for category {Url}", sourceLink.Url);
+            }
+
             return new ScraperResult(0, 0, 0, [$"[{sourceLink.Url}]: {ex.Message}"]);
         }
 
@@ -131,7 +168,7 @@ public class ScraperService : IScraperService
                 var newLink = new Link(
                     sourceLink.ShopId,
                     sourceLink.CategoryId,
-                    productLinkType.Id,
+                    resultLinkType.Id,
                     url);
 
                 newLink.Activate();
@@ -145,6 +182,19 @@ public class ScraperService : IScraperService
             {
                 errors.Add($"[{url}]: {ex.Message}");
                 _logger.LogWarning(ex, "Failed to save link {Url}", url);
+
+                // В стэш — чтобы было видно ошибку конкретной ссылки
+                try
+                {
+                    var shopName = sourceLink.Shop?.Name ?? "Неизвестный магазин";
+                    _context.Set<ScrapingStashEntry>().Add(
+                        new ScrapingStashEntry(url, shopName, "Ошибка сохранения ссылки: " + TruncateReason(ex.Message ?? "")));
+                    await _context.SaveChangesAsync(ct);
+                }
+                catch (Exception saveEx)
+                {
+                    _logger.LogError(saveEx, "Failed to save stash entry for link {Url}", url);
+                }
             }
 
             await Task.Delay(200, ct);
@@ -159,14 +209,18 @@ public class ScraperService : IScraperService
 
     public async Task<ScraperResult> ScrapeSpecsAsync(CancellationToken ct = default)
     {
+        // Фаза 2: характеристики извлекаются из товарных страниц, которые сохранены как CategoryPage.
+        var productType = await _context.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "CategoryPage", ct);
+
         var categoryLinks = await _context.Set<Link>()
             .Include(l => l.Category).ThenInclude(c => c!.Setting)
             .Include(l => l.Shop)
             .Include(l => l.LinkType)
-            .Where(l => l.IsActive)
+            .Where(l => l.IsActive && (productType == null || l.LinkTypeId == productType.Id))
             .ToListAsync(ct);
 
-        _logger.LogInformation("ScrapeSpecs: {Count} CategoryPage links to process", categoryLinks.Count);
+        _logger.LogInformation("ScrapeSpecs: {Count} товарных (CategoryPage) ссылок к обработке", categoryLinks.Count);
 
         return await ScrapeSpecsFromCategoryLinks(categoryLinks, ct);
     }
@@ -183,10 +237,11 @@ public class ScraperService : IScraperService
             .Include(l => l.LinkType)
             .Where(l => l.IsActive);
 
-        var categoryPageType = await _context.Set<LinkType>()
-            .FirstOrDefaultAsync(lt => lt.Type == "CategoryPage", ct);
-        if (categoryPageType is not null)
-            query = query.Where(l => l.LinkTypeId == categoryPageType.Id);
+        // Фаза 1: источники — только ProductPage (общие/категорийные страницы)
+        var sourceType = await _context.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "ProductPage", ct);
+        if (sourceType is not null)
+            query = query.Where(l => l.LinkTypeId == sourceType.Id);
 
         if (shopIds.Count > 0)
             query = query.Where(l => shopIds.Contains(l.ShopId));
@@ -219,6 +274,12 @@ public class ScraperService : IScraperService
             .Include(l => l.Shop)
             .Include(l => l.LinkType)
             .Where(l => l.IsActive);
+
+        // Фаза 2: товарные страницы сохранены как CategoryPage
+        var productType = await _context.Set<LinkType>()
+            .FirstOrDefaultAsync(lt => lt.Type == "CategoryPage", ct);
+        if (productType is not null)
+            query = query.Where(l => l.LinkTypeId == productType.Id);
 
         if (shopIds.Count > 0)
             query = query.Where(l => shopIds.Contains(l.ShopId));
@@ -254,144 +315,192 @@ public class ScraperService : IScraperService
             await _context.SaveChangesAsync(ct);
         }
 
-        int totalUrls = 0, saved = 0, skipped = 0;
+        int saved = 0, skipped = 0;
         var errors = new List<string>();
 
-        foreach (var categoryLink in categoryLinks)
+        // CategoryPage-ссылки — это УЖЕ товарные страницы (сохранены Phase 1).
+        // Не нужно вызывать CollectProductUrls — работаем напрямую с URL каждой ссылки.
+        foreach (var productLink in categoryLinks)
         {
             if (ct.IsCancellationRequested) break;
 
-            // ── Phase 1: collect product URLs from this category page ──
-            List<string> productUrls;
+            var url = productLink.Url;
+            if (string.IsNullOrWhiteSpace(url)) { skipped++; continue; }
+
+            // tiraet отдаёт главную страницу если URL без trailing slash
+            if (!url.EndsWith('/') && !url.Contains('?') && !url.Contains('#'))
+                url += "/";
+
             try
             {
-                productUrls = await CollectProductUrls(categoryLink, ct);
-                totalUrls  += productUrls.Count;
-                _logger.LogInformation("Category {Url}: found {Count} product URLs",
-                    categoryLink.Url, productUrls.Count);
+                var existing = await _context.Set<Component>()
+                    .FirstOrDefaultAsync(c => c.Url == url, ct);
+
+                var pageUri    = new Uri(url);
+                var shopDomain = productLink.Shop?.Domain;
+                var html       = await FetchHtml(url, ct);
+                var document   = await ParseHtml(html);
+
+                var name     = ExtractProductName(document);
+                var price    = ExtractPrice(document, shopDomain);
+                var images   = ExtractImages(document, pageUri, shopDomain);
+                var imageUrl = images.Count > 0 ? images[0] : ExtractImageUrl(document, pageUri, shopDomain);
+                var specs    = ExtractSpecs(document, shopDomain);
+
+                if (string.IsNullOrWhiteSpace(name))
+                {
+                    var shopName = productLink.Shop?.Name ?? "Неизвестный магазин";
+                    _logger.LogWarning("No product name at {Url}", url);
+                    _context.Set<ScrapingStashEntry>().Add(
+                        new ScrapingStashEntry(url, shopName, "Не извлечено название товара"));
+                    await _context.SaveChangesAsync(ct);
+                    skipped++;
+                    continue;
+                }
+
+                // Filter: require both image and specs; otherwise stash
+                var stashReason = (imageUrl == null, specs.Count == 0) switch
+                {
+                    (true, true)  => "Нет картинки и характеристик",
+                    (true, false) => "Нет картинки",
+                    (false, true) => "Нет характеристик",
+                    _             => null
+                };
+
+                if (stashReason is not null)
+                {
+                    var shopName = productLink.Shop?.Name ?? "Неизвестный магазин";
+                    _logger.LogInformation("Stash {Url}: {Reason}", url, stashReason);
+                    _context.Set<ScrapingStashEntry>().Add(
+                        new ScrapingStashEntry(url, shopName, stashReason));
+                    await _context.SaveChangesAsync(ct);
+                    skipped++;
+                    continue;
+                }
+
+                if (existing is not null)
+                {
+                    existing.SetName(name);
+                    existing.SetProductData(price, imageUrl, specs, images);
+                    _logger.LogInformation("Updated component: {Name}", name);
+                }
+                else
+                {
+                    var component = new Component(
+                        productLink.ShopId,
+                        productLink.CategoryId,
+                        productLinkType.Id,
+                        name,
+                        url);
+                    component.SetProductData(price, imageUrl, specs, images);
+                    component.Activate();
+                    _context.Set<Component>().Add(component);
+                    _logger.LogInformation("Created component: {Name}", name);
+                    saved++;
+                }
+
+                await _context.SaveChangesAsync(ct);
             }
             catch (Exception ex)
             {
-                errors.Add($"[collect] [{categoryLink.Url}]: {ex.Message}");
-                _logger.LogWarning(ex, "Failed to collect URLs from {Url}", categoryLink.Url);
-                continue;
-            }
+                errors.Add($"[specs] [{url}]: {ex.Message}");
+                _logger.LogWarning(ex, "Failed to scrape specs from {Url}", url);
 
-            // ── Phase 2: scrape specs from each product URL ──
-            foreach (var url in productUrls)
-            {
-                if (ct.IsCancellationRequested) break;
-                if (string.IsNullOrWhiteSpace(url)) { skipped++; continue; }
+                var msg = ex.Message ?? "";
+                var isNotFound = msg.Contains("404", StringComparison.OrdinalIgnoreCase)
+                              || msg.Contains("410", StringComparison.OrdinalIgnoreCase)
+                              || msg.Contains("Not Found", StringComparison.OrdinalIgnoreCase);
 
                 try
                 {
-                    var existing = await _context.Set<Component>()
-                        .FirstOrDefaultAsync(c => c.Url == url, ct);
+                    var shopName = productLink.Shop?.Name ?? "Неизвестный магазин";
+                    var reason   = isNotFound
+                        ? "Страница не найдена (ссылка деактивирована)"
+                        : "Ошибка: " + TruncateReason(msg);
 
-                    var pageUri  = new Uri(url);
-                    var html     = await FetchHtml(url, ct);
-                    var document = await ParseHtml(html);
+                    _context.Set<ScrapingStashEntry>().Add(
+                        new ScrapingStashEntry(url, shopName, reason));
 
-                    var name     = ExtractProductName(document);
-                    var price    = ExtractPrice(document, pageUri);
-                    var images   = ExtractImages(document, pageUri);
-                    var imageUrl = images.Count > 0 ? images[0] : ExtractImageUrl(document, pageUri);
-                    var specs    = ExtractSpecs(document, pageUri);
-
-                    if (string.IsNullOrWhiteSpace(name))
+                    if (isNotFound)
                     {
-                        _logger.LogWarning("No product name at {Url}", url);
-                        skipped++;
-                        continue;
-                    }
-
-                    // Filter: require both image and specs; otherwise stash
-                    var stashReason = (imageUrl == null, specs.Count == 0) switch
-                    {
-                        (true, true)  => "Нет картинки и характеристик",
-                        (true, false) => "Нет картинки",
-                        (false, true) => "Нет характеристик",
-                        _             => null
-                    };
-
-                    if (stashReason is not null)
-                    {
-                        var shopName = categoryLink.Shop?.Name ?? "Неизвестный магазин";
-                        _logger.LogInformation("Stash {Url}: {Reason}", url, stashReason);
-                        _context.Set<ScrapingStashEntry>().Add(
-                            new ScrapingStashEntry(url, shopName, stashReason));
-                        await _context.SaveChangesAsync(ct);
-                        skipped++;
-                        continue;
-                    }
-
-                    if (existing is not null)
-                    {
-                        existing.SetName(name);
-                        existing.SetProductData(price, imageUrl, specs, images);
-                        _logger.LogInformation("Updated component: {Name}", name);
-                    }
-                    else
-                    {
-                        var component = new Component(
-                            categoryLink.ShopId,
-                            categoryLink.CategoryId,
-                            productLinkType.Id,
-                            name,
-                            url);
-                        component.SetProductData(price, imageUrl, specs, images);
-                        component.Activate();
-                        _context.Set<Component>().Add(component);
-                        _logger.LogInformation("Created component: {Name}", name);
-                        saved++;
+                        productLink.Deactivate();
+                        _logger.LogInformation("Deactivated 404 link: {Url}", url);
                     }
 
                     await _context.SaveChangesAsync(ct);
                 }
-                catch (Exception ex)
+                catch (Exception saveEx)
                 {
-                    errors.Add($"[specs] [{url}]: {ex.Message}");
-                    _logger.LogWarning(ex, "Failed to scrape specs from {Url}", url);
+                    _logger.LogError(saveEx, "Failed to save stash entry for {Url}", url);
                 }
-
-                await Task.Delay(300, ct);
+                skipped++;
             }
+
+            await Task.Delay(300, ct);
         }
 
-        return new ScraperResult(totalUrls, saved, skipped, errors);
+        return new ScraperResult(categoryLinks.Count, saved, skipped, errors);
+    }
+
+    // Обрезаем сообщение об ошибке, чтобы влезло в varchar колонки стэша
+    private static string TruncateReason(string msg)
+    {
+        var clean = (msg ?? "").Replace("\r", " ").Replace("\n", " ").Trim();
+        return clean.Length > 600 ? clean.Substring(0, 600) + "…" : clean;
     }
 
     // ──────────────────────────────────────────────────────────────
-    //  Site detection
+    //  Spec extraction helpers  (dispatch by shop domain from DB)
     // ──────────────────────────────────────────────────────────────
 
-    private static bool IsHiTech(Uri uri) =>
-        uri.Host.Contains("hi-tech", StringComparison.OrdinalIgnoreCase);
+    private static bool DomainContains(string? shopDomain, string keyword) =>
+        !string.IsNullOrEmpty(shopDomain) &&
+        shopDomain.Contains(keyword, StringComparison.OrdinalIgnoreCase);
 
-    // ──────────────────────────────────────────────────────────────
-    //  Spec extraction helpers  (dispatch by site)
-    // ──────────────────────────────────────────────────────────────
+    private static readonly HashSet<string> TrashNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "главная", "главная страница", "home", "main", "каталог", "catalog"
+    };
 
     private static string ExtractProductName(IDocument doc)
     {
-        // Try itemprop first, then common selectors, then first h1
+        // h1#pagetitle first (tiraet/Bitrix), then og:title, then generic selectors
         foreach (var sel in new[]
         {
+            "h1#pagetitle", ".topic__heading h1",
             "[itemprop='name']", ".product-title", ".product-name",
             ".item-title", ".goods-title", "h1.title", "h1"
         })
         {
             var el = doc.QuerySelector(sel);
             var text = el?.TextContent?.Trim();
-            if (!string.IsNullOrEmpty(text)) return text;
+            if (!string.IsNullOrEmpty(text) && !TrashNames.Contains(text))
+                return text;
         }
+
+        // Fallback: og:title meta tag
+        var og = doc.QuerySelector("meta[property='og:title']")?.GetAttribute("content")?.Trim();
+        if (!string.IsNullOrEmpty(og) && !TrashNames.Contains(og))
+            return og;
+
+        // Fallback: <title> tag (strip " - купить в магазине..." suffix)
+        var title = doc.QuerySelector("title")?.TextContent?.Trim();
+        if (!string.IsNullOrEmpty(title) && !TrashNames.Contains(title))
+        {
+            var dash = title.IndexOf(" - ", StringComparison.Ordinal);
+            return dash > 0 ? title[..dash].Trim() : title;
+        }
+
         return "";
     }
 
-    private static decimal? ExtractPrice(IDocument doc, Uri pageUri)
+    private static decimal? ExtractPrice(IDocument doc, string? shopDomain)
     {
-        if (IsHiTech(pageUri))
+        if (DomainContains(shopDomain, "hi-tech"))
             return ExtractPriceHiTech(doc);
+
+        if (DomainContains(shopDomain, "tiraet"))
+            return ExtractPriceTiraet(doc);
 
         // Generic: try meta[itemprop="price"], then visible price elements
         var metaPrice = doc.QuerySelector("meta[itemprop='price']")?.GetAttribute("content")
@@ -418,11 +527,17 @@ public class ScraperService : IScraperService
         return null;
     }
 
-    private static string? ExtractImageUrl(IDocument doc, Uri baseUri)
+    private static string? ExtractImageUrl(IDocument doc, Uri baseUri, string? shopDomain)
     {
-        if (IsHiTech(baseUri))
+        if (DomainContains(shopDomain, "hi-tech"))
         {
             var imgs = ExtractAllImagesHiTech(doc, baseUri);
+            return imgs.Count > 0 ? imgs[0] : null;
+        }
+
+        if (DomainContains(shopDomain, "tiraet"))
+        {
+            var imgs = ExtractAllImagesTiraet(doc, baseUri);
             return imgs.Count > 0 ? imgs[0] : null;
         }
 
@@ -445,20 +560,26 @@ public class ScraperService : IScraperService
         return null;
     }
 
-    private static List<string> ExtractImages(IDocument doc, Uri baseUri)
+    private static List<string> ExtractImages(IDocument doc, Uri baseUri, string? shopDomain)
     {
-        if (IsHiTech(baseUri))
+        if (DomainContains(shopDomain, "hi-tech"))
             return ExtractAllImagesHiTech(doc, baseUri);
 
+        if (DomainContains(shopDomain, "tiraet"))
+            return ExtractAllImagesTiraet(doc, baseUri);
+
         // Generic: just wrap the single image
-        var single = ExtractImageUrl(doc, baseUri);
+        var single = ExtractImageUrl(doc, baseUri, shopDomain);
         return single is not null ? [single] : [];
     }
 
-    private static Dictionary<string, string> ExtractSpecs(IDocument doc, Uri pageUri)
+    private static Dictionary<string, string> ExtractSpecs(IDocument doc, string? shopDomain)
     {
-        if (IsHiTech(pageUri))
+        if (DomainContains(shopDomain, "hi-tech"))
             return ExtractSpecsHiTech(doc);
+
+        if (DomainContains(shopDomain, "tiraet"))
+            return ExtractSpecsTiraet(doc);
 
         return ExtractSpecsGeneric(doc);
     }
@@ -673,6 +794,163 @@ public class ScraperService : IScraperService
     }
 
     // ──────────────────────────────────────────────────────────────
+    //  tiraet.com specific extractors (Bitrix-based site)
+    // ──────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Price на tiraet:
+    ///   &lt;div class="price font-bold font_mxs" data-value="1099.07"&gt;
+    ///     &lt;span class="price_value"&gt;1 099,1&lt;/span&gt;
+    ///   &lt;/div&gt;
+    /// Атрибут data-value более надёжен — там точное число без локали.
+    /// </summary>
+    private static decimal? ExtractPriceTiraet(IDocument doc)
+    {
+        // Strategy 1: data-value на .price (самый точный)
+        var priceEl = doc.QuerySelector(".price[data-value]");
+        var dataVal = priceEl?.GetAttribute("data-value");
+        if (!string.IsNullOrEmpty(dataVal) && decimal.TryParse(
+                dataVal, System.Globalization.NumberStyles.Any,
+                System.Globalization.CultureInfo.InvariantCulture, out var dp) && dp > 0)
+            return dp;
+
+        // Strategy 2: meta[itemprop=price] на странице
+        var metaPrice = doc.QuerySelector("meta[itemprop='price']")?.GetAttribute("content");
+        if (!string.IsNullOrEmpty(metaPrice) && decimal.TryParse(
+                metaPrice, System.Globalization.NumberStyles.Any,
+                System.Globalization.CultureInfo.InvariantCulture, out var mp) && mp > 0)
+            return mp;
+
+        // Strategy 3: текст из .price_value (может содержать пробелы и запятые)
+        var valueEl = doc.QuerySelector(".price_value");
+        if (valueEl is not null)
+        {
+            var raw = Regex.Replace(valueEl.TextContent, @"[^\d,\.]", "")
+                           .Replace(",", ".");
+            if (decimal.TryParse(raw, System.Globalization.NumberStyles.Any,
+                    System.Globalization.CultureInfo.InvariantCulture, out var p) && p > 0)
+                return p;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Характеристики tiraet:
+    ///   &lt;table class="props_list nbg"&gt;
+    ///     &lt;tbody class="js-offers-prop"&gt;
+    ///       &lt;tr class="js-prop-replace"&gt;
+    ///         &lt;td class="char_name"&gt;
+    ///           &lt;span class="js-prop-title"&gt;Модель&lt;/span&gt;
+    ///         &lt;/td&gt;
+    ///         &lt;td class="char_value"&gt;
+    ///           &lt;span class="js-prop-value"&gt;GeForce GT610&lt;/span&gt;
+    ///         &lt;/td&gt;
+    ///       &lt;/tr&gt;
+    /// Группировки нет — плоский список.
+    /// </summary>
+    private static Dictionary<string, string> ExtractSpecsTiraet(IDocument doc)
+    {
+        var specs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        // Контейнер табы характеристик
+        var container = doc.QuerySelector("#props .props_list")
+                     ?? doc.QuerySelector(".props_list")
+                     ?? doc.QuerySelector("#props");
+
+        if (container is null)
+            return ExtractSpecsGeneric(doc); // fallback
+
+        // Обходим строки tr.js-prop-replace (или просто все tr с двумя ячейками)
+        var rows = container.QuerySelectorAll("tr.js-prop-replace");
+        if (rows.Length == 0)
+            rows = container.QuerySelectorAll("tr");
+
+        foreach (var row in rows)
+        {
+            // Имя: внутри td.char_name → span.js-prop-title (или [itemprop=name])
+            var nameEl = row.QuerySelector("td.char_name .js-prop-title")
+                      ?? row.QuerySelector("td.char_name [itemprop='name']")
+                      ?? row.QuerySelector(".js-prop-title")
+                      ?? row.QuerySelector("td:first-child");
+
+            // Значение: td.char_value → span.js-prop-value
+            var valueEl = row.QuerySelector("td.char_value .js-prop-value")
+                       ?? row.QuerySelector("td.char_value [itemprop='value']")
+                       ?? row.QuerySelector(".js-prop-value")
+                       ?? row.QuerySelector("td:last-child");
+
+            if (nameEl is null || valueEl is null || nameEl == valueEl) continue;
+
+            var key = Regex.Replace(nameEl.TextContent, @"\s+", " ").Trim().TrimEnd(':');
+            var val = Regex.Replace(valueEl.TextContent, @"\s+", " ").Trim();
+
+            if (string.IsNullOrEmpty(key) || string.IsNullOrEmpty(val)) continue;
+            specs.TryAdd(key, val);
+        }
+
+        return specs;
+    }
+
+    /// <summary>
+    /// Изображения tiraet — Bitrix-разметка:
+    ///   1. &lt;link itemprop="image" href="/upload/iblock/..."&gt;  — оригинал
+    ///   2. &lt;img class="product-detail-gallery__picture" data-src="/upload/resize_cache/.../450_450_.../..."&gt;
+    ///   3. Превращаем /resize_cache/.../450_450_.../ в оригинал /iblock/.../
+    /// </summary>
+    private static List<string> ExtractAllImagesTiraet(IDocument doc, Uri baseUri)
+    {
+        var images = new List<string>();
+
+        // Strategy 1: link[itemprop=image] — оригиналы без resize
+        foreach (var link in doc.QuerySelectorAll("link[itemprop='image']"))
+        {
+            var href = link.GetAttribute("href");
+            if (string.IsNullOrEmpty(href)) continue;
+            var abs = ToAbsolute(baseUri, href);
+            if (!string.IsNullOrEmpty(abs) && !images.Contains(abs))
+                images.Add(abs);
+        }
+        if (images.Count > 0) return images;
+
+        // Strategy 2: meta[itemprop=image]
+        foreach (var m in doc.QuerySelectorAll("meta[itemprop='image']"))
+        {
+            var content = m.GetAttribute("content");
+            if (string.IsNullOrEmpty(content)) continue;
+            var abs = ToAbsolute(baseUri, content);
+            if (!string.IsNullOrEmpty(abs) && !images.Contains(abs))
+                images.Add(abs);
+        }
+        if (images.Count > 0) return images;
+
+        // Strategy 3: .product-detail-gallery__picture — превращаем resize_cache в оригинал
+        foreach (var img in doc.QuerySelectorAll(".product-detail-gallery__picture, img.product-detail-gallery__picture"))
+        {
+            var src = img.GetAttribute("data-xoriginal")
+                   ?? img.GetAttribute("data-src")
+                   ?? img.GetAttribute("src");
+            if (string.IsNullOrEmpty(src)) continue;
+
+            // /upload/resize_cache/iblock/d20/HASH/450_450_HASH/file.jpg → /upload/iblock/d20/HASH/file.jpg
+            var original = Regex.Replace(src,
+                @"/upload/resize_cache/iblock/([^/]+)/([^/]+)/\d+_\d+_[^/]+/",
+                "/upload/iblock/$1/$2/");
+
+            var abs = ToAbsolute(baseUri, original);
+            if (!string.IsNullOrEmpty(abs) && !images.Contains(abs))
+                images.Add(abs);
+        }
+        if (images.Count > 0) return images;
+
+        // Strategy 4: og:image (последний fallback)
+        var og = doc.QuerySelector("meta[property='og:image']")?.GetAttribute("content");
+        if (!string.IsNullOrEmpty(og)) images.Add(og);
+
+        return images;
+    }
+
+    // ──────────────────────────────────────────────────────────────
     //  Generic spec extractor (used as fallback)
     // ──────────────────────────────────────────────────────────────
 
@@ -792,13 +1070,6 @@ public class ScraperService : IScraperService
 
     // ──────────────────────────────────────────────────────────────
     //  Collect product URLs from a category page
-    //
-    //  Strategy:
-    //  1. Extract all <a href> from the page
-    //  2. Keep only same-host links
-    //  3. Apply URL-depth filter (link must be deeper than category URL)
-    //  4. Apply regex pattern from Setting if provided
-    //  5. If URL-depth yields nothing, fall back to regex-only filter
     // ──────────────────────────────────────────────────────────────
 
     private async Task<List<string>> CollectProductUrls(Link link, CancellationToken ct)
@@ -808,46 +1079,24 @@ public class ScraperService : IScraperService
         var baseUri  = new Uri(link.Url);
         var pattern  = link.Category?.Setting?.Pattern;
 
-        // Extract all same-domain links
         var allSameDomain = ExtractSameDomainLinks(document, baseUri);
-
-        // Remove obvious non-product URLs
         var filtered = allSameDomain
             .Where(u => !SkipSegments.Any(s =>
                 u.Contains(s, StringComparison.OrdinalIgnoreCase)))
             .ToList();
 
-        // ── Strategy 1: regex match (highest priority) ──────────────
+        // Strategy 1: regex из БД
         if (!string.IsNullOrWhiteSpace(pattern))
         {
             try
             {
                 var rx = new Regex(pattern, RegexOptions.IgnoreCase | RegexOptions.Compiled);
                 var regexMatched = filtered.Where(u => rx.IsMatch(u)).ToList();
-                _logger.LogDebug("Regex '{Pattern}' matched {Count}/{Total} links",
-                    pattern, regexMatched.Count, filtered.Count);
 
                 if (regexMatched.Count > 0)
                 {
-                    // ★ ВАЖНО: даже если regex matched, отбрасываем filter URLs (intel, lga1700, sam4 и т.п.)
-                    // иначе они попадают в product candidates и потом в stash (нет картинки/характеристик)
                     var productOnly = regexMatched.Where(LooksLikeProductSlug).ToList();
-                    if (productOnly.Count > 0)
-                    {
-                        _logger.LogInformation(
-                            "Regex matched {RegexCount} URLs, slug-filter kept {ProductCount} as products",
-                            regexMatched.Count, productOnly.Count);
-                        return productOnly;
-                    }
-
-                    _logger.LogInformation(
-                        "Regex matched {Count} URLs but none look like products (all filters), falling back to recursive crawl",
-                        regexMatched.Count);
-                }
-                else
-                {
-                    _logger.LogInformation(
-                        "Regex found 0 results for {Url}, falling back to recursive crawl", link.Url);
+                    if (productOnly.Count > 0) return productOnly;
                 }
             }
             catch (Exception ex)
@@ -856,20 +1105,17 @@ public class ScraperService : IScraperService
             }
         }
 
-        // ── Strategy 2: slug-based classification with recursive descent ──
-        // A "product" URL has a long descriptive slug like
-        //   materinskaya-plata-asus-prime-b760-plus  (5 hyphens, 39 chars)
-        // A "filter" URL has a short slug like
-        //   intel  /  lga1700  /  sam4  (0-1 hyphens, short)
-        // We collect products directly and recurse into filters to find more products.
+        // Strategy 2: рекурсивный обход
         return await CrawlUntilProducts(link.Url, maxDepth: 4, ct);
     }
 
     /// <summary>
-    /// Returns true if the last URL segment looks like a product slug:
-    /// at least 3 hyphens (e.g. "materinskaya-plata-asus-prime-b760-plus")
-    /// OR length > 25 chars (e.g. "asus-prime-b760-plus-motherboard").
-    /// Filter pages like "intel", "lga1700", "sam4", "processory-lga1851" return false.
+    /// Returns true if the last URL segment looks like a product slug.
+    /// Учитывается оба разделителя — дефис (-) и подчёркивание (_):
+    ///   hi-tech.md:  materinskaya-plata-asus-prime-b760-plus   (6 дефисов)
+    ///   atehno.md:   deepcool-wave-v2-microatx-case-…          (много дефисов)
+    ///   tiraet.com:  videokarta_pci_e_2_0_2gb_gddr3_biostar_…  (много подчёркиваний)
+    /// Фильтры типа "intel", "lga1700", "sam4", "processory-lga1851" вернут false.
     /// </summary>
     private static bool LooksLikeProductSlug(string url)
     {
@@ -877,7 +1123,8 @@ public class ScraperService : IScraperService
         var segments = uri.AbsolutePath.TrimEnd('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
         if (segments.Length == 0) return false;
         var last = segments[^1];
-        return last.Count(c => c == '-') >= 3 || last.Length > 25;
+        var separators = last.Count(c => c == '-' || c == '_');
+        return separators >= 3 || last.Length > 25;
     }
 
     /// <summary>
@@ -988,8 +1235,9 @@ public class ScraperService : IScraperService
             // Reject numeric-only or very short hosts (e.g. //123567 → https://123567)
             if (!uri.Host.Contains('.')) continue;
 
-            // Strip query string and fragment for deduplication
-            var clean = uri.GetLeftPart(UriPartial.Path).TrimEnd('/');
+            // Strip query string and fragment, keep trailing slash
+            var clean = uri.GetLeftPart(UriPartial.Path);
+            if (!clean.EndsWith('/')) clean += "/";
 
             // Must have at least one path segment beyond the root
             if (string.IsNullOrWhiteSpace(clean) || new Uri(clean).AbsolutePath == "/") continue;
@@ -1009,7 +1257,25 @@ public class ScraperService : IScraperService
         var client = _httpFactory.CreateClient("Scraper");
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
         request.Headers.Add("User-Agent", UserAgent);
+        request.Headers.Add("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8");
         request.Headers.Add("Accept-Language", "ru-RU,ru;q=0.9,ro;q=0.8,en;q=0.7");
+        request.Headers.Add("Accept-Encoding", "gzip, deflate, br");
+        request.Headers.Add("Cache-Control", "no-cache");
+        request.Headers.Add("Pragma", "no-cache");
+        request.Headers.Add("Upgrade-Insecure-Requests", "1");
+        request.Headers.Add("Sec-Fetch-Dest", "document");
+        request.Headers.Add("Sec-Fetch-Mode", "navigate");
+        request.Headers.Add("Sec-Fetch-Site", "none");
+        request.Headers.Add("Sec-Fetch-User", "?1");
+
+        // Referer = корень того же домена. Bitrix часто требует этого для 200.
+        try
+        {
+            var u = new Uri(url);
+            request.Headers.Add("Referer", $"{u.Scheme}://{u.Host}/");
+        }
+        catch { /* ignore */ }
+
         var response = await client.SendAsync(request, ct);
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadAsStringAsync(ct);

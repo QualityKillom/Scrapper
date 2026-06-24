@@ -103,17 +103,21 @@
 
     function publishRate(code) {
         const rate = computeRate(code);
-        const symbol = (rate !== null && rate !== 1 && code !== 'MDL') ? code : 'MDL';
         const effectiveRate = (rate !== null) ? rate : 1;
-        const effectiveCode = (rate !== null) ? code : 'MDL';
+        let effectiveCode = (rate !== null) ? code : 'MDL';
+
+        // Базовая валюта каталога — приднестровский рубль (RUP).
+        // Флаг 🇲🇩 и пункт MDL остаются в виджете для конвертации,
+        // но цены без конвертации подписываются как RUP.
+        const label = (effectiveCode === 'MDL') ? 'RUP' : effectiveCode;
 
         try {
             localStorage.setItem(RATE_KEY,   String(effectiveRate));
-            localStorage.setItem(SYMBOL_KEY, effectiveCode);
+            localStorage.setItem(SYMBOL_KEY, label);
         } catch (_) { }
 
         window.dispatchEvent(new CustomEvent('qg:currency-change', {
-            detail: { code: effectiveCode, rate: effectiveRate }
+            detail: { code: label, rate: effectiveRate }
         }));
     }
 

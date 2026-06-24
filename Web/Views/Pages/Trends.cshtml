@@ -21,14 +21,14 @@
             <div class="trends-stat-card">
                 <div class="trends-stat-card__label">Средняя цена CPU</div>
                 <div class="trends-stat-card__value">
-                    @(Model.AvgCpuPrice.HasValue ? Model.AvgCpuPrice.Value.ToString("N0") + " MDL" : "—")
+                    @(Model.AvgCpuPrice.HasValue ? Model.AvgCpuPrice.Value.ToString("N0") + " RUP" : "—")
                 </div>
                 <div class="trends-stat-card__sub">по каталогу</div>
             </div>
             <div class="trends-stat-card">
                 <div class="trends-stat-card__label">Средняя цена GPU</div>
                 <div class="trends-stat-card__value">
-                    @(Model.AvgGpuPrice.HasValue ? Model.AvgGpuPrice.Value.ToString("N0") + " MDL" : "—")
+                    @(Model.AvgGpuPrice.HasValue ? Model.AvgGpuPrice.Value.ToString("N0") + " RUP" : "—")
                 </div>
                 <div class="trends-stat-card__sub">по каталогу</div>
             </div>
@@ -71,7 +71,7 @@
                         <div class="trend-stat">
                             @if (item.Price.HasValue)
                             {
-                                <div class="trend-stat__price">@item.Price.Value.ToString("N0") MDL</div>
+                                <div class="trend-stat__price">@item.Price.Value.ToString("N0") RUP</div>
                             }
                             else
                             {
@@ -113,12 +113,12 @@
                                 @stat.Count компонент(ов)
                                 @if (stat.MinPrice.HasValue && stat.MaxPrice.HasValue)
                                 {
-                                    <span> · от @stat.MinPrice.Value.ToString("N0") до @stat.MaxPrice.Value.ToString("N0") MDL</span>
+                                    <span> · от @stat.MinPrice.Value.ToString("N0") до @stat.MaxPrice.Value.ToString("N0") RUP</span>
                                 }
                             </div>
                             @if (stat.AvgPrice.HasValue)
                             {
-                                <div class="trending-build-info__price">Ср. @stat.AvgPrice.Value.ToString("N0") MDL</div>
+                                <div class="trending-build-info__price">Ср. @stat.AvgPrice.Value.ToString("N0") RUP</div>
                             }
                         </div>
                         <div class="trending-build-score">
@@ -147,7 +147,7 @@
     {
         <div class="trend-chart-section">
             <div class="trend-chart-section__header">
-                <span class="trend-chart-section__title">Распределение цен по каталогу (MDL)</span>
+                <span class="trend-chart-section__title">Распределение цен по каталогу (RUP)</span>
             </div>
             <div class="trend-chart-wrapper">
                 <canvas id="trend-price-chart"></canvas>
@@ -176,14 +176,14 @@
         var labels = Array.from({length: maxLen}, function(_, i) { return '#' + (i + 1); });
         var datasets = [];
         if (cpuPrices.length) datasets.push({
-            label: 'CPU (MDL)',
+            label: 'CPU (RUP)',
             data: cpuPrices,
             borderColor: 'rgba(99,102,241,0.9)',
             backgroundColor: 'rgba(99,102,241,0.08)',
             tension: 0.4, fill: true, pointRadius: 3
         });
         if (gpuPrices.length) datasets.push({
-            label: 'GPU (MDL)',
+            label: 'GPU (RUP)',
             data: gpuPrices,
             borderColor: 'rgba(34,197,94,0.9)',
             backgroundColor: 'rgba(34,197,94,0.06)',
@@ -197,7 +197,7 @@
                 plugins: { legend: { labels: { color: 'rgba(255,255,255,0.6)', font: { size: 11 } } } },
                 scales: {
                     x: { ticks: { color: 'rgba(255,255,255,0.4)', maxTicksLimit: 10 }, grid: { color: 'rgba(255,255,255,0.05)' } },
-                    y: { ticks: { color: 'rgba(255,255,255,0.4)', callback: function(v){ return v.toLocaleString() + ' MDL'; } }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    y: { ticks: { color: 'rgba(255,255,255,0.4)', callback: function(v){ return v.toLocaleString() + ' RUP'; } }, grid: { color: 'rgba(255,255,255,0.05)' } }
                 }
             }
         });

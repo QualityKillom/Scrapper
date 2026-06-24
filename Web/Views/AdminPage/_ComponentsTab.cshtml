@@ -145,7 +145,7 @@ else
                         <td>
                             @if (comp.Price.HasValue && comp.Price > 0)
                             {
-                                <span class="comp-price">@comp.Price.Value.ToString("N0") MDL</span>
+                                <span class="comp-price">@comp.Price.Value.ToString("N0") RUP</span>
                             }
                             else
                             {
@@ -230,7 +230,7 @@ else
                     <label class="scrape-modal-label">Название</label>
                     <input type="text" name="name" id="editCompName" class="scrape-modal-select" maxlength="500" required>
 
-                    <label class="scrape-modal-label">Цена (MDL)</label>
+                    <label class="scrape-modal-label">Цена (RUP)</label>
                     <input type="number" name="price" id="editCompPrice" class="scrape-modal-select"
                            min="0" max="999999" step="0.01" placeholder="Оставьте пустым чтобы не менять">
 

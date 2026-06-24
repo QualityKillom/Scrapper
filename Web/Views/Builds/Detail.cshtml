@@ -22,7 +22,7 @@
         <div class="bd-hero__right">
             <div class="bd-price-card">
                 <span class="bd-price-label">Итого</span>
-                <span class="bd-price-value">@Model.TotalPrice.ToString("N0") MDL</span>
+                <span class="bd-price-value">@Model.TotalPrice.ToString("N0") RUP</span>
             </div>
             <button class="bd-like-btn @(Model.IsLiked ? "liked" : "")" id="like-btn"
                     data-id="@Model.Id" data-liked="@Model.IsLiked.ToString().ToLower()">
@@ -94,7 +94,7 @@
             const el = document.createElement('div');
             el.className = 'bd-comp-item ' + (comp ? 'filled' : 'empty');
             el.innerHTML = comp
-                ? `<span class="bdc-label">${label}</span><span class="bdc-name">${comp.name}</span><span class="bdc-price">${comp.price ? comp.price.toLocaleString('ru-RU') + ' MDL' : '—'}</span>`
+                ? `<span class="bdc-label">${label}</span><span class="bdc-name">${comp.name}</span><span class="bdc-price">${comp.price ? comp.price.toLocaleString('ru-RU') + ' RUP' : '—'}</span>`
                 : `<span class="bdc-label">${label}</span><span class="bdc-none">—</span>`;
             grid.appendChild(el);
         });

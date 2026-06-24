@@ -18,7 +18,7 @@
                 { <div class="market-detail-img-placeholder"><i class="fas fa-desktop"></i></div> }
             </div>
             <div class="market-detail-price-card glass-card">
-                <div class="market-detail-price">@Model.Listing.Price.ToString("N0") MDL</div>
+                <div class="market-detail-price">@Model.Listing.Price.ToString("N0") RUP</div>
                 <div class="market-detail-status @(Model.Listing.Status == Domain.Entities.Marketplace.ListingStatus.Sold ? "market-detail-status--sold" : "")">
                     @(Model.Listing.Status == Domain.Entities.Marketplace.ListingStatus.Sold ? "Продано" : Model.Listing.Status == Domain.Entities.Marketplace.ListingStatus.Active ? "Активно" : "Архив")
                 </div>

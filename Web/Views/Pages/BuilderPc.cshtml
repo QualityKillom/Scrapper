@@ -5,7 +5,7 @@
 <button class="builder-panel-toggle" id="builder-toggle" aria-expanded="true">
     <span><i class="fas fa-microchip" style="margin-right:0.5rem;"></i>Твоя сборка</span>
     <span>
-        <span class="toggle-price" id="toggle-price-display">0 MDL</span>
+        <span class="toggle-price" id="toggle-price-display">0 RUP</span>
         <i class="fas fa-chevron-down toggle-chevron" style="margin-left:0.5rem;"></i>
     </span>
 </button>
@@ -107,7 +107,7 @@
 
             <div class="total-price">
                 <span class="total-price-label">Итого</span>
-                <span class="total-price-value" id="total-price">0 MDL</span>
+                <span class="total-price-value" id="total-price">0 RUP</span>
             </div>
             <div class="compatibility-status" id="compatibility-status">
                 <span class="compat-dot"></span>
@@ -251,11 +251,11 @@
     }
 
     // ── Currency ───────────────────────────────────────────────────
-    let _currCode = localStorage.getItem('qg_currency_symbol') || 'MDL';
+    let _currCode = localStorage.getItem('qg_currency_symbol') || 'RUP';
     let _currRate = parseFloat(localStorage.getItem('qg_currency_rate') || '1') || 1;
 
     window.addEventListener('qg:currency-change', function (e) {
-        _currCode = e.detail.code || 'MDL';
+        _currCode = e.detail.code || 'RUP';
         _currRate = e.detail.rate || 1;
         refreshAllPrices();
     });
@@ -399,8 +399,8 @@
         const total = Object.values(build).reduce((s, c) => s + (c?.price ?? 0), 0);
         const count = Object.values(build).filter(Boolean).length;
 
-        document.getElementById('total-price').textContent          = total > 0 ? fmt(total) : '0 MDL';
-        document.getElementById('toggle-price-display').textContent  = total > 0 ? fmt(total) : '0 MDL';
+        document.getElementById('total-price').textContent          = total > 0 ? fmt(total) : '0 RUP';
+        document.getElementById('toggle-price-display').textContent  = total > 0 ? fmt(total) : '0 RUP';
 
         // Progress bar
         const fill  = document.getElementById('progress-fill');

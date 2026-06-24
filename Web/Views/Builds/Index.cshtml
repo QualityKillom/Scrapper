@@ -89,7 +89,7 @@
                 <a class="build-card" href="@Url.Action("Detail","Builds",new{id=b.Id})">
                     <div class="build-card__header">
                         <span class="build-card__name">@b.Name</span>
-                        <span class="build-card__price">@b.TotalPrice.ToString("N0") MDL</span>
+                        <span class="build-card__price">@b.TotalPrice.ToString("N0") RUP</span>
                     </div>
                     <p class="build-card__desc">@(b.Description.Length > 120 ? b.Description[..117] + "…" : b.Description)</p>
                     <div class="build-card__footer">
