@@ -1,69 +1,46 @@
 @model Web.Models.ViewModels.Forum.CreateThreadViewModel
 @{ ViewData["Title"] = "Новая тема"; Layout = "~/Views/Shared/_Layout.cshtml"; }
 
-<div class="forum-page">
+<div class="forum-page fc-page">
     <div class="forum-breadcrumb">
         <a href="@Url.Action("Index","Forum")"><i class="fas fa-comments"></i> Форум</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="@Url.Action("Category","Forum", new{id=Model.CategoryId})">Категория</a>
         <i class="fas fa-chevron-right"></i>
         <span>Новая тема</span>
     </div>
 
-    <div class="forum-create-card glass-card">
-        <h2 class="forum-create-card__title"><i class="fas fa-plus-circle"></i> Создать тему</h2>
-        <form asp-action="Create" asp-controller="Forum" method="post">
-            @Html.AntiForgeryToken()
-            <input type="hidden" asp-for="CategoryId">
+    <form asp-action="Create" asp-controller="Forum" method="post" id="createForm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="CategoryId">
 
-            <div class="form-group">
-                <label class="form-label">Заголовок *</label>
-                <input asp-for="Title" class="form-input" placeholder="Тема вашего вопроса или обсуждения" required>
-                <span asp-validation-for="Title" class="text-danger"></span>
-            </div>
+        <div class="fc-layout">
 
-            <div class="form-group">
-                <label class="form-label">URL обложки (необязательно)</label>
-                <input asp-for="ImageUrl" class="form-input" placeholder="https://... — будет показано в карточке темы">
-            </div>
+            <!-- ═══ ЛЕВАЯ КОЛОНКА: редактор ═══ -->
+            <div class="fc-main">
 
-            <div class="form-group">
-                <label class="form-label">Содержание * <span class="md-hint">— поддерживается Markdown</span></label>
-
-                <!-- Markdown toolbar -->
-                <div class="md-toolbar" id="mdToolbar">
-                    <button type="button" data-md="**|**"     title="Жирный (Ctrl+B)"><b>B</b></button>
-                    <button type="button" data-md="*|*"       title="Курсив (Ctrl+I)"><i>I</i></button>
-                    <button type="button" data-md="~~|~~"     title="Зачёркнутый"><s>S</s></button>
-                    <span class="md-sep"></span>
-                    <button type="button" data-md="## "       title="Заголовок 2"><i class="fas fa-heading"></i></button>
-                    <button type="button" data-md="> "        title="Цитата"><i class="fas fa-quote-right"></i></button>
-                    <button type="button" data-md="- "        title="Маркированный список"><i class="fas fa-list-ul"></i></button>
-                    <button type="button" data-md="1. "       title="Нумерованный список"><i class="fas fa-list-ol"></i></button>
-                    <span class="md-sep"></span>
-                    <button type="button" data-md="`|`"       title="Код inline"><i class="fas fa-code"></i></button>
-                    <button type="button" data-md="```\n|\n```" title="Блок кода"><i class="fas fa-terminal"></i></button>
-                    <span class="md-sep"></span>
-                    <button type="button" id="mdLink"  title="Ссылка (Ctrl+K)"><i class="fas fa-link"></i></button>
-                    <button type="button" id="mdImage" title="Картинка"><i class="fas fa-image"></i></button>
-                    <span class="md-sep"></span>
-                    <button type="button" id="mdPreview" title="Предпросмотр">
-                        <i class="fas fa-eye"></i> Предпросмотр
+                <!-- Обложка — зона превью -->
+                <div class="fc-cover-zone" id="coverZone">
+                    <img id="coverPreview" class="fc-cover-img" src="" alt="" style="display:none">
+                    <div class="fc-cover-placeholder" id="coverPlaceholder">
+                        <i class="fas fa-image"></i>
+                        <span>Обложка темы</span>
+                    </div>
+                    <button type="button" class="fc-cover-change" id="coverChangeBtn" style="display:none">
+                        <i class="fas fa-edit"></i> Изменить
                     </button>
                 </div>
 
-                <textarea asp-for="Content" id="mdEditor" class="forum-textarea md-editor" rows="14"
-                          placeholder="Опишите тему. Markdown:&#10;**жирный**  *курсив*  [ссылка](url)  ![картинка](url)&#10;## Заголовок&#10;> Цитата&#10;`код`  ```блок кода```" required></textarea>
-
-                <div id="mdPreviewBox" class="md-preview" style="display:none">
-                    <div class="md-preview__head"><i class="fas fa-eye"></i> Предпросмотр</div>
-                    <div id="mdPreviewBody" class="md-preview__body"></div>
+                <!-- Заголовок -->
+                <div class="fc-title-wrap">
+                    <input asp-for="Title" class="fc-title-input" placeholder="Заголовок темы..." required autocomplete="off">
+                    <span asp-validation-for="Title" class="text-danger" style="font-size:.8rem"></span>
                 </div>
-            </div>
 
-            @if (Model.AllTags.Any())
-            {
-                <div class="form-group">
-                    <label class="form-label">Теги</label>
-                    <div class="forum-tag-picker">
+                <!-- Теги -->
+                @if (Model.AllTags.Any())
+                {
+                    <div class="fc-tags-row">
                         @foreach (var tag in Model.AllTags)
                         {
                             <label class="forum-tag-option">
@@ -72,59 +49,147 @@
                             </label>
                         }
                     </div>
-                </div>
-            }
+                }
 
-            <div style="display:flex;gap:1rem;margin-top:1.5rem">
-                <button type="submit" class="btn-forum btn-forum--primary">
-                    <i class="fas fa-paper-plane"></i> Создать тему
-                </button>
-                <a href="@Url.Action("Category","Forum", new{id=Model.CategoryId})" class="btn-forum">
-                    <i class="fas fa-times"></i> Отмена
-                </a>
+                <!-- Markdown-редактор -->
+                <div class="fc-editor-wrap">
+                    <div class="md-toolbar" id="mdToolbar">
+                        <button type="button" data-md="**|**"       title="Жирный (Ctrl+B)"><b>B</b></button>
+                        <button type="button" data-md="*|*"         title="Курсив (Ctrl+I)"><i>I</i></button>
+                        <button type="button" data-md="~~|~~"       title="Зачёркнутый"><s>S</s></button>
+                        <span class="md-sep"></span>
+                        <button type="button" data-md="## "         title="Заголовок"><i class="fas fa-heading"></i></button>
+                        <button type="button" data-md="> "          title="Цитата"><i class="fas fa-quote-right"></i></button>
+                        <button type="button" data-md="- "          title="Список"><i class="fas fa-list-ul"></i></button>
+                        <button type="button" data-md="1. "         title="Нумерованный список"><i class="fas fa-list-ol"></i></button>
+                        <span class="md-sep"></span>
+                        <button type="button" data-md="`|`"         title="Код"><i class="fas fa-code"></i></button>
+                        <button type="button" data-md="```\n|\n```" title="Блок кода"><i class="fas fa-terminal"></i></button>
+                        <span class="md-sep"></span>
+                        <button type="button" id="mdLink"           title="Ссылка (Ctrl+K)"><i class="fas fa-link"></i></button>
+                        <button type="button" id="mdImage"          title="Картинка"><i class="fas fa-image"></i></button>
+                        <span class="md-sep"></span>
+                        <button type="button" id="mdPreview"        title="Предпросмотр">
+                            <i class="fas fa-eye"></i> Просмотр
+                        </button>
+                    </div>
+                    <textarea asp-for="Content" id="mdEditor" class="forum-textarea md-editor fc-editor"
+                              placeholder="Опишите тему. Поддерживается Markdown:&#10;**жирный**  *курсив*  ## Заголовок  > Цитата  `код`" required></textarea>
+                    <div id="mdPreviewBox" class="md-preview" style="display:none">
+                        <div class="md-preview__head"><i class="fas fa-eye"></i> Предпросмотр</div>
+                        <div id="mdPreviewBody" class="md-preview__body md-body"></div>
+                    </div>
+                </div>
+
+                <!-- Кнопки (мобильные — здесь) -->
+                <div class="fc-actions-mobile">
+                    <button type="submit" class="btn-forum btn-forum--primary">
+                        <i class="fas fa-paper-plane"></i> Опубликовать
+                    </button>
+                    <a href="@Url.Action("Category","Forum", new{id=Model.CategoryId})" class="btn-forum">
+                        <i class="fas fa-times"></i> Отмена
+                    </a>
+                </div>
             </div>
-        </form>
-    </div>
+
+            <!-- ═══ ПРАВАЯ КОЛОНКА: настройки ═══ -->
+            <div class="fc-sidebar">
+
+                <!-- Обложка — ввод URL -->
+                <div class="fc-sidebar-card">
+                    <div class="fc-sidebar-card__title"><i class="fas fa-image"></i> Обложка</div>
+                    <input asp-for="ImageUrl" id="imageUrlInput" class="form-input"
+                           placeholder="https://example.com/image.jpg"
+                           autocomplete="off">
+                    <p class="fc-hint">Вставьте URL изображения — оно появится над темой</p>
+                </div>
+
+                <!-- Публикация -->
+                <div class="fc-sidebar-card">
+                    <div class="fc-sidebar-card__title"><i class="fas fa-paper-plane"></i> Публикация</div>
+                    <button type="submit" class="btn-forum btn-forum--primary" style="width:100%;justify-content:center">
+                        <i class="fas fa-paper-plane"></i> Опубликовать тему
+                    </button>
+                    <a href="@Url.Action("Category","Forum", new{id=Model.CategoryId})" class="btn-forum fc-cancel-btn">
+                        <i class="fas fa-times"></i> Отмена
+                    </a>
+                </div>
+
+                <!-- Подсказка по Markdown -->
+                <div class="fc-sidebar-card fc-md-tips">
+                    <div class="fc-sidebar-card__title"><i class="fas fa-keyboard"></i> Markdown</div>
+                    <div class="fc-md-tip"><code>**текст**</code> <span>жирный</span></div>
+                    <div class="fc-md-tip"><code>*текст*</code>   <span>курсив</span></div>
+                    <div class="fc-md-tip"><code>## Заголовок</code> <span>заголовок</span></div>
+                    <div class="fc-md-tip"><code>> текст</code>   <span>цитата</span></div>
+                    <div class="fc-md-tip"><code>`код`</code>     <span>инлайн-код</span></div>
+                    <div class="fc-md-tip"><code>![](url)</code>  <span>картинка</span></div>
+                    <div class="fc-md-tip"><code>[текст](url)</code> <span>ссылка</span></div>
+                </div>
+            </div>
+
+        </div><!-- /.fc-layout -->
+    </form>
 </div>
 
 @section Scripts {
-<!-- marked.js для предпросмотра Markdown -->
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
 <script>
 (function () {
-    const editor = document.getElementById('mdEditor');
+    const editor     = document.getElementById('mdEditor');
     const previewBtn = document.getElementById('mdPreview');
     const previewBox = document.getElementById('mdPreviewBox');
-    const previewBody = document.getElementById('mdPreviewBody');
+    const previewBody= document.getElementById('mdPreviewBody');
+    const imgInput   = document.getElementById('imageUrlInput');
+    const coverImg   = document.getElementById('coverPreview');
+    const coverPh    = document.getElementById('coverPlaceholder');
+    const changeBtn  = document.getElementById('coverChangeBtn');
 
-    // Вставка markdown-шаблона: data-md="**|**" — | означает позицию курсора
+    /* ── Live cover preview ── */
+    function updateCover(url) {
+        if (url && url.startsWith('http')) {
+            coverImg.src = url;
+            coverImg.style.display = '';
+            coverPh.style.display  = 'none';
+            changeBtn.style.display = '';
+        } else {
+            coverImg.style.display = 'none';
+            coverPh.style.display  = '';
+            changeBtn.style.display = 'none';
+        }
+    }
+
+    imgInput.addEventListener('input', () => updateCover(imgInput.value.trim()));
+    updateCover(imgInput.value.trim()); // init on page load
+
+    changeBtn.addEventListener('click', () => imgInput.focus());
+
+    /* ── Markdown toolbar ── */
     function wrap(tpl) {
-        const start = editor.selectionStart, end = editor.selectionEnd;
-        const sel = editor.value.slice(start, end);
-        // Заменим экранированные \n на реальные переводы строк
-        const tplReal = tpl.replace(/\\n/g, '\n');
-        const [before, after] = tplReal.split('|');
-        const insertion = before + sel + (after ?? '');
-        editor.value = editor.value.slice(0, start) + insertion + editor.value.slice(end);
+        const s = editor.selectionStart, e = editor.selectionEnd;
+        const sel  = editor.value.slice(s, e);
+        const real = tpl.replace(/\\n/g, '\n');
+        const [before, after] = real.split('|');
+        const ins  = before + sel + (after ?? '');
+        editor.value = editor.value.slice(0, s) + ins + editor.value.slice(e);
         editor.focus();
-        const cursorPos = sel ? start + insertion.length : start + before.length;
-        editor.setSelectionRange(cursorPos, cursorPos);
-        // обновим предпросмотр если открыт
+        const cur = sel ? s + ins.length : s + before.length;
+        editor.setSelectionRange(cur, cur);
         if (previewBox.style.display !== 'none') renderPreview();
     }
 
-    document.querySelectorAll('#mdToolbar button[data-md]').forEach(b => {
-        b.addEventListener('click', () => wrap(b.dataset.md));
-    });
+    document.querySelectorAll('#mdToolbar button[data-md]').forEach(b =>
+        b.addEventListener('click', () => wrap(b.dataset.md))
+    );
 
     document.getElementById('mdLink').addEventListener('click', () => {
-        const url = prompt('Адрес ссылки:', 'https://');
+        const url  = prompt('Адрес ссылки:', 'https://');
         if (!url) return;
         const text = editor.value.slice(editor.selectionStart, editor.selectionEnd) || 'текст ссылки';
-        const insertion = `[${text}](${url})`;
-        const s = editor.selectionStart;
-        editor.value = editor.value.slice(0, s) + insertion + editor.value.slice(editor.selectionEnd);
+        const ins  = `[${text}](${url})`;
+        const s    = editor.selectionStart;
+        editor.value = editor.value.slice(0, s) + ins + editor.value.slice(editor.selectionEnd);
         editor.focus();
         editor.setSelectionRange(s + 1, s + 1 + text.length);
     });
@@ -132,31 +197,32 @@
     document.getElementById('mdImage').addEventListener('click', () => {
         const url = prompt('URL изображения:', 'https://');
         if (!url) return;
-        const insertion = `![картинка](${url})`;
-        const s = editor.selectionStart;
-        editor.value = editor.value.slice(0, s) + insertion + editor.value.slice(editor.selectionEnd);
+        const ins = `\n![картинка](${url})\n`;
+        const s   = editor.selectionStart;
+        editor.value = editor.value.slice(0, s) + ins + editor.value.slice(editor.selectionEnd);
         editor.focus();
     });
 
-    // Горячие клавиши: Ctrl+B / Ctrl+I / Ctrl+K
+    /* Ctrl+B / Ctrl+I / Ctrl+K */
     editor.addEventListener('keydown', e => {
         if (!(e.ctrlKey || e.metaKey)) return;
         const k = e.key.toLowerCase();
-        if (k === 'b') { e.preventDefault(); wrap('**|**'); }
+        if      (k === 'b') { e.preventDefault(); wrap('**|**'); }
         else if (k === 'i') { e.preventDefault(); wrap('*|*'); }
         else if (k === 'k') { e.preventDefault(); document.getElementById('mdLink').click(); }
     });
 
+    /* ── Preview ── */
     function renderPreview() {
         const html = marked.parse(editor.value || '*(пусто)*', { breaks: true, gfm: true });
         previewBody.innerHTML = DOMPurify.sanitize(html);
     }
 
     previewBtn.addEventListener('click', () => {
-        const isOpen = previewBox.style.display !== 'none';
-        previewBox.style.display = isOpen ? 'none' : '';
-        previewBtn.classList.toggle('active', !isOpen);
-        if (!isOpen) renderPreview();
+        const open = previewBox.style.display !== 'none';
+        previewBox.style.display = open ? 'none' : '';
+        previewBtn.classList.toggle('active', !open);
+        if (!open) renderPreview();
     });
 })();
 </script>

@@ -3,4 +3,9 @@ obj/
 .vs/
 *.user
 *.suo
-.claude/worktrees/
+
+# Language Server cache
+*.lscache
+
+# Editor / assistant local settings
+.claude/

@@ -80,3 +80,18 @@
 .product-related { margin-top: 1rem; }
 .product-related h3 { font-size: 1.1rem; font-weight: 800; margin: 0 0 1rem; }
 .product-related h3 i { color: var(--accent); margin-right: .4rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+    .products-page { padding: 0 0.75rem; }
+    .products-filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.25rem; }
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .product-specs-row { flex-direction: column; gap: 0.15rem; padding: 0.6rem 0.5rem; }
+    .product-specs-key { width: 100%; font-size: 0.78rem; }
+    .product-specs-val { font-size: 0.82rem; }
+}
+
+@media (max-width: 400px) {
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .product-card__img { height: 110px; }
+}

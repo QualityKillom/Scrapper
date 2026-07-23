@@ -55,8 +55,14 @@
   --header-h: 68px;
 }
 
+/* === DARK THEME color-scheme (tells browser to use dark native controls) === */
+:root {
+  color-scheme: dark;
+}
+
 /* === LIGHT THEME === */
 [data-theme="light"] {
+  color-scheme: light;
   /* Backgrounds */
   --bg-primary:    #f0f4ff;
   --bg-secondary:  #e8edf7;
@@ -214,4 +220,33 @@
 .reveal-right.visible {
   opacity:   1;
   transform: translateX(0);
+}
+
+/* ============================================================
+   GLOBAL RESPONSIVE FOUNDATION
+   ============================================================ */
+
+/* Prevent horizontal scroll on all pages */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Buttons and links shouldn't overflow on mobile */
+@media (max-width: 480px) {
+  .btn-accent, .btn-outline {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+}
+
+/* Make images always fit their containers */
+img {
+  max-width: 100%;
+  height: auto;
 }

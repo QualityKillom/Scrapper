@@ -108,8 +108,21 @@
 .forum-reply-form { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; }
 .forum-reply-form h3 { font-size: 1rem; font-weight: 700; margin: 0 0 1rem; color: var(--text-primary); }
 .forum-reply-form h3 i { color: var(--accent); margin-right: .4rem; }
-.forum-textarea { width: 100%; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); padding: .8rem 1rem; font-size: .9rem; resize: vertical; font-family: inherit; box-sizing: border-box; }
-.forum-textarea:focus { outline: none; border-color: var(--accent); }
+.forum-textarea {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: .8rem 1rem;
+    font-size: .9rem;
+    resize: vertical;
+    font-family: inherit;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.forum-textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1); }
 .forum-login-prompt, .forum-locked-notice { text-align: center; padding: 2rem; color: var(--text-secondary); }
 .forum-login-prompt i, .forum-locked-notice i { font-size: 1.5rem; color: var(--accent); display: block; margin-bottom: .5rem; }
 .forum-empty { text-align: center; padding: 3rem; color: var(--text-secondary); }
@@ -121,8 +134,69 @@
 .forum-create-card__title i { color: var(--accent); margin-right: .5rem; }
 .form-group { margin-bottom: 1.2rem; }
 .form-label { display: block; font-size: .85rem; font-weight: 600; color: var(--text-primary); margin-bottom: .4rem; }
-.form-input { width: 100%; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); padding: .6rem 1rem; font-size: .9rem; box-sizing: border-box; }
-.form-input:focus { outline: none; border-color: var(--accent); }
+.form-input {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: .6rem 1rem;
+    font-size: .9rem;
+    box-sizing: border-box;
+    /* Remove native browser styling so CSS vars apply properly */
+    -webkit-appearance: none;
+    appearance: none;
+    font-family: inherit;
+}
+.form-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1); }
+
+/* Placeholder color adapts to theme */
+.form-input::placeholder,
+.forum-textarea::placeholder { color: var(--text-muted); opacity: 1; }
+
+/* Select: add custom arrow back after appearance:none */
+select.form-input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2.2rem;
+}
+
+/* Select options inherit theme */
+.form-input option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Autofill override — prevents Chrome from applying white/yellow bg */
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-primary);
+    -webkit-box-shadow: 0 0 0 1000px var(--bg-secondary) inset;
+    caret-color: var(--text-primary);
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Light theme — !important to guarantee override regardless of other CSS files */
+[data-theme="light"] .form-label          { color: #1e293b !important; }
+[data-theme="light"] .form-input          { background: #fff !important; border-color: #d1d5db !important; color: #1e293b !important; }
+[data-theme="light"] .form-input:focus    { border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(0,168,120,0.12) !important; }
+[data-theme="light"] .forum-textarea      { background: #fff !important; border-color: #d1d5db !important; color: #1e293b !important; }
+[data-theme="light"] .forum-textarea:focus{ border-color: var(--accent) !important; }
+[data-theme="light"] .form-input::placeholder,
+[data-theme="light"] .forum-textarea::placeholder { color: #94a3b8 !important; }
+[data-theme="light"] .form-input option   { background: #fff !important; color: #1e293b !important; }
+[data-theme="light"] .form-input:-webkit-autofill,
+[data-theme="light"] .form-input:-webkit-autofill:hover,
+[data-theme="light"] .form-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #1e293b !important;
+    -webkit-box-shadow: 0 0 0 1000px #fff inset !important;
+}
+/* Dark theme guarantee (in case other files set light bg) */
+[data-theme="dark"] .form-input      { background: var(--bg-secondary) !important; color: var(--text-primary) !important; }
+[data-theme="dark"] .forum-textarea  { background: var(--bg-secondary) !important; color: var(--text-primary) !important; }
+[data-theme="dark"] .form-label      { color: var(--text-primary) !important; }
 .forum-tag-picker { display: flex; flex-wrap: wrap; gap: .5rem; }
 .forum-tag-option { cursor: pointer; }
 .forum-tag-option input { display: none; }
@@ -244,3 +318,209 @@
     background: var(--bg-secondary); margin-right: .8rem;
 }
 .forum-thread-row__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    .forum-page { padding: 0 0.75rem; }
+
+    /* Hero */
+    .forum-hero { padding: 1.5rem 1rem; }
+    .forum-hero__title { font-size: 1.4rem; }
+    .forum-hero__stats { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+    /* Category cards */
+    .forum-cat-card { flex-wrap: wrap; gap: 0.75rem; padding: 1rem; }
+    .forum-cat-card__meta { width: 100%; justify-content: flex-start; gap: 1rem; }
+    .forum-cat-card__last-title { max-width: 100%; }
+
+    /* Thread list */
+    .forum-thread-row { flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; }
+    .forum-thread-row__stats { display: none; }
+    .forum-thread-row__body { width: 100%; }
+    .forum-thread-row__cover { width: 60px; height: 44px; }
+
+    /* Thread detail */
+    .forum-thread-header { padding: 1rem; }
+    .forum-thread-header__title { font-size: 1.1rem; }
+    .forum-thread-header__meta { gap: 0.7rem; font-size: 0.78rem; }
+
+    /* Posts */
+    .forum-post { flex-direction: row; gap: 0.75rem; padding: 1rem; }
+    .forum-post__sidebar { width: 44px; }
+    .forum-post__avatar { width: 40px; height: 40px; font-size: 1rem; }
+
+    /* Reply form */
+    .forum-reply-form { padding: 1rem; }
+
+    /* Create form */
+    .forum-create-card { padding: 1.25rem; }
+
+    /* MD toolbar */
+    .md-toolbar button { padding: 0.3rem 0.4rem; font-size: 0.82rem; min-width: 28px; }
+}
+
+@media (max-width: 480px) {
+    .forum-cat-card__icon { width: 40px; height: 40px; font-size: 1.1rem; }
+    .forum-post { padding: 0.75rem; }
+    .forum-post__sidebar { width: 36px; }
+    .forum-post__avatar { width: 34px; height: 34px; font-size: 0.9rem; }
+    .forum-thread-header__meta { flex-direction: column; gap: 0.3rem; }
+    .forum-topbar { flex-direction: column; align-items: flex-start; }
+    .md-toolbar { overflow-x: auto; flex-wrap: nowrap; }
+}
+
+/* ============================================================
+   FORUM CREATE — Habr-style layout
+   ============================================================ */
+
+.fc-page { max-width: 1100px; }
+
+/* Two-column layout */
+.fc-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* ── Cover image zone ── */
+.fc-cover-zone {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 2px dashed var(--border-subtle);
+    margin-bottom: 1.25rem;
+    cursor: pointer;
+    transition: border-color .2s;
+}
+.fc-cover-zone:hover { border-color: var(--accent); }
+
+.fc-cover-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.fc-cover-placeholder {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 100%; gap: .6rem;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+.fc-cover-placeholder i   { font-size: 2.5rem; opacity: .35; }
+.fc-cover-placeholder span { font-size: .85rem; opacity: .5; }
+
+.fc-cover-change {
+    position: absolute; bottom: .75rem; right: .75rem;
+    background: rgba(0,0,0,.55);
+    color: #fff; border: none; border-radius: 8px;
+    padding: .35rem .75rem; font-size: .78rem; cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background .15s;
+}
+.fc-cover-change:hover { background: rgba(0,0,0,.75); }
+
+/* ── Title input ── */
+.fc-title-wrap { margin-bottom: 1rem; }
+
+.fc-title-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--border-subtle);
+    border-radius: 0;
+    color: var(--text-primary);
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    padding: .5rem 0;
+    outline: none;
+    transition: border-color .2s;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.fc-title-input::placeholder { color: var(--text-muted); font-weight: 400; }
+.fc-title-input:focus { border-bottom-color: var(--accent); }
+
+[data-theme="light"] .fc-title-input { color: #1e293b !important; border-bottom-color: #d1d5db !important; }
+[data-theme="light"] .fc-title-input:focus { border-bottom-color: var(--accent) !important; }
+[data-theme="light"] .fc-title-input::placeholder { color: #94a3b8 !important; }
+
+/* ── Tags row ── */
+.fc-tags-row {
+    display: flex; flex-wrap: wrap; gap: .4rem;
+    margin-bottom: 1rem;
+}
+
+/* ── Editor ── */
+.fc-editor-wrap { position: relative; }
+
+.fc-editor {
+    min-height: 340px;
+    border-radius: 0 0 8px 8px !important;
+    font-family: 'Consolas', 'Monaco', monospace !important;
+    font-size: .9rem !important;
+    resize: vertical;
+}
+
+/* ── Sidebar ── */
+.fc-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+.fc-sidebar-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1rem;
+}
+.fc-sidebar-card__title {
+    font-size: .78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--text-muted);
+    margin-bottom: .75rem;
+}
+.fc-sidebar-card__title i { color: var(--accent); margin-right: .3rem; }
+
+.fc-hint { font-size: .75rem; color: var(--text-muted); margin: .4rem 0 0; line-height: 1.4; }
+
+.fc-cancel-btn { width: 100%; justify-content: center; margin-top: .5rem; }
+
+/* ── Markdown tips ── */
+.fc-md-tips .fc-sidebar-card__title { margin-bottom: .5rem; }
+.fc-md-tip {
+    display: flex; align-items: baseline; gap: .5rem;
+    padding: .25rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: .78rem;
+}
+.fc-md-tip:last-child { border-bottom: none; }
+.fc-md-tip code { background: rgba(var(--accent-rgb),.1); color: var(--accent); padding: .1rem .35rem; border-radius: 4px; font-size: .75rem; white-space: nowrap; }
+.fc-md-tip span  { color: var(--text-muted); }
+
+/* ── Mobile actions ── */
+.fc-actions-mobile { display: none; margin-top: 1.25rem; gap: .75rem; }
+
+/* ── Light theme for sidebar ── */
+[data-theme="light"] .fc-sidebar-card { background: #fff !important; border-color: #e2e8f0 !important; }
+[data-theme="light"] .fc-cover-zone   { background: #f8fafc !important; border-color: #d1d5db !important; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+    .fc-layout {
+        grid-template-columns: 1fr;
+    }
+    .fc-sidebar { display: none; } /* sidebar hidden — actions move to bottom */
+    .fc-actions-mobile { display: flex; }
+    .fc-cover-zone { height: 180px; }
+    .fc-title-input { font-size: 1.3rem; }
+}
+
+@media (max-width: 480px) {
+    .fc-cover-zone { height: 140px; }
+    .fc-title-input { font-size: 1.1rem; }
+    .fc-editor { min-height: 200px; }
+}

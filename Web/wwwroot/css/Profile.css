@@ -534,3 +534,14 @@
 }
 
 .profile-games-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .75rem; }
+
+@media (max-width: 600px) {
+    .profile-layout { padding: 0 0.75rem; }
+    .profile-card { padding: 1.5rem 1rem; }
+    .profile-form__grid { grid-template-columns: 1fr; }
+    .profile-avatar { width: 70px; height: 70px; font-size: 1.6rem; }
+    .profile-tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+    .profile-tab { flex-shrink: 0; font-size: 0.8rem; padding: 0.5rem 0.75rem; }
+    .profile-games-actions { flex-direction: column; }
+    .profile-games-actions .btn { width: 100%; }
+}

@@ -382,3 +382,11 @@
 @media (max-width: 900px) {
     .msg-sidebar { width: 260px; }
 }
+
+@media (max-width: 480px) {
+    .msg-page { height: calc(100vh - var(--header-h)); }
+    .msg-chat-head { padding: 0.6rem 0.75rem; }
+    .msg-input-area { padding: 0.6rem 0.75rem; }
+    .msg-bubble { font-size: 0.88rem; padding: 0.5rem 0.75rem; }
+    .msg-input { font-size: 0.9rem; }
+}

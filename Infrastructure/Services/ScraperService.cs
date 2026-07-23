@@ -401,7 +401,7 @@ public class ScraperService : IScraperService
 
                 await _context.SaveChangesAsync(ct);
             }
-            catch (Exception ex)
+                catch (Exception ex)
             {
                 errors.Add($"[specs] [{url}]: {ex.Message}");
                 _logger.LogWarning(ex, "Failed to scrape specs from {Url}", url);

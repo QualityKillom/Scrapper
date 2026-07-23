@@ -99,3 +99,15 @@ a.market-component-name i { font-size: .7rem; margin-left: .2rem; }
 .btn-market--danger:hover { background: rgba(255,82,82,.2); }
 .btn-market--full { width: 100%; justify-content: center; margin-bottom: .4rem; }
 .btn-market:hover { border-color: var(--accent); }
+
+@media (max-width: 600px) {
+    .market-page { padding: 0 0.75rem; }
+    .market-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; }
+    .market-hero { padding: 1.5rem 1rem; }
+    .market-hero__title { font-size: 1.5rem; }
+    .market-topbar { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .my-listing-row { flex-wrap: wrap; }
+    .my-listing-row__actions { width: 100%; }
+    .market-component-row { flex-wrap: wrap; }
+    .market-component-cat { min-width: auto; }
+}

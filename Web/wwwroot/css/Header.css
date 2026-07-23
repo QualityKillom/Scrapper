@@ -423,10 +423,27 @@
   .nav-links { gap: 0; }
   .nav-link { padding: 0.4rem 0.6rem; font-size: 0.8rem; }
 }
+
 @media (max-width: 900px) {
+  .nav-container { gap: 0.75rem; }
   .nav-links { display: none; }
   .search-bar { display: none; }
   .burger-menu { display: flex; }
+  /* Collapse currency: hide rate, show flag+code only */
+  .currency-rate { display: none; }
+  .currency-btn  { padding: 0 0.55rem; }
+}
+
+@media (max-width: 640px) {
+  .nav-container { gap: 0.5rem; padding: 0 1rem; }
+  /* Hide currency widget on very small screens */
+  .currency-widget { display: none; }
+}
+
+@media (max-width: 400px) {
+  .nav-container { padding: 0 0.75rem; }
+  .account-toggle { width: 34px; height: 34px; }
+  .burger-menu    { width: 34px; height: 34px; }
 }
 
 /* Mobile nav open */
@@ -440,3 +457,22 @@
   z-index: 999;
 }
 .nav-links.mobile-open .nav-link { width: 100%; padding: 0.75rem 1rem; }
+
+/* Mobile: currency dropdown goes full-width */
+@media (max-width: 900px) {
+  .currency-dropdown {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px) scale(0.97);
+    width: min(310px, 95vw);
+  }
+  .currency-widget.open .currency-dropdown {
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  /* theme customizer on mobile */
+  .theme-customizer {
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+  }
+}
