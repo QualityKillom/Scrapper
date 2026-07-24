@@ -6,22 +6,14 @@ namespace PlaywrightTests.Tests;
 [TestFixture]
 public class MarketplaceTests : PageTest
 {
-    private const string TestEmail    = "твой@email.com";
-    private const string TestPassword = "твойпароль";
-
     [Test]
     public async Task Marketplace_PageLoads_ShowsListingsOrEmpty()
     {
         var page = new MarketplacePage(Page);
         await page.GoToAsync();
 
-        var grid  = Page.Locator(".market-grid");
-        var empty = Page.Locator(".market-empty");
-
-        // Либо карточки есть, либо блок "пусто" — в любом случае страница загрузилась
-        var gridVisible  = await grid.IsVisibleAsync();
-        var emptyVisible = await empty.IsVisibleAsync();
-        Assert.That(gridVisible || emptyVisible, Is.True);
+        // Либо карточки, либо блок "пусто" — ждём появления любого (retry до 5с)
+        await Expect(Page.Locator(".market-grid, .market-empty")).ToBeVisibleAsync();
     }
 
     [Test]
@@ -46,7 +38,7 @@ public class MarketplaceTests : PageTest
     [Test]
     public async Task Marketplace_AuthenticatedUser_SeesCreateButton()
     {
-        await AuthHelper.LoginAsync(Page, TestEmail, TestPassword);
+        await AuthHelper.RegisterFreshUserAsync(Page);
 
         var page = new MarketplacePage(Page);
         await page.GoToAsync();
@@ -57,7 +49,7 @@ public class MarketplaceTests : PageTest
     [Test]
     public async Task Marketplace_CreatePage_HasRequiredFields()
     {
-        await AuthHelper.LoginAsync(Page, TestEmail, TestPassword);
+        await AuthHelper.RegisterFreshUserAsync(Page);
 
         var page = new MarketplacePage(Page);
         await page.GoToCreateAsync();

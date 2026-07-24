@@ -1,4 +1,5 @@
-﻿using PlaywrightTests.Pages;
+using PlaywrightTests.Helpers;
+using PlaywrightTests.Pages;
 
 namespace PlaywrightTests.Tests;
 
@@ -6,22 +7,23 @@ namespace PlaywrightTests.Tests;
 public class AuthTests : PageTest
 {
     [Test]
-    public async Task Login_ValidCredentials_RedirectsToHome()
+    public async Task Register_NewUser_AuthenticatesAndRedirects()
     {
-        var page = new LoginPage(Page);
-        await page.GoToAsync();
-        await page.LoginAsync("твой@email.com", "твойпароль");
+        // Регистрация нового пользователя. В приложении после регистрации
+        // пользователь сразу авторизован и уходит со страницы регистрации.
+        await AuthHelper.RegisterFreshUserAsync(Page);
 
-        await Expect(Page).ToHaveURLAsync(new Regex(".*/(?!Account/Login)"));
+        await Expect(Page).Not.ToHaveURLAsync(new Regex(".*/AccountAuth/Register"));
     }
 
     [Test]
     public async Task Login_WrongPassword_ShowsError()
     {
-        var page = new LoginPage(Page);
-        await page.GoToAsync();
-        await page.LoginAsync("wrong@email.com", "wrongpassword");
+        var login = new LoginPage(Page);
+        await login.GoToAsync();
+        await login.LoginAsync("wrong@example.com", "wrongpassword");
 
+        // Блок валидации становится видимым с текстом ошибки
         await Expect(Page.Locator(".auth-validation")).ToBeVisibleAsync();
     }
 }

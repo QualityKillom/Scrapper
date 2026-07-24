@@ -9,7 +9,8 @@ public class LoginPage
     public LoginPage(IPage page) => _page = page;
 
     public async Task GoToAsync() =>
-        await _page.GotoAsync("http://localhost:5276/AccountAuth/Login");
+        await _page.GotoAsync("http://localhost:5276/AccountAuth/Login",
+            new PageGotoOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
 
     public async Task LoginAsync(string email, string password)
     {

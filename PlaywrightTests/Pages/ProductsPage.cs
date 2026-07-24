@@ -7,7 +7,8 @@ public class ProductsPage
     public ProductsPage(IPage page) => _page = page;
 
     public async Task GoToAsync() =>
-        await _page.GotoAsync("http://localhost:5276/Products/Index");
+        await _page.GotoAsync("http://localhost:5276/Products/Index",
+            new PageGotoOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
 
     public async Task SearchAsync(string query)
     {

@@ -9,7 +9,8 @@ public class RegisterPage
     public RegisterPage(IPage page) => _page = page;
 
     public async Task GoToAsync() =>
-        await _page.GotoAsync("http://localhost:5276/AccountAuth/Register");
+        await _page.GotoAsync("http://localhost:5276/AccountAuth/Register",
+            new PageGotoOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
 
     public async Task RegisterAsync(string name, string email, string password, string confirmPassword)
     {

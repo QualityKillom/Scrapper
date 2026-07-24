@@ -7,10 +7,12 @@ public class MarketplacePage
     public MarketplacePage(IPage page) => _page = page;
 
     public async Task GoToAsync() =>
-        await _page.GotoAsync("http://localhost:5276/Marketplace/Index");
+        await _page.GotoAsync("http://localhost:5276/Marketplace/Index",
+            new PageGotoOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
 
     public async Task GoToCreateAsync() =>
-        await _page.GotoAsync("http://localhost:5276/Marketplace/Create");
+        await _page.GotoAsync("http://localhost:5276/Marketplace/Create",
+            new PageGotoOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
 
     public async Task SearchAsync(string query)
     {

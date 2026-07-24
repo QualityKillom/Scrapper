@@ -12,7 +12,8 @@ public class RegisterTests : PageTest
         await page.GoToAsync();
         await page.RegisterAsync("TestUser", "mismatch@test.com", "Password123!", "WrongPassword!");
 
-        await Expect(Page.Locator(".auth-validation, .text-danger")).ToBeVisibleAsync();
+        // Ошибка несовпадения паролей показывается в валидации поля ConfirmPassword
+        await Expect(Page.Locator("span[data-valmsg-for='ConfirmPassword']")).ToBeVisibleAsync();
     }
 
     [Test]

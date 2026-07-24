@@ -11,12 +11,9 @@ public class ProductsTests : PageTest
         var page = new ProductsPage(Page);
         await page.GoToAsync();
 
-        var grid  = Page.Locator(".products-grid");
-        var empty = Page.Locator(".market-empty");
-
-        var hasGrid  = await grid.IsVisibleAsync();
-        var isEmpty  = await empty.IsVisibleAsync();
-        Assert.That(hasGrid || isEmpty, Is.True);
+        // На странице всегда есть либо сетка товаров, либо блок "пусто" —
+        // ждём появления любого из них (ToBeVisibleAsync повторяет проверку до 5с)
+        await Expect(Page.Locator(".products-grid, .market-empty")).ToBeVisibleAsync();
     }
 
     [Test]
